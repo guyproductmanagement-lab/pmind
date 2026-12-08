@@ -4,7 +4,7 @@ A connector lets Claude read one of your work tools: tickets, meeting transcript
 
 ## Set them up
 
-- At setup, and any time later: `/connect` in Claude Code, or `py -3 scripts/connect.py` (`python3` on Mac and Linux)
+- At setup, and any time later: `/connect` in Claude Code, or `py -3 core/scripts/connect.py` (`python3` on Mac and Linux)
 - Each kind gets one question, the reason the brain wants it, your current pick, and the tools to choose from
 - Every kind also takes `none` (you do not use one) and `later` (ask again next run)
 - For a picked tool you get how to connect it, the command when the vendor's docs give one, and a read-only test to run
@@ -16,7 +16,7 @@ A connector lets Claude read one of your work tools: tickets, meeting transcript
 
 - `company/COMPANY.md` § Work tools: the Tool cell of that kind's Domain row; kinds without a row get one added
 - `company/connectors.md`: kind, tool, status (connected, not tested, later, none) and date
-- `py -3 scripts/connect.py --pending` lists the kinds left for later, one line each; `/load` shows them
+- `py -3 core/scripts/connect.py --pending` lists the kinds left for later, one line each; `/load` shows them
 - `company/connectors-extra.json`: your own tools and kinds, and what you hid, only when you say so (§ Add your own tools)
 - All three files are yours: edit them by hand any time, upgrades never touch them
 
@@ -38,9 +38,9 @@ The extra file has the catalog's schema and `connect.py` merges it over the cata
 - An option in a catalog category adds a tool there; one with a catalog tool's name replaces it
 - A category with a new id is a new kind, asked after the catalog's
 - A tool you name during `/connect` that no file lists: it asks to save it there (`"save_extra": true` in `--answers`), as kind `unknown` with the unverified connect text until you fill it
-- Flags, no hand-editing: `py -3 scripts/connect.py --add-category ID --question "..." --domain "..."` and `--add-option CATEGORY NAME [--kind ... --connect ... --source URL --command ... --prefix mcp__x__]`
-- `scripts/make_config.py` reads the prefixes of the tools you add there
-- `py -3 scripts/connect.py --check-extra` and the selftest config step check the file: a broken one fails with the line to fix; a missing or empty one passes
+- Flags, no hand-editing: `py -3 core/scripts/connect.py --add-category ID --question "..." --domain "..."` and `--add-option CATEGORY NAME [--kind ... --connect ... --source URL --command ... --prefix mcp__x__]`
+- `core/scripts/make_config.py` reads the prefixes of the tools you add there
+- `py -3 core/scripts/connect.py --check-extra` and the selftest config step check the file: a broken one fails with the line to fix; a missing or empty one passes
 
 ## Add a tool to the catalog
 
@@ -51,7 +51,7 @@ The extra file has the catalog's schema and `connect.py` merges it over the cata
 - A `command` or server URL goes in only with a `source`: the vendor's or Anthropic's page that states it
 - No verified source: use the catalog's `unverified` text as `connect`, and no command
 - `used_by` on each category names the skill, command and agent files that read its row
-- `scripts/tests/test_connect.py` checks every option for these rules
+- `core/scripts/tests/test_connect.py` checks every option for these rules
 - `catalog.json` is engine text: an upgrade shows your local edit as a conflict, so send new tools upstream too
 
 ## Privacy

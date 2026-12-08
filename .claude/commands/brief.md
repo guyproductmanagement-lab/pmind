@@ -8,7 +8,7 @@ One short draft a day: what changed since the last brief, what is due today, wha
 Runs three ways:
 - By hand: `/brief`
 - From `/load`, once a day, when PERSONAL.md § Cadence settings says `Daily brief: on` (the `Daily brief` row of [`knowledge/org/recurring-reads.md`](../../knowledge/org/recurring-reads.md))
-- Unattended, as a scheduled job: [`scripts/jobs/prompts/brief.md`](../../scripts/jobs/prompts/brief.md), scheduled per [`scripts/jobs/README.md`](../../scripts/jobs/README.md) § Schedule it
+- Unattended, as a scheduled job: [`core/scripts/jobs/prompts/brief.md`](../../core/scripts/jobs/prompts/brief.md), scheduled per [`core/scripts/jobs/README.md`](../../core/scripts/jobs/README.md) § Schedule it
 
 ## Steps
 
@@ -16,14 +16,14 @@ Runs three ways:
 2. **Which tools.** Read `company/COMPANY.md` § Company and § Work tools. A tool is read only when its row names it and it is connected in this session.
    - Rows read: Calendar, Team chat, Tickets and projects, Meeting transcripts, and when connected Errors and monitoring, Product feedback and roadmap
    - A row that says `none`, has no row, or whose tool is not connected: skip it and add one line under § Skipped
-   - `Name: none` under § Company ([`rules/no-company.md`](../../rules/no-company.md)): skip every company tool and company file; read only a Calendar row the owner kept for personal use, plus the `waiting-on-owner.md` and `notes/` reads of step 4
+   - `Name: none` under § Company ([`core/rules/no-company.md`](../../core/rules/no-company.md)): skip every company tool and company file; read only a Calendar row the owner kept for personal use, plus the `waiting-on-owner.md` and `notes/` reads of step 4
 3. **Read the tools**, read-only, everything since the window start. Fan out one agent per tool when more than one is connected.
    - Calendar: today's and tomorrow's events the owner accepted or has not answered. Today: every event, with its time and link. Tomorrow: only 1:1s (step 5) and meetings with someone outside the company
    - Team chat: run § Chat sweep. Its new asks go under § Needs a reply; it is the only chat read here
    - Tickets: issues assigned to the owner that changed state or got a comment; issues where someone mentioned the owner. The owner's own edits are left out
    - Errors and monitoring: new or regressed errors since the window start. Product feedback and roadmap: new requests or ideas that name the owner's area
    - Meeting transcripts: meetings that ended since the window start, title and link. Note which have no digest yet in `knowledge/org/meetings/` or `knowledge/users/voc/calls/`
-4. **Read the brain's own due items.** Every date absolute per [`rules/dates-and-ids.md`](../../rules/dates-and-ids.md).
+4. **Read the brain's own due items.** Every date absolute per [`core/rules/dates-and-ids.md`](../../core/rules/dates-and-ids.md).
    - [`knowledge/gtm/promises.md`](../../knowledge/gtm/promises.md) § Open: rows due within 7 days or past due (the one promise window; `whats-open` and `/review` use the same 7 days). A row in State `shipped, still owed` is still owed whatever its due date: list it with "tell note to send" and the note's path, `drafts/YYYY-MM-DD-tell-<account>.md`, when the `release-notes` skill drafted one. Skip under no company
    - `knowledge/product/launches/*.md` (not `_SCHEMA.md`, not the post-launch reviews `*-review.md`): State `due`, or State `watching` with Check on today or earlier. Skip under no company
    - [`knowledge/org/waiting-on-owner.md`](../../knowledge/org/waiting-on-owner.md) § Open: items added since the window start, then the 3 oldest
@@ -63,8 +63,8 @@ The brain's one read of team chat for asks of the owner, with one last-run date:
 
 1. **Window.** From the `Chat mentions` row's last run to now. A placeholder or no date: the last 7 days.
 2. **Other sessions first.** `git log --since="<window start>" -p -- knowledge/org/waiting-on-owner.md`: items added or closed elsewhere since the last sweep.
-3. **Search** the owner's mentions and direct messages in the window, per [`rules/mentions-are-the-signal.md`](../../rules/mentions-are-the-signal.md); not channel reads. Leave out a message the owner or a teammate already answered in the thread.
-4. **File each new ask** that waits on the owner and has no ticket into `knowledge/org/waiting-on-owner.md` § Open, in the `whats-open` skill's line shape (its step 10), after the closed-log check of [`rules/open-items.md`](../../rules/open-items.md). An ask with a ticket gets no line. An unclear one goes to § Unclear per [`rules/unclear-items.md`](../../rules/unclear-items.md).
+3. **Search** the owner's mentions and direct messages in the window, per [`core/rules/mentions-are-the-signal.md`](../../core/rules/mentions-are-the-signal.md); not channel reads. Leave out a message the owner or a teammate already answered in the thread.
+4. **File each new ask** that waits on the owner and has no ticket into `knowledge/org/waiting-on-owner.md` § Open, in the `whats-open` skill's line shape (its step 10), after the closed-log check of [`core/rules/open-items.md`](../../core/rules/open-items.md). An ask with a ticket gets no line. An unclear one goes to § Unclear per [`core/rules/unclear-items.md`](../../core/rules/unclear-items.md).
 5. **Record the date.** Set the `Chat mentions` row's last run to now (`YYYY-MM-DD HH:MM`). Nothing else holds a chat sweep date.
 
 ## Limits
@@ -76,4 +76,4 @@ The brain's one read of team chat for asks of the owner, with one last-run date:
 
 ## Learn and improve
 
-Lessons: `<brain>/.claude/commands/lessons/brief.md`. Loop: [`skills/_learn.md`](../../skills/_learn.md).
+Lessons: `<brain>/.claude/commands/lessons/brief.md`. Loop: [`core/skills/_learn.md`](../../core/skills/_learn.md).

@@ -17,11 +17,11 @@ Input: the canonical file, never a `drafts/` copy. `/publish <path>`:
    - Notion, Confluence or Google Docs, with its connector tested by [`/connect`](./connect.md): go on
    - "this brain", none, or a tool with no connector: stop. The file path is the output; the owner copies it by hand
 3. **Ship check, then the receipt.** Kind from the file's front matter; no front matter (a spec has none): `--kind page`.
-   - Run `scripts/ship.py <file> --kind <kind> --check` first. It writes nothing. Any block, or any fix it would apply: the text must change, so a PRD goes back through `drafts/` and `stress` (specs `_SCHEMA.md` rule 4); fix other files in place and check again
-   - Clean: run `scripts/ship.py <file> --kind <kind>` without `--check`. It writes the ship receipt for these exact bytes; exit 0 is the receipt. Never publish without it
-   - Run the meta scan of [`rules/published-artifact-gate.md`](../../rules/published-artifact-gate.md) on the final text
+   - Run `core/scripts/ship.py <file> --kind <kind> --check` first. It writes nothing. Any block, or any fix it would apply: the text must change, so a PRD goes back through `drafts/` and `stress` (specs `_SCHEMA.md` rule 4); fix other files in place and check again
+   - Clean: run `core/scripts/ship.py <file> --kind <kind>` without `--check`. It writes the ship receipt for these exact bytes; exit 0 is the receipt. Never publish without it
+   - Run the meta scan of [`core/rules/published-artifact-gate.md`](../../core/rules/published-artifact-gate.md) on the final text
 4. **Check it is finished**, on the bytes step 3 passed.
-   - A PRD: `sha256sum` the spec; the stress run log needs a `prd` line with that sha and result `pass` ([`runs.md`](../../skills/stress/runs.md) § Line format). A `holes open` line, or no line: run [`stress`](../../skills/stress/SKILL.md) first, unless the owner says skip
+   - A PRD: `sha256sum` the spec; the stress run log needs a `prd` line with that sha and result `pass` ([`runs.md`](../../core/skills/stress/runs.md) § Line format). A `holes open` line, or no line: run [`stress`](../../core/skills/stress/SKILL.md) first, unless the owner says skip
    - A decision publishes as recorded in `decisions/`; State `pending` asks the owner first
    - Any `[NEED SPECIFIC: ...]` left in the text: stop and list them
 5. **Show the target.** The page title, where it goes (Notion parent page, Confluence space and parent, Drive folder), and the first lines. Ask for the yes.
@@ -46,4 +46,4 @@ Input: the canonical file, never a `drafts/` copy. `/publish <path>`:
 
 ## Learn and improve
 
-Lessons: `<brain>/.claude/commands/lessons/publish.md`. Loop: [`skills/_learn.md`](../../skills/_learn.md).
+Lessons: `<brain>/.claude/commands/lessons/publish.md`. Loop: [`core/skills/_learn.md`](../../core/skills/_learn.md).

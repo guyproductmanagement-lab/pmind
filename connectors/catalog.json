@@ -1,5 +1,5 @@
 {
-  "about": "The tools the brain can read from, one category per kind of tool, in the order scripts/connect.py and /connect ask them. Add a tool: one option in its category. Add a kind of tool: one category; its domain becomes a row in company/COMPANY.md § Work tools on first pick. connect.py also offers none and later in every category, so options never list them. Every option writes 'ask': the brain reads freely and writes only with the owner's yes. A command or URL appears only when the source page states it; options with no verified source say so in connect. prefixes: the tool name prefix per connection route; an MCP server's is mcp__<server>__ for the server name its command adds (Claude Code names MCP tools mcp__<server>__<tool>, and a plugin's server mcp__plugin_<plugin>_<server>__<tool>: https://code.claude.com/docs/en/mcp § Plugin MCP tool names), null where no vendor or Anthropic page states it. connect.py writes a known prefix into the Tool cell in brackets when the owner picks that route. prefix_needed: a category whose prefix scripts/make_config.py reads; connect.py tells the owner to check claude mcp list when the prefix is not known. notes: the Notes cell text for a pick other than this brain. can_write: what the tool can write, always with the owner's yes. used_by: the skill, command and agent files that read this category's row. Your own tools go in company/connectors-extra.json (connectors/README.md § Add your own tools); connect.py merges it over this file.",
+  "about": "The tools the brain can read from, one category per kind of tool, in the order core/scripts/connect.py and /connect ask them. Add a tool: one option in its category. Add a kind of tool: one category; its domain becomes a row in company/COMPANY.md § Work tools on first pick. connect.py also offers none and later in every category, so options never list them. Every option writes 'ask': the brain reads freely and writes only with the owner's yes. A command or URL appears only when the source page states it; options with no verified source say so in connect. prefixes: the tool name prefix per connection route; an MCP server's is mcp__<server>__ for the server name its command adds (Claude Code names MCP tools mcp__<server>__<tool>, and a plugin's server mcp__plugin_<plugin>_<server>__<tool>: https://code.claude.com/docs/en/mcp § Plugin MCP tool names), null where no vendor or Anthropic page states it. connect.py writes a known prefix into the Tool cell in brackets when the owner picks that route. prefix_needed: a category whose prefix core/scripts/make_config.py reads; connect.py tells the owner to check claude mcp list when the prefix is not known. notes: the Notes cell text for a pick other than this brain. can_write: what the tool can write, always with the owner's yes. used_by: the skill, command and agent files that read this category's row. Your own tools go in company/connectors-extra.json (connectors/README.md § Add your own tools); connect.py merges it over this file.",
   "write_default": "ask",
   "unverified": "Find the vendor's MCP server or claude.ai connector; paste exports into source/ meanwhile.",
   "categories": [
@@ -13,10 +13,10 @@
       "used_by": [
         ".claude/commands/tickets.md",
         ".claude/commands/brief.md",
-        "skills/whats-open/SKILL.md",
-        "skills/release-notes/SKILL.md",
-        "skills/slack-post/SKILL.md",
-        "skills/deck/SKILL.md"
+        "core/skills/whats-open/SKILL.md",
+        "core/skills/release-notes/SKILL.md",
+        "core/skills/slack-post/SKILL.md",
+        "core/skills/deck/SKILL.md"
       ],
       "options": [
         {
@@ -158,7 +158,7 @@
       "question": "Which tool records or transcribes your meetings?",
       "why": "Meeting prep, decisions and open asks come from what people said; without a recorder you paste transcripts.",
       "used_by": [
-        "skills/discovery/SKILL.md",
+        "core/skills/discovery/SKILL.md",
         ".claude/commands/brief.md",
         ".claude/commands/ingest.md"
       ],
@@ -274,7 +274,7 @@
       "question": "Which chat tool does your team use?",
       "why": "Launches, decisions and customer bugs surface in chat first; the brain drafts replies, you send them.",
       "used_by": [
-        "skills/slack-post/SKILL.md",
+        "core/skills/slack-post/SKILL.md",
         ".claude/commands/brief.md"
       ],
       "options": [
@@ -419,7 +419,7 @@
       "question": "Which product analytics tool do you use?",
       "why": "Usage numbers back every bet and every review; the brain cites them instead of guessing.",
       "used_by": [
-        "skills/data-pull/SKILL.md"
+        "core/skills/data-pull/SKILL.md"
       ],
       "options": [
         {
@@ -732,7 +732,7 @@
       "question": "Which slide tool do your reviews use?",
       "why": "Review decks get read and checked before you present them.",
       "used_by": [
-        "skills/deck/SKILL.md"
+        "core/skills/deck/SKILL.md"
       ],
       "options": [
         {
@@ -763,7 +763,7 @@
       "question": "Where do feature requests, ideas and the product roadmap live?",
       "why": "Discovery and the daily brief read what customers asked for and what is already planned, before a new ask is filed twice.",
       "used_by": [
-        "skills/discovery/SKILL.md",
+        "core/skills/discovery/SKILL.md",
         ".claude/commands/brief.md"
       ],
       "options": [
@@ -827,7 +827,7 @@
       "why": "Interview notes, test results and survey answers are evidence; discovery and /ingest read them instead of a summary.",
       "used_by": [
         ".claude/commands/ingest.md",
-        "skills/discovery/SKILL.md"
+        "core/skills/discovery/SKILL.md"
       ],
       "options": [
         {
@@ -880,7 +880,7 @@
       "question": "Which tool runs your feature flags or experiments?",
       "why": "A launch watch reads who has a feature turned on and how an experiment reads, not just that it shipped.",
       "used_by": [
-        "skills/release-notes/SKILL.md"
+        "core/skills/release-notes/SKILL.md"
       ],
       "options": [
         {
@@ -948,7 +948,7 @@
       "question": "Which tool tracks errors or monitors your product in production?",
       "why": "A launch watch and the daily brief read new errors after a release, so a broken launch shows up before customers report it.",
       "used_by": [
-        "skills/release-notes/SKILL.md",
+        "core/skills/release-notes/SKILL.md",
         ".claude/commands/brief.md"
       ],
       "options": [
@@ -987,8 +987,8 @@
       "question": "Which data warehouse or BI tool holds your company's numbers?",
       "why": "Data pulls and KPI readings come from the source of record, with the query saved, instead of a screenshot.",
       "used_by": [
-        "skills/data-pull/SKILL.md",
-        "skills/metrics/SKILL.md"
+        "core/skills/data-pull/SKILL.md",
+        "core/skills/metrics/SKILL.md"
       ],
       "options": [
         {
@@ -1049,8 +1049,8 @@
       "question": "Which spreadsheet tool holds your plans and trackers?",
       "why": "Roadmaps and decks often start from a team sheet; the brain reads the sheet instead of a pasted copy.",
       "used_by": [
-        "skills/roadmap/SKILL.md",
-        "skills/deck/SKILL.md"
+        "core/skills/roadmap/SKILL.md",
+        "core/skills/deck/SKILL.md"
       ],
       "options": [
         {
@@ -1087,7 +1087,7 @@
       "question": "Which whiteboard tool does your team use for workshops and maps?",
       "why": "Journey maps, opportunity trees and workshop boards are discovery evidence too.",
       "used_by": [
-        "skills/discovery/SKILL.md"
+        "core/skills/discovery/SKILL.md"
       ],
       "options": [
         {
@@ -1122,7 +1122,7 @@
       "why": "The optional code-read agent and the launch watch check merged code, flags and gates; the Code repo row keeps the path and default branch.",
       "used_by": [
         ".claude/agents/code-read.md",
-        "skills/release-notes/SKILL.md"
+        "core/skills/release-notes/SKILL.md"
       ],
       "options": [
         {

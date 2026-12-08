@@ -39,10 +39,10 @@ Asked together at the end: hole 1 as A (new note, Kestrin's pick) or B (hidden r
 
 ## Run log line
 
-Appended to `skills/stress/runs.md` (this brain's run log; format in its § Line format), after the re-run:
+Appended to `core/skills/stress/runs.md` (this brain's run log; format in its § Line format), after the re-run:
 
 ```text
 2026-11-09 | prd | ACME-P-31 | sha256 669892066e65 | pass | fixed 1-5, dropped 1 (how the team builds)
 ```
 
-Re-run on the fixed text, 2026-11-09: every reader and T check passes, so the result is `pass`. The sha is `sha256sum drafts/2026-11-07-prd-offline-edits.md` on that text; `scripts/ship.py --kind page` exits 0 on the same bytes.
+Re-run on the fixed text, 2026-11-09: every reader and T check passes, so the result is `pass`. The sha is `sha256sum drafts/2026-11-07-prd-offline-edits.md` on that text; `core/scripts/ship.py --kind page` exits 0 on the same bytes.

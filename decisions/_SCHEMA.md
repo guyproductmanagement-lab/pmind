@@ -71,7 +71,7 @@ A source tag says where a line came from. Each bullet under Backing evidence and
 | `[src: hunch, <name>, <YYYY-MM-DD>]` | The owner's own judgment, with no outside signal yet |
 | `[src: known pattern]` | Common knowledge in the industry, not specific to us |
 | `[src: chat only]` | Stated in this chat, written down nowhere else |
-| `[src: local:<label>/<path inside the folder>]` | A file in a local folder (`local/folders.md`), read in place and never committed; the label, never the absolute path ([`rules/local-folders.md`](../rules/local-folders.md)) |
+| `[src: local:<label>/<path inside the folder>]` | A file in a local folder (`local/folders.md`), read in place and never committed; the label, never the absolute path ([`core/rules/local-folders.md`](../core/rules/local-folders.md)) |
 
 Any other relative link to a brain file also counts as a file tag. A web link does not: copy the page into `source/` and link the copy.
 

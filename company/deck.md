@@ -2,7 +2,7 @@
 
 Read by the `deck` skill before it builds a deck, and by `stress` for type deck. Fill every `<...>` field; `none` when it does not apply. Never delete a heading; the skills look for them by name.
 
-Setup (scripts/start.py, more setup) asks three deck questions: the theme, one Kinds row per deck you make, and the roadmap sheet. Fill the rest by hand any time.
+Setup (core/scripts/start.py, more setup) asks three deck questions: the theme, one Kinds row per deck you make, and the roadmap sheet. Fill the rest by hand any time.
 
 ## Deck look
 
@@ -28,7 +28,7 @@ Setup (scripts/start.py, more setup) asks three deck questions: the theme, one K
 | --- | --- |
 | Planning-period review | Shipped; Slipped; Next; Asks; Metrics |
 | Kickoff | Why; What; Who; Plan; Risks to decide |
-| Roadmap | Now; Next; Later; What may change (templates/roadmap.md § 5. Disclaimer) |
+| Roadmap | Now; Next; Later; What may change (core/templates/roadmap.md § 5. Disclaimer) |
 | Customer roadmap | Built; Building; Next quarter; Rest of the year |
 
 ## Sources

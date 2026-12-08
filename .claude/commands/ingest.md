@@ -3,7 +3,7 @@ description: "Route a new input into the brain: copy it verbatim to source/, dig
 ---
 # /ingest: take in new input
 
-Task type A ([`rules/task-types.md`](../../rules/task-types.md)): the value is in the file writes. Brain root: see [`load.md`](./load.md).
+Task type A ([`core/rules/task-types.md`](../../core/rules/task-types.md)): the value is in the file writes. Brain root: see [`load.md`](./load.md).
 
 Input: a pasted transcript or notes, a file path, a link, a screenshot, or a free note. Optional kind: `/ingest interview <paste>`.
 
@@ -28,10 +28,10 @@ Input: a pasted transcript or notes, a file path, a link, a screenshot, or a fre
    A study, test or survey result from the COMPANY.md § Work tools row "User research and surveys", when connected: read it there, kind `interviews/` for sessions, `adhoc/` for survey answers.
 
    Two kinds fit equally: ask one question. Never guess.
-3. **Keep the original.** Its exact text goes into `source/<kind>/YYYY-MM-DD-<slug>.md` first, ahead of every other step ([`.claude/rules/source-preservation.md`](../rules/source-preservation.md)). Header: where it came from, the date, who spoke. Transcripts get a reliability tag per [`rules/discovery.md`](../../rules/discovery.md).
+3. **Keep the original.** Its exact text goes into `source/<kind>/YYYY-MM-DD-<slug>.md` first, ahead of every other step ([`.claude/rules/source-preservation.md`](../rules/source-preservation.md)). Header: where it came from, the date, who spoke. Transcripts get a reliability tag per [`core/rules/discovery.md`](../../core/rules/discovery.md).
 4. **Digest**, for calls and meetings:
    - Customer or user call: run `discovery` § B; it writes `knowledge/users/voc/calls/` and the VOC INDEX row
-   - Internal meeting: write `knowledge/org/meetings/YYYY-MM-DD-<slug>.md` in the shape [`knowledge/org/meetings/README.md`](../../knowledge/org/meetings/README.md) § Digest shape sets, and add its row there. The `- Source:` link points at the `source/meetings/` copy, never at `notes/`: the provenance hook blocks a digest without a `source/` link. Not the chat post, which is [`templates/meeting-post.md`](../../templates/meeting-post.md)
+   - Internal meeting: write `knowledge/org/meetings/YYYY-MM-DD-<slug>.md` in the shape [`knowledge/org/meetings/README.md`](../../knowledge/org/meetings/README.md) § Digest shape sets, and add its row there. The `- Source:` link points at the `source/meetings/` copy, never at `notes/`: the provenance hook blocks a digest without a `source/` link. Not the chat post, which is [`core/templates/meeting-post.md`](../../core/templates/meeting-post.md)
    - Each attendee with a file in `knowledge/org/stakeholders/`: add a `## Contact log` row, `- YYYY-MM-DD | <one line> | <link to the source/ copy>`, and set `## Last contact` to the meeting date. `/prep` and `/review` read both. No file: nothing
    - Label each line Observation or Interpretation (AGENTS.md § Label what you store)
 5. **Route each point** to its home per AGENTS.md § One home per fact:
@@ -43,10 +43,10 @@ Input: a pasted transcript or notes, a file path, a link, a screenshot, or a fre
    - About a feature with an open launch watch (`knowledge/product/launches/<slug>.md`, State watching, the input dated inside its Window): add one line under its Evidence, `- YYYY-MM-DD, <for | against | neutral>: <what it shows>  [src: ...]`, per the `release-notes` skill § Launch watch, step W2. The hypothesis file gets it at the check, not now
    - A choice made: a pending decision via [`/decide`](./decide.md)
    - An ask of the owner: `knowledge/org/waiting-on-owner.md`
-   - No home: park it per [`rules/unclear-items.md`](../../rules/unclear-items.md)
+   - No home: park it per [`core/rules/unclear-items.md`](../../core/rules/unclear-items.md)
 6. **Tag every row.** Each evidence row links the `source/` copy from step 3 or carries a tag from `decisions/_SCHEMA.md` § Source tags. The provenance hook blocks untagged rows and digests with no `source/` link.
-7. **Dates and open items.** Absolute dates and copied IDs per [`rules/dates-and-ids.md`](../../rules/dates-and-ids.md). Check still-open items against the input per [`rules/open-items.md`](../../rules/open-items.md), open promise rows included.
-8. **Promote at the bar.** A pattern now in 2+ independent sources goes to `knowledge/users/insights.md` per [`rules/memory-promotion.md`](../../rules/memory-promotion.md). One source stays in its digest.
+7. **Dates and open items.** Absolute dates and copied IDs per [`core/rules/dates-and-ids.md`](../../core/rules/dates-and-ids.md). Check still-open items against the input per [`core/rules/open-items.md`](../../core/rules/open-items.md), open promise rows included.
+8. **Promote at the bar.** A pattern now in 2+ independent sources goes to `knowledge/users/insights.md` per [`core/rules/memory-promotion.md`](../../core/rules/memory-promotion.md). One source stays in its digest.
 9. **Keep contradictions.** Input that disagrees with a file goes in as an Evidence against it or Contradictions row. Never overwrite a higher source (AGENTS.md § Which source wins).
 10. **Report** in 2 to 4 bullets: where it landed, themes promoted or "none this round", contradictions found, one call that needs the owner. Then the gate questions for anything parked.
 
@@ -60,4 +60,4 @@ Input: a pasted transcript or notes, a file path, a link, a screenshot, or a fre
 
 ## Learn and improve
 
-Lessons: `<brain>/.claude/commands/lessons/ingest.md`. Loop: [`skills/_learn.md`](../../skills/_learn.md).
+Lessons: `<brain>/.claude/commands/lessons/ingest.md`. Loop: [`core/skills/_learn.md`](../../core/skills/_learn.md).

@@ -3,13 +3,13 @@ description: "Log a decision: draft decisions/YYYY-MM-DD-<slug>.md from the evid
 ---
 # /decide: record a decision
 
-Task type C ([`rules/task-types.md`](../../rules/task-types.md)), run through the `prioritize` skill § B. Brain root: see [`load.md`](./load.md).
+Task type C ([`core/rules/task-types.md`](../../core/rules/task-types.md)), run through the `prioritize` skill § B. Brain root: see [`load.md`](./load.md).
 
 Input: a slug (`/decide <slug>`) or a one-line framing (`/decide "ship export before import"`). Name the hypothesis it resolves if there is one.
 
 ## Steps
 
-1. **Load.** Read `lessons/decide.md`, [`skills/prioritize/SKILL.md`](../../skills/prioritize/SKILL.md) § B and [`decisions/_SCHEMA.md`](../../decisions/_SCHEMA.md).
+1. **Load.** Read `lessons/decide.md`, [`core/skills/prioritize/SKILL.md`](../../core/skills/prioritize/SKILL.md) § B and [`decisions/_SCHEMA.md`](../../decisions/_SCHEMA.md).
 2. **Pick the path.**
    - Several candidates and no pick yet: `prioritize` § A first, then come back
    - "Synthesize, then decide": the case first (task type B), pause for the owner, then this command
@@ -27,4 +27,4 @@ Input: a slug (`/decide <slug>`) or a one-line framing (`/decide "ship export be
 
 ## Learn and improve
 
-Lessons: `<brain>/.claude/commands/lessons/decide.md`. Loop: [`skills/_learn.md`](../../skills/_learn.md).
+Lessons: `<brain>/.claude/commands/lessons/decide.md`. Loop: [`core/skills/_learn.md`](../../core/skills/_learn.md).

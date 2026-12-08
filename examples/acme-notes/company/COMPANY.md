@@ -116,5 +116,5 @@ Read at the start of every session, after AGENTS.md. Fill every `<...>` field. L
 
 | Template | Path |
 | --- | --- |
-| PRD | templates/prd.md |
-| Product update | templates/product-update.md |
+| PRD | core/templates/prd.md |
+| Product update | core/templates/product-update.md |

@@ -1,6 +1,6 @@
 # What users keep showing us
 
-Patterns seen in 2+ independent sources. Promotion format: [`../../rules/memory-promotion.md`](../../rules/memory-promotion.md). Per-call quotes go to [`voc/INDEX.md`](./voc/INDEX.md).
+Patterns seen in 2+ independent sources. Promotion format: [`../../core/rules/memory-promotion.md`](../../core/rules/memory-promotion.md). Per-call quotes go to [`voc/INDEX.md`](./voc/INDEX.md).
 
 ## Patterns in play
 
@@ -13,7 +13,7 @@ Patterns seen in 2+ independent sources. Promotion format: [`../../rules/memory-
   - <account>: <what the source shows, one line>  [src: <source-slug>](../../source/<kind>/<file>.md)
 - Contradictions:
   - <what the source shows, one line>  [src: <source-slug>](../../source/<kind>/<file>.md)
-- Checked YYYY-MM-DD: still open after <feature> | wrong link to <feature>   (the owner's answer to scripts/fix_shipped.py)
+- Checked YYYY-MM-DD: still open after <feature> | wrong link to <feature>   (the owner's answer to core/scripts/fix_shipped.py)
 -->
 
 None yet.

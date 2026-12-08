@@ -50,14 +50,14 @@ Things to notice:
 
 ## 5. The PRD and its stress test
 
-"Write a PRD" fills [`templates/prd.md`](../templates/prd.md). "Stress test this PRD" runs the [`stress`](../skills/stress/SKILL.md) skill, type prd.
+"Write a PRD" fills [`core/templates/prd.md`](../core/templates/prd.md). "Stress test this PRD" runs the [`stress`](../core/skills/stress/SKILL.md) skill, type prd.
 
 - [Stress report](acme-notes/drafts/2026-11-09-stress-prd-offline-edits.md): five gaps worst first, the checks that failed with their quotes, each fix as BEFORE and AFTER, the one call asked of Kestrin, and the run log line
 - [PRD after the fixes](acme-notes/drafts/2026-11-07-prd-offline-edits.md): general outcome, a specific user story, no open picks, done-lines an engineer can mark pass or fail
 
 ## 6. Release notes
 
-The feature ships on 2026-11-18 and the launch post is copied to [`source/`](acme-notes/source/chat/2026-11-18-launch-conflict-copies.md). "Weekly changelog" runs the [`release-notes`](../skills/release-notes/SKILL.md) skill.
+The feature ships on 2026-11-18 and the launch post is copied to [`source/`](acme-notes/source/chat/2026-11-18-launch-conflict-copies.md). "Weekly changelog" runs the [`release-notes`](../core/skills/release-notes/SKILL.md) skill.
 
 - [Changelog draft](acme-notes/knowledge/product/release-notes/2026-11-20.md): one new feature, one integration improvement, about 25 words each, written to "you"
 - [Review list](acme-notes/knowledge/product/release-notes/2026-11-20-review.md): post link and live date per item, and what was left out (phone, not live yet)
@@ -74,10 +74,10 @@ In a scratch folder, not your real brain (on Windows, write `py -3` for `python3
 
 1. Clone a blank copy: `git clone <this repo's URL> acme-demo && cd acme-demo && git remote rename origin upstream && git branch --unset-upstream`
 2. Copy the demo over it: `cp -r examples/acme-notes/. .` (PowerShell: `Copy-Item -Recurse -Force examples\acme-notes\* .`)
-3. Build its config: `python3 scripts/make_config.py`. It reads the demo's company and personal files into `brain.config.json`, so the checks `ship.py` and the mods run are the demo's; without it, a ship run reports an empty check library
+3. Build its config: `python3 core/scripts/make_config.py`. It reads the demo's company and personal files into `brain.config.json`, so the checks `ship.py` and the mods run are the demo's; without it, a ship run reports an empty check library
 4. Commit it: `git add -A && git commit -m "Acme Notes demo"`
 5. Open Claude Code there and run `/load`; it loads that config
 6. Ask "what did customers say about offline edits?"; the answer should cite the digest and both `source/` files
 7. Ask "stress test drafts/2026-11-07-prd-offline-edits.md"; it should pass
 
-`/load` points `~/.claude` at the demo and, after asking you once, copies its commands and skills there. When you are done, run `python3 scripts/uninstall.py` in the demo, then delete the folder. Run `/load` in your real brain to point `~/.claude` back at it.
+`/load` points `~/.claude` at the demo and, after asking you once, copies its commands and skills there. When you are done, run `python3 core/scripts/uninstall.py` in the demo, then delete the folder. Run `/load` in your real brain to point `~/.claude` back at it.

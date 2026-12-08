@@ -3,7 +3,7 @@ description: "Connect the owner's work tools one kind at a time (tickets, meetin
 ---
 # /connect
 
-The talking version of `scripts/connect.py`. Same catalog, same writes: the tools live in `<brain>/connectors/catalog.json` merged with the owner's `<brain>/company/connectors-extra.json`, and the writes go through `connect.py --answers`. Brain root: see [`load.md`](./load.md). What a connector is and how to add one: [`connectors/README.md`](../../connectors/README.md).
+The talking version of `core/scripts/connect.py`. Same catalog, same writes: the tools live in `<brain>/connectors/catalog.json` merged with the owner's `<brain>/company/connectors-extra.json`, and the writes go through `connect.py --answers`. Brain root: see [`load.md`](./load.md). What a connector is and how to add one: [`connectors/README.md`](../../connectors/README.md).
 
 ## Steps
 
@@ -24,7 +24,7 @@ The talking version of `scripts/connect.py`. Same catalog, same writes: the tool
 6. **Record.** Write the answers as JSON to a temp file outside the brain (the session's scratch folder): `{"tickets": {"tool": "Linear", "status": "connected"}, "meetings": "later", "email": "none"}`. Status is `connected` only when the read-only test passed this session; otherwise `not tested`. A tool reached through a prefix other than the claude.ai default goes in with it: `"Jira (mcp__atlassian__)"`. Then run:
 
    ```bash
-   py -3 <brain>/scripts/connect.py --answers <file>     # python3 on Mac and Linux
+   py -3 <brain>/core/scripts/connect.py --answers <file>     # python3 on Mac and Linux
    ```
 
    A tool no file lists: ask "Save <tool> to company/connectors-extra.json so it is offered next time? (y/n)"; a yes adds `"save_extra": true` to its answer object.

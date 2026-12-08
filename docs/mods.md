@@ -1,6 +1,6 @@
 # Mods
 
-Mods are Claude Code plugins with hooks: they turn rules the model can forget into checks that run on every tool call. There are 10, one plugin per folder in the brain's `mods/` folder (`mods/_template/` and `mods/shared/` are the starting point and the shared code, not mods). Each reads one shared config, `brain.config.json` at the brain root, generated from the config files.
+Mods are Claude Code plugins with hooks: they turn rules the model can forget into checks that run on every tool call. There are 10, one plugin per folder in the brain's `core/mods/` folder (`core/mods/_template/` and `core/mods/shared/` are the starting point and the shared code, not mods). Each reads one shared config, `brain.config.json` at the brain root, generated from the config files.
 
 ## Installing a mod
 
@@ -10,8 +10,8 @@ claude plugin install <name>@pmind                          # once per mod
 ```
 
 - `<name>` is the mod's folder name, such as `gate`
-- A mod changed in a new version: `/load full` step 5 runs `scripts/mod_versions.py`, which updates each installed mod whose version moved
-- To work on a mod's code, load it for one session from the brain folder: `claude --plugin-dir mods/<name>`
+- A mod changed in a new version: `/load full` step 5 runs `core/scripts/mod_versions.py`, which updates each installed mod whose version moved
+- To work on a mod's code, load it for one session from the brain folder: `claude --plugin-dir core/mods/<name>`
 
 ## brain.config.json
 
@@ -40,7 +40,7 @@ claude plugin install <name>@pmind                          # once per mod
 
 ## make_config.py
 
-`python3 scripts/make_config.py` in the brain root writes `brain.config.json`. Same inputs, same bytes out.
+`python3 core/scripts/make_config.py` in the brain root writes `brain.config.json`. Same inputs, same bytes out.
 
 | Key | Comes from |
 | --- | --- |
@@ -54,7 +54,7 @@ claude plugin install <name>@pmind                          # once per mod
 | `paths.productTerms` | COMPANY.md § Company "Product terms file" (default `company/product-terms.md`), read by the names check |
 | `ticketTool` | COMPANY.md § Work tools, "Tickets and projects"; the bullet marker from COMPANY.md § Ticket defaults (a brain set up before that line existed falls back to a "Bullet marker" line in PERSONAL.md § Writing taste); `noDates` and `noAssignees` from § Write gates |
 | `chat` | COMPANY.md § Work tools, "Team chat" |
-| `writing` | PERSONAL.md § Writing taste and § Tightening strength; the gate and reply-check mods read it through the checks.json rows, the gate PRD check reads `prdHeaders`. `ticketTool.bulletMarker` is read by `scripts/ship.py` for the ticket kind |
+| `writing` | PERSONAL.md § Writing taste and § Tightening strength; the gate and reply-check mods read it through the checks.json rows, the gate PRD check reads `prdHeaders`. `ticketTool.bulletMarker` is read by `core/scripts/ship.py` for the ticket kind |
 | `index` | `.claude/rules/index-cap.md` |
 | `fanOut`, `draftsDir`, `receiptsDir` | defaults |
 
@@ -90,30 +90,30 @@ Every mod finds the file the same way, first hit wins:
 4. `~/.claude/pm-brain.json`, the pointer `{ "brainConfig": "<path>" }` that `make_config.py --register` writes
 
 - A variable that names a missing file is skipped
-- No file, or one that does not parse: the mod passes every call and shows one hint to run `scripts/make_config.py`
-- The loader is one file, `mods/shared/brain-config.ts`; `scripts/sync_shared.py` copies it, and the other shared hook files a mod lists in `hooks/shared.list`, into the mod's `hooks/shared/`, so each installs alone; `bash scripts/selftest.sh` runs `sync_shared.py --check`, which fails when a copy differs ([`mods/shared/README.md`](../mods/shared/README.md))
-- A new mod starts from `mods/_template/`: `py -3 scripts/new_mod.py <name>`
+- No file, or one that does not parse: the mod passes every call and shows one hint to run `core/scripts/make_config.py`
+- The loader is one file, `core/mods/shared/brain-config.ts`; `core/scripts/sync_shared.py` copies it, and the other shared hook files a mod lists in `hooks/shared.list`, into the mod's `hooks/shared/`, so each installs alone; `bash core/scripts/selftest.sh` runs `sync_shared.py --check`, which fails when a copy differs ([`core/mods/shared/README.md`](../core/mods/shared/README.md))
+- A new mod starts from `core/mods/_template/`: `py -3 core/scripts/new_mod.py <name>`
 
 ## The mods
 
 | Mod | What it does |
 | --- | --- |
-| [gate](../mods/gate/README.md) | One door before every tool call, every value from `brain.config.json`: the lock table (sends, deletes, history rewrites, private files), denied agent types, write gates, and the send door (ticket guard, PRD checks, a ship receipt on any send of draft text) |
-| [reply-check](../mods/reply-check/README.md) | Checks each main-thread reply at turn end and each question dialog against the check rows; a short list of hard rules blocks once, the rest warn on the next prompt |
-| [context](../mods/context/README.md) | What the model reads, never what it may do: rules whose `loads_on` glob matches a touched file, agent lines on each subagent start, the fan-out nudge, the gate picker, and the brain pull at session start |
-| [command-fixes](../mods/command-fixes/README.md) | Rewrites known-bad shell commands before they run, such as BSD `sed -i` on the Mac or `clip.exe` in Git Bash |
-| [auto-title](../mods/auto-title/README.md) | Names an untitled session from its first prompt, then renames it when the work moves on; a title you set stays |
+| [gate](../core/mods/gate/README.md) | One door before every tool call, every value from `brain.config.json`: the lock table (sends, deletes, history rewrites, private files), denied agent types, write gates, and the send door (ticket guard, PRD checks, a ship receipt on any send of draft text) |
+| [reply-check](../core/mods/reply-check/README.md) | Checks each main-thread reply at turn end and each question dialog against the check rows; a short list of hard rules blocks once, the rest warn on the next prompt |
+| [context](../core/mods/context/README.md) | What the model reads, never what it may do: rules whose `loads_on` glob matches a touched file, agent lines on each subagent start, the fan-out nudge, the gate picker, and the brain pull at session start |
+| [command-fixes](../core/mods/command-fixes/README.md) | Rewrites known-bad shell commands before they run, such as BSD `sed -i` on the Mac or `clip.exe` in Git Bash |
+| [auto-title](../core/mods/auto-title/README.md) | Names an untitled session from its first prompt, then renames it when the work moves on; a title you set stays |
 | my-messages | Frames each message you typed, and your answers to question dialogs, with the time you sent it |
-| [next-steps](../mods/next-steps/README.md) | Suggests up to three next prompts after each turn; press 1, 2 or 3 to put one in the prompt box |
+| [next-steps](../core/mods/next-steps/README.md) | Suggests up to three next prompts after each turn; press 1, 2 or 3 to put one in the prompt box |
 | tab-status | Colours each terminal tab by Claude's state: running, needs your OK, input required, done. Works only in the cmux (Mac) or wmux (Windows) terminal; elsewhere it does nothing |
 | agents-pane | An Agents pane listing every agent of the session with its status, type, goal and time, plus the open items from the waiting list |
-| [save-check](../mods/save-check/README.md) | A line above the prompt showing whether the brain and your other repos are committed and pushed; `/saved` for details |
+| [save-check](../core/mods/save-check/README.md) | A line above the prompt showing whether the brain and your other repos are committed and pushed; `/saved` for details |
 
-Files mods keep under `~/.claude`: `mod-fires/` (one line per check that fired, most mods), `state/gate/` (the gate's send state), `permission-watch/` (the gate's log of permission dialogs) and `deslop-receipts/` (ship receipts, `receiptsDir`). Delete them by hand after removing the mods. `scripts/ship.py` and `scripts/artifact_gate.py` log their fires inside the brain instead, under `.pm-brain/mod-fires/` (gitignored). Config `meetingLinks` (under `overrides`) lists regexes for meeting links whose first group is the meeting id; the default matches `meeting:<id>`.
+Files mods keep under `~/.claude`: `mod-fires/` (one line per check that fired, most mods), `state/gate/` (the gate's send state), `permission-watch/` (the gate's log of permission dialogs) and `deslop-receipts/` (ship receipts, `receiptsDir`). Delete them by hand after removing the mods. `core/scripts/ship.py` and `core/scripts/artifact_gate.py` log their fires inside the brain instead, under `.pm-brain/mod-fires/` (gitignored). Config `meetingLinks` (under `overrides`) lists regexes for meeting links whose first group is the meeting id; the default matches `meeting:<id>`.
 
 ## Ship receipts
 
-A receipt is `<receiptsDir>/<sha256>.json`, written by `scripts/ship.py` when a draft passes every check; any edit voids it. The gate and reply-check mods read it before a send of draft text.
+A receipt is `<receiptsDir>/<sha256>.json`, written by `core/scripts/ship.py` when a draft passes every check; any edit voids it. The gate and reply-check mods read it before a send of draft text.
 
 ## Rules for every mod
 

@@ -6,9 +6,9 @@ One file per PRD that passed the `stress` skill, named `<slug>.md` with the feat
 
 ## Rules
 
-1. The file is the exact text the last passing stress run tested, byte for byte: `sha256sum knowledge/product/specs/<slug>.md` (macOS: `shasum -a 256`) gives the sha of a `prd` line with result `pass` in the stress run log (`skills/stress/runs.md` § Line format, or the Run log of the stress row in COMPANY.md § Skill rules). The provenance hook blocks a spec whose sha has no such line
+1. The file is the exact text the last passing stress run tested, byte for byte: `sha256sum knowledge/product/specs/<slug>.md` (macOS: `shasum -a 256`) gives the sha of a `prd` line with result `pass` in the stress run log (`core/skills/stress/runs.md` § Line format, or the Run log of the stress row in COMPANY.md § Skill rules). The provenance hook blocks a spec whose sha has no such line
 2. Nothing is added to the file after the run: no front matter, no published link, no stress note. Those go in the feature file
-3. It gets here by `git mv` from `drafts/` once its run logs `pass` (`skills/stress/SKILL.md` step 8); the text is not touched on the way
+3. It gets here by `git mv` from `drafts/` once its run logs `pass` (`core/skills/stress/SKILL.md` step 8); the text is not touched on the way
 4. A change: copy the spec to `drafts/`, edit it there, stress it, then copy it back over the spec. Never edit the spec in place; the hook blocks the new sha until a run passes it
 5. The feature file's § Related files holds one PRD line: `- PRD: [<slug>](../specs/<slug>.md), stress pass YYYY-MM-DD, sha256 <first 12>`, plus `, published <link>` once `/publish` writes it and `, issues <IDs>` once `/tickets` writes them
 
@@ -22,4 +22,4 @@ Changes since kickoff: <none, or what changed, why and when>
 ...
 ```
 
-The sections are those of `templates/prd.md`, or the PRD row in COMPANY.md § Templates.
+The sections are those of `core/templates/prd.md`, or the PRD row in COMPANY.md § Templates.

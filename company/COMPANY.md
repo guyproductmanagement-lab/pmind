@@ -31,7 +31,7 @@ Read at the start of every session, after AGENTS.md. Fill every `<...>` field. L
 ## Work tools
 
 <!-- Where each kind of truth lives. Skills read this to pick a connector. "none" means the skill skips that source.
-  The Tool cell names the tool; Notes says how the brain uses it. scripts/connect.py adds a row per kind of tool on first pick, including kinds from company/connectors-extra.json. A Tool cell can name its own connector prefix in brackets, for an MCP server you added yourself: "Jira (mcp__atlassian__)", "Mattermost (mcp__mattermost__)"; scripts/connect.py writes it when you pick the MCP server route. Without one, scripts/make_config.py uses the prefix of the route connectors/catalog.json lists for the tool, such as mcp__atlassian__ for Jira, or guesses the claude.ai connector name, such as mcp__claude_ai_Linear__. Check `claude mcp list` when unsure. -->
+  The Tool cell names the tool; Notes says how the brain uses it. core/scripts/connect.py adds a row per kind of tool on first pick, including kinds from company/connectors-extra.json. A Tool cell can name its own connector prefix in brackets, for an MCP server you added yourself: "Jira (mcp__atlassian__)", "Mattermost (mcp__mattermost__)"; core/scripts/connect.py writes it when you pick the MCP server route. Without one, core/scripts/make_config.py uses the prefix of the route connectors/catalog.json lists for the tool, such as mcp__atlassian__ for Jira, or guesses the claude.ai connector name, such as mcp__claude_ai_Linear__. Check `claude mcp list` when unsure. -->
 <!-- Team chat: only the Slack send tools are known for sure (claude.ai connector mcp__claude_ai_Slack__; Slack's Claude Code plugin is mcp__plugin_slack_slack__, same tool names, not yet confirmed). For any other chat tool, check the warning make_config.py prints, and confirm the send tools (docs/mods.md § make_config.py). -->
 
 | Domain | Tool | Notes |
@@ -64,7 +64,7 @@ Read at the start of every session, after AGENTS.md. Fill every `<...>` field. L
 | Competitor news | <#channel / none> |
 
 - Changelog scope: features-and-integrations
-<!-- The release-notes skill reads this line. Presets: features-and-integrations, features, all-customer-visible, custom (skills/release-notes/SKILL.md § Scope). -->
+<!-- The release-notes skill reads this line. Presets: features-and-integrations, features, all-customer-visible, custom (core/skills/release-notes/SKILL.md § Scope). -->
 
 ## Ticket prefixes
 
@@ -128,7 +128,7 @@ Read at the start of every session, after AGENTS.md. Fill every `<...>` field. L
 
 ## Skill rules
 
-<!-- Where each skill finds its own files, when they live outside its folder. One row per skill, and per kind for a skill that has kinds (stress: prd, deck, changelog). Rules folder: every rules file in it is read before step 1. A blank cell, a <...> cell or no row: the file next to the skill's SKILL.md (skills/_learn.md § Where a skill's files live). "none" in Rules folder means the skill has no rules folder. PERSONAL.md § Skill rules holds rows for the owner's own rules. -->
+<!-- Where each skill finds its own files, when they live outside its folder. One row per skill, and per kind for a skill that has kinds (stress: prd, deck, changelog). Rules folder: every rules file in it is read before step 1. A blank cell, a <...> cell or no row: the file next to the skill's SKILL.md (core/skills/_learn.md § Where a skill's files live). "none" in Rules folder means the skill has no rules folder. PERSONAL.md § Skill rules holds rows for the owner's own rules. -->
 
 | Skill | Kind | Rules folder | Checks file | Run log | Lessons file |
 | --- | --- | --- | --- | --- | --- |
@@ -171,7 +171,7 @@ Read at the start of every session, after AGENTS.md. Fill every `<...>` field. L
 
 | Id | Tool or command | Answer | Rule | Quote |
 | --- | --- | --- | --- | --- |
-| <id> | <tool `^regex$`> | <deny / ask / warn> | <rules/file.md § Section> | <"the rule's words"> |
+| <id> | <tool `^regex$`> | <deny / ask / warn> | <core/rules/file.md § Section> | <"the rule's words"> |
 
 ## Skill triggers
 
@@ -183,12 +183,12 @@ Read at the start of every session, after AGENTS.md. Fill every `<...>` field. L
 
 ## Templates
 
-<!-- Company templates a skill fills, when they differ from the engine's templates/ folder. -->
+<!-- Company templates a skill fills, when they differ from the engine's core/templates/ folder. -->
 
 | Template | Path |
 | --- | --- |
-| PRD | <path / templates/prd.md> |
-| Product update | <path / templates/product-update.md> |
+| PRD | <path / core/templates/prd.md> |
+| Product update | <path / core/templates/product-update.md> |
 
 ## Check settings
 

@@ -29,4 +29,4 @@ Input: a problem, an opportunity from `knowledge/users/opportunities.md`, or a t
 
 ## Learn and improve
 
-Lessons: `<brain>/.claude/commands/lessons/ideate.md`. Loop: [`skills/_learn.md`](../../skills/_learn.md).
+Lessons: `<brain>/.claude/commands/lessons/ideate.md`. Loop: [`core/skills/_learn.md`](../../core/skills/_learn.md).

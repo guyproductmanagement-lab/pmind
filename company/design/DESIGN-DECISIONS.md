@@ -22,16 +22,16 @@ One ruling per table row, with its date, who decided and a source (file, ticket,
 
 | Ruling | Date | Who | Source |
 | --- | --- | --- | --- |
-| Design system components and tokens only: no hardcoded colours, font sizes or spacing, no new UI library. A single HTML prototype declares the tokens once as CSS variables at the top and uses only those | 2026-11-21 | engine default | `skills/prototype/SKILL.md` |
-| A new piece is built from design system parts; in an app copy build it is added to the design system docs that round | 2026-11-21 | engine default | `skills/prototype/SKILL.md` |
+| Design system components and tokens only: no hardcoded colours, font sizes or spacing, no new UI library. A single HTML prototype declares the tokens once as CSS variables at the top and uses only those | 2026-11-21 | engine default | `core/skills/prototype/SKILL.md` |
+| A new piece is built from design system parts; in an app copy build it is added to the design system docs that round | 2026-11-21 | engine default | `core/skills/prototype/SKILL.md` |
 | <ruling> | <YYYY-MM-DD> | <who> | <source> |
 
 ## Page layout
 
 | Ruling | Date | Who | Source |
 | --- | --- | --- | --- |
-| A change to an existing view keeps its look: flag on and off look the same at a glance | 2026-11-21 | engine default | `skills/prototype/SKILL.md` |
-| Extra views meant to be shown together go in the page's top row, not a second tab row | 2026-11-21 | engine default | `skills/prototype/SKILL.md` |
+| A change to an existing view keeps its look: flag on and off look the same at a glance | 2026-11-21 | engine default | `core/skills/prototype/SKILL.md` |
+| Extra views meant to be shown together go in the page's top row, not a second tab row | 2026-11-21 | engine default | `core/skills/prototype/SKILL.md` |
 | A new list page copies the layout of <the closest existing list page> | <YYYY-MM-DD> | <who> | <source> |
 | <ruling> | <YYYY-MM-DD> | <who> | <source> |
 
@@ -39,8 +39,8 @@ One ruling per table row, with its date, who decided and a source (file, ticket,
 
 | Ruling | Date | Who | Source |
 | --- | --- | --- | --- |
-| Cutting a column means hide it by default; it stays in the columns panel | 2026-11-21 | engine default | `skills/prototype/SKILL.md` |
-| Remove a column only when its data is wrong on nearly every row or copies another column | 2026-11-21 | engine default | `skills/prototype/SKILL.md` |
+| Cutting a column means hide it by default; it stays in the columns panel | 2026-11-21 | engine default | `core/skills/prototype/SKILL.md` |
+| Remove a column only when its data is wrong on nearly every row or copies another column | 2026-11-21 | engine default | `core/skills/prototype/SKILL.md` |
 | <ruling> | <YYYY-MM-DD> | <who> | <source> |
 
 ## Names and labels
@@ -61,8 +61,8 @@ One ruling per table row, with its date, who decided and a source (file, ticket,
 
 | Ruling | Date | Who | Source |
 | --- | --- | --- | --- |
-| A page like a competitor's copies its layout, sections, order and density; only the look changes | 2026-11-21 | engine default | `skills/prototype/SKILL.md` |
-| The reference is the competitor's real page or its screenshots, never an older page inspired by it | 2026-11-21 | engine default | `skills/prototype/SKILL.md` |
+| A page like a competitor's copies its layout, sections, order and density; only the look changes | 2026-11-21 | engine default | `core/skills/prototype/SKILL.md` |
+| The reference is the competitor's real page or its screenshots, never an older page inspired by it | 2026-11-21 | engine default | `core/skills/prototype/SKILL.md` |
 
 ## Rejected
 

@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "about": "Starter check library for scripts/ship.py and scripts/artifact_gate.py. Schema: scripts/checks/SCHEMA.md. Edit, add or remove rows; every row names the rule it enforces.",
+  "about": "Starter check library for core/scripts/ship.py and core/scripts/artifact_gate.py. Schema: core/scripts/checks/SCHEMA.md. Edit, add or remove rows; every row names the rule it enforces.",
   "checks": [
     {
       "id": "meta-scan",
@@ -16,8 +16,8 @@
       "flags": "i",
       "scope": "text",
       "message": "\"{match}\" (change)",
-      "rule": "rules/published-artifact-gate.md § The rule",
-      "source": "rules/published-artifact-gate.md § The rule: banned in rendered output"
+      "rule": "core/rules/published-artifact-gate.md § The rule",
+      "source": "core/rules/published-artifact-gate.md § The rule: banned in rendered output"
     },
     {
       "id": "meta-scan",
@@ -33,8 +33,8 @@
       "flags": "i",
       "scope": "text",
       "message": "\"{match}\" (dated)",
-      "rule": "rules/published-artifact-gate.md § The rule",
-      "source": "rules/published-artifact-gate.md § The rule: banned in rendered output"
+      "rule": "core/rules/published-artifact-gate.md § The rule",
+      "source": "core/rules/published-artifact-gate.md § The rule: banned in rendered output"
     },
     {
       "id": "meta-scan",
@@ -50,8 +50,8 @@
       "flags": "i",
       "scope": "text",
       "message": "\"{match}\" (editverb)",
-      "rule": "rules/published-artifact-gate.md § The rule",
-      "source": "rules/published-artifact-gate.md § The rule: banned in rendered output"
+      "rule": "core/rules/published-artifact-gate.md § The rule",
+      "source": "core/rules/published-artifact-gate.md § The rule: banned in rendered output"
     },
     {
       "id": "meta-scan",
@@ -67,8 +67,8 @@
       "flags": "i",
       "scope": "text",
       "message": "\"{match}\" (beforeafter)",
-      "rule": "rules/published-artifact-gate.md § The rule",
-      "source": "rules/published-artifact-gate.md § The rule: banned in rendered output"
+      "rule": "core/rules/published-artifact-gate.md § The rule",
+      "source": "core/rules/published-artifact-gate.md § The rule: banned in rendered output"
     },
     {
       "id": "meta-scan",
@@ -84,8 +84,8 @@
       "flags": "i",
       "scope": "text",
       "message": "\"{match}\" (beforeafter-word)",
-      "rule": "rules/published-artifact-gate.md § The rule",
-      "source": "rules/published-artifact-gate.md § The rule: banned in rendered output"
+      "rule": "core/rules/published-artifact-gate.md § The rule",
+      "source": "core/rules/published-artifact-gate.md § The rule: banned in rendered output"
     },
     {
       "id": "meta-scan",
@@ -101,8 +101,8 @@
       "flags": "i",
       "scope": "text",
       "message": "\"{match}\" (formerly)",
-      "rule": "rules/published-artifact-gate.md § The rule",
-      "source": "rules/published-artifact-gate.md § The rule: banned in rendered output"
+      "rule": "core/rules/published-artifact-gate.md § The rule",
+      "source": "core/rules/published-artifact-gate.md § The rule: banned in rendered output"
     },
     {
       "id": "meta-scan",
@@ -118,8 +118,8 @@
       "flags": "i",
       "scope": "text",
       "message": "\"{match}\" (version)",
-      "rule": "rules/published-artifact-gate.md § The rule",
-      "source": "rules/published-artifact-gate.md § The rule: banned in rendered output"
+      "rule": "core/rules/published-artifact-gate.md § The rule",
+      "source": "core/rules/published-artifact-gate.md § The rule: banned in rendered output"
     },
     {
       "id": "meta-scan",
@@ -135,8 +135,8 @@
       "flags": "i",
       "scope": "text",
       "message": "\"{match}\" (process)",
-      "rule": "rules/published-artifact-gate.md § The rule",
-      "source": "rules/published-artifact-gate.md § The rule: banned in rendered output"
+      "rule": "core/rules/published-artifact-gate.md § The rule",
+      "source": "core/rules/published-artifact-gate.md § The rule: banned in rendered output"
     },
     {
       "id": "meta-scan",
@@ -152,8 +152,8 @@
       "flags": "i",
       "scope": "text",
       "message": "\"{match}\" (process-word)",
-      "rule": "rules/published-artifact-gate.md § The rule",
-      "source": "rules/published-artifact-gate.md § The rule: banned in rendered output"
+      "rule": "core/rules/published-artifact-gate.md § The rule",
+      "source": "core/rules/published-artifact-gate.md § The rule: banned in rendered output"
     },
     {
       "id": "meta-scan",
@@ -169,8 +169,8 @@
       "flags": "i",
       "scope": "text",
       "message": "\"{match}\" (residue)",
-      "rule": "rules/published-artifact-gate.md § The rule",
-      "source": "rules/published-artifact-gate.md § The rule: banned in rendered output"
+      "rule": "core/rules/published-artifact-gate.md § The rule",
+      "source": "core/rules/published-artifact-gate.md § The rule: banned in rendered output"
     },
     {
       "id": "meta-scan",
@@ -186,8 +186,8 @@
       "flags": "i",
       "scope": "text",
       "message": "\"{match}\" (ai)",
-      "rule": "rules/published-artifact-gate.md § The rule",
-      "source": "rules/published-artifact-gate.md § The rule: banned in rendered output"
+      "rule": "core/rules/published-artifact-gate.md § The rule",
+      "source": "core/rules/published-artifact-gate.md § The rule: banned in rendered output"
     },
     {
       "id": "meta-scan",
@@ -203,8 +203,8 @@
       "flags": "i",
       "scope": "text",
       "message": "\"{match}\" (curly)",
-      "rule": "rules/published-artifact-gate.md § The rule",
-      "source": "rules/published-artifact-gate.md § The rule: banned in rendered output"
+      "rule": "core/rules/published-artifact-gate.md § The rule",
+      "source": "core/rules/published-artifact-gate.md § The rule: banned in rendered output"
     },
     {
       "id": "meta-scan",
@@ -225,8 +225,8 @@
         ]
       },
       "message": "\"{match}\" (emoji)",
-      "rule": "rules/published-artifact-gate.md § The rule",
-      "source": "rules/published-artifact-gate.md § The rule: banned in rendered output, while PERSONAL.md § Writing taste sets Emoji: none (config writing.emoji)"
+      "rule": "core/rules/published-artifact-gate.md § The rule",
+      "source": "core/rules/published-artifact-gate.md § The rule: banned in rendered output, while PERSONAL.md § Writing taste sets Emoji: none (config writing.emoji)"
     },
     {
       "id": "meta-scan",
@@ -242,8 +242,8 @@
       "flags": "i",
       "scope": "text",
       "message": "\"{match}\" (cutoff)",
-      "rule": "rules/published-artifact-gate.md § The rule",
-      "source": "rules/published-artifact-gate.md § The rule: banned in rendered output"
+      "rule": "core/rules/published-artifact-gate.md § The rule",
+      "source": "core/rules/published-artifact-gate.md § The rule: banned in rendered output"
     },
     {
       "id": "meta-scan",
@@ -259,8 +259,8 @@
       "flags": "i",
       "scope": "text",
       "message": "\"{match}\": remove the leaked string",
-      "rule": "rules/published-artifact-gate.md § The rule",
-      "source": "rules/published-artifact-gate.md § The rule: banned in rendered output"
+      "rule": "core/rules/published-artifact-gate.md § The rule",
+      "source": "core/rules/published-artifact-gate.md § The rule: banned in rendered output"
     },
     {
       "id": "placeholder",
@@ -430,10 +430,10 @@
         "reply": "block"
       },
       "match": "code",
-      "in": "mods/reply-check",
-      "message": "draft text shown or offered for a yes with no ship.py receipt for its current bytes: run /deslop and scripts/ship.py first",
+      "in": "core/mods/reply-check",
+      "message": "draft text shown or offered for a yes with no ship.py receipt for its current bytes: run /deslop and core/scripts/ship.py first",
       "rule": "AGENTS.md § De-slop, the banlist",
-      "source": "AGENTS.md § De-slop, the banlist: anything that leaves the chat gets the full pass, /deslop; mods/reply-check hooks/reply.ts findDraftReceipt"
+      "source": "AGENTS.md § De-slop, the banlist: anything that leaves the chat gets the full pass, /deslop; core/mods/reply-check hooks/reply.ts findDraftReceipt"
     },
     {
       "id": "word-count",
@@ -441,10 +441,10 @@
         "reply": "warn"
       },
       "match": "code",
-      "in": "mods/reply-check",
+      "in": "core/mods/reply-check",
       "message": "a tighten pass with no word count before and after",
       "rule": "AGENTS.md § Tightening is measured",
-      "source": "AGENTS.md § Tightening is measured: report the cut, word count before and after; mods/reply-check hooks/reply.ts findWordCount"
+      "source": "AGENTS.md § Tightening is measured: report the cut, word count before and after; core/mods/reply-check hooks/reply.ts findWordCount"
     },
     {
       "id": "line-cite",
@@ -452,10 +452,10 @@
         "reply": "warn"
       },
       "match": "code",
-      "in": "mods/reply-check",
+      "in": "core/mods/reply-check",
       "message": "brain markdown cited by line number: cite the file and section",
       "rule": "AGENTS.md § Lookup asks",
-      "source": "AGENTS.md § Lookup asks: point to the source line, file plus section, never a line number; mods/reply-check hooks/reply.ts findLineCites"
+      "source": "AGENTS.md § Lookup asks: point to the source line, file plus section, never a line number; core/mods/reply-check hooks/reply.ts findLineCites"
     }
   ]
 }

@@ -7,7 +7,7 @@ paths:
 ### Archive done work
 
 - Archive done work verbatim, never delete it, and log one dated line in [`archive/README.md`](../../archive/README.md) § Log in the same commit
-- Tiers: [`rules/archiving.md`](../../rules/archiving.md)
+- Tiers: [`core/rules/archiving.md`](../../core/rules/archiving.md)
 
 ### A draft a canonical file depends on is not a draft
 

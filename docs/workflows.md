@@ -27,13 +27,13 @@ What to say, and what runs. Terms such as task type: [the overview](./how-it-wor
 | "draft a post" | `slack-post` skill |
 | "draft my weekly update", "status update" | `slack-post` skill § Weekly update: shipped, in progress, blocked, asks; a draft, sent only on your yes |
 | "what's open" | `whats-open` skill |
-| An item with no clear home | Parked, then "Want me to ask?" at the end: [`../rules/unclear-items.md`](../rules/unclear-items.md) |
+| An item with no clear home | Parked, then "Want me to ask?" at the end: [`../core/rules/unclear-items.md`](../core/rules/unclear-items.md) |
 | "weekly changelog" | `release-notes` skill, then `stress` type changelog |
 | "add competitor X", "competitor gaps" | `competitors` skill |
 | "take notes" | `notes` skill |
-| "write a PRD / kickoff / meeting summary" | The matching file in `templates/` |
-| "go over this with the personas" | [`../rules/review-persona-panel.md`](../rules/review-persona-panel.md) |
-| "deep research on X" | [`../templates/deep-research.md`](../templates/deep-research.md) |
+| "write a PRD / kickoff / meeting summary" | The matching file in `core/templates/` |
+| "go over this with the personas" | [`../core/rules/review-persona-panel.md`](../core/rules/review-persona-panel.md) |
+| "deep research on X" | [`../core/templates/deep-research.md`](../core/templates/deep-research.md) |
 | "prep the interview", "synthesize the calls" | `discovery` skill: interviews, hypotheses, opportunity tree |
 | "define a KPI", "run an experiment" | `metrics` skill: KPIs, discovery plans, experiments, past KPI work |
 | "prioritize", "rank these" | `prioritize` skill: ranking and decision records |
@@ -41,13 +41,13 @@ What to say, and what runs. Terms such as task type: [the overview](./how-it-wor
 | "build / review the roadmap" | `roadmap` skill |
 | "audit the brain" | `brain-audit` skill |
 | "pull the numbers" | `data-pull` skill |
-| "build a prototype" | `prototype` skill: spec, round, live check, then [`../templates/prototype-handoff.md`](../templates/prototype-handoff.md) |
-| "run the tests", `/selftest` | `scripts/selftest.sh`: one pass/fail table |
-| "schedule a job" | [`../scripts/jobs/README.md`](../scripts/jobs/README.md) |
+| "build a prototype" | `prototype` skill: spec, round, live check, then [`../core/templates/prototype-handoff.md`](../core/templates/prototype-handoff.md) |
+| "run the tests", `/selftest` | `core/scripts/selftest.sh`: one pass/fail table |
+| "schedule a job" | [`../core/scripts/jobs/README.md`](../core/scripts/jobs/README.md) |
 
 ## A week, roughly
 
-- Once: `scripts/start.py` asks the setup questions after the clone; `/start` reruns them, `/connect` names your tools
+- Once: `core/scripts/start.py` asks the setup questions after the clone; `/start` reruns them, `/connect` names your tools
 - Every session: `/load`, work, `/save`
 - Each new call, meeting or doc: `/ingest`; before a stakeholder talk: `/prep`
 - At `/load`, if set in PERSONAL.md § Cadence settings: each due row of [`../knowledge/org/recurring-reads.md`](../knowledge/org/recurring-reads.md) (chat mentions, meeting ingest, open-items check, release notes, competitor refresh)
@@ -55,9 +55,9 @@ What to say, and what runs. Terms such as task type: [the overview](./how-it-wor
 - Before any ticket-tool push: `stress`
 - Before anything leaves the chat: `/deslop` and the meta scan
 - Before quarter planning: `strategy-check`, then a `roadmap` build
-- Quarterly: skill audit for skills with new lessons ([`../skills/_learn.md`](../skills/_learn.md) § Skill audit)
+- Quarterly: skill audit for skills with new lessons ([`../core/skills/_learn.md`](../core/skills/_learn.md) § Skill audit)
 - On request: `brain-audit`
 - Every write under `knowledge/` or `decisions/`: the provenance hook checks the title and evidence tags ([`../.claude/hooks/validate_brain_file.py`](../.claude/hooks/validate_brain_file.py))
 - Keeping the brain small over time: [`system-evolution.md`](./system-evolution.md)
-- Sharing a copy: share a fresh copy, never this folder: keep your term list in `local/leak-terms.txt` (git ignores `local/`, and the scan reads it) and leave `company/leak-terms.txt` (and `personal/leak-terms.txt`) blank, commit, then run `py -3 scripts/share_copy.py <new folder>` (`python3` on Mac and Linux). It writes your committed files as one commit with no history, no `local/` and nothing git ignores, and runs `--share` on the copy with your term list. A git copy of this folder (a push, a clone, a zip) carries every commit, and the first ones hold the filled term list and your setup answers. The daily `/selftest` only warns on hits in your own folders ([`install.md`](./install.md) § Tests and selftest)
-- Changing the shared files to send back upstream: work in a separate clone that holds no company data. The `engleaks` step of `bash scripts/selftest.sh` fails on any name from a private term list in a file outside `archive/`. It reads the list from `local/leak-terms.txt` (git ignores `local/`) or from the brain the `PM_BRAIN` folder names; with neither it skips. Never write the terms into a tracked file
+- Sharing a copy: share a fresh copy, never this folder: keep your term list in `local/leak-terms.txt` (git ignores `local/`, and the scan reads it) and leave `company/leak-terms.txt` (and `personal/leak-terms.txt`) blank, commit, then run `py -3 core/scripts/share_copy.py <new folder>` (`python3` on Mac and Linux). It writes your committed files as one commit with no history, no `local/` and nothing git ignores, and runs `--share` on the copy with your term list. A git copy of this folder (a push, a clone, a zip) carries every commit, and the first ones hold the filled term list and your setup answers. The daily `/selftest` only warns on hits in your own folders ([`install.md`](./install.md) § Tests and selftest)
+- Changing the shared files to send back upstream: work in a separate clone that holds no company data. The `engleaks` step of `bash core/scripts/selftest.sh` fails on any name from a private term list in a file outside `archive/`. It reads the list from `local/leak-terms.txt` (git ignores `local/`) or from the brain the `PM_BRAIN` folder names; with neither it skips. Never write the terms into a tracked file

@@ -9,12 +9,12 @@ Input: the PRD that passed `stress`, at `knowledge/product/specs/<slug>.md` ([`_
 
 ## Steps
 
-1. **Load.** Read the lessons file in § Learn and improve when it exists, [`rules/ticket-writing.md`](../../rules/ticket-writing.md) and [`templates/issue.md`](../../templates/issue.md).
+1. **Load.** Read the lessons file in § Learn and improve when it exists, [`core/rules/ticket-writing.md`](../../core/rules/ticket-writing.md) and [`core/templates/issue.md`](../../core/templates/issue.md).
    - The PRD in full
    - COMPANY.md § Work tools, § Ticket defaults (with its `Jira project key:` and `Issue type:` lines), § Ticket prefixes and § Write gates
-   - The kickoff post, when there is one ([`templates/kickoff.md`](../../templates/kickoff.md)), for its Milestones line
-2. **Stress first.** `sha256sum` the PRD; the stress run log needs a `prd` line with that sha and result `pass` ([`runs.md`](../../skills/stress/runs.md) § Line format).
-   - A `holes open` line, no line, or the text changed since: run [`stress`](../../skills/stress/SKILL.md) first, unless the owner says skip
+   - The kickoff post, when there is one ([`core/templates/kickoff.md`](../../core/templates/kickoff.md)), for its Milestones line
+2. **Stress first.** `sha256sum` the PRD; the stress run log needs a `prd` line with that sha and result `pass` ([`runs.md`](../../core/skills/stress/runs.md) § Line format).
+   - A `holes open` line, no line, or the text changed since: run [`stress`](../../core/skills/stress/SKILL.md) first, unless the owner says skip
    - Ticket-tool project input: save its live text to a file and hash that
    - The issues carry this pass: they get no stress run of their own (stress step 8), only step 6's checks
 3. **Search the ticket tool**, read only, across every team, for the project name and its short forms
@@ -27,7 +27,7 @@ Input: the PRD that passed `stress`, at `knowledge/product/specs/<slug>.md` ([`_
    - What a scope line moves to later is listed as not drafted
    - A step the customer already does with what ships today needs no issue
    - How lines and Open questions never become issues; how to build is the team's call
-   - Each issue fills [`templates/issue.md`](../../templates/issue.md); acceptance criteria come from Success criteria and the What line
+   - Each issue fills [`core/templates/issue.md`](../../core/templates/issue.md); acceptance criteria come from Success criteria and the What line
    - Milestones: the kickoff's Milestones line, one group per milestone, each issue in the milestone its What line belongs to. No kickoff or no line: one group. The PRD is dateless and holds none
    - Nothing the PRD does not say: no new scope, no dates, no owners
 5. **Map to the tool** in COMPANY.md § Work tools; connector prefix from config `ticketTool.connectorPrefix`
@@ -36,7 +36,7 @@ Input: the PRD that passed `stress`, at `knowledge/product/specs/<slug>.md` ([`_
    - GitHub: issues with one label named after the project; milestones as GitHub milestones
    - Fields come from COMPANY.md § Ticket defaults; a field set nowhere stays unset
    - Fields on the write gate's "Never add to a ticket or project without being asked" line are left out
-6. **Draft list.** Save it to `drafts/<YYYY-MM-DD>-<slug>-tickets.md` with front matter `kind: ticket`, run `/deslop` on it, then `scripts/ship.py <draft list> --kind ticket`. Fix what blocks; exit 0 is the receipt
+6. **Draft list.** Save it to `drafts/<YYYY-MM-DD>-<slug>-tickets.md` with front matter `kind: ticket`, run `/deslop` on it, then `core/scripts/ship.py <draft list> --kind ticket`. Fix what blocks; exit 0 is the receipt
    - An issue line the PRD does not hold is new scope: cut it, or send the PRD back to `stress`
    - Show it to the owner: one block per issue, grouped by epic, project or milestone
    - Issues found in step 3 are marked "exists"
@@ -54,4 +54,4 @@ Input: the PRD that passed `stress`, at `knowledge/product/specs/<slug>.md` ([`_
 
 ## Learn and improve
 
-Lessons: `<brain>/.claude/commands/lessons/tickets.md`. Loop: [`skills/_learn.md`](../../skills/_learn.md).
+Lessons: `<brain>/.claude/commands/lessons/tickets.md`. Loop: [`core/skills/_learn.md`](../../core/skills/_learn.md).

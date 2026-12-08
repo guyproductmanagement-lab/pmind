@@ -1,6 +1,6 @@
 # Leak terms: words that must never appear in a copy of this brain you share.
-# scripts/selftest.sh step "leaks" greps every repo file for each line below. The daily run warns on hits in
-# your own folders; bash scripts/selftest.sh --share, before a copy leaves the machine, fails on any hit.
+# core/scripts/selftest.sh step "leaks" greps every repo file for each line below. The daily run warns on hits in
+# your own folders; bash core/scripts/selftest.sh --share, before a copy leaves the machine, fails on any hit.
 # Emails and home-folder paths are always checked; you do not list them here.
 #
 # One term per line. Lines starting with # are comments.
@@ -52,7 +52,7 @@
 # This file itself holds those names, so the check skips it, and selftest --share fails while it
 # holds a term: move your terms to local/leak-terms.txt (git ignores local/, and the scan reads it)
 # and leave this file blank. Then share a fresh copy, never this folder, whose git history holds
-# this list: py -3 scripts/share_copy.py <new folder> (one commit, no history, no local/).
+# this list: py -3 core/scripts/share_copy.py <new folder> (one commit, no history, no local/).
 # A hit you checked and accept: selftest_checks.py leaks --share (and share_copy.py) writes every
 # hit to local/leak-hits.txt as FILE :: TERM :: LINE; move the lines that name nobody into
 # local/leak-ok.txt. Each accepts that hit on that exact line text only, so a new or changed line

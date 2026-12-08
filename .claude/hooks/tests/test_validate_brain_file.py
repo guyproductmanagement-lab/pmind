@@ -76,12 +76,12 @@ Row format: `| N | Account | ... |`
 """
 
 
-ENGINE_NAMES = ("_SCHEMA.md",)   # installer/manifest.json engine_owned: engine text inside owner folders
+ENGINE_NAMES = ("_SCHEMA.md",)   # core/installer/manifest.json engine_owned: engine text inside owner folders
 
 
 def in_engine():
     """True in the engine repo: its company name is still the <...> placeholder and it has no install
-    record (scripts/tests/_fixture.py IN_ENGINE). An installed brain's knowledge/ is the owner's."""
+    record (core/scripts/tests/_fixture.py IN_ENGINE). An installed brain's knowledge/ is the owner's."""
     try:
         text = (REPO / "company" / "COMPANY.md").read_text(encoding="utf-8-sig").replace("\r\n", "\n")
     except OSError:
@@ -292,11 +292,11 @@ class HookTest(unittest.TestCase):
         import hashlib
         nl = chr(10)
         (self.b / "knowledge/product/specs").mkdir(parents=True)
-        (self.b / "skills/stress").mkdir(parents=True)
+        (self.b / "core/skills/stress").mkdir(parents=True)
         body = nl.join(["# Export", "", "## WHAT", "* Export a list", ""])
         p = self.put("knowledge/product/specs/export.md", body)
         sha = hashlib.sha256(p.read_bytes()).hexdigest()[:12]
-        log = self.b / "skills/stress/runs.md"
+        log = self.b / "core/skills/stress/runs.md"
         log.write_text("# Stress runs" + nl, encoding="utf-8")
         code, _, err = run(write_payload(p))
         self.assertEqual(code, 2)

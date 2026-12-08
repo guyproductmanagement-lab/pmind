@@ -32,7 +32,7 @@ Needs Claude Code, git and Python 3.9+ (on Windows, `py -3` for `python3`).
 ```bash
 git clone https://github.com/guyproductmanagement-lab/pmind my-brain && cd my-brain
 git remote rename origin upstream && git branch --unset-upstream
-python3 scripts/start.py
+python3 core/scripts/start.py
 ```
 
 Open Claude Code in `my-brain`, paste a call and say "ingest this".
@@ -43,4 +43,4 @@ Or let Claude do it: open Claude Code in an empty folder and say "install pmind 
 
 [Every command](docs/commands.md) · [How it works](docs/how-it-works.md) · [Data and privacy](docs/privacy.md) · [Connect your tools](connectors/README.md) · [Upgrade](docs/install.md#upgrade) · [Uninstall](docs/install.md#uninstall)
 
-MIT license ([LICENSE](LICENSE)), except `mods/next-steps/`, a fork of next-steps by Thariq Shihipar ([its license](mods/next-steps/LICENSE)). Contributing: [CONTRIBUTING.md](CONTRIBUTING.md).
+MIT license ([LICENSE](LICENSE)), except `core/mods/next-steps/`, a fork of next-steps by Thariq Shihipar ([its license](core/mods/next-steps/LICENSE)). Contributing: [CONTRIBUTING.md](CONTRIBUTING.md).

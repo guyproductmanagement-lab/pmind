@@ -3,12 +3,12 @@ description: "Start or refresh a PM Brain by talking: explain what the brain doe
 ---
 # /start
 
-The talking version of `scripts/start.py`. Same questions, same writes: the questions live in one file, `<brain>/installer/questions.json`, and the writes go through `start.py --answers`, so both paths fill the files the same way. Brain root: see [`load.md`](./load.md).
+The talking version of `core/scripts/start.py`. Same questions, same writes: the questions live in one file, `<brain>/core/installer/questions.json`, and the writes go through `start.py --answers`, so both paths fill the files the same way. Brain root: see [`load.md`](./load.md).
 
 ## Steps
 
-1. **Explain.** Read `<brain>/docs/how-it-works.md`. Give the owner 10 to 15 lines in plain words: what the brain is, what goes in and where (`source/` first), what it keeps, what comes out (name 5 or 6 skills and templates), the daily loop, that answering `none` to the company name runs it with no company ([`rules/no-company.md`](../../rules/no-company.md)), and that it never sends, posts or writes to a tool without their yes. Then ask: "Ready for about 25 short questions? Skip any you like."
-2. **Read the questions.** Load `<brain>/installer/questions.json`. Keep its order and group titles. Never add, drop or reword a question here; change the JSON instead.
+1. **Explain.** Read `<brain>/docs/how-it-works.md`. Give the owner 10 to 15 lines in plain words: what the brain is, what goes in and where (`source/` first), what it keeps, what comes out (name 5 or 6 skills and templates), the daily loop, that answering `none` to the company name runs it with no company ([`core/rules/no-company.md`](../../core/rules/no-company.md)), and that it never sends, posts or writes to a tool without their yes. Then ask: "Ready for about 25 short questions? Skip any you like."
+2. **Read the questions.** Load `<brain>/core/installer/questions.json`. Keep its order and group titles. Never add, drop or reword a question here; change the JSON instead.
 3. **Read what is filled.** For each question, read its first target in the named file and section. A field still holding `<...>` is open. A filled one is shown as "now: X".
 4. **Ask one question at a time.** Per question:
    - Say the group title and intro when the group changes
@@ -22,13 +22,13 @@ The talking version of `scripts/start.py`. Same questions, same writes: the ques
 
    ```bash
    cd <brain>
-   py -3 scripts/start.py --answers <file> --dry-run --no-intro      # Windows
-   python3 scripts/start.py --answers <file> --dry-run --no-intro    # Mac, Linux
+   py -3 core/scripts/start.py --answers <file> --dry-run --no-intro      # Windows
+   python3 core/scripts/start.py --answers <file> --dry-run --no-intro    # Mac, Linux
    ```
 
 8. **Ask about each "kept" row.** A kept row is a filled field the new answer would replace. Ask "Replace X with Y?" one row at a time. Add each yes to `"_overwrite": [ids]` in the answers file. Never pass `--overwrite` for the whole file unless the owner says replace them all.
 9. **Write.** Run the same command without `--dry-run`. Show the "Wrote N files" line.
-10. **Check.** Run `bash scripts/selftest.sh` and name its result. The config row passes once company name, product line, owner name and role are all filled. The leaks row flags the names just added to `company/leak-terms.txt` wherever the brain holds them; say so, since that check guards a shared copy. Then delete the temp answers file.
+10. **Check.** Run `bash core/scripts/selftest.sh` and name its result. The config row passes once company name, product line, owner name and role are all filled. The leaks row flags the names just added to `company/leak-terms.txt` wherever the brain holds them; say so, since that check guards a shared copy. Then delete the temp answers file.
 11. **Next steps.** Give the next steps `start.py` printed, with its load step said as: from now on, opening Claude Code in the brain folder loads it by itself, no command to type (`/load` reloads mid-session). Then `/selftest`, a first ingest of one real call or doc, and its `/connect` line. Then each line under "Needed before a skill can run", with the skill that needs it; the optional sections are the one count line. Last, one line: a private copy on GitHub is optional ([`docs/install.md`](../../docs/install.md) § Installing, step 6), and machine sync is only for a second computer ([`docs/machine-sync.md`](../../docs/machine-sync.md))
 
 ## Do not
@@ -39,4 +39,4 @@ The talking version of `scripts/start.py`. Same questions, same writes: the ques
 
 ## Learn and improve
 
-Lessons: `<brain>/.claude/commands/lessons/start.md`. Loop: [`skills/_learn.md`](../../skills/_learn.md).
+Lessons: `<brain>/.claude/commands/lessons/start.md`. Loop: [`core/skills/_learn.md`](../../core/skills/_learn.md).

@@ -10,7 +10,7 @@ The feature file stays the hub: it links here from § After it ships and gets th
 2. Every line under Should change, Evidence and Verdict ends in a source tag (`decisions/_SCHEMA.md` § Source tags)
 3. Window: 4 weeks from the launch date unless the owner sets another length; the owner's length is marked "set by owner"
 4. Evidence lines only grow. A line that turns out wrong gets a new line that says so; the old one stays
-5. Verdict yes needs a measured number (`[src: measured, ...]`) or a quoted source file. Mixed or thin evidence is unclear. No way to read the change at all is no (templates/post-launch-review.md)
+5. Verdict yes needs a measured number (`[src: measured, ...]`) or a quoted source file. Mixed or thin evidence is unclear. No way to read the change at all is no (core/templates/post-launch-review.md)
 6. A `[src: measured, ...]` Evidence line links its `data-pull` folder, or names the query saved under How to read it before the reading (`release-notes` § Launch watch, W3.1)
 7. The post-launch review is drafted in `drafts/`, then moves to `<slug>-review.md` in this folder when the Verdict is written; the Verdict's Review line links it there
 8. State holds one value: watching (inside the window), due (check date reached, no review yet), checked (verdict written)

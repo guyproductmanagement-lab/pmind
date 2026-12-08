@@ -25,7 +25,7 @@ Fill `personal/PERSONAL.md` § Machine sync. `none` or a missing row turns it of
 
 ## At startup
 
-`scripts/startup.py` prints one line when § Machine sync names a sync repo. Claude then runs these steps:
+`core/scripts/startup.py` prints one line when § Machine sync names a sync repo. Claude then runs these steps:
 
 1. Pull the sync repo the way the brain pulls `origin`: only when it has a remote and no tracked file has changes, a fetch plus a fast-forward, never `git pull`, force, stash or reset. Not on disk: one line in the orientation, and the brain still loads
 2. Run the pull script, when one is named. Each repo it reports dirty, diverged or behind goes in the orientation, one line each

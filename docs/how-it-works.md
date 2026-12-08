@@ -10,40 +10,40 @@ For a product manager who has never seen it. Ten minutes to read.
 - You stop re-explaining context in every chat
 - Every claim in it points to the input it came from, so you can check it
 
-You get it by cloning this repo; the clone is your brain ([`install.md`](./install.md)). You set it up once with `python3 scripts/start.py` (Windows: `py -3 scripts/start.py`), or `/start` inside Claude Code. Both ask the same questions, from [`installer/questions.json`](../installer/questions.json), and fill [`company/COMPANY.md`](../company/COMPANY.md), [`personal/PERSONAL.md`](../personal/PERSONAL.md), [`knowledge/strategy.md`](../knowledge/strategy.md) and [`company/leak-terms.txt`](../company/leak-terms.txt).
+You get it by cloning this repo; the clone is your brain ([`install.md`](./install.md)). You set it up once with `python3 core/scripts/start.py` (Windows: `py -3 core/scripts/start.py`), or `/start` inside Claude Code. Both ask the same questions, from [`core/installer/questions.json`](../core/installer/questions.json), and fill [`company/COMPANY.md`](../company/COMPANY.md), [`personal/PERSONAL.md`](../personal/PERSONAL.md), [`knowledge/strategy.md`](../knowledge/strategy.md) and [`company/leak-terms.txt`](../company/leak-terms.txt).
 
 Words that may be new, such as task type, VOC or meta scan: [§ Words used here](#words-used-here).
 
-No employer right now? Answer `none` to the company name. COMPANY.md then says `Name: none`, and the brain reads only `personal/PERSONAL.md`, skips every `company/` file and the company skills (competitors, prototype, data-pull, deck, release notes), and keeps the rest: [`rules/no-company.md`](../rules/no-company.md).
+No employer right now? Answer `none` to the company name. COMPANY.md then says `Name: none`, and the brain reads only `personal/PERSONAL.md`, skips every `company/` file and the company skills (competitors, prototype, data-pull, deck, release notes), and keeps the rest: [`core/rules/no-company.md`](../core/rules/no-company.md).
 
 ## The parts
 
 | Part | Role |
 | --- | --- |
-| `AGENTS.md` | Operating rules, one line each; longer text sits in `rules/`. Loaded every session |
+| `AGENTS.md` | Operating rules, one line each; longer text sits in `core/rules/`. Loaded every session |
 | `CLAUDE.md`, `GEMINI.md` | Entry files for Claude Code and Gemini CLI: each imports `AGENTS.md` with `@AGENTS.md`. Claude Code also loads `.claude/rules/` by path; other agents read those rules by their globs, as `AGENTS.md` § Path-scoped rules says |
 | `INDEX.md` | Routing: where each open thread lives |
 | `company/COMPANY.md` | Everything company-specific: people, tools, channels, quarters, write gates |
 | `personal/PERSONAL.md` | Everything about the owner: autonomy, writing taste, cadence |
-| `rules/` | Longer house rules, loaded when their workflow runs |
+| `core/rules/` | Longer house rules, loaded when their workflow runs |
 | `.claude/rules/` | Rules scoped to paths, loaded when a matching file is touched |
 | `.claude/commands/` | The slash commands, listed in [`.claude/commands/INDEX.md`](../.claude/commands/INDEX.md) |
 | `.claude/agents/` | Agent types, one per goal (§ Words used here) |
-| `skills/` | Playbooks for recurring work; each learns from its runs |
-| `templates/` | Shapes for recurring artifacts |
+| `core/skills/` | Playbooks for recurring work; each learns from its runs |
+| `core/templates/` | Shapes for recurring artifacts |
 | `knowledge/`, `decisions/` | Canonical content: one home per concept |
 | `source/` | Verbatim inputs: the audit trail behind every claim |
 | `.claude/hooks/` | The provenance hook on writes under `knowledge/` and `decisions/` |
 | `drafts/`, `notes/`, `archive/` | Working drafts, raw notes, done work |
 | `self/` | Optional, private notes on career and goals |
-| `scripts/` | Start, config, connect, uninstall, selftest, de-slop and ship scripts |
-| `evals/` | Skill regression evals |
+| `core/scripts/` | Start, config, connect, uninstall, selftest, de-slop and ship scripts |
+| `core/evals/` | Skill regression evals |
 | `docs/` | This guide, install, workflows, schemas |
-| `installer/` | `questions.json` (the setup questions), `gates.json` (the gates), `manifest.json` (which files you own) |
+| `core/installer/` | `questions.json` (the setup questions), `gates.json` (the gates), `manifest.json` (which files you own) |
 | `connectors/` | How to connect each kind of tool ([`connectors/README.md`](../connectors/README.md)) |
-| `mods/` | Optional plugins ([`mods.md`](./mods.md)) |
+| `core/mods/` | Optional plugins ([`mods.md`](./mods.md)) |
 | `examples/` | The Acme Notes demo brain ([`examples/README.md`](../examples/README.md)) |
-| `local/folders.md` | Folders on this machine the brain reads in place and never commits ([`rules/local-folders.md`](../rules/local-folders.md)) |
+| `local/folders.md` | Folders on this machine the brain reads in place and never commits ([`core/rules/local-folders.md`](../core/rules/local-folders.md)) |
 
 ## The flow, top to bottom
 
@@ -138,38 +138,38 @@ Skills are playbooks for recurring work. Each one learns: when you correct it, t
 
 | Skill | What you get |
 | --- | --- |
-| [stress](../skills/stress/SKILL.md) | A stress-test report on a PRD, deck or release notes, then the fixes |
-| [whats-open](../skills/whats-open/SKILL.md) | What waits on you, ranked and checked live, as plain questions or A or B with a pick, per your settings |
-| [release-notes](../skills/release-notes/SKILL.md) | Weekly release notes: new features and integrations, saved in `knowledge/product/release-notes/` |
-| [slack-post](../skills/slack-post/SKILL.md) | A chat post draft in your own voice; never sent without your yes |
-| [discovery](../skills/discovery/SKILL.md) | Interview guides, call digests, insights and the opportunity tree |
-| [metrics](../skills/metrics/SKILL.md) | KPI definitions, discovery plans, experiment plans and readouts |
-| [prioritize](../skills/prioritize/SKILL.md) | A scored list and the pick, logged as a decision |
-| [roadmap](../skills/roadmap/SKILL.md) | A Now, Next, Later roadmap of themes, or a health check of yours |
-| [strategy-check](../skills/strategy-check/SKILL.md) | Where recent decisions and signals pull against strategy |
-| [competitors](../skills/competitors/SKILL.md) | One file per competitor and what they ship that you do not |
-| [data-pull](../skills/data-pull/SKILL.md) | A read-only database pull, saved to re-run, with what it tells you |
-| [prototype](../skills/prototype/SKILL.md) | A clickable prototype from a spec, using your design system only |
-| [deck](../skills/deck/SKILL.md) | A meeting deck copied from the last deck of the same kind, filled from your tools |
-| [notes](../skills/notes/SKILL.md) | Note mode: your words saved as you type, nothing built until you say so |
-| [brain-audit](../skills/brain-audit/SKILL.md) | What in the brain to keep, merge, archive or fix |
+| [stress](../core/skills/stress/SKILL.md) | A stress-test report on a PRD, deck or release notes, then the fixes |
+| [whats-open](../core/skills/whats-open/SKILL.md) | What waits on you, ranked and checked live, as plain questions or A or B with a pick, per your settings |
+| [release-notes](../core/skills/release-notes/SKILL.md) | Weekly release notes: new features and integrations, saved in `knowledge/product/release-notes/` |
+| [slack-post](../core/skills/slack-post/SKILL.md) | A chat post draft in your own voice; never sent without your yes |
+| [discovery](../core/skills/discovery/SKILL.md) | Interview guides, call digests, insights and the opportunity tree |
+| [metrics](../core/skills/metrics/SKILL.md) | KPI definitions, discovery plans, experiment plans and readouts |
+| [prioritize](../core/skills/prioritize/SKILL.md) | A scored list and the pick, logged as a decision |
+| [roadmap](../core/skills/roadmap/SKILL.md) | A Now, Next, Later roadmap of themes, or a health check of yours |
+| [strategy-check](../core/skills/strategy-check/SKILL.md) | Where recent decisions and signals pull against strategy |
+| [competitors](../core/skills/competitors/SKILL.md) | One file per competitor and what they ship that you do not |
+| [data-pull](../core/skills/data-pull/SKILL.md) | A read-only database pull, saved to re-run, with what it tells you |
+| [prototype](../core/skills/prototype/SKILL.md) | A clickable prototype from a spec, using your design system only |
+| [deck](../core/skills/deck/SKILL.md) | A meeting deck copied from the last deck of the same kind, filled from your tools |
+| [notes](../core/skills/notes/SKILL.md) | Note mode: your words saved as you type, nothing built until you say so |
+| [brain-audit](../core/skills/brain-audit/SKILL.md) | What in the brain to keep, merge, archive or fix |
 
-Templates are shapes for one-off pieces, in [`templates/`](../templates/prd.md):
+Templates are shapes for one-off pieces, in [`core/templates/`](../core/templates/prd.md):
 
 | Template | What it makes |
 | --- | --- |
-| [prd](../templates/prd.md) | A PRD, checked by `stress` before it goes out |
-| [kickoff-brief](../templates/kickoff-brief.md), [kickoff](../templates/kickoff.md) | The kickoff post and the ticket-tool update |
-| [meeting-post](../templates/meeting-post.md) | A summary to post in chat after a meeting |
-| [one-on-one](../templates/one-on-one.md) | A 1:1 agenda, a day ahead |
-| [product-update](../templates/product-update.md) | One launch: the post, the customer note, the in-product note |
-| [post-launch-review](../templates/post-launch-review.md) | A review about 30 days after launch |
-| [quarter-outcomes](../templates/quarter-outcomes.md), [quarter-retro](../templates/quarter-retro.md) | Outcomes at planning, checked at quarter end |
-| [design-handover](../templates/design-handover.md), [prototype-handoff](../templates/prototype-handoff.md) | What design and the building team get |
-| [interview-guide](../templates/interview-guide.md), [discovery-plan](../templates/discovery-plan.md) | An interview script and a plan for a new objective |
-| [kpi-definition](../templates/kpi-definition.md), [experiment](../templates/experiment.md) | One KPI, locked; one experiment, from hypothesis to readout |
-| [roadmap](../templates/roadmap.md), [stakeholder](../templates/stakeholder.md), [deep-research](../templates/deep-research.md) | A roadmap, a stakeholder file, a long research run |
-| [personas](../templates/personas.md), [segments](../templates/segments.md) | Who the users are, and how they group |
+| [prd](../core/templates/prd.md) | A PRD, checked by `stress` before it goes out |
+| [kickoff-brief](../core/templates/kickoff-brief.md), [kickoff](../core/templates/kickoff.md) | The kickoff post and the ticket-tool update |
+| [meeting-post](../core/templates/meeting-post.md) | A summary to post in chat after a meeting |
+| [one-on-one](../core/templates/one-on-one.md) | A 1:1 agenda, a day ahead |
+| [product-update](../core/templates/product-update.md) | One launch: the post, the customer note, the in-product note |
+| [post-launch-review](../core/templates/post-launch-review.md) | A review about 30 days after launch |
+| [quarter-outcomes](../core/templates/quarter-outcomes.md), [quarter-retro](../core/templates/quarter-retro.md) | Outcomes at planning, checked at quarter end |
+| [design-handover](../core/templates/design-handover.md), [prototype-handoff](../core/templates/prototype-handoff.md) | What design and the building team get |
+| [interview-guide](../core/templates/interview-guide.md), [discovery-plan](../core/templates/discovery-plan.md) | An interview script and a plan for a new objective |
+| [kpi-definition](../core/templates/kpi-definition.md), [experiment](../core/templates/experiment.md) | One KPI, locked; one experiment, from hypothesis to readout |
+| [roadmap](../core/templates/roadmap.md), [stakeholder](../core/templates/stakeholder.md), [deep-research](../core/templates/deep-research.md) | A roadmap, a stakeholder file, a long research run |
+| [personas](../core/templates/personas.md), [segments](../core/templates/segments.md) | Who the users are, and how they group |
 
 Drafts land in `drafts/`. The commands you type: `/load`, `/save`, `/deslop`, `/selftest`, `/gates`, `/start`, `/connect`, `/brief`, `/ingest`, `/prep`, `/review`, `/ideate`, `/risk`, `/hypothesize`, `/decide`, `/plan`, `/tickets`, `/publish`. When to run each: [`.claude/commands/INDEX.md`](../.claude/commands/INDEX.md).
 
@@ -217,15 +217,15 @@ More on what to say and what runs: [`workflows.md`](./workflows.md).
 - Invent a customer quote, a number, a name or a priority you did not give it
 - Rewrite your words or a teammate's: they stay as written, and it tells you if something reads wrong
 - Store sensitive personal data: home addresses, phone numbers, passwords, financial or medical details
-- Share a copy with your company's names in it: `company/leak-terms.txt` lists them. The daily `/selftest` warns on hits in your own folders; `bash scripts/selftest.sh --share` fails on any hit, in the files, their names and the git history. To share the brain, share a fresh copy, never this folder: keep your term list in `local/leak-terms.txt` (git ignores `local/`, and the scan reads it) and leave `company/leak-terms.txt` (and `personal/leak-terms.txt`) blank, commit, then run `py -3 scripts/share_copy.py <new folder>` (`python3` on Mac and Linux). It writes your committed files as one commit with no history, no `local/` and nothing git ignores, and runs `--share` on the copy with your term list. A git copy of this folder (a push, a clone, a zip) carries every commit, and the first ones hold the filled term list and your setup answers ([`install.md`](./install.md) § Tests and selftest)
+- Share a copy with your company's names in it: `company/leak-terms.txt` lists them. The daily `/selftest` warns on hits in your own folders; `bash core/scripts/selftest.sh --share` fails on any hit, in the files, their names and the git history. To share the brain, share a fresh copy, never this folder: keep your term list in `local/leak-terms.txt` (git ignores `local/`, and the scan reads it) and leave `company/leak-terms.txt` (and `personal/leak-terms.txt`) blank, commit, then run `py -3 core/scripts/share_copy.py <new folder>` (`python3` on Mac and Linux). It writes your committed files as one commit with no history, no `local/` and nothing git ignores, and runs `--share` on the copy with your term list. A git copy of this folder (a push, a clone, a zip) carries every commit, and the first ones hold the filled term list and your setup answers ([`install.md`](./install.md) § Tests and selftest)
 
 ## Words used here
 
 - **§ (section sign)**: "COMPANY.md § Work tools" means the section headed Work tools in COMPANY.md
 - **The owner**: the PM named in `personal/PERSONAL.md` § Owner; the person the brain works for
-- **Engine, engine text**: the files that come with pmind, such as the rules, skills, templates and scripts, as against the files you own, such as your config, `knowledge/` and `decisions/`. [`installer/manifest.json`](../installer/manifest.json) says which is which. The selftest step `engleaks` checks the engine files for your names
+- **Engine, engine text**: the files that come with pmind, such as the rules, skills, templates and scripts, as against the files you own, such as your config, `knowledge/` and `decisions/`. [`core/installer/manifest.json`](../core/installer/manifest.json) says which is which. The selftest step `engleaks` checks the engine files for your names
 - **Canonical home, one home**: the single file that holds a fact; every other file links to it. The table is in [`AGENTS.md`](../AGENTS.md) § One home per fact
-- **Task type A, B, C**: how the brain sorts a request, which sets the answer's shape. A is ingest (file a new input), B is synthesis (answer from what is held), C is a decision. See [`rules/task-types.md`](../rules/task-types.md)
+- **Task type A, B, C**: how the brain sorts a request, which sets the answer's shape. A is ingest (file a new input), B is synthesis (answer from what is held), C is a decision. See [`core/rules/task-types.md`](../core/rules/task-types.md)
 - **VOC**: voice of the customer. One digest per customer call in `knowledge/users/voc/`, one row each in its INDEX
 - **Source tag**: the `[src: ...]` label at the end of an evidence line that says where it came from: a file link, code, a measurement, someone's word, the owner's hunch, a known pattern or this chat. The provenance hook checks titles and source tags on every write under `knowledge/` and `decisions/`; the tags are in [`decisions/_SCHEMA.md`](../decisions/_SCHEMA.md)
 - **Provenance hook**: [`.claude/hooks/validate_brain_file.py`](../.claude/hooks/validate_brain_file.py), run on every write under `knowledge/` and `decisions/`. It blocks a file with no title, an evidence row with no source tag, or a promise row that breaks its format
@@ -235,20 +235,20 @@ More on what to say and what runs: [`workflows.md`](./workflows.md).
 - **Agent types**: the kinds of helper agent the brain may start, one per goal: `audit`, `fix`, `research`, plus `code-read` and `prod-pull` when configured. They live in `.claude/agents/`
 - **Connector**: the link between Claude Code and one of your tools (chat, tickets, docs). Its tool names start with a prefix such as `mcp__claude_ai_Slack__`
 - **connectors-extra.json**: `company/connectors-extra.json`, your additions to the tool list `/connect` asks about: options that join or replace the catalog's by name, new kinds, and a `hide` block
-- **Hide**: the `hide` block in `connectors-extra.json` that keeps the tools and kinds you did not pick out of `/connect`; `--show-hidden` lists them, `scripts/connect.py --unhide all` brings them back
+- **Hide**: the `hide` block in `connectors-extra.json` that keeps the tools and kinds you did not pick out of `/connect`; `--show-hidden` lists them, `core/scripts/connect.py --unhide all` brings them back
 - **Write gate**: a tool the brain may read but must not write to without your yes, listed in `company/COMPANY.md` § Write gates
-- **Gates**: switches that each stop one kind of action until you say yes, such as a send to team chat or a publish with leftover notes in it. Each is on, off or later; the list is [`installer/gates.json`](../installer/gates.json) and `/gates` changes one
+- **Gates**: switches that each stop one kind of action until you say yes, such as a send to team chat or a publish with leftover notes in it. Each is on, off or later; the list is [`core/installer/gates.json`](../core/installer/gates.json) and `/gates` changes one
 - **Skill packs**: open-source framework skills (pre-mortem, battlecards, pricing) added as Claude Code plugins next to the brain, under the same gates ([`skill-packs.md`](./skill-packs.md))
-- **Mods**: optional Claude Code plugins in `mods/` whose hooks turn rules into checks on every tool call ([`mods.md`](./mods.md))
+- **Mods**: optional Claude Code plugins in `core/mods/` whose hooks turn rules into checks on every tool call ([`mods.md`](./mods.md))
 - **De-slop**: the cut that removes filler and AI voice without losing a fact; `/deslop` runs it
 - **Banlist**: the words and patterns de-slop removes, in [`AGENTS.md`](../AGENTS.md) § De-slop, the banlist
 - **Floor**: the share of words a tightening pass must still cut, from PERSONAL.md § Tightening strength. Also the facts a pass may never cut: numbers, names, tickets, meaning-changing caveats
 - **Frozen text**: words you or a teammate wrote; they stay byte for byte, and the brain tells you when one reads wrong instead of fixing it
 - **Bare lines**: a PERSONAL.md writing option. Yes means answers and copy-ready cells have no leading dash and no trailing period
-- **Meta scan**: a check of a file for lines about itself (draft notes, TODOs, process lines, AI voice) before it is sent or published. See [`rules/published-artifact-gate.md`](../rules/published-artifact-gate.md)
-- **ship.py**: `scripts/ship.py`, the one command every outgoing draft goes through: de-slop fixes, the check rows, a fact check against the named sources, and a name check
+- **Meta scan**: a check of a file for lines about itself (draft notes, TODOs, process lines, AI voice) before it is sent or published. See [`core/rules/published-artifact-gate.md`](../core/rules/published-artifact-gate.md)
+- **ship.py**: `core/scripts/ship.py`, the one command every outgoing draft goes through: de-slop fixes, the check rows, a fact check against the named sources, and a name check
 - **Receipts, ship receipts**: the file `ship.py` writes, named by the draft's hash, when a draft passes. The gate lets a send of draft text through only with a receipt for that exact text; any edit voids it
-- **Kinds**: what a draft is, named in its front matter: post, ticket (ticket-tool text; `linear` is read as ticket too), deck, changelog or page. Each kind file in `templates/kinds/` sets which checks run. Decks also have kinds of their own (a review, a kickoff) in `company/deck.md` § Kinds
+- **Kinds**: what a draft is, named in its front matter: post, ticket (ticket-tool text; `linear` is read as ticket too), deck, changelog or page. Each kind file in `core/templates/kinds/` sets which checks run. Decks also have kinds of their own (a review, a kickoff) in `company/deck.md` § Kinds
 - **Layers**: the two config folders, company and personal, that `make_config.py` reads into `brain.config.json`
 - **Daily brief**: `/brief`, one draft a day in `drafts/YYYY-MM-DD-brief.md`: what changed, what is due today, what needs a reply, each with its link. `/load` runs it once a day when PERSONAL.md § Cadence settings says `Daily brief: on`; nothing is sent
 - **Launch watch**: one file per launch in `knowledge/product/launches/`: what the launch should change, the evidence from its window, and the verdict at the check date ([`_SCHEMA.md`](../knowledge/product/launches/_SCHEMA.md)); the post-launch review lands beside it as `<slug>-review.md`. `/review` flags watches due

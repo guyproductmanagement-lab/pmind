@@ -33,10 +33,10 @@ Only part of a file may change when the rest is frozen: cut that section alone, 
 
 ```bash
 cp <file> /tmp/deslop-before-$(basename <file>)
-python3 <brain>/scripts/deslop.py <file>
+python3 <brain>/core/scripts/deslop.py <file>
 ```
 
-**2. Judged.** `python3 <brain>/scripts/deslop.py --worklist <file>` prints one record per item. Work it item by item:
+**2. Judged.** `python3 <brain>/core/scripts/deslop.py --worklist <file>` prints one record per item. Work it item by item:
 - `long-bullet`: over the bullet ceiling. Split or cut
 - `compound-bullet`: joined with ", and", ", so", ", which", ", because". Two bullets
 - `multi-sentence-bullet`: one bullet, one sentence
@@ -52,7 +52,7 @@ Then cut what no rule sees: two sections on the same ground are one; a table and
 **4. Verify.**
 
 ```bash
-python3 <brain>/scripts/deslop_verify.py /tmp/deslop-before-$(basename <file>) <file>
+python3 <brain>/core/scripts/deslop_verify.py /tmp/deslop-before-$(basename <file>) <file>
 ```
 
 - Exit 0: report the `words before -> after` line
@@ -69,8 +69,8 @@ B=$(basename <file>); H="## <exact heading of the section that may change>"
 section(){ awk -v h="$H" 'index($0,h)==1{on=1;print;next} on&&/^##? /{on=0} on' "$1"; }
 section /tmp/deslop-before-$B > /tmp/deslop-section-before-$B
 section <file> > /tmp/deslop-section-after-$B
-python3 <brain>/scripts/deslop_verify.py /tmp/deslop-section-before-$B /tmp/deslop-section-after-$B
-python3 <brain>/scripts/deslop_verify.py /tmp/deslop-before-$B <file> --floor 0 --reason "only $H may change; section cut <N>%"
+python3 <brain>/core/scripts/deslop_verify.py /tmp/deslop-section-before-$B /tmp/deslop-section-after-$B
+python3 <brain>/core/scripts/deslop_verify.py /tmp/deslop-before-$B <file> --floor 0 --reason "only $H may change; section cut <N>%"
 ```
 
 - The section call must exit 0; its percent goes in `--reason` and in the reply
@@ -81,7 +81,7 @@ python3 <brain>/scripts/deslop_verify.py /tmp/deslop-before-$B <file> --floor 0 
 
 **5. Fresh review, on the final version.** Placeholders filled first. Under the short-text limit (PERSONAL.md § Tightening strength, the fresh-review row; 150 words when the row is missing), run the added-fact check below and skip the review agent.
 
-Added-fact check: `python3 <brain>/scripts/deslop_facts.py <final file> /tmp/deslop-before-<basename> <each source the text cites>`. Every number, date, name, quote or link no source holds is listed. Fix it, trace it to a source and add that file, or turn it into `[NEED SPECIFIC:...]`. Rerun until exit 0.
+Added-fact check: `python3 <brain>/core/scripts/deslop_facts.py <final file> /tmp/deslop-before-<basename> <each source the text cites>`. Every number, date, name, quote or link no source holds is listed. Fix it, trace it to a source and add that file, or turn it into `[NEED SPECIFIC:...]`. Rerun until exit 0.
 
 Then spawn an `audit` agent on a different model from the writer. Give it three things only: the final text in full, the path to `<brain>/AGENTS.md` § De-slop, the path to `<brain>/personal/voice-examples.md`. No drafting history.
 
@@ -103,7 +103,7 @@ If nothing breaks a rule, return exactly: CLEAN
 - Fixed flags: rerun stages 1 to 4 on the new text, then a new review agent. Stop at `CLEAN`, or when every flag left is a reject; list those
 - Run stage 0 on the fixed text and list the lines changed for voice, before and after
 
-**6. Before a send:** `py -3 scripts/ship.py <draft>` (`python3` on Mac and Linux). It runs the check library on the final text and writes the receipt the gate mod reads; exit 1 is a block to fix first.
+**6. Before a send:** `py -3 core/scripts/ship.py <draft>` (`python3` on Mac and Linux). It runs the check library on the final text and writes the receipt the gate mod reads; exit 1 is a block to fix first.
 
 ## Edits to a text that already passed
 
@@ -124,4 +124,4 @@ The gate mod blocks a send, ticket write or clipboard copy of draft text until a
 
 ## Learn and improve
 
-Lessons: `<brain>/.claude/commands/lessons/deslop.md`. Loop: [`skills/_learn.md`](../../skills/_learn.md).
+Lessons: `<brain>/.claude/commands/lessons/deslop.md`. Loop: [`core/skills/_learn.md`](../../core/skills/_learn.md).

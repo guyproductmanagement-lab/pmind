@@ -18,7 +18,7 @@
         "hooks": [
           {
             "type": "command",
-            "command": "py -3 \"${CLAUDE_PROJECT_DIR}/scripts/startup.py\" || python3 \"${CLAUDE_PROJECT_DIR}/scripts/startup.py\" || py -3 scripts/startup.py",
+            "command": "py -3 \"${CLAUDE_PROJECT_DIR}/core/scripts/startup.py\" || python3 \"${CLAUDE_PROJECT_DIR}/core/scripts/startup.py\" || py -3 core/scripts/startup.py",
             "timeout": 30
           }
         ]

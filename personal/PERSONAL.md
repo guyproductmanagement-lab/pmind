@@ -26,7 +26,7 @@ Act and tell.
 
 ## Writing taste
 
-<!-- Your taste, not a rule of the brain. Every default below is neutral; set what you like. scripts/make_config.py copies the settings to brain.config.json `writing`, where deslop.py, ship.py and the mods read them. -->
+<!-- Your taste, not a rule of the brain. Every default below is neutral; set what you like. core/scripts/make_config.py copies the settings to brain.config.json `writing`, where deslop.py, ship.py and the mods read them. -->
 
 - Em dashes: allowed
 <!-- allowed (default): the brain may use them.
@@ -50,7 +50,7 @@ Act and tell.
 <!-- plain sentences (default): short fields read as short sentences.
   telegraphic: notes and short fields drop articles and lead-ins, and "X = Y" pairs are fine. -->
 - PRD headers: as in the template
-<!-- as in the template (default): headers exactly as templates/prd.md writes them (Sentence case).
+<!-- as in the template (default): headers exactly as core/templates/prd.md writes them (Sentence case).
   ALL CAPS / Title Case: every PRD header in that case; the stress checks and the PRD header check match any case. -->
 - Voice examples: [`voice-examples.md`](./voice-examples.md)
 <!-- Real text you sent, verbatim. The slack-post skill and /deslop match their register and sentence shape. -->
@@ -61,7 +61,7 @@ Act and tell.
 
 ## Chat posts
 
-<!-- The house style of your team-chat posts (rules/chat-posts.md, the slack-post skill). Your voice examples beat every row here. -->
+<!-- The house style of your team-chat posts (core/rules/chat-posts.md, the slack-post skill). Your voice examples beat every row here. -->
 
 - Greeting: none
 <!-- none (default) / your own opener, e.g. "Hi team" or "Hey everyone" -->
@@ -103,9 +103,9 @@ Act and tell.
 - Work week: Monday to Friday
 <!-- The days a weekly post covers, such as the weekly status update (slack-post skill). Default Monday to Friday; e.g. Tuesday to Saturday. -->
 - Daily brief: <on / off>
-<!-- on: /load runs /brief once a day (or a scheduled job does, scripts/jobs/README.md): what changed, what is due today, what needs a reply, as a draft in drafts/. off (default): run /brief by hand. -->
+<!-- on: /load runs /brief once a day (or a scheduled job does, core/scripts/jobs/README.md): what changed, what is due today, what needs a reply, as a draft in drafts/. off (default): run /brief by hand. -->
 - 1:1 prep: <day before / off>
-<!-- day before: /brief lists tomorrow's 1:1s from the calendar and drafts a /prep agenda for each (templates/one-on-one.md). Needs a Calendar row in COMPANY.md § Work tools. off (default): /prep only when asked. -->
+<!-- day before: /brief lists tomorrow's 1:1s from the calendar and drafts a /prep agenda for each (core/templates/one-on-one.md). Needs a Calendar row in COMPANY.md § Work tools. off (default): /prep only when asked. -->
 - Weekly customer touchpoint, run by the `discovery` skill § D: <none / a weekday>
 - KPI review when a KPI file's next review date passes, run by the `metrics` skill § D: <yes / no>
 - Done log: <by hand / built by a script: <script path and arguments>>

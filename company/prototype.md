@@ -6,7 +6,7 @@ The installer interview can fill this file. Edit by hand any time.
 
 ## Options
 
-<!-- Each option is yes or no. All no: one self-contained HTML file per prototype in drafts/prototypes/ (skills/prototype/SKILL.md § Options). -->
+<!-- Each option is yes or no. All no: one self-contained HTML file per prototype in drafts/prototypes/ (core/skills/prototype/SKILL.md § Options). -->
 
 - App copy: no
 - Flag per piece: no
@@ -37,7 +37,7 @@ Read only when the company keeps more than one base. One base: leave the table b
 | <e.g. change a real product page> | <base name> | <local path> | <branch> | <port> | <machines> | <file / none> |
 
 - Default base when the ask names none: <base name>
-- Two machines share a base (optional, skills/prototype/SKILL.md § Advanced): <yes, which machines / no>
+- Two machines share a base (optional, core/skills/prototype/SKILL.md § Advanced): <yes, which machines / no>
 - Sync before each build: <command that pulls the other machine's commits / none>
 - Sync after each build commit: <command that pushes so the other machine can pull / none>
 - What the sync leaves out or scrubs: <folders, file patterns, secret shapes / none>

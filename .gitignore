@@ -13,9 +13,9 @@ tmp/
 .scratch/
 
 # Eval run output
-evals/results/
+core/evals/results/
 
-# Generated per brain by scripts/make_config.py
+# Generated per brain by core/scripts/make_config.py
 brain.config.json
 # Copies make_config.py saves when brain.config.json does not parse
 brain.config.json.*.bak
@@ -36,5 +36,5 @@ Thumbs.db
 # Install record (local engine path)
 .pm-brain/
 
-# Merged check rows that scripts/checks/export.py writes at the root
+# Merged check rows that core/scripts/checks/export.py writes at the root
 /checks.json

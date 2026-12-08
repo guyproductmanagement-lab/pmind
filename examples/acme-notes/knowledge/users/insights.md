@@ -1,6 +1,6 @@
 # What users keep showing us
 
-Patterns seen in 2+ independent sources. Promotion format: `rules/memory-promotion.md` in the engine. Per-call quotes go to [`voc/INDEX.md`](./voc/INDEX.md).
+Patterns seen in 2+ independent sources. Promotion format: `core/rules/memory-promotion.md` in the engine. Per-call quotes go to [`voc/INDEX.md`](./voc/INDEX.md).
 
 ## Patterns in play
 

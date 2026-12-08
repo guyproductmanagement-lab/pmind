@@ -14,7 +14,7 @@ One file per feature, named `<slug>.md`. It is the hub for the feature: its deci
 <!-- The user pain or business gap, in two or three sentences -->
 
 ## Who it is for
-<!-- Links into knowledge/users/, a theme by its anchor: ../../users/insights.md#<theme-anchor>. Once the Stage is rolling out, live or measuring, scripts/fix_shipped.py asks whether those themes can close -->
+<!-- Links into knowledge/users/, a theme by its anchor: ../../users/insights.md#<theme-anchor>. Once the Stage is rolling out, live or measuring, core/scripts/fix_shipped.py asks whether those themes can close -->
 
 ## What it should move
 <!-- The numbers it should change. A value only when a source gives it. -->
@@ -34,5 +34,5 @@ One file per feature, named `<slug>.md`. It is the hub for the feature: its deci
 ## Unknowns
 
 ## After it ships
-<!-- What to measure, on which date, and which result would reopen the decision. Review template: templates/post-launch-review.md -->
+<!-- What to measure, on which date, and which result would reopen the decision. Review template: core/templates/post-launch-review.md -->
 ```

@@ -5,21 +5,21 @@ description: "Show each gate's state and turn one on, off or later. Use for /gat
 
 A gate is a check that stops one kind of action until the owner says yes, such as a send to chat. The first session asks about each gate one at a time; this command shows where each one stands and changes one.
 
-Brain root: see [`load.md`](./load.md). Python: `python3` on Mac and Linux, `py -3` on Windows (`python3` there is often a stub that runs nothing). The gate list is `<brain>/installer/gates.json`; the answers live in `~/.claude/pm-brain.json` under `gates`.
+Brain root: see [`load.md`](./load.md). Python: `python3` on Mac and Linux, `py -3` on Windows (`python3` there is often a stub that runs nothing). The gate list is `<brain>/core/installer/gates.json`; the answers live in `~/.claude/pm-brain.json` under `gates`.
 
 ## Steps
 
 1. **List.** Run it and show the table as printed, in a code fence:
 
    ```bash
-   python3 <brain>/scripts/gates.py list     # Windows: py -3
+   python3 <brain>/core/scripts/gates.py list     # Windows: py -3
    ```
 
    Each gate shows on, off, later or unanswered, with the date of the answer.
-2. **Change one**, only when the owner names a gate and on, off or later. Not sure which gate they mean: show its question (`python3 <brain>/scripts/gates.py ask-text <id>`) and ask. Then:
+2. **Change one**, only when the owner names a gate and on, off or later. Not sure which gate they mean: show its question (`python3 <brain>/core/scripts/gates.py ask-text <id>`) and ask. Then:
 
    ```bash
-   python3 <brain>/scripts/gates.py set <id> on|off|later
+   python3 <brain>/core/scripts/gates.py set <id> on|off|later
    ```
 
    - Show the one line it prints: what changed
@@ -31,8 +31,8 @@ Brain root: see [`load.md`](./load.md). Python: `python3` on Mac and Linux, `py 
 
 - `/gates` changes only `~/.claude/pm-brain.json`, the brain config and the mod on or off state that `gates.py set` applies. It writes no brain file and commits nothing
 - Off is reversible: on puts back every value off parked
-- A new gate is one entry in `installer/gates.json`; this command and the first-session picker pick it up with no other edit
+- A new gate is one entry in `core/installer/gates.json`; this command and the first-session picker pick it up with no other edit
 
 ## Learn and improve
 
-Lessons: `<brain>/.claude/commands/lessons/gates.md`. Loop: [`skills/_learn.md`](../../skills/_learn.md).
+Lessons: `<brain>/.claude/commands/lessons/gates.md`. Loop: [`core/skills/_learn.md`](../../core/skills/_learn.md).

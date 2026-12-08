@@ -1,6 +1,6 @@
 # Hook cost log
 
-Every hook that adds text to the model's context spends tokens on every turn it fires. Mods ([`mods.md`](./mods.md)) add hooks one at a time, so the cost creeps up unseen. `scripts/hook-cost.py` measures it from the session transcripts Claude Code already writes.
+Every hook that adds text to the model's context spends tokens on every turn it fires. Mods ([`mods.md`](./mods.md)) add hooks one at a time, so the cost creeps up unseen. `core/scripts/hook-cost.py` measures it from the session transcripts Claude Code already writes.
 
 ## What it reads
 
@@ -31,11 +31,11 @@ The first line gives the totals, with a rough token count at 4 characters a toke
 ## Run
 
 ```bash
-py -3 scripts/hook-cost.py                     # last 20 sessions (python3 on Mac and Linux)
-py -3 scripts/hook-cost.py --sessions 50 --top 10
-py -3 scripts/hook-cost.py --project brain     # sessions started in the brain folder only
-py -3 scripts/hook-cost.py --by event          # one row per hook event
-py -3 scripts/hook-cost.py --csv > hook-cost.csv
+py -3 core/scripts/hook-cost.py                     # last 20 sessions (python3 on Mac and Linux)
+py -3 core/scripts/hook-cost.py --sessions 50 --top 10
+py -3 core/scripts/hook-cost.py --project brain     # sessions started in the brain folder only
+py -3 core/scripts/hook-cost.py --by event          # one row per hook event
+py -3 core/scripts/hook-cost.py --csv > hook-cost.csv
 ```
 
 ## Using it

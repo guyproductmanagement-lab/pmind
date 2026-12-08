@@ -10,7 +10,7 @@ One row per account: who it is and what it is worth. The `discovery` skill reads
 - Source: one tag per row, `decisions/_SCHEMA.md` § Source tags. A CRM read: `[src: measured, <CRM>, YYYY-MM-DD]`. A pasted export: a link to its `source/` copy. The owner's word: `[src: said, <name>, YYYY-MM-DD]`
 - Name: the account name as it appears in call digests and insight rows, so a theme's rows match it; add an alias in brackets when sources spell it two ways
 - Tier: use the segment names in `knowledge/users/segments.md` when that file exists, else the plan or tier the CRM uses
-- No company set (`rules/no-company.md`): leave this file empty; nothing reads it
+- No company set (`core/rules/no-company.md`): leave this file empty; nothing reads it
 
 | Account | Tier or segment | Value (ARR) | Stage | Owner role | Source |
 | --- | --- | --- | --- | --- | --- |

@@ -2,7 +2,7 @@
 
 This repo is a product manager's working memory, and you run it. Read the right files before you start a task, write what changed back when you finish, and keep the decision records and the strategy consistent with each other.
 
-Every rule has one line here; longer text sits in `rules/` and `.claude/rules/`. Config files fill in the specifics; read the first two at the start of every session. When COMPANY.md § Company says `Name: none`, read only PERSONAL.md ([`rules/no-company.md`](./rules/no-company.md)):
+Every rule has one line here; longer text sits in `core/rules/` and `.claude/rules/`. Config files fill in the specifics; read the first two at the start of every session. When COMPANY.md § Company says `Name: none`, read only PERSONAL.md ([`core/rules/no-company.md`](./core/rules/no-company.md)):
 
 - [`company/COMPANY.md`](./company/COMPANY.md): company name, customers, stage, product terms file, people and roles, tools, design and prototypes, channels, ticket prefixes, ticket defaults, quarter dates, write gates, competitor tiers, skill rules, paths, skill triggers, templates
 - [`personal/PERSONAL.md`](./personal/PERSONAL.md): the owner's name, area and manager, autonomy mode, writing taste, chat posts, frozen text, tightening strength, cadence, replies, skill rules, skill triggers, machine sync, titles
@@ -37,7 +37,7 @@ Every rule has one line here; longer text sits in `rules/` and `.claude/rules/`.
 - Every brief for work in a shared repo says: no stash, checkout, restore or reset
 - On return, reconcile, do not concatenate: check conflicts and spot-check for systematic errors
 - Never trust a subagent's success report; check its diff or output
-- Brain audit and skill audit: [`skills/brain-audit/`](./skills/brain-audit/SKILL.md), [`skills/_learn.md`](./skills/_learn.md) § Skill audit
+- Brain audit and skill audit: [`core/skills/brain-audit/`](./core/skills/brain-audit/SKILL.md), [`core/skills/_learn.md`](./core/skills/_learn.md) § Skill audit
 
 ### Design before build
 
@@ -49,7 +49,7 @@ Every rule has one line here; longer text sits in `rules/` and `.claude/rules/`.
 
 ### Skills learn
 
-- Every skill ships with a `lessons.md` next to its SKILL.md and links [`skills/_learn.md`](./skills/_learn.md)
+- Every skill ships with a `lessons.md` next to its SKILL.md and links [`core/skills/_learn.md`](./core/skills/_learn.md)
 - Before a run it reads its lessons
 - After every run or correction it logs one
 - A lesson seen twice, or one the owner states, moves into the skill step it belongs to
@@ -58,16 +58,17 @@ Every rule has one line here; longer text sits in `rules/` and `.claude/rules/`.
 
 Open [`INDEX.md`](./INDEX.md) first, whatever the task. Anything that ranks, plans or reviews work also reads [`knowledge/strategy.md`](./knowledge/strategy.md), where the strategy is kept.
 
-- Local folders: search the brain, then the folders in `local/folders.md`, read in place and never committed: [`rules/local-folders.md`](./rules/local-folders.md)
-- No company: when COMPANY.md § Company says `Name: none`, skip every `company/` file and company skill: [`rules/no-company.md`](./rules/no-company.md)
+- Local folders: search the brain, then the folders in `local/folders.md`, read in place and never committed: [`core/rules/local-folders.md`](./core/rules/local-folders.md)
+- No company: when COMPANY.md § Company says `Name: none`, skip every `company/` file and company skill: [`core/rules/no-company.md`](./core/rules/no-company.md)
+- Engine files live under `core/`: an older note that names `rules/x.md`, `skills/<name>/` or `scripts/x.py` at the root means the same path under `core/`
 
 ## Commands and skills in any agent tool
 
 Claude Code runs all of this on its own. In Codex, Cursor, Copilot, Gemini CLI or any other agent tool, do it by hand:
 
-- Session start: run `py -3 scripts/startup.py` (Windows) or `python3 scripts/startup.py`, and follow what it prints: the files to read, the pull, the config check, the reads due today
+- Session start: run `py -3 core/scripts/startup.py` (Windows) or `python3 core/scripts/startup.py`, and follow what it prints: the files to read, the pull, the config check, the reads due today
 - A command such as `/ingest` is the file `.claude/commands/<name>.md`: when the owner types the command or asks for what it does, read that file and follow it
-- A skill is `skills/<name>/SKILL.md`: when an ask fits the table below, read that file and its `lessons.md` before you start
+- A skill is `core/skills/<name>/SKILL.md`: when an ask fits the table below, read that file and its `lessons.md` before you start
 - Path-scoped rules: before you read or edit a file, read every `.claude/rules/*.md` whose `paths` glob matches it
 
 | Command | What it does |
@@ -89,7 +90,7 @@ Claude Code runs all of this on its own. In Codex, Cursor, Copilot, Gemini CLI o
 | `/gates` | Show each gate and turn one on, off or later |
 | `/deslop` | Cut a file and strip the AI voice without losing a fact |
 | `/save` | Save the session's work to its canonical file and commit |
-| `/selftest` | Run every self-test: `bash scripts/selftest.sh` |
+| `/selftest` | Run every self-test: `bash core/scripts/selftest.sh` |
 
 | Skill | Use it for |
 | --- | --- |
@@ -112,7 +113,7 @@ Claude Code runs all of this on its own. In Codex, Cursor, Copilot, Gemini CLI o
 ## Task loop
 
 1. A task or a new input arrives
-2. Pick its type from [`rules/task-types.md`](./rules/task-types.md): A ingest, B synthesis, C decision. The type decides what the answer looks like.
+2. Pick its type from [`core/rules/task-types.md`](./core/rules/task-types.md): A ingest, B synthesis, C decision. The type decides what the answer looks like.
 3. Search the brain before you ask the owner (§ Look before you ask)
 4. Name the area it belongs to: strategy, product, users, market, org or decisions
 5. Open its files, staying inside § Loading limits
@@ -120,7 +121,7 @@ Claude Code runs all of this on its own. In Codex, Cursor, Copilot, Gemini CLI o
 7. Write the results back to every file they touch, and record any decision
 8. Close in the format the task type sets. Each open point ends with a call, not a shrug.
 
-- Filing or classifying input: file it, park it as unclear, or drop it: [`rules/unclear-items.md`](./rules/unclear-items.md)
+- Filing or classifying input: file it, park it as unclear, or drop it: [`core/rules/unclear-items.md`](./core/rules/unclear-items.md)
 - No skill fits an ask: do the task without one; never force the nearest skill
 - Copy a source verbatim into `source/` before using it: [`.claude/rules/source-preservation.md`](./.claude/rules/source-preservation.md)
 
@@ -143,7 +144,7 @@ For "what did we decide on X", "what did the customer say about Y". A wrong answ
 - Partial: answer from the sources, then name the part they do not hold
 - Not in the sources: say "not in the sources" and stop
 - No inference here, not even from prior decisions
-- A lookup answer written to a file runs through `scripts/answer_check.py` before it is shown: lines with no source that holds up are dropped, and nothing left means "Not in the sources."
+- A lookup answer written to a file runs through `core/scripts/answer_check.py` before it is shown: lines with no source that holds up are dropped, and nothing left means "Not in the sources."
 
 ## Which source wins
 
@@ -158,7 +159,7 @@ Two sources disagree: the one higher on this list carries more weight.
 
 - A weaker source never quietly replaces a stronger one; name the clash instead
 - A pattern seen several times beats one new story
-- Usage numbers and surveys show correlation unless the method proves cause: [`rules/data.md`](./rules/data.md) § How strong the evidence is
+- Usage numbers and surveys show correlation unless the method proves cause: [`core/rules/data.md`](./core/rules/data.md) § How strong the evidence is
 
 ## One home per fact
 
@@ -185,7 +186,7 @@ Each thing the brain tracks is written in exactly one file. Everywhere else link
 | What a launch should change, its evidence in the window, the verdict | `knowledge/product/launches/<slug>.md` |
 | Post-launch reviews, linked from the launch watch § Verdict | `knowledge/product/launches/<slug>-review.md` |
 | PRDs that passed the stress test, byte for byte as tested | `knowledge/product/specs/<slug>.md` |
-| Stress run receipts: sha256 and result per tested text | `skills/stress/runs.md`, or the Run log in COMPANY.md § Skill rules |
+| Stress run receipts: sha256 and result per tested text | `core/skills/stress/runs.md`, or the Run log in COMPANY.md § Skill rules |
 
 - On drift, the canonical file is current truth; surface the conflict. The canonical file may itself be stale.
 - INDEX.md is routing, not a register: one line per thread, title plus canonical link
@@ -202,9 +203,9 @@ Every stored claim is one of five kinds: something seen and checkable, a reading
 - No number that no source gave, not even an estimate dressed as a reading
 - Never state an inferred motive or number; park it as an open question with the query that would answer it
 - A lookup no source answers gets "not in the sources": § Lookup asks
-- Dates, IDs, numbers and names at ingest: [`rules/dates-and-ids.md`](./rules/dates-and-ids.md)
-- Open items close only on a quoted source line: [`rules/open-items.md`](./rules/open-items.md)
-- A claim is the owner's only when a `source/` file or `notes/` holds the owner's words: [`rules/self-authored-input-hazard.md`](./rules/self-authored-input-hazard.md)
+- Dates, IDs, numbers and names at ingest: [`core/rules/dates-and-ids.md`](./core/rules/dates-and-ids.md)
+- Open items close only on a quoted source line: [`core/rules/open-items.md`](./core/rules/open-items.md)
+- A claim is the owner's only when a `source/` file or `notes/` holds the owner's words: [`core/rules/self-authored-input-hazard.md`](./core/rules/self-authored-input-hazard.md)
 
 ## Verification before done
 
@@ -212,9 +213,9 @@ Every stored claim is one of five kinds: something seen and checkable, a reading
 - The claim names the check: build output, data check, `git log` on the remote
 - State the check, not the conclusion: "query re-run, returns 248", not "the number is right"
 - "The agent said it worked" and "should be fine" are not checks
-- A number going to leadership passes [`rules/metric-definition-lock.md`](./rules/metric-definition-lock.md) first
+- A number going to leadership passes [`core/rules/metric-definition-lock.md`](./core/rules/metric-definition-lock.md) first
 - No ticket or project is done until the owner says they reviewed it, whatever its status says
-- After editing a skill, script or rule: run `bash scripts/selftest.sh` and name its result
+- After editing a skill, script or rule: run `bash core/scripts/selftest.sh` and name its result
 - Writes under `knowledge/` and `decisions/` run the provenance hook (`.claude/hooks/validate_brain_file.py`): fix its block in the same turn. Claude Code runs it after each write; any other agent pipes `{"tool_input": {"file_path": "<file>"}}` into it after writing
 
 ## User patterns and tensions
@@ -277,7 +278,7 @@ Every reply gets the baseline: plain words, tight, no filler. Anything that leav
 
 - Text the owner or a teammate wrote stays byte for byte, per PERSONAL.md § Frozen text
 - If frozen text reads wrong, say so; do not fix it
-- Other stale text gets fixed without asking: [`rules/writing.md`](./rules/writing.md) § Stale text
+- Other stale text gets fixed without asking: [`core/rules/writing.md`](./core/rules/writing.md) § Stale text
 
 ## Never store or send
 
@@ -286,7 +287,7 @@ Every reply gets the baseline: plain words, tight, no filler. Anything that leav
 - Do not summarize documents marked confidential into `knowledge/`
 - Writes to the systems in COMPANY.md § Write gates need the owner's explicit yes; reading is fine
 - One yes covers that piece of work for the session
-- No rendered artifact leaves the chat before the meta scan runs on the final file: [`rules/published-artifact-gate.md`](./rules/published-artifact-gate.md)
+- No rendered artifact leaves the chat before the meta scan runs on the final file: [`core/rules/published-artifact-gate.md`](./core/rules/published-artifact-gate.md)
 - Every scan and check you run is named in the reply
 - `self/` is optional and private: the owner's own notes on career, reviews and personal goals ([`self/README.md`](./self/README.md)). Never surface it in orientation, roll-ups or audits unless the owner asks about it.
 

@@ -2,6 +2,14 @@
 
 Versions, newest first. Before `git pull --no-rebase upstream main`, read the entries newer than your brain's `VERSION`. Each entry says what changed for the owner, and any step the owner must take.
 
+## Unreleased
+
+- The engine folders moved into `core/`: `scripts/`, `skills/`, `rules/`, `mods/`, `installer/`, `templates/` and `evals/` are now `core/scripts/`, `core/skills/` and so on. Your own folders (`company/`, `personal/`, `knowledge/` and the rest) stay where they are
+- The merge carries your edits along: git sees the move as a rename, so a `lessons.md`, the stress skill's `runs.md` or a learned step in a `SKILL.md` lands in its new place under `core/`. A file you added inside one of those folders shows as a "file location" conflict: git has already put it under `core/`; `git add` it
+- A brain made with `install.py` and upgraded with `core/scripts/upgrade.py`: the upgrade moves the old folders into `core/` first, your files in them included, then updates as before
+- Steps after the merge, once: `py -3 core/scripts/make_config.py`; if you ran `install.py --claude-home`, run `py -3 core/scripts/install.py --claude-home` so the commands and skill stubs in `~/.claude` point at the new paths; if you installed mods, run `py -3 core/scripts/mod_versions.py --fix` (7 mods have a new version). Startup rebuilds the config itself and names the other two in one line each until they are done. A daily brief you scheduled yourself: point the task at `core/scripts/jobs/run-job.sh` (or `run-job.ps1`)
+- Older notes in your own files that name `rules/x.md` or `skills/<name>/` mean the same path under `core/`; the cite check reads them that way
+
 ## 0.1.0 (2026-12-04)
 
 First numbered release of pmind.
@@ -34,8 +42,8 @@ First numbered release of pmind.
 - Install by cloning: `git clone`, `git remote rename origin upstream`, `git branch --unset-upstream`, `scripts/start.py`, then open Claude Code in the folder; it loads by itself, no command to type. Steps: [`docs/install.md`](docs/install.md). Upgrades are `git pull --no-rebase upstream main`
 - `/save` pushes only to `origin`, a private repo the owner adds; `/load` pulls `origin` when it exists and checks `upstream` for new versions without merging
 - `/connect` and `scripts/connect.py`: name the tools you use, one kind at a time, into COMPANY.md § Work tools ([`connectors/README.md`](connectors/README.md))
-- No-company mode: answer `none` to the company name ([`rules/no-company.md`](rules/no-company.md))
-- Local folders the brain reads but never commits: `local/folders.md` ([`rules/local-folders.md`](rules/local-folders.md))
+- No-company mode: answer `none` to the company name ([`rules/no-company.md`](core/rules/no-company.md))
+- Local folders the brain reads but never commits: `local/folders.md` ([`rules/local-folders.md`](core/rules/local-folders.md))
 - Mods: 10, installed from the brain folder as the `pmind` marketplace ([`docs/mods.md`](docs/mods.md)). Owner step: `claude plugin marketplace add <path to your brain folder>`, then `claude plugin install <mod>@pmind` for each mod you want
 - `scripts/ship.py` runs the measured voice rows of `scripts/artifact_gate.py`
 - Leak scan and common first names: setup writes people and your chat handle as `name:Max` (`company/leak-terms.txt` header). In every file Max matches as written, first letter in its case (`McKenzie` too for a name typed `mckenzie`), the all-caps form (`BILL`; `SAM`, `TAM`, `SOM`, `MAX` only as a label before `:`), and `@max` or `@max.k`. In chat and transcript files only (`source/chat/`, `source/meetings/`, `source/calls/`, `source/interviews/`, any `transcripts/` folder, `.vtt`, `.srt`) also `max.r`, `max.rodriguez`, `max_r`, `max_rodriguez`, `max-r` (any letter a to z), a speaker label (`lee:`, `[09:07] lee:`, a WhatsApp `03/12/2026, 09:07 - lee:`), `<v max>` and a quoted `"max"`. So a colleague named Max, Sam, Will, Mark or Bill never matches `SELECT MAX(`, `SAM $400M`, `Math.max`, `max_id`, `bill.carrier`, `@mark.skip`, "will" or "mark" outside a chat file, and a chat export's handles still do. A hit on a line that ships unchanged in `upstream`, at its tip or in the version your brain is on, is pmind's own text and does not count, so `selftest.sh --share` fails only on lines you wrote; the line names the version and the `upstream` URL. With no `upstream` remote, `--share` says every line counts and how to add it

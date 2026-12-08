@@ -19,7 +19,7 @@ Blocks (exit 2, reason on stderr, which the model reads and fixes in the same tu
     a shipped or dropped row whose Closes when holds no 'Closed YYYY-MM-DD: "<quote>"',
     or a 'shipped, still owed' row whose Closes when holds no 'shipped YYYY-MM-DD'
   - a finished PRD (knowledge/product/specs/<slug>.md) whose sha256 has no prd line with
-    result pass in the stress run log (skills/stress/runs.md, or the Run log cell of a
+    result pass in the stress run log (core/skills/stress/runs.md, or the Run log cell of a
     stress row in COMPANY.md or PERSONAL.md § Skill rules)
   - a quote not in its source: a quoted span of 20+ characters on a line that links a
     source/ file must appear in that file, word for word after folding case, spacing,
@@ -42,7 +42,7 @@ PROMISES = ("knowledge", "gtm", "promises.md")
 PROMISE_STATES = {"open", "shipped, still owed", "shipped", "slipped", "dropped"}
 STILL_OWED_RE = re.compile(r"\bshipped\s+\d{4}-\d{2}-\d{2}\b", re.I)
 SPECS = ("knowledge", "product", "specs")
-RUN_LOG = ("skills", "stress", "runs.md")
+RUN_LOG = ("core", "skills", "stress", "runs.md")
 CLOSED_RE = re.compile(r'Closed\s+\d{4}-\d{2}-\d{2}\s*:\s*"[^"]+"')
 DEFAULT_STATUSES = {"pending", "decided", "superseded", "on hold", "closed, not answered"}
 MAX_LINES = 8
@@ -294,7 +294,7 @@ def promise_problems(lines, rel):
 
 
 def run_logs(root):
-    """The stress run logs: skills/stress/runs.md and every Run log cell of a stress row in
+    """The stress run logs: core/skills/stress/runs.md and every Run log cell of a stress row in
     COMPANY.md or PERSONAL.md § Skill rules (relative to the brain root)."""
     found = [root.joinpath(*RUN_LOG)]
     for cfg in (root / "company" / "COMPANY.md", root / "personal" / "PERSONAL.md"):
@@ -328,7 +328,7 @@ def spec_problems(path, rel, root):
     sha = hashlib.sha256(path.read_bytes()).hexdigest()[:12]
     logs = run_logs(root)
     if not logs:
-        return [f"no stress run log found (skills/stress/runs.md or a Skill rules Run log cell) to hold sha256 {sha}"]
+        return [f"no stress run log found (core/skills/stress/runs.md or a Skill rules Run log cell) to hold sha256 {sha}"]
     pat = re.compile(r"\|\s*prd\s*\|.*\bsha256\s+" + sha + r"\b\s*\|\s*pass\s*(\||$)", re.I)
     for log in logs:
         if any(pat.search(line) for line in log.read_text(encoding="utf-8-sig").splitlines()):

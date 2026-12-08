@@ -31,4 +31,4 @@ Commands start with `/`. The rest run when you ask in plain words, such as "stre
 | `/publish` | Finished work published as a page in your team's docs tool |
 | brain-audit | The whole brain checked for what to keep, merge, archive or fix |
 
-Every command and skill: [How the brain works, Outputs](how-it-works.md#outputs). Templates for PRDs, kickoffs, 1:1s and more: [`templates/INDEX.md`](../templates/INDEX.md).
+Every command and skill: [How the brain works, Outputs](how-it-works.md#outputs). Templates for PRDs, kickoffs, 1:1s and more: [`core/templates/INDEX.md`](../core/templates/INDEX.md).

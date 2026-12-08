@@ -9,10 +9,10 @@ Brain root: see [`load.md`](./load.md). Optional input: what to save and where (
 
 ## Steps
 
-1. **Route it** to its canonical home per [`INDEX.md`](../../INDEX.md): `knowledge/`, `decisions/`, `rules/`. Date-stamp drafts (`YYYY-MM-DD-topic.md`)
+1. **Route it** to its canonical home per [`INDEX.md`](../../INDEX.md): `knowledge/`, `decisions/`, `core/rules/`. Date-stamp drafts (`YYYY-MM-DD-topic.md`)
    - Drafts are working memory: carry a number, date, ticket id or the owner's words a draft alone holds to its canonical file first ([`.claude/rules/drafts-and-archiving.md`](../rules/drafts-and-archiving.md))
    - A meeting's decisions go to `decisions/` plus an INDEX line
-   - No clear home: [`rules/unclear-items.md`](../../rules/unclear-items.md); its gate questions go in the step 9 report
+   - No clear home: [`core/rules/unclear-items.md`](../../core/rules/unclear-items.md); its gate questions go in the step 9 report
 2. **Done-log.** The mode is PERSONAL.md § Cadence settings, the done-log row. A plan or a note to self is never Done, in either mode.
    - Built by a script: add no rows here. `/load full` builds the log weekly from commits and tickets
    - By hand (the default, and when the row is missing): every finished piece of the owner's work gets one row in `knowledge/org/done-log.md` the same turn: `| <date> | <outcome first> | <type> | Done | <evidence link or sha> |`. Evidence is the owner's words, a commit, or a decision record
@@ -68,4 +68,4 @@ The owner asks for a save point: park now.
 
 ## Learn and improve
 
-Lessons: `<brain>/.claude/commands/lessons/save.md`. Loop: [`skills/_learn.md`](../../skills/_learn.md).
+Lessons: `<brain>/.claude/commands/lessons/save.md`. Loop: [`core/skills/_learn.md`](../../core/skills/_learn.md).

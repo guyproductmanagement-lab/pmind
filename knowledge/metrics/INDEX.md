@@ -1,9 +1,9 @@
 # Metrics
 
-KPIs, experiments and past measurement work. One file per KPI from [`templates/kpi-definition.md`](../../templates/kpi-definition.md). Each value lives in its KPI file only. Run by the `metrics` skill.
+KPIs, experiments and past measurement work. One file per KPI from [`core/templates/kpi-definition.md`](../../core/templates/kpi-definition.md). Each value lives in its KPI file only. Run by the `metrics` skill.
 
-- Gate before any number leaves the brain: [`rules/metric-definition-lock.md`](../../rules/metric-definition-lock.md)
-- Source of truth per domain and evidence quality: [`rules/data.md`](../../rules/data.md)
+- Gate before any number leaves the brain: [`core/rules/metric-definition-lock.md`](../../core/rules/metric-definition-lock.md)
+- Source of truth per domain and evidence quality: [`core/rules/data.md`](../../core/rules/data.md)
 - North-star metric: [`knowledge/strategy.md`](../strategy.md) § The number we steer by links its KPI file here
 - Past KPI work, archived or not: [`archive-of-past-work.md`](./archive-of-past-work.md)
 
@@ -14,7 +14,7 @@ KPIs, experiments and past measurement work. One file per KPI from [`templates/k
 
 ## Experiments
 
-Files in `experiments/YYYY-MM-DD-<slug>.md` from [`templates/experiment.md`](../../templates/experiment.md).
+Files in `experiments/YYYY-MM-DD-<slug>.md` from [`core/templates/experiment.md`](../../core/templates/experiment.md).
 
 | Started | Experiment | Success metric | State | Verdict | File |
 | --- | --- | --- | --- | --- | --- |

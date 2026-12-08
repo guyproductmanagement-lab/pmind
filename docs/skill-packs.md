@@ -1,6 +1,6 @@
 # Outside skill packs
 
-The brain ships the skills that keep your files true: ingest, decisions, metrics, posts, tickets. Framework skills (a pre-mortem, a battlecard, user stories, a pricing model, a cohort analysis) come in open-source packs. Add one next to the brain; do not copy it into `skills/`.
+The brain ships the skills that keep your files true: ingest, decisions, metrics, posts, tickets. Framework skills (a pre-mortem, a battlecard, user stories, a pricing model, a cohort analysis) come in open-source packs. Add one next to the brain; do not copy it into `core/skills/`.
 
 ## Add a pack
 
@@ -29,7 +29,7 @@ Packs checked on 2026-12-01 against each repo's README:
 
 ## The rules still apply
 
-- Output from a pack is a draft. It goes to `drafts/`, through `/deslop`, and through `scripts/ship.py` before it leaves the chat
+- Output from a pack is a draft. It goes to `drafts/`, through `/deslop`, and through `core/scripts/ship.py` before it leaves the chat
 - Every claim it keeps in the brain ends in a source tag (`decisions/_SCHEMA.md` § Source tags); a framework's example numbers are never ours
 - The write gates hold: a pack never sends, posts or files a ticket without the owner's yes (COMPANY.md § Write gates)
 - Lessons and corrections go to the brain skill that used the result, not into the pack's files

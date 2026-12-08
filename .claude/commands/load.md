@@ -3,11 +3,11 @@ description: "Rerun the startup load now: read the config, pull, check for a new
 ---
 # /load
 
-Opening Claude Code in the brain folder loads the brain by itself: the SessionStart hook in `.claude/settings.json` runs `scripts/startup.py`. `/load` reruns that load now, mid-session or after a pull.
+Opening Claude Code in the brain folder loads the brain by itself: the SessionStart hook in `.claude/settings.json` runs `core/scripts/startup.py`. `/load` reruns that load now, mid-session or after a pull.
 
 Brain root (`<brain>`): the folder that holds this repo's `AGENTS.md`; from a copy in `~/.claude`, the path in `~/.claude/pm-brain-root`. Python: `py -3` on Windows, `python3` on Mac and Linux.
 
-1. Run `py -3 <brain>/scripts/startup.py --source load` and do what it prints, in order: read the files it names, start the due reads (§ Recurring reads), then give the orientation it asks for
+1. Run `py -3 <brain>/core/scripts/startup.py --source load` and do what it prints, in order: read the files it names, start the due reads (§ Recurring reads), then give the orientation it asks for
 2. What it does, so nothing here repeats it:
    - Pulls `origin` only when a remote named `origin` exists and no tracked file has changes: a fetch plus a fast-forward, never `git pull`, force, stash or reset. No `origin`: the brain lives on one computer and nothing is said
    - Checks `upstream`, the public repo, for a new version and prints one line; never merges from or pushes to it
@@ -20,13 +20,13 @@ Never asks about copying commands into `~/.claude`: in the brain folder the comm
 
 ## Full
 
-1. **Rules check.** `bash <brain>/scripts/selftest.sh --inbox "<inbox>"`. The inbox is `~/.claude/projects/<the session's start folder, each character that is not a letter or digit written as ->/memory`; work it out each run. Each line under the `rules` row is a rule the owner wrote that never loads: surface it, never index it silently. Exception: every such rule written in the last 7 days on another machine gets indexed, one line saying so. Other failed rows: one line each. Then `py -3 <brain>/scripts/connect.py --pending` and list what it prints
+1. **Rules check.** `bash <brain>/core/scripts/selftest.sh --inbox "<inbox>"`. The inbox is `~/.claude/projects/<the session's start folder, each character that is not a letter or digit written as ->/memory`; work it out each run. Each line under the `rules` row is a rule the owner wrote that never loads: surface it, never index it silently. Exception: every such rule written in the last 7 days on another machine gets indexed, one line saying so. Other failed rows: one line each. Then `py -3 <brain>/core/scripts/connect.py --pending` and list what it prints
 2. **Silent edits**, only when `receiptsDir` is set in `brain.config.json`: § Silent edits
 3. **Done-log**, by PERSONAL.md § Cadence settings, the done-log row. Commit only `knowledge/org/done-log.md`, by path
    - Built by a script: run it weekly (first day of the work week, or the newest section of `knowledge/org/done-log.md` is 7 or more days old) with the arguments that row names; never add rows by hand
    - By hand (the default): each INDEX thread whose canonical file is untouched 3+ days (`git log -1 --format=%cs -- <file>`) and has no row gets one row as Left
-4. **Later gates**, only when `py -3 <brain>/scripts/gates.py next --include-later` prints an id: ask its `gates.py ask-text <id>` question, run `gates.py set <id> on|off|later` with the answer, then ask the one `next --include-later --after <id>` prints. Once per `/load full`; the owner says stop or asks for other work: stop
-5. **Mods**, only when mods are installed: `py -3 <brain>/scripts/mod_versions.py --brain <brain> --fix` updates each mod whose version moved. Its `FAILED:` lines go at the top; an updated mod is live after a restart, said in one line
+4. **Later gates**, only when `py -3 <brain>/core/scripts/gates.py next --include-later` prints an id: ask its `gates.py ask-text <id>` question, run `gates.py set <id> on|off|later` with the answer, then ask the one `next --include-later --after <id>` prints. Once per `/load full`; the owner says stop or asks for other work: stop
+5. **Mods**, only when mods are installed: `py -3 <brain>/core/scripts/mod_versions.py --brain <brain> --fix` updates each mod whose version moved. Its `FAILED:` lines go at the top; an updated mod is live after a restart, said in one line
 
 ## Recurring reads
 
@@ -35,28 +35,28 @@ The rows of [`knowledge/org/recurring-reads.md`](../../knowledge/org/recurring-r
 - A row a runner owns (a scheduled job named in the row) never runs in the session: `startup.py` names it only when the runner missed a run; then start the runner
 - Chat mentions: the brain's one chat sweep, [`/brief`](./brief.md) § Chat sweep; it files new asks into `knowledge/org/waiting-on-owner.md` and sets this row's last run. Skipped when the daily brief runs today
 - Meeting ingest: a digest per meeting in `knowledge/org/meetings/` (internal) or `knowledge/users/voc/calls/` (customer), each point routed to its canonical file
-- Open-items check: the [`whats-open`](../../skills/whats-open/SKILL.md) skill's steps 4, 5 and 10 on the waiting list; no chat search and no reply
-- Release notes: the [`release-notes`](../../skills/release-notes/SKILL.md) skill for the week. Competitor refresh: the [`competitors`](../../skills/competitors/SKILL.md) skill § B
+- Open-items check: the [`whats-open`](../../core/skills/whats-open/SKILL.md) skill's steps 4, 5 and 10 on the waiting list; no chat search and no reply
+- Release notes: the [`release-notes`](../../core/skills/release-notes/SKILL.md) skill for the week. Competitor refresh: the [`competitors`](../../core/skills/competitors/SKILL.md) skill § B
 - Daily brief: [`/brief`](./brief.md), started after the other reads
-- Every read: dates and IDs per [`rules/dates-and-ids.md`](../../rules/dates-and-ids.md); items with no home parked per [`rules/unclear-items.md`](../../rules/unclear-items.md); read only on chat, tickets and transcripts, never post, react or edit
+- Every read: dates and IDs per [`core/rules/dates-and-ids.md`](../../core/rules/dates-and-ids.md); items with no home parked per [`core/rules/unclear-items.md`](../../core/rules/unclear-items.md); read only on chat, tickets and transcripts, never post, react or edit
 
 ```text
 You are a subagent. Do not load the brain AGENTS.md or INDEX.md. Em dashes per PERSONAL.md § Writing taste. Read only on chat, tickets and transcripts.
 Brain: <brain>. Read <brain>/.claude/commands/load.md § Recurring reads and <brain>/knowledge/org/recurring-reads.md, row "<read>".
 First, only when the brain has an origin remote: git fetch -q origin && git merge --ff-only origin/<branch> (never git pull, never upstream). If the row's last run is now today, stop and report "already run today".
 Cover everything since its last run, <date>. Write only the files that row names, then set its last run to today.
-No clear home for an item: park it per <brain>/rules/unclear-items.md § Park it. Never ask anyone or send.
+No clear home for an item: park it per <brain>/core/rules/unclear-items.md § Park it. Never ask anyone or send.
 Commit only those files by path: git commit -m "<read> <today>" -- <paths>. Never git commit -a. Never stash, checkout, restore or reset.
 Report: new items for the owner, one line each (who, what they asked, where it was filed). Then the unclear lines you parked.
 ```
 
 ## Silent edits
 
-When the owner changes a de-slopped text before sending it, each change is a writing rule they never said. Pending: receipts from the last 14 days (one file per draft `scripts/ship.py` passed) whose `reader` is not the owner, a deck or a README, and whose sha is not under `## Compared receipts` in `<brain>/.claude/commands/lessons/deslop.md`. One background `research` agent per 10 receipts.
+When the owner changes a de-slopped text before sending it, each change is a writing rule they never said. Pending: receipts from the last 14 days (one file per draft `core/scripts/ship.py` passed) whose `reader` is not the owner, a deck or a README, and whose sha is not under `## Compared receipts` in `<brain>/.claude/commands/lessons/deslop.md`. One background `research` agent per 10 receipts.
 
 - Find the sent version read-only: the owner's chat post after the receipt date, by a run of 4 to 6 distinctive words (fold curly quotes, ignore lost bold); a ticket by its title, compared only with its text from the day it was posted
 - Diff word by word. Each cut or swap is one lessons line with source "silent edit", both versions quoted. Numbers, names, ids and cuts over 6 words are content: leave them out. Then add the sha under `## Compared receipts`; not found stays pending
-- The same cut in two sends moves into its step, per [`skills/_learn.md`](../../skills/_learn.md)
+- The same cut in two sends moves into its step, per [`core/skills/_learn.md`](../../core/skills/_learn.md)
 
 ```text
 You are a subagent. Do not load the brain AGENTS.md or INDEX.md. Em dashes per PERSONAL.md § Writing taste. Read only on chat and tickets: never post, react or edit there.
@@ -74,4 +74,4 @@ Report one line: receipts compared, edits logged, skipped and why, and each rece
 
 ## Learn and improve
 
-Lessons: `<brain>/.claude/commands/lessons/load.md`. Loop: [`skills/_learn.md`](../../skills/_learn.md).
+Lessons: `<brain>/.claude/commands/lessons/load.md`. Loop: [`core/skills/_learn.md`](../../core/skills/_learn.md).
