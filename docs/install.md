@@ -223,3 +223,7 @@ claude plugin marketplace remove pmind
 ```
 
 Some mods keep their own files under `~/.claude`, such as `~/.claude/mod-fires/` and `~/.claude/permission-watch/`; [`mods.md`](./mods.md) names them. Delete those folders by hand after removing the mod.
+
+## Other agent tools
+
+The operating manual is `AGENTS.md`, which Codex, Cursor and GitHub Copilot read; Gemini CLI reads it through `GEMINI.md`. Cursor and GitHub Copilot also find the skills in `.claude/skills/`. The startup load, the provenance hook and the mods run only in Claude Code.
