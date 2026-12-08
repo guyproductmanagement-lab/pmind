@@ -1,13 +1,16 @@
 # pmind
 
-pmind is a second brain for product managers: markdown files in git, run by Claude Code. Give it calls, docs and threads. It files each fact once, with a link to where it came from, and drafts your PRDs, decisions, posts, decks and meeting prep. It stress-tests your work before anyone else reads it, tracks competitors and what they ship that you don't, defines and reviews your metrics, keeps your roadmap and strategy in step, and builds prototypes from a spec. Nothing goes out without your yes. Its files are stored only in that git repo on your machine. What Claude reads in a session goes to the model, as with any Claude Code use. Nothing is pushed anywhere until you add a private remote of your own, and connectors read your tools only through connections you set up. Details: [Data and privacy](#data-and-privacy).
+A second brain for product managers, run by Claude Code. Give it your calls, docs and chat threads. It remembers every fact with a link to where it came from, and helps you do the job from there. Nothing goes out without your yes, and your files stay on your machine ([details](#data-and-privacy)).
 
-- **Guards against hallucinations.** Every claim links to its source. A hook blocks a quote that isn't in the source word for word, and a lookup with no source answers "not in the sources" instead of guessing
-- **Learns from you.** Every skill keeps a lessons file and gets better with each correction you make
-- **Helper agents.** Five built in: research, audit, fix, a code reader and a read-only database pull
-- **Session tools.** Optional add-ons: sessions that name themselves, three suggested next prompts, an agents pane, tabs colored by Claude's state, and a line showing what isn't committed yet ([Mods](docs/mods.md))
+What it does for you:
 
-pmind is the engine; what you make with it is a PM brain, your own clone of this repo. That is why the files it writes are named `pm-brain` (`pm-brain.json`, `.pm-brain/`).
+- **Writes from what you know.** PRDs, decisions, decks, posts and meeting prep, drafted from your own notes
+- **Tears into your work first.** Stress-tests a PRD, deck or release notes the way a tough reader would
+- **Watches competitors.** One file each, and what they ship that you don't
+- **Runs the rest of the job.** Roadmap, metrics, customer interviews and prototypes
+- **Doesn't make things up.** Every claim links to its source; with no source it says "not in the sources" instead of guessing
+- **Learns from you.** Gets better with each correction you make
+- **Comes with helpers.** Agents for research, audits, fixes, reading code and pulling data, plus optional [session add-ons](docs/mods.md)
 
 ## What a session looks like
 
@@ -96,6 +99,7 @@ Every command and skill: [How the brain works, Outputs](docs/how-it-works.md#out
 
 ## More
 
+- pmind is the engine; what you make with it is a PM brain, your own clone of this repo. That is why the files it writes are named `pm-brain` (`pm-brain.json`, `.pm-brain/`)
 - How it works, in ten minutes, with a glossary: [`docs/how-it-works.md`](docs/how-it-works.md)
 - Full install options (answers from a file, PowerShell, setup by talking with `/start`): [Installing](docs/install.md#installing)
 - Back up to a private repo of your own: [Installing, step 6](docs/install.md#installing)
