@@ -1295,7 +1295,7 @@ def write_if_changed(path: Path, text: str) -> bool:
     return True
 
 
-def gates_off(path: Path, config: dict, home: Path) -> dict:
+def gates_off(path: Path, config: dict, home: Path | None) -> dict:
     """Drop the keys and lock rows of each gate turned off for this config (core/scripts/gates.py)."""
     try:
         here = Path(__file__).resolve().parent
@@ -1306,8 +1306,10 @@ def gates_off(path: Path, config: dict, home: Path) -> dict:
     return gates.strip_off(path, config, "config", home)
 
 
-def register(config_file: Path, home: Path) -> tuple[Path, bool]:
-    pointer = home / ".claude" / POINTER_NAME
+def register(config_file: Path, home: Path | None) -> tuple[Path, bool]:
+    sys.path.insert(0, str(Path(__file__).resolve().parent))
+    import claude_config  # <home>/.claude when given, else CLAUDE_CONFIG_DIR, else ~/.claude
+    pointer = claude_config.claude_dir(home) / POINTER_NAME
     pointer.parent.mkdir(parents=True, exist_ok=True)
     # Keep every other key (the gate picker's answers and parked keys live here too).
     try:
@@ -1336,7 +1338,7 @@ def main(argv: list[str] | None = None) -> int:
                     help="also write ~/.claude/pm-brain.json pointing at this brain's config")
     ap.add_argument("--tools", type=Path,
                     help="file of the session's tool names, one per line, to find the chat send tools")
-    ap.add_argument("--home", type=Path, default=Path(os.path.expanduser("~")), help=argparse.SUPPRESS)
+    ap.add_argument("--home", type=Path, help=argparse.SUPPRESS)  # tests; default CLAUDE_CONFIG_DIR, else ~/.claude
     args = ap.parse_args(argv)
 
     brain = args.brain.resolve()

@@ -184,8 +184,12 @@ def write_state(brain, state):
             fh.write("backups/\nincoming/\n")
 
 
-def claude_dir(home):
-    return pathlib.Path(home) / ".claude"
+def claude_dir(home=None):
+    """<home>/.claude for a home given on purpose (--home, tests); else CLAUDE_CONFIG_DIR, else
+    ~/.claude (core/scripts/claude_config.py, the rule every script and mod uses)."""
+    sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
+    import claude_config
+    return claude_config.claude_dir(home)
 
 
 def brain_key(brain):
@@ -727,25 +731,25 @@ def main(argv):
                                    "and whose layer skills get stubs too")
     p.add_argument("--config", help="with --brain alone: the config file ~/.claude/pm-brain.json points at "
                                     "(default <brain>/brain.config.json)")
-    p.add_argument("--home", default=os.path.expanduser("~"),
-                   help="the home folder whose .claude/ is written (default: yours); tests pass a temp one")
+    p.add_argument("--home", help="the home folder whose .claude/ is written (default: CLAUDE_CONFIG_DIR, "
+                                  "else your ~/.claude); tests pass a temp one")
     args = p.parse_args(argv)
 
     if args.claude_home:
         brain = pathlib.Path(args.brain).resolve() if args.brain else repo_root()
         consent = "yes" if args.yes else "no" if args.no else "ask" if args.ask else None
-        return claude_home(brain, pathlib.Path(args.home), args.dry_run, args.force, consent)
+        return claude_home(brain, args.home, args.dry_run, args.force, consent)
     if args.yes or args.no or args.ask:
         p.error("--yes, --no and --ask go with --claude-home")
     if args.engine and args.brain:
         return skill_stubs(pathlib.Path(args.engine).expanduser().resolve(),
-                           pathlib.Path(args.brain).expanduser().resolve(), pathlib.Path(args.home), args.dry_run)
+                           pathlib.Path(args.brain).expanduser().resolve(), args.home, args.dry_run)
     if args.brain:
         brain = pathlib.Path(args.brain).expanduser().resolve()
         config = pathlib.Path(args.config).expanduser() if args.config else brain / "brain.config.json"
         if not config.is_absolute():
             config = brain / config
-        return config_pointer(brain, config, pathlib.Path(args.home), args.dry_run, args.force)
+        return config_pointer(brain, config, args.home, args.dry_run, args.force)
     p.error("give --claude-home, --brain <path>, or --engine <path> --brain <path>")
 
 
