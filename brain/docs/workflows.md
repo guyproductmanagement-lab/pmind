@@ -15,11 +15,11 @@ What to say, and what runs. Terms such as task type: [the overview](./how-it-wor
 | "prep my 1:1 with X", `/prep` | What to raise, ask and watch for; read-only |
 | "weekly review", `/review` | Nine-check sweep (stale files and evidence, hypothesis and decision hygiene, cadence, promote and archive candidates, promises due or done, launch watches due, old drafts), dated report in `drafts/`, safe fixes |
 | "ideas for X", `/ideate` | Solution directions traced to evidence, checked against strategy |
-| "risk scan", "what could kill this", `/risk` | Five-area scan, stubs for uncovered risks (`discovery` skill § E) |
+| "risk scan", "what could kill this" | Five-area scan, stubs for uncovered risks (`/hypothesize`, risk scan mode) |
 | "hypothesize", "why did X drop", `/hypothesize` | Open or refresh the hypothesis file (`discovery` skill § E) |
 | "walk me through the case for X" | Synthesis from what is ingested (task type B) |
-| "let's decide X", "log the decision", `/decide` | Decision record from `decisions/_SCHEMA.md`, sign-off asked (`prioritize` skill § B) |
-| "plan this objective", `/plan` | Discovery plan in six blocks (`metrics` skill § B) |
+| "let's decide X", "log the decision" | Decision record from `decisions/_SCHEMA.md`, sign-off asked (`prioritize` skill § B) |
+| "plan this objective" | Discovery plan in six blocks (`metrics` skill § B) |
 | "break the PRD into tickets", `/tickets` | Issues split from a PRD that passed the stress test, shown as a draft, written to the ticket tool only on your yes |
 | "publish the PRD", "put it in Notion", `/publish` | A finished draft as a page in your docs tool, only on your yes; the page link recorded back in the brain |
 | "stress test this PRD / deck / changelog / analysis" | `stress` skill, matching checks file |

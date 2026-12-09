@@ -8,7 +8,6 @@ Commands start with `/`. The rest run when you ask in plain words, such as "stre
 | `/ingest`, or "ingest this" | The input copied word for word to `source/`, digested, each point filed in its one home file |
 | `/prep` | Before a 1:1 or review: what to raise, what to ask, what to watch for |
 | `/brief` | A morning draft: what changed, what is due today, what needs a reply, each with its link; drafts tomorrow's 1:1 agendas when you turn that on |
-| `/decide` | A decision record built from the evidence, each line linked to its source, sent to you for sign-off |
 | `/review` | A weekly sweep: stale files, old evidence, decisions left open |
 | `/connect` | Your work tools named one kind at a time, so the brain reads them |
 | `/tickets` | A PRD that passed the stress test, split into issues; a draft list first, written to your ticket tool only on your yes |
@@ -21,11 +20,11 @@ Commands start with `/`. The rest run when you ask in plain words, such as "stre
 | discovery | Customer themes from your calls, ranked by sources, accounts and the known revenue behind them |
 | whats-open | What waits on you, ranked and checked live, as plain questions or A or B with a pick, per your settings |
 | competitors | One file per competitor, and what they ship that you do not |
-| `/plan`, `/ideate`, `/risk`, `/hypothesize` | A discovery plan for a new goal, solution directions from what the brain holds, a five-area risk scan on a feature or PRD, and a hypothesis file per feature |
+| `/ideate`, `/hypothesize` | Solution directions from what the brain holds; a hypothesis file per feature, or a five-area risk scan on a feature or PRD |
 | roadmap | A Now, Next, Later roadmap, built, reviewed or changed |
 | strategy-check | Recent decisions and signals checked against your strategy |
-| prioritize | Candidates scored, your time sorted, the pick recorded |
-| metrics | KPIs defined, locked and reviewed; experiments run |
+| prioritize | Candidates scored, your time sorted, the pick recorded as a decision built from the evidence and sent to you for sign-off |
+| metrics | KPIs defined, locked and reviewed; a discovery plan for a new goal; experiments run |
 | prototype | A prototype built from a spec, then handed off |
 | notes | Your words taken down verbatim; nothing built until you say "build" |
 | `/publish` | Finished work published as a page in your team's docs tool |

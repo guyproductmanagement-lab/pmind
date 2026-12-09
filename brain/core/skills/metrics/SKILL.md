@@ -1,7 +1,7 @@
 ---
 name: metrics
 description: >-
-  Define, lock, measure and review KPIs; plan discovery for a new objective; run experiments from hypothesis to readout; and file the owner's past KPI work. Writes to knowledge/metrics/. Use for "define a KPI", "lock the metric", "is this number right", "KPI review", "north star", "success metric", "plan this objective", "discovery plan", "run an experiment", "A/B test", "experiment readout", "did it work", "file my old KPI work", "archive the metrics". Not for: writing and running the query itself (use data-pull); planning or synthesizing user interviews (use discovery).
+  Define, lock, measure and review KPIs; plan discovery for a new objective; run experiments from hypothesis to readout; and file the owner's past KPI work. Writes to knowledge/metrics/. Use for "define a KPI", "lock the metric", "is this number right", "KPI review", "north star", "success metric", "/plan", "plan this objective", "discovery plan", "how do we hit X", "we need to move X by Y", "run an experiment", "A/B test", "experiment readout", "did it work", "file my old KPI work", "archive the metrics". Not for: writing and running the query itself (use data-pull); planning or synthesizing user interviews (use discovery).
 ---
 
 # Metrics
@@ -34,10 +34,12 @@ Rules this skill follows: [`../../rules/metric-definition-lock.md`](../../rules/
 
 ### B. Plan an objective
 
-8. **When.** The owner names a new objective ("reduce drop-off in onboarding"). Load strategy, the related KPI files, `knowledge/users/insights.md`, `knowledge/users/hypotheses/` for the area, and decisions that bound it.
-9. **Fill the six blocks** of the discovery plan: what we know, assumption or evidence, who to talk to, hypotheses to open, experiments in order, decision points. Each row in blocks 1 and 2 ends in a source tag.
+8. **When.** The owner names a new objective ("reduce drop-off in onboarding", `/plan cut first-week drop-off by 20% this quarter`). Load strategy, the related KPI files, `knowledge/users/insights.md`, `knowledge/users/hypotheses/` for the area, and decisions that bound it.
+   - Lock the number: the objective's metric must be a locked KPI. Not locked: run § A first, or mark the plan blocked on it.
+   - No current value for the metric: say so and name the `data-pull` that would get it; never guess one
+9. **Fill the six blocks** of the discovery plan: what we know, assumption or evidence, who to talk to, hypotheses to open, experiments in order, decision points. Each row in blocks 1 and 2 ends in a source tag. Add the bounds: the non-goals that limit the plan, and the people whose buy-in it needs, each a `/prep` before the talk.
 10. **Could this be a mistake.** One paragraph on how the plan could be the wrong bet. The test for that runs first.
-11. **Hand over.** Show the plan. On the owner's yes: hypotheses go to `discovery` § E, decision points to `prioritize` § B as pending decisions.
+11. **Hand over.** Show the plan. On the owner's yes: hypotheses go to `/hypothesize` (`discovery` § E), decision points to `prioritize` § B as pending decisions. Never open tickets or book meetings from the plan (COMPANY.md § Write gates).
 
 ### C. Run an experiment
 

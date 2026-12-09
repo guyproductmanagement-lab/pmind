@@ -171,7 +171,7 @@ Templates are shapes for one-off pieces, in [`core/templates/`](../core/template
 | [roadmap](../core/templates/roadmap.md), [stakeholder](../core/templates/stakeholder.md), [deep-research](../core/templates/deep-research.md) | A roadmap, a stakeholder file, a long research run |
 | [personas](../core/templates/personas.md), [segments](../core/templates/segments.md) | Who the users are, and how they group |
 
-Drafts land in `drafts/`. The commands you type: `/load`, `/save`, `/deslop`, `/selftest`, `/gates`, `/start`, `/connect`, `/brief`, `/ingest`, `/prep`, `/review`, `/ideate`, `/risk`, `/hypothesize`, `/decide`, `/plan`, `/tickets`, `/publish`. When to run each: [`.claude/commands/INDEX.md`](../.claude/commands/INDEX.md).
+Drafts land in `drafts/`. The commands you type: `/load`, `/save`, `/deslop`, `/selftest`, `/gates`, `/start`, `/connect`, `/brief`, `/ingest`, `/prep`, `/review`, `/ideate`, `/hypothesize`, `/tickets`, `/publish`. When to run each: [`.claude/commands/INDEX.md`](../.claude/commands/INDEX.md).
 
 ## The daily and weekly loop
 

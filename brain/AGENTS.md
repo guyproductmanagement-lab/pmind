@@ -78,11 +78,8 @@ Claude Code runs all of this on its own. In Codex, Cursor, Copilot, Gemini CLI o
 | `/ingest` | Route a new input: copy it to `source/`, digest it, file each point |
 | `/prep` | Prepare for one conversation: what to raise, ask and watch for |
 | `/brief` | Daily brief: what changed, what is due, what needs a reply |
-| `/plan` | Turn a new goal into a discovery plan |
 | `/ideate` | Solution directions from what the brain holds |
-| `/risk` | Five-area risk scan on a feature, plan or draft PRD |
 | `/hypothesize` | Open or refresh a feature's hypothesis file |
-| `/decide` | Log a decision record from the evidence trail |
 | `/tickets` | Split a stress-tested PRD into issues, written only on the owner's yes |
 | `/publish` | Publish finished work as a page in the team's docs tool |
 | `/review` | Weekly sweep for stale knowledge and loose ends |

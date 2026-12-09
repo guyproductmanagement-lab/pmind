@@ -12,10 +12,7 @@
 | [`/brief`](./brief.md) | Each morning, or from /load when PERSONAL.md § Cadence settings says Daily brief: on: what changed, what is due today, what needs a reply, one line each with its link; a draft only, nothing sent |
 | [`/review`](./review.md) | Sweep, weekly or as PERSONAL.md § Cadence settings say: stale files and evidence, hypothesis and decision hygiene, cadence, promote and archive candidates |
 | [`/ideate`](./ideate.md) | You have a problem and want ways to solve it, each tied to evidence and held against the strategy |
-| [`/risk`](./risk.md) | Scan a feature or plan across the five kinds of risk; opens a stub for each risk no hypothesis covers (`discovery` § E) |
-| [`/hypothesize`](./hypothesize.md) | Open or refresh a feature's hypothesis file, before launch or from post-launch data (`discovery` § E) |
-| [`/decide`](./decide.md) | Log a decision from the evidence trail and ask for sign-off (`prioritize` § B) |
-| [`/plan`](./plan.md) | Someone hands you a goal: build the discovery plan for it, with hypotheses, tests and the points where you choose (`metrics` § B) |
+| [`/hypothesize`](./hypothesize.md) | Open or refresh a feature's hypothesis file, before launch or from post-launch data; or a five-area risk scan that stubs each risk no hypothesis covers (`discovery` § E) |
 | [`/gates`](./gates.md) | Show each gate's state (on, off, later); turn one on, off or later |
 | [`/connect`](./connect.md) | Connect your work tools one kind at a time (tickets, meeting recorder, session recorder, chat, docs, analytics...), test each read-only, record the picks in COMPANY.md § Work tools |
 | [`/tickets`](./tickets.md) | A PRD passed the stress test: split it into issues (epic and stories, project and issues, or labeled issues), shown as a draft, written to the ticket tool only on your yes |

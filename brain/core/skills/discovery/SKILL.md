@@ -1,7 +1,7 @@
 ---
 name: discovery
 description: >-
-  Plan, run and synthesize customer and user interviews, then keep the opportunity tree current. Writes call digests to knowledge/users/voc/calls/, promotes patterns to knowledge/users/insights.md, and maps them under an outcome in knowledge/users/opportunities.md. Use for "discovery", "interview guide", "prep the interview", "customer interview", "user interview", "synthesize the calls", "what did customers say about X", "opportunity tree", "opportunity solution tree", "which assumption do we test", "weekly touchpoint". Not for: planning a new objective or running an experiment (use metrics); ranking the opportunities found (use prioritize).
+  Plan, run and synthesize customer and user interviews, then keep the opportunity tree current. Writes call digests to knowledge/users/voc/calls/, promotes patterns to knowledge/users/insights.md, and maps them under an outcome in knowledge/users/opportunities.md. Use for "discovery", "interview guide", "prep the interview", "customer interview", "user interview", "synthesize the calls", "what did customers say about X", "opportunity tree", "opportunity solution tree", "which assumption do we test", "weekly touchpoint", "/hypothesize", "/risk", "risk scan", "what could kill this". Not for: planning a new objective or running an experiment (use metrics); ranking the opportunities found (use prioritize).
 ---
 
 # Discovery
