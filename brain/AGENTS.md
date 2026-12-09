@@ -59,8 +59,6 @@ Every rule has one line here; longer text sits in `core/rules/` and `.claude/rul
 Open [`INDEX.md`](./INDEX.md) first, whatever the task. Anything that ranks, plans or reviews work also reads [`knowledge/strategy.md`](./knowledge/strategy.md), where the strategy is kept.
 
 - Local folders: search the brain, then the folders in `local/folders.md`, read in place and never committed: [`core/rules/local-folders.md`](./core/rules/local-folders.md)
-- No company: when COMPANY.md § Company says `Name: none`, skip every `company/` file and company skill: [`core/rules/no-company.md`](./core/rules/no-company.md)
-- Engine files live under `core/`: an older note that names `rules/x.md`, `skills/<name>/` or `scripts/x.py` at the root means the same path under `core/`
 
 ## Commands and skills in any agent tool
 
@@ -69,25 +67,8 @@ Claude Code runs all of this on its own. In Codex, Cursor, Copilot, Gemini CLI o
 - Session start: run `py -3 core/scripts/startup.py` (Windows) or `python3 core/scripts/startup.py`, and follow what it prints: the files to read, the pull, the config check, the reads due today
 - A command such as `/ingest` is the file `.claude/commands/<name>.md`: when the owner types the command or asks for what it does, read that file and follow it
 - A skill is `core/skills/<name>/SKILL.md`: when an ask fits the table below, read that file and its `lessons.md`, if any, before you start
-- Path-scoped rules: before you read or edit a file, read every `.claude/rules/*.md` whose `paths` glob matches it
 
-| Command | What it does |
-| --- | --- |
-| `/start` | Set up or refresh the brain by talking: the org, the product, the owner |
-| `/load` | Rerun the startup load |
-| `/ingest` | Route a new input: copy it to `source/`, digest it, file each point |
-| `/prep` | Prepare for one conversation: what to raise, ask and watch for |
-| `/brief` | Daily brief: what changed, what is due, what needs a reply |
-| `/ideate` | Solution directions from what the brain holds |
-| `/hypothesize` | Open or refresh a feature's hypothesis file |
-| `/tickets` | Split a stress-tested PRD into issues, written only on the owner's yes |
-| `/publish` | Publish finished work as a page in the team's docs tool |
-| `/review` | Weekly sweep for stale knowledge and loose ends |
-| `/connect` | Connect the owner's work tools one kind at a time |
-| `/gates` | Show each gate and turn one on, off or later |
-| `/deslop` | Cut a file and strip the AI voice without losing a fact |
-| `/save` | Save the session's work to its canonical file and commit |
-| `/selftest` | Run every self-test: `bash core/scripts/selftest.sh` |
+Every command and when to run it: [`.claude/commands/INDEX.md`](./.claude/commands/INDEX.md).
 
 | Skill | Use it for |
 | --- | --- |
@@ -207,7 +188,7 @@ Every stored claim is one of five kinds: something seen and checkable, a reading
 ## Verification before done
 
 - No "done", "works", "published" or "shipped" without fresh evidence in the same turn
-- The claim names the check: build output, data check, `git log` on the remote
+- The claim names the check: build output, data check, `git log` on the remote. Every scan and check you run is named in the reply.
 - State the check, not the conclusion: "query re-run, returns 248", not "the number is right"
 - "The agent said it worked" and "should be fine" are not checks
 - A number going to leadership passes [`core/rules/metric-definition-lock.md`](./core/rules/metric-definition-lock.md) first
@@ -285,7 +266,6 @@ Every reply gets the baseline: plain words, tight, no filler. Anything that leav
 - Writes to the systems in COMPANY.md § Write gates need the owner's explicit yes; reading is fine
 - One yes covers that piece of work for the session
 - No rendered artifact leaves the chat before the meta scan runs on the final file: [`core/rules/published-artifact-gate.md`](./core/rules/published-artifact-gate.md)
-- Every scan and check you run is named in the reply
 - `self/` is optional and private: the owner's own notes on career, reviews and personal goals ([`self/README.md`](./self/README.md)). Never surface it in orientation, roll-ups or audits unless the owner asks about it.
 
 ## Before any commit or share: meta and PII scan
@@ -293,4 +273,3 @@ Every reply gets the baseline: plain words, tight, no filler. Anything that leav
 - Grep the files for names from COMPANY.md § People and roles that do not belong there
 - Grep for email addresses and for the personal data § Never store or send lists
 - Grep for em dashes when PERSONAL.md § Writing taste sets Em dashes to zero (avoid: list them)
-- Name the scan and its result in the reply
