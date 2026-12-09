@@ -12,32 +12,17 @@ What it does for you:
 - **Learns from you.** Gets better with each correction you make
 - **Comes with helpers.** Agents for research, audits, fixes, reading code and pulling data, plus optional [session add-ons](docs/mods.md)
 
-## See it
+## Try it (1 minute)
 
-From the demo brain in [`examples/acme-notes/`](examples/README.md):
-
-```text
-You:    [pastes a customer call] ingest this
-Brain:  the call saved word for word, a digest with quotes, one row in the call index
-You:    [pastes a second customer with the same problem] ingest this
-Brain:  "Offline edits get lost when two people edit the same note": 2 sources, promoted to an insight
-You:    stress test drafts/2026-11-07-prd-offline-edits.md
-Brain:  5 gaps, worst first, each with a fix
-```
-
-## Try it (5 minutes)
-
-Needs Claude Code, git and Python 3.9+ (on Windows, `py -3` for `python3`).
+Needs Claude Code, git and Python 3.9+. Python runs the session start and the source check on every save.
 
 ```bash
-git clone https://github.com/guyproductmanagement-lab/pmind my-brain && cd my-brain
-git remote rename origin upstream && git branch --unset-upstream
-python3 core/scripts/start.py
+git clone https://github.com/guyproductmanagement-lab/pmind my-brain
+cd my-brain
+claude
 ```
 
-Open Claude Code in `my-brain`, paste a call and say "ingest this".
-
-Or let Claude do it: open Claude Code in an empty folder and say "install pmind from https://github.com/guyproductmanagement-lab/pmind using its docs/install.md". The [install guide](docs/install.md) has every step.
+Paste a customer call and say "ingest this". Type `/start` when you want it to learn your company and you. To keep your brain private and still get updates, follow the [install guide](docs/install.md).
 
 ## More
 
