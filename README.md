@@ -1,6 +1,6 @@
 # pmind
 
-A second brain for product managers, run by Claude Code. Give it your calls, docs and chat threads. It remembers every fact with a link to where it came from, and helps you do the job from there. Nothing goes out without your yes, and your files stay on your machine ([details](docs/privacy.md)).
+A second brain for product managers, run by Claude Code. Give it your calls, docs and chat threads. It remembers every fact with a link to where it came from, and helps you do the job from there. Nothing goes out without your yes, and your files stay on your machine ([details](brain/docs/privacy.md)).
 
 What it does for you:
 
@@ -10,7 +10,7 @@ What it does for you:
 - **Runs the rest of the job.** Roadmap, metrics, customer interviews and prototypes
 - **Doesn't make things up.** Every claim links to its source; with no source it says "not in the sources" instead of guessing
 - **Learns from you.** Gets better with each correction you make
-- **Comes with helpers.** Agents for research, audits, fixes, reading code and pulling data, plus optional [session add-ons](docs/mods.md)
+- **Comes with helpers.** Agents for research, audits, fixes, reading code and pulling data, plus optional [session add-ons](brain/docs/mods.md)
 
 ## Try it (1 minute)
 
@@ -18,14 +18,16 @@ Needs Claude Code and git.
 
 ```bash
 git clone https://github.com/guyproductmanagement-lab/pmind my-brain
-cd my-brain
+cd my-brain && bash brain/core/scripts/deploy.sh
 claude
 ```
 
-Paste a customer call and say "ingest this". Type `/start` when you want it to learn your company and you. To keep your brain private and still get updates, follow the [install guide](docs/install.md).
+Paste a customer call and say "ingest this". Type `/start` when you want it to learn your company and you.
+
+Or tell Claude Code: "install pmind from https://github.com/guyproductmanagement-lab/pmind using its brain/docs/install.md".
 
 ## More
 
-[Every command](docs/commands.md) · [How it works](docs/how-it-works.md) · [Data and privacy](docs/privacy.md) · [Connect your tools](connectors/README.md) · [Upgrade](docs/install.md#upgrade) · [Uninstall](docs/install.md#uninstall)
+[Every command](brain/docs/commands.md) · [How it works](brain/docs/how-it-works.md) · [Data and privacy](brain/docs/privacy.md) · [Connect your tools](brain/connectors/README.md) · [Upgrade](brain/docs/install.md#upgrade) · [Uninstall](brain/docs/install.md#uninstall)
 
-MIT license ([LICENSE](LICENSE)), except `core/mods/next-steps/`, a fork of next-steps by Thariq Shihipar ([its license](core/mods/next-steps/LICENSE)). Contributing: [CONTRIBUTING.md](docs/CONTRIBUTING.md).
+MIT license ([LICENSE](LICENSE)), except `brain/core/mods/next-steps/`, a fork of next-steps by Thariq Shihipar ([its license](brain/core/mods/next-steps/LICENSE)). Contributing: [CONTRIBUTING.md](brain/docs/CONTRIBUTING.md).

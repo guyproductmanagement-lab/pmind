@@ -129,11 +129,13 @@ class CheckCitesTest(unittest.TestCase):
 
     def test_upstream_upgrade_pull_passes(self):
         self.put("core/scripts/notice.py", "msg = 'merge it with " + PULL + " --no-rebase upstream main'\n"
-                 "sync = '" + PULL + " origin main'\n")
+                 "sync = '" + PULL + " origin main'\n"
+                 "shifted = '" + PULL + " --no-rebase -X subtree=brain upstream main'\n")
         code, text = self.run_main()
         self.assertEqual(code, 1)
         self.assertNotIn("core/scripts/notice.py:1:", text)
         self.assertIn("core/scripts/notice.py:2: pull:", text)
+        self.assertNotIn("core/scripts/notice.py:3:", text)
 
     def test_loads_on_glob_with_no_match(self):
         self.put("core/rules/x.md", "---\nloads_on: [\"prototypes/**\", index]\n---\n# X\n")

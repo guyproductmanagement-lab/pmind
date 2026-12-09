@@ -72,7 +72,7 @@ LABEL_RE = re.compile(r"(?<!!)\[[^\]]*\](?=\([^)\s]+(?:\s+\"[^\"]*\")?\))")
 PATHLIKE_RE = re.compile(r"^[\w.@~+-]*(?:/[\w.@+-]+)*/[\w.@+-]*\.[A-Za-z][A-Za-z0-9]{0,5}$")
 PLACEHOLDER_RE = re.compile(r"[<>*{}$|\[\]]|YYYY|MM-DD|\.\.\.")
 PULL_RE = re.compile(r"\bgit\s+pull\b")
-UPGRADE_RE = re.compile(r"\bgit\s+pull\s+(?:--?[\w-]+\s+)*upstream\b")
+UPGRADE_RE = re.compile(r"\bgit\s+pull\s+(?:(?:--?[\w-]+|[\w-]+=\S+)\s+)*upstream\b")  # -X subtree=brain allowed
 CITE_PATH_RE = re.compile(r"([\w./@+-]+\.md)$")
 LINE_SUFFIX_RE = re.compile(r":\d+(?:-\d+)?$")
 PHRASE_END_RE = re.compile(r"[|)\]`\[,;:]|\.\s|\.$|\s+(?:and|or)\s")

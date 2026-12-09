@@ -4,7 +4,7 @@ For a product manager who has never seen it. Ten minutes to read.
 
 ## What it is
 
-- A folder of plain markdown files, kept in git, on your own machine; what Claude reads in a session goes to the model, as with any Claude Code use ([README § Data and privacy](../README.md#data-and-privacy))
+- A folder of plain markdown files, kept in git, on your own machine; what Claude reads in a session goes to the model, as with any Claude Code use ([Data and privacy](privacy.md))
 - Claude Code reads it before it works for you and writes back to it after
 - It remembers your company, your product, your customers and your calls
 - You stop re-explaining context in every chat

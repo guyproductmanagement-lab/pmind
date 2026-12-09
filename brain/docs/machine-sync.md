@@ -6,7 +6,7 @@ An add-on for an owner who works on two or more computers. With one computer, sk
 
 - A second repo of your own, the sync repo, that carries what lives outside the brain: settings, memory files, scripts you keep in `~/.claude`
 - A jobs file in it: one line per job queued for one machine, run there at its next startup
-- It is separate from the brain's own copy on GitHub. That copy is `origin` ([`install.md`](./install.md) § Installing, step 6) and keeps the brain itself in step across computers; machine sync is for everything else
+- It is separate from the brain's own copy on GitHub. That copy is `origin` ([`install.md`](./install.md) § Installing, step 5) and keeps the brain itself in step across computers; machine sync is for everything else
 
 ## When you need it
 

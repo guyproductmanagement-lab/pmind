@@ -1,6 +1,6 @@
 # Install, upgrade, uninstall
 
-Your brain is a clone of this repo. You clone it once, answer the setup questions, and work in the clone from then on. New versions come in with `git pull`. Your files are stored only in your clone and pushed nowhere until you add a private repo of your own; what Claude reads in a session goes to the model, as with any Claude Code use. What is sent where, for a security review: [README § Data and privacy](../README.md#data-and-privacy).
+Your brain is a clone of this repo. You clone it once, answer the setup questions, and work in the clone from then on. New versions come in with `git pull`. Your files are stored only in your clone and pushed nowhere until you add a private repo of your own; what Claude reads in a session goes to the model, as with any Claude Code use. What is sent where, for a security review: [Data and privacy](privacy.md).
 
 ## Prerequisites
 
@@ -23,23 +23,17 @@ git config --global user.email "you@example.com"
 
 ## Installing
 
-1. Clone the repo into the folder that will be your brain, and step into it:
+1. Clone the repo into the folder that will be your brain, and deploy it:
 
    ```bash
    git clone https://github.com/guyproductmanagement-lab/pmind my-brain
    cd my-brain
+   bash brain/core/scripts/deploy.sh
    ```
 
-2. Cut the link to the public repo for pushes. Your brain will hold company data; the public repo must never be a place it can push to:
+   The repo keeps the brain in `brain/`. `deploy.sh` moves it to the root of your clone in one commit, and renames `origin` to `upstream` with no upstream branch set. Your brain will hold company data, and the public repo must never be a place it can push to. `upstream` is only where new versions come from (§ Upgrade). A bare `git pull` or `git push` does nothing until you add a private remote (step 5).
 
-   ```bash
-   git remote rename origin upstream
-   git branch --unset-upstream
-   ```
-
-   `upstream` is only where new versions come from (§ Upgrade). With no upstream branch set, a bare `git pull` or `git push` does nothing until you add a private remote (step 6).
-
-3. Answer the setup questions:
+2. Optional, and only with Python 3.9+: answer the setup questions from the terminal instead of with `/start` in Claude Code.
 
    ```bash
    py -3 core/scripts/start.py        # Windows
@@ -55,7 +49,7 @@ git config --global user.email "you@example.com"
    - No employer right now: answer `none` to the company name (§ No-company mode)
    - Defaults worth a look in `personal/PERSONAL.md`: autonomy mode, § Writing taste (em dashes, bare lines, bold, your own banlist), § Chat posts, and the § Replies lines. Each shows its options next to it; change any to your taste
 
-4. Optional: register the config. `start.py` already wrote `brain.config.json` at the brain root (git ignores it), which the gates and mods read. If you start Claude Code sessions outside the brain folder, also write the pointer `~/.claude/pm-brain.json`:
+3. Optional: register the config. `start.py` already wrote `brain.config.json` at the brain root (git ignores it), which the gates and mods read. If you start Claude Code sessions outside the brain folder, also write the pointer `~/.claude/pm-brain.json`:
 
    ```bash
    py -3 core/scripts/make_config.py --register      # Windows; python3 on Mac
@@ -64,7 +58,7 @@ git config --global user.email "you@example.com"
 
    Run `make_config.py` again after you change COMPANY.md or PERSONAL.md.
 
-5. Open Claude Code in the brain folder. It loads by itself (§ Startup); the first time, Claude Code asks whether to trust the folder: say yes, or the startup hook does not run. Then:
+4. Open Claude Code in the brain folder. It loads by itself (§ Startup); the first time, Claude Code asks whether to trust the folder: say yes, or the startup hook does not run. Then:
 
    - `/selftest`: every row should pass, warn or skip
    - A first ingest: paste one real call or doc, or `/ingest <file>`
@@ -72,7 +66,7 @@ git config --global user.email "you@example.com"
 
    Check `company/COMPANY.md` § Write gates for any `<...>` still left: it names the tools the brain must not write to without your yes.
 
-6. Optional: a **private** copy on GitHub (or any git host), never the public repo. With one computer the brain needs no copy; it is a backup, and the way a second computer gets the brain:
+5. Optional: a **private** copy on GitHub (or any git host), never the public repo. With one computer the brain needs no copy; it is a backup, and the way a second computer gets the brain:
 
    ```bash
    git remote add origin <url of your private repo>
@@ -129,7 +123,7 @@ claude plugin install gate@pmind             # one line per mod, by folder name
 claude plugin install context@pmind
 ```
 
-- Every mod reads `brain.config.json` at the brain root; run `make_config.py` again after you change the config (§ Installing, step 4)
+- Every mod reads `brain.config.json` at the brain root; run `make_config.py` again after you change the config (§ Installing, step 3)
 - Hand edits go under `"overrides"` in `brain.config.json`; every run keeps them
 - Only the Slack send tool names are confirmed. For Teams, Google Chat, Discord and Mattermost, pass `--tools <file>` with the session's real tool names, or set `chat.sendTools` under `"overrides"`
 - The 10 mods, what each does, where each looks for the config and the files they keep: [`mods.md`](./mods.md) § The mods
@@ -177,7 +171,7 @@ Set `Daily brief: on` in `personal/PERSONAL.md` § Cadence settings and startup 
 ```bash
 git fetch upstream
 git log --oneline HEAD..upstream/main      # what is new
-git pull --no-rebase upstream main
+git pull --no-rebase -X subtree=brain upstream main
 ```
 
 - No `upstream` remote, as in a brain cloned from your own private copy on a second computer: add it once with `git remote add upstream https://github.com/guyproductmanagement-lab/pmind`, then run the lines above. Startup says so in one line until you do
@@ -185,6 +179,7 @@ git pull --no-rebase upstream main
 - The pull makes a merge commit when your brain has commits of its own, so git needs your name and email (§ Prerequisites); without them it stops with "unable to auto-detect email address"
 - Read the [CHANGELOG](CHANGELOG.md) entries newer than your `core/VERSION` first; each names any step you must take
 - The merge happens in your clone only. Your history keeps your commits and the new version's; nothing goes to the public repo
+- `-X subtree=brain` lines the repo's `brain/` folder up with your brain's root. A brain deployed before the `brain/` folder existed needs it too, from the first upgrade after it
 - `--no-rebase` makes git merge, which is what you want here: newer git refuses a pull on a branch with your own commits unless you say how to combine them
 - Files you own are config and content. They are `owner_owned` in [`core/installer/manifest.json`](../core/installer/manifest.json): `company/`, `personal/`, `knowledge/`, `decisions/`, `source/`, `drafts/`, `notes/`, `archive/`, `self/`, the root `INDEX.md`, every `lessons.md`, `.claude/commands/lessons/`, and the stress skill's `runs.md` and `checks/`
 - A merge conflict in a file you own: keep your version. In any other file: take the new version, unless you changed it on purpose

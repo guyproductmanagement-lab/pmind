@@ -23,4 +23,4 @@ This repo is generic: it is what every new brain is cloned from. Anything compan
 
 ## Licensing
 
-By contributing you agree your work is released under the [MIT license](../LICENSE).
+By contributing you agree your work is released under the MIT license (`LICENSE` at the repo root).

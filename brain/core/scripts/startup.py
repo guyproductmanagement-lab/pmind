@@ -227,8 +227,13 @@ def upstream_notice(brain, offline, fetches=None):
                 return None
             branch = ref.split("/", 1)[1] if ref != "upstream/HEAD" else "main"
             version = (read(brain / "core" / "VERSION") or read(brain / "VERSION")).strip() or "?"
+            # pmind keeps the brain in brain/; a deployed brain has it at the root, so git shifts the tree
+            if git(brain, "cat-file", "-e", f"{ref}:brain/AGENTS.md")[0] == 0:
+                cmd = f"git pull --no-rebase -X subtree=brain upstream {branch}"
+            else:
+                cmd = f"git pull --no-rebase upstream {branch}"
             return (f"New version available: upstream has {n} commit{'s' if n != 1 else ''} this brain lacks. "
-                    f"Tell the owner in one line; they merge it with git pull --no-rebase upstream {branch} "
+                    f"Tell the owner in one line; they merge it with {cmd} "
                     f"after reading the docs/CHANGELOG.md entries newer than version {version}. Never merge it yourself.")
     return None
 
