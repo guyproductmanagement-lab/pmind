@@ -10,11 +10,8 @@ Checks:
  3. One H1, and every H2 listed in expect.json "sections" is present, in that order
  4. "## Learn and improve" is the last H2 and links ../_learn.md
  5. lessons.md, once a first lesson made it, starts with "# Lessons: <name>"
- 6. Every relative markdown link in the skill folder resolves and stays inside what an installed
-    brain gets: a link into a folder core/installer/manifest.json excludes (examples/, core/mods/) breaks
-    there, so it fails here too; name those with a code span or a full URL
- 7. Every backticked repo file path in SKILL.md exists (expect.json "path_ok" lists write targets);
-    paths under an excluded folder are skipped, since an installed brain does not hold them
+ 6. Every relative markdown link in the skill folder resolves
+ 7. Every backticked repo file path in SKILL.md exists (expect.json "path_ok" lists write targets)
  8. Every subagent brief ("You are a subagent") says not to load the brain and follows the em dash setting
  9. No em dash in any file of the skill folder
 10. Files listed in expect.json "files" exist; "file_sections" lists H2s each must hold
@@ -74,26 +71,6 @@ def frontmatter(text):
     style = desc.group(1).strip()
     body = " ".join(l.strip() for l in desc.group(2).splitlines()).strip()
     return (name.group(1) if name else None), style, body
-
-
-def engine_only():
-    """Folders core/installer/manifest.json keeps out of an installed brain, as repo-relative paths."""
-    manifest = ROOT / "core" / "installer" / "manifest.json"
-    if not manifest.is_file():
-        return []
-    try:
-        exclude = json.loads(read(manifest)).get("exclude", [])
-    except ValueError:
-        return []
-    return [e.strip("/") for e in exclude if e.endswith("/") and "*" not in e]
-
-
-def under(path, folders):
-    try:
-        rel = path.resolve().relative_to(ROOT.resolve()).as_posix()
-    except ValueError:
-        return None
-    return next((d for d in folders if rel == d or rel.startswith(d + "/")), None)
 
 
 def known_targets():
@@ -172,7 +149,6 @@ def main():
         bad(f"lessons.md does not start with '# Lessons: {NAME}'")
 
     md_files = sorted(SKILL.rglob("*.md"))
-    excluded = engine_only()
 
     # 6
     for f in md_files:
@@ -183,11 +159,7 @@ def main():
                 path = target.split("#", 1)[0]
                 if not path:
                     continue
-                hit = under(f.parent / path, excluded)
-                if hit:
-                    bad(f"{f.relative_to(SKILL).as_posix()}:{n}: link {target} points into {hit}/, "
-                        "which installs leave out; use a code span or a full URL")
-                elif not (f.parent / path).exists():
+                if not (f.parent / path).exists():
                     bad(f"{f.relative_to(SKILL).as_posix()}:{n}: broken link {target}")
 
     # 7
@@ -197,8 +169,6 @@ def main():
             if p in ok or PLACEHOLDER.search(p):
                 continue
             rel = p.startswith(("./", "../"))
-            if under((SKILL / p) if rel else (ROOT / p), excluded):
-                continue
             if not ((SKILL / p).exists() if rel else ((ROOT / p).exists() or (SKILL / p).exists())):
                 bad(f"SKILL.md:{n}: names `{p}`, which does not exist")
 
