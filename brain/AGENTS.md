@@ -232,7 +232,7 @@ These live in `.claude/rules/`. Claude Code loads each when a matching file is r
 
 ### De-slop, the banlist
 
-Every reply gets the baseline: plain words, tight, no filler. Anything that leaves the chat (message, post, ticket, PRD, doc, deck) gets the full pass, `/deslop`. Code and data are exempt.
+Every reply gets the baseline: plain words, tight, no filler. Anything that leaves the chat (message, post, ticket, PRD, doc, deck) gets the full pass, `/deslop`, when PERSONAL.md § Writing taste sets De-slop to always (the default); on ask, only when the owner asks. Code and data are exempt.
 
 - Strip unverifiable claims: abilities not shown today, unmeasured metrics, unsourced facts. A missing fact is written `[NEED SPECIFIC: what is missing]` and never ships.
 - Concrete over vague: replace "several", "many", "a number of", "roughly", "some" with the count; "various customers" with their names. Unknown: say so and give the range.

@@ -37,6 +37,9 @@ Act and tell.
 <!-- allowed (default): the brain may use them.
   avoid: the brain avoids them; deslop.py and the em-dash check flag each one as a warning and never rewrite it.
   zero: none in anything the brain writes or shows you. deslop.py rewrites each to a comma, the em-dash check blocks a reply, a ship and a send, and a spaced hyphen swapped in for one is flagged. Old documents keep theirs. -->
+- De-slop: always
+<!-- always (default): every draft and anything that leaves the chat gets the full /deslop pass before it is shown.
+  on ask: the brain still writes to the banlist, but runs the full /deslop pass only when you ask for it. -->
 - Bare lines: no
 <!-- no (default): answers use normal bullets.
   yes: answers and copy-ready cells have no leading dash, even when you ask for bullets. -->
