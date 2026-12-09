@@ -1,22 +1,22 @@
 #!/usr/bin/env python3
-"""Model-free checks for one skill. core/scripts/selftest.sh runs it through selftest_checks.py tests.
+"""Model-free checks for one skill. core/scripts/selftest.sh runs it once per skill through
+selftest_checks.py tests:  py -3 core/skills/_tests/test_skill.py <name>  (python3 on Mac and Linux).
 
-The same file sits in every core/skills/<name>/tests/ folder; what differs per skill is expect.json
-next to it. Keep the copies byte for byte the same: check 9 fails when one drifts.
+One shared copy for every skill; what differs per skill is core/skills/<name>/tests/expect.json.
 
 Checks:
  1. SKILL.md frontmatter: name equals the folder, description is a folded scalar (>-), under 1024 chars
  2. The description ends with a "Not for:" clause; every "(use X)" names a skill or command that exists
  3. One H1, and every H2 listed in expect.json "sections" is present, in that order
  4. "## Learn and improve" is the last H2 and links ../_learn.md
- 5. lessons.md exists and starts with "# Lessons: <name>" and the lesson line format
+ 5. lessons.md, once a first lesson made it, starts with "# Lessons: <name>"
  6. Every relative markdown link in the skill folder resolves and stays inside what an installed
     brain gets: a link into a folder core/installer/manifest.json excludes (examples/, core/mods/) breaks
     there, so it fails here too; name those with a code span or a full URL
  7. Every backticked repo file path in SKILL.md exists (expect.json "path_ok" lists write targets);
     paths under an excluded folder are skipped, since an installed brain does not hold them
  8. Every subagent brief ("You are a subagent") says not to load the brain and follows the em dash setting
- 9. No em dash in any file of the skill folder; this file matches its siblings
+ 9. No em dash in any file of the skill folder
 10. Files listed in expect.json "files" exist; "file_sections" lists H2s each must hold
 expect.json "known_gaps": exact problem lines parked for a fix elsewhere; they print and pass,
 and fail once fixed so the list is kept true.
@@ -28,10 +28,12 @@ import pathlib
 import re
 import sys
 
-HERE = pathlib.Path(__file__).resolve().parent
-SKILL = HERE.parent
-ROOT = SKILL.parents[2]
-NAME = SKILL.name
+ROOT = pathlib.Path(__file__).resolve().parents[3]
+if len(sys.argv) != 2:
+    sys.exit("usage: test_skill.py <skill name>")
+NAME = sys.argv[1]
+SKILL = ROOT / "core" / "skills" / NAME
+HERE = SKILL / "tests"
 EM_DASH = chr(0x2014)
 LINK_RE = re.compile(r"(?<!!)\[[^\]]*\]\(([^)\s]+)(?:\s+\"[^\"]*\")?\)")
 PATH_RE = re.compile(r"`(\.{0,2}/?[A-Za-z_.][A-Za-z0-9_./-]*/[A-Za-z0-9_.-]+\.(?:md|py|sh|ps1|txt|json))`")
@@ -166,14 +168,8 @@ def main():
 
     # 5
     lessons = SKILL / "lessons.md"
-    if not lessons.is_file():
-        bad("no lessons.md")
-    else:
-        lt = read(lessons)
-        if not lt.startswith(f"# Lessons: {NAME}\n"):
-            bad(f"lessons.md does not start with '# Lessons: {NAME}'")
-        if "| count" not in lt:
-            bad("lessons.md has no lesson line format ('<date> | <step> | ... | count N')")
+    if lessons.is_file() and not read(lessons).startswith(f"# Lessons: {NAME}\n"):
+        bad(f"lessons.md does not start with '# Lessons: {NAME}'")
 
     md_files = sorted(SKILL.rglob("*.md"))
     excluded = engine_only()
@@ -221,10 +217,6 @@ def main():
         if f.is_file() and f.suffix in {".md", ".json", ".py", ".txt"}:
             if EM_DASH in read(f):
                 bad(f"{f.relative_to(SKILL).as_posix()}: em dash")
-    me = pathlib.Path(__file__).read_bytes()
-    for other in sorted((ROOT / "core" / "skills").glob("*/tests/test_skill.py")):
-        if other.resolve() != pathlib.Path(__file__).resolve() and other.read_bytes() != me:
-            bad(f"{other.relative_to(ROOT).as_posix()} differs from this copy; keep them the same")
 
     # 10
     for rel in expect.get("files", []):

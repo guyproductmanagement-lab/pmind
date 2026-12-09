@@ -2,7 +2,7 @@
 """Checks that core/scripts/selftest.sh runs. Python 3, standard library only.
 
 Usage: selftest_checks.py <check> [--root DIR]
-  structure   every skill has SKILL.md, lessons.md and a Learn and improve pointer;
+  structure   every skill has SKILL.md and a Learn and improve pointer;
               every script directly in core/scripts/ (.py, .sh, .ps1, .mjs, no leading _) has a row in core/scripts/README.md;
               every markdown link in AGENTS.md, .claude/CLAUDE.md, INDEX.md, README.md, core/rules/, core/skills/, core/templates/, docs/ resolves
               (in a brain core/scripts/install.py made, a link into what the copy leaves out, such as
@@ -183,8 +183,6 @@ def check_structure(root):
         if not skill_md.is_file():
             problems.append(f"core/skills/{s.name}: no SKILL.md")
             continue
-        if not (s / "lessons.md").is_file():
-            problems.append(f"core/skills/{s.name}: no lessons.md")
         text = skill_md.read_text("utf-8")
         if not re.search(r"^#+\s+Learn and improve", text, re.M) or "_learn.md" not in text:
             problems.append(f"core/skills/{s.name}/SKILL.md: no Learn and improve section pointing at _learn.md")
@@ -479,6 +477,13 @@ def check_tests(root):
             no_cli.append(p.name)
             continue
         runs.append((f"claude plugin test core/mods/{p.name}", [claude, "plugin", "test", str(p)]))
+    # One shared skill test (core/skills/_tests/test_skill.py), run once per skill.
+    shared = root / "core" / "skills" / "_tests" / "test_skill.py"
+    if shared.is_file():
+        for s in sorted((root / "core" / "skills").iterdir()):
+            if s.is_dir() and not s.name.startswith(("_", ".")) and (s / "SKILL.md").is_file():
+                runs.append((f"core/skills/{s.name} (_tests/test_skill.py)",
+                             python_cmd() + ["-I", str(shared), s.name]))
     for t in folders:
         for f in sorted(t.iterdir()):
             if f.suffix == ".py" and (f.name.startswith("test") or f.name.endswith("_test.py")):
