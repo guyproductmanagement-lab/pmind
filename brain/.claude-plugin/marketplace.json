@@ -33,11 +33,6 @@
       "description": "One PreToolUse door for the PM Brain: config locks, git and machine denies, build and brain-file warnings, the send door with ticket, PRD and receipt checks, and one permission decider."
     },
     {
-      "name": "my-messages",
-      "source": "./core/mods/my-messages",
-      "description": "Frames each message the person typed in the transcript (round border, theme accent) with the local time it was sent, and frames their answers to AskUserQuestion the same way, so their own turns stand out when scrolling back."
-    },
-    {
       "name": "next-steps",
       "source": "./core/mods/next-steps",
       "description": "After each turn, suggests up to three next prompts above the input."
@@ -51,11 +46,6 @@
       "name": "save-check",
       "source": "./core/mods/save-check",
       "description": "A line above the prompt showing whether the brain repo (brainRoot from brain.config.json) and any extra repos are committed and pushed, /saved for the details, and a warning when a mod changed but its version did not."
-    },
-    {
-      "name": "tab-status",
-      "source": "./core/mods/tab-status",
-      "description": "Colours each terminal tab by Claude's state (running, needs your OK, input required, done). Works only in the cmux (Mac) or wmux (Windows) terminal."
     }
   ]
 }

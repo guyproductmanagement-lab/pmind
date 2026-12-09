@@ -126,7 +126,7 @@ claude plugin install context@pmind
 - Every mod reads `brain.config.json` at the brain root; run `make_config.py` again after you change the config (§ Installing, step 3)
 - Hand edits go under `"overrides"` in `brain.config.json`; every run keeps them
 - Only the Slack send tool names are confirmed. For Teams, Google Chat, Discord and Mattermost, pass `--tools <file>` with the session's real tool names, or set `chat.sendTools` under `"overrides"`
-- The 10 mods, what each does, where each looks for the config and the files they keep: [`mods.md`](./mods.md) § The mods
+- The 8 mods, what each does, where each looks for the config and the files they keep: [`mods.md`](./mods.md) § The mods
 
 ## Gates
 

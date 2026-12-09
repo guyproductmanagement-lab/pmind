@@ -431,7 +431,7 @@ def hook_modules(plugin):
     """The modules a plugin's hooks/hooks.json names; [] with no hooks.json, no "modules" or unreadable JSON.
 
     claude plugin test loads those modules and exits 1 when there are none, so a plugin with
-    only command hooks (tab-status) or no hooks at all has nothing for it to test."""
+    only command hooks or no hooks at all has nothing for it to test."""
     f = plugin / "hooks" / "hooks.json"
     try:
         mods = json.loads(f.read_text("utf-8")).get("modules")

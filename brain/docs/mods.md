@@ -105,9 +105,7 @@ Every mod finds the file the same way, first hit wins:
 | [context](../core/mods/context/README.md) | What the model reads, never what it may do: rules whose `loads_on` glob matches a touched file, agent lines on each subagent start, the fan-out nudge, the gate picker, and the brain pull at session start |
 | [command-fixes](../core/mods/command-fixes/README.md) | Rewrites known-bad shell commands before they run, such as BSD `sed -i` on the Mac or `clip.exe` in Git Bash |
 | [auto-title](../core/mods/auto-title/README.md) | Names an untitled session from its first prompt, then renames it when the work moves on; a title you set stays |
-| my-messages | Frames each message you typed, and your answers to question dialogs, with the time you sent it |
 | [next-steps](../core/mods/next-steps/README.md) | Suggests up to three next prompts after each turn; press 1, 2 or 3 to put one in the prompt box |
-| tab-status | Colours each terminal tab by Claude's state: running, needs your OK, input required, done. Works only in the cmux (Mac) or wmux (Windows) terminal; elsewhere it does nothing |
 | agents-pane | An Agents pane listing every agent of the session with its status, type, goal and time, and type colours on the band and Agent rows |
 | [save-check](../core/mods/save-check/README.md) | A line above the prompt showing whether the brain and your other repos are committed and pushed; `/saved` for details |
 
