@@ -2,8 +2,7 @@
 # One command runs every brain self-test and prints a pass/fail table.
 #
 #   bash core/scripts/selftest.sh           de-slop fixtures, structure, shared hook copies, config, tests, leaks,
-#                                      rules, loader (every rules folder loads), pull (brain pull at
-#                                      session start), carry check,
+#                                      rules, loader (every rules folder loads), carry check,
 #                                      near-duplicate rules (warns), cites and paths
 #   bash core/scripts/selftest.sh --evals   also the skill regression evals (calls the model, costs money)
 #   bash core/scripts/selftest.sh --share   before a copy leaves the machine: leak hits in your own
@@ -121,13 +120,6 @@ loader_step() {
   node core/mods/context/tests/acme.mjs
 }
 
-# The context mod's SessionStart brain pull on throwaway clones: behind, current, dirty, diverged, offline.
-pull_step() {
-  command -v node >/dev/null 2>&1 || { echo "node not on PATH; skipped"; return 4; }
-  command -v git >/dev/null 2>&1 || { echo "git not on PATH; skipped"; return 4; }
-  node core/mods/context/tests/pull.mjs
-}
-
 # --brain: the rows that read a brain's own files, against that brain; the engine's rows are skipped.
 if [ -n "$BRAIN" ]; then
   [ -d "$BRAIN" ] || { echo "--brain: $BRAIN is not a folder" >&2; exit 2; }
@@ -186,7 +178,6 @@ else
   step engleaks  "${PY[@]}" core/scripts/selftest_checks.py leaks --engine
   step rules     "${PY[@]}" core/scripts/selftest_checks.py rules ${INBOX[@]+"${INBOX[@]}"}
   step loader    loader_step
-  step pull      pull_step
   step carry     "${PY[@]}" core/scripts/carry_check.py --selftest
   step neardup near_dup_step
   step cites     "${PY[@]}" core/scripts/check_cites.py . --ignore core/scripts/check_cites-ignore.txt

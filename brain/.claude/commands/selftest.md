@@ -23,13 +23,13 @@ One command, one pass/fail table. Brain root: see [`load.md`](./load.md).
    - `shared`: run `core/scripts/sync_shared.py` to copy the shared hook files again
    - `leaks`, `engleaks`: replace each hit with a generic word; a hit in the owner's or a teammate's text goes to the owner instead
    - `rules`: add the missing index line, or show the owner each inbox rule that is not loading
-   - `loader`, `pull`: read the failing case; the fix is in `core/mods/context/`
+   - `loader`: read the failing case; the fix is in `core/mods/context/`
 4. Rerun until no FAIL is left. WARN and SKIP rows pass; name them in one line each
 5. The reply names the check: "selftest.sh: N passed, N warned, N skipped"
 
 ## The steps it runs
 
-Fourteen rows, in this order. `loader` and `pull` need Node on PATH and skip without it.
+Thirteen rows, in this order. `loader` needs Node on PATH and skips without it.
 
 | Step | Checks |
 | --- | --- |
@@ -42,7 +42,6 @@ Fourteen rows, in this order. `loader` and `pull` need Node on PATH and skip wit
 | engleaks | For people who change the shared files to send back upstream: no name from a private term list in any file outside your own folders. Reads the list from a `leak-terms.txt` in the git-ignored `local/` folder or the brain `PM_BRAIN` names. A cloned brain has neither, so this row is a SKIP |
 | rules | Every `.md` under a `core/rules/` folder has a line in a `core/rules/INDEX.md`; a rule with no index line never loads. With `--inbox DIR`, also every rule file in the session memory folder has a line in its `MEMORY.md` |
 | loader | The context mod's rules loader on `examples/acme-notes/`: each rules folder loads on a matching file |
-| pull | The context mod's brain pull at session start, on throwaway clones: behind, current, dirty, diverged, offline |
 | carry | `core/scripts/carry_check.py --selftest`: a dropped line is caught and an allowed one passes |
 | neardup | `core/scripts/near_dup.py`: pairs of near-duplicate rules. Any pair warns, never fails |
 | cites | `core/scripts/check_cites.py . --ignore core/scripts/check_cites-ignore.txt`: every `<file>.md § Section` cite and file path in `core/mods/`, `core/scripts/`, `.claude/`, `core/skills/`, `prompts/`, `core/rules/` resolves, no pull command, every `loads_on:` glob matches a file |
