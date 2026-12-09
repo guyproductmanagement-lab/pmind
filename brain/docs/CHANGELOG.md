@@ -4,6 +4,19 @@ Versions, newest first. Before `git pull --no-rebase upstream main`, read the en
 
 ## Unreleased
 
+- A prune of the whole brain:
+  - Mods removed: my-messages and tab-status left pmind for a separate repo. Step: `claude plugin uninstall my-messages@pmind` and `claude plugin uninstall tab-status@pmind` if you had them
+  - Commands merged: `/plan` is now `metrics` § B, `/decide` is `prioritize` § B, `/risk` is a scan mode of `/hypothesize`
+  - Lessons on demand: a skill's or command's `lessons.md` is made at its first lesson, so the header-only files are gone
+  - One shared skill test, `core/skills/_tests/test_skill.py`, run once per skill in place of 15 copies
+  - De-slop setting in PERSONAL.md: always (the default) or only when you ask
+  - Slimmer mods: gate drops lock code no config can turn on; reply-check drops six checks no starter row turns on; agents-pane keeps only the Agents pane (`/open` and `/waiting` are gone, the whats-open skill covers them); context leaves the brain pull and the session-start lists to `core/scripts/startup.py`
+  - `install.py` no longer copies the engine into a target folder; `deploy.sh` and the plugin replace it. `deslop_verify.py` is gone: run `deslop_facts.py verify`
+  - The publish scripts (`publish.sh`, `plugin_copy.sh`) moved to `tools/` at the pmind root; a deployed brain does not get them
+  - `deslop_facts.py` checks each quote against the turns of the person it names, and each count against the list it counts
+  - One fire log for every mod, in the brain folder
+  - tab-status works under wmux
+  - Scripts find the Claude config folder one way (`core/scripts/claude_config.py`), `CLAUDE_CONFIG_DIR` included
 - The engine folders moved into `core/`: `scripts/`, `skills/`, `rules/`, `mods/`, `installer/`, `templates/` and `evals/` are now `core/scripts/`, `core/skills/` and so on. Your own folders (`company/`, `personal/`, `knowledge/` and the rest) stay where they are
 - The merge carries your edits along: git sees the move as a rename, so a `lessons.md`, the stress skill's `runs.md` or a learned step in a `SKILL.md` lands in its new place under `core/`. A file you added inside one of those folders shows as a "file location" conflict: git has already put it under `core/`; `git add` it
 - A brain made with `install.py` and upgraded with `core/scripts/upgrade.py`: the upgrade moves the old folders into `core/` first, your files in them included, then updates as before
