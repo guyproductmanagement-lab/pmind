@@ -22,7 +22,7 @@ cd my-brain && bash brain/core/scripts/deploy.sh
 claude
 ```
 
-Paste a customer call and say "ingest this". Type `/start` when you want it to learn your company and you.
+Type `/start` when you want it to learn your company and you.
 
 Or tell Claude Code: "install pmind from https://github.com/guyproductmanagement-lab/pmind using its brain/docs/install.md".
 
