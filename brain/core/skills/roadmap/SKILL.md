@@ -95,10 +95,12 @@ Worked example: [`examples.md`](./examples.md).
 - Gut, sales asks, analyst views and request counts are inputs, never the ranking
 - Compare like with like: theme with theme, feature with feature
 
-## Known problems
+## What went wrong before, and the fix
 
-- A scorecard number looks precise and hides a weak strategy. Show the columns, not only the total.
-- Owners ask for features with dates: build the grid, link the dated list in the release plan
+| Problem | Fix |
+| --- | --- |
+| A scorecard number looked precise and hid a weak strategy | Show the columns, not only the total |
+| Owners asked for features with dates | Build the grid; link the dated list in the release plan |
 
 ## Learn and improve
 

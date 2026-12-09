@@ -24,8 +24,7 @@ Runs three ways:
    - Errors and monitoring: new or regressed errors since the window start. Product feedback and roadmap: new requests or ideas that name the owner's area
    - Meeting transcripts: meetings that ended since the window start, title and link. Note which have no digest yet in `knowledge/org/meetings/` or `knowledge/users/voc/calls/`
 4. **Read the brain's own due items.** Every date absolute per [`core/rules/dates-and-ids.md`](../../core/rules/dates-and-ids.md).
-   - [`knowledge/gtm/promises.md`](../../knowledge/gtm/promises.md) § Open: rows due within 7 days or past due (the one promise window; `whats-open` and `/review` use the same 7 days). A row in State `shipped, still owed` is still owed whatever its due date: list it with "tell note to send" and the note's path, `drafts/YYYY-MM-DD-tell-<account>.md`, when the `release-notes` skill drafted one. Skip under no company
-   - `knowledge/product/launches/*.md` (not `_SCHEMA.md`, not the post-launch reviews `*-review.md`): State `due`, or State `watching` with Check on today or earlier. Skip under no company
+   - Promises due and launch checks due, as [`whats-open`](../../core/skills/whats-open/SKILL.md) § Promises and launch checks due defines them. Skip under no company
    - [`knowledge/org/waiting-on-owner.md`](../../knowledge/org/waiting-on-owner.md) § Open: items added since the window start, then the 3 oldest
    - `notes/` for today and yesterday: lines the owner marked as a to-do for today
 5. **1:1s tomorrow.** A 1:1 is a calendar event tomorrow with the owner and one other person, or a title with `1:1`, `1on1` or `one on one`. With no calendar connected, there are none to list.

@@ -121,12 +121,14 @@ Counts (archive / fix / contradictions / promote): A ... · B ... · C ... · D 
 ## Done
 ```
 
-## Known problems
+## What went wrong before, and the fix
 
-- Agents paraphrase quotes. Step 4 re-reads every quoted line.
-- An archive list ruled "keep" can get archived later under an unrelated commit. Check the last audit's keeps with `git log --diff-filter=R`.
-- An archive list left "not moved" across audits: ask the owner once whether to drop it
-- An archive move breaks inbound links. The fix brief repoints them; step 8 greps for the old path.
+| Problem | Fix |
+| --- | --- |
+| Agents paraphrased quotes | Step 4 re-reads every quoted line |
+| An archive list ruled "keep" got archived later under an unrelated commit | Check the last audit's keeps with `git log --diff-filter=R` |
+| An archive list stayed "not moved" across audits | Ask the owner once whether to drop it |
+| An archive move broke inbound links | The fix brief repoints them; step 8 greps for the old path |
 
 ## Learn and improve
 

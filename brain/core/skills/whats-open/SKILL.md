@@ -32,10 +32,10 @@ The ticket tool is COMPANY.md § Work tools, row "Tickets and projects". The own
    - First this skill's rules folder and lessons file, from its Skill rules row ([`../_learn.md`](../_learn.md) § Where a skill's files live; no row: `lessons.md` next to this file)
    - Then the ticket tool: open tickets assigned to the owner, and projects the owner leads or is a member of. Status comes from the ticket tool, never from a brain line. Tool is none: skip to the list
    - Then the waiting list in full: every open line, plus parked and unclear lines. Never rank from a partial read or another agent's short list
-   - Then the launch watches: each file in `knowledge/product/launches/` (not `_SCHEMA.md`, not the post-launch reviews `*-review.md`) whose `Check on:` date is today or past and whose State is not checked is one item: `Launch check due: <feature>, check date <YYYY-MM-DD>, <N> evidence lines` (link to the file). Options, in the form step 8 picks: draft the post-launch review now (`release-notes` § Launch watch, step W3), or extend the window to <date>. No company: skip
+   - Then the launch checks due (§ Promises and launch checks due), one item each
    - A list line whose ask has a ticket: the ticket wins. Close the line with the ticket link (step 10); never keep both
 2. **Read the notes** for today and the last 3 days: `ls notes/2*.md | sort | tail -4` (dated files only, so `notes/README.md` never counts), then each file. Every line not done is an item, ideas saved for later included.
-   - Then the promises file, § Open: each row due within 7 days, or past due, is one item waiting on the owner, one line: `<account>: "<quote>", due <date>, promised by <who>`. A row in State `shipped, still owed` is still owed whatever its due date: list it with "tell note to send" and the note's path, `drafts/YYYY-MM-DD-tell-<account>.md`, when the `release-notes` skill drafted one. Never copied into the waiting list; the row stays the one home. No company: skip
+   - Then the promises due (§ Promises and launch checks due), one item each
 3. **New asks come from the one chat sweep.** This skill never searches chat itself. [`/brief`](../../../.claude/commands/brief.md) § Chat sweep files new asks into the waiting list and keeps the one sweep date, the `Chat mentions` row's last run in [`../../../knowledge/org/recurring-reads.md`](../../../knowledge/org/recurring-reads.md).
    - That date is before today, or still a placeholder: run § Chat sweep first, then reread the waiting list. It sets that same date, so the next sweep, by `/brief` or `/load`, starts from there
    - Then `git log --since="<that date>" -p -- <waiting list>`: other sessions close and add items between runs
@@ -89,6 +89,13 @@ Likely done, confirm: <item>, <item>
 Unclear, parked: <count>, then the gate block from core/rules/unclear-items.md
 ```
 
+## Promises and launch checks due
+
+The one definition: steps 1 and 2 here, [`/brief`](../../../.claude/commands/brief.md) step 4 and [`/review`](../../../.claude/commands/review.md) checks 7 and 8 read it. No company: skip both.
+
+- Promise due: a row in `knowledge/gtm/promises.md` § Open due within 7 days or past due. One line: `<account>: "<quote>", due <date>, promised by <who>`. A row in State `shipped, still owed` is still owed whatever its due date: add "tell note to send" and the note's path, `drafts/YYYY-MM-DD-tell-<account>.md`, when the `release-notes` skill drafted one. Never copied into the waiting list; the row stays the one home.
+- Launch check due: a file in `knowledge/product/launches/` (not `_SCHEMA.md`, not the post-launch reviews `*-review.md`) whose `Check on:` date is today or past and whose State is not checked. One line: `Launch check due: <feature>, check date <YYYY-MM-DD>, <N> evidence lines` (link to the file). Options, in the form step 8 picks: draft the post-launch review now (`release-notes` § Launch watch, step W3), or extend the window to <date>.
+
 ## What went wrong before, and the fix
 
 | Problem | Fix |
@@ -107,11 +114,9 @@ Unclear, parked: <count>, then the gate block from core/rules/unclear-items.md
 | `ls notes/` picked up `README.md` as a day | Step 2: `notes/2*.md` only |
 | Three chat sweeps with three dates (`/load`, `/brief`, this skill) | Step 3: one sweep, `/brief` § Chat sweep, one date in `recurring-reads.md` |
 | The waiting list grew with closed lines until open items were hard to find | Step 10: closes move to the monthly closed log |
-## Known problems
-
-- Other sessions edit the waiting list between runs; step 3 reads the git log
-- An item whose facts change mid-run keeps a stale A or B: rewrite it the same turn
-- Typos in the ask: check names in the brain before calling it a typo, then run this skill
+| Other sessions edited the waiting list between runs | Step 3 reads the git log |
+| An item whose facts changed mid-run kept a stale A or B | Rewrite it the same turn |
+| A name in the ask was called a typo | Check names in the brain first, then run this skill |
 
 ## Learn and improve
 

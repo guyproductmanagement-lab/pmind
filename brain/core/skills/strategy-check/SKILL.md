@@ -84,10 +84,12 @@ Strategy last reviewed: <date or "not stated">. Scope: <full | decisions | signa
 - A decision right on its evidence stays right as a record, even after the world moves
 - Never resolve a tension or change a decision's status in this run
 
-## Known problems
+## What went wrong before, and the fix
 
-- An empty or template `strategy.md` gives nothing to check against: say so, offer `roadmap` build steps 2 and 3
-- Many signals point at one clause and look like a trend. Count independent sources, not mentions.
+| Problem | Fix |
+| --- | --- |
+| An empty or template `strategy.md` gave nothing to check against | Say so; offer `roadmap` build steps 2 and 3 |
+| Many signals pointed at one clause and looked like a trend | Count independent sources, not mentions |
 
 ## Learn and improve
 
