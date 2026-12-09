@@ -14,4 +14,4 @@ The optional session add-ons are in the same marketplace ([what each does](pmind
 
 [Every command](pmind/docs/commands.md) · [How it works](pmind/docs/how-it-works.md) · [Data and privacy](pmind/docs/privacy.md)
 
-MIT license ([LICENSE](LICENSE)), except `pmind/core/mods/next-steps/`, a fork of next-steps by Thariq Shihipar ([its license](pmind/core/mods/next-steps/LICENSE)).
+MIT license ([LICENSE](pmind/LICENSE)), except `pmind/core/mods/next-steps/`, a fork of next-steps by Thariq Shihipar ([its license](pmind/core/mods/next-steps/LICENSE)).

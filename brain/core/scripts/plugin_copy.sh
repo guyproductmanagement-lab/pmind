@@ -20,7 +20,7 @@ cp -r "$kit/hooks" "$p/hooks"
 cp -r "$kit/commands" "$p/commands"
 cp "$kit/README.md" "$out/README.md"
 rm -r "$kit"
-cp "$root/LICENSE" "$out/LICENSE"
+cp "$root/LICENSE" "$p/LICENSE"
 mkdir -p "$out/.claude-plugin"
 # The mods marketplace, moved under pmind/ and opened with the pmind plugin itself.
 sed -e '0,/"name": "pmind"/s//"name": "pmind-plugin"/' \
