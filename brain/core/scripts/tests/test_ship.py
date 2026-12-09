@@ -70,8 +70,8 @@ class Brain:
 
     def ship(self, *args):
         env = dict(os.environ, HOME=str(self.home), USERPROFILE=str(self.home), PYTHONIOENCODING="utf-8")
-        env.pop("PM_BRAIN_CONFIG", None)
-        env.pop("BRAIN_CONFIG", None)
+        for var in ("PM_BRAIN_CONFIG", "BRAIN_CONFIG", "PM_BRAIN_HOME", "CLAUDE_CONFIG_DIR"):
+            env.pop(var, None)
         r = subprocess.run([sys.executable, str(SHIP), *map(str, args), "--config", str(self.config)],
                            capture_output=True, text=True, encoding="utf-8", env=env, cwd=str(self.root))
         return r
@@ -585,6 +585,54 @@ class PrdTemplate(unittest.TestCase):
                      encoding="utf-8")
         code, out = self.b.shipj(d, "--check")
         self.assertIn("bold-leadins", ids(out), out["hits"])
+
+
+class Pointer(unittest.TestCase):
+    """The --register pointer is found in brain-config.ts pointerFiles order: PM_BRAIN_HOME/.claude,
+    else CLAUDE_CONFIG_DIR, else ~/.claude; then ~/.claude. ship.py and deslop.py read it the same way."""
+
+    def setUp(self):
+        self.b = Brain()
+        self.cfg = self.b.root / "cfgdir"
+        self.given = self.b.root / "given"
+
+    def tearDown(self):
+        self.b.done()
+
+    def find(self, **env):
+        base = dict(os.environ, HOME=str(self.b.home), USERPROFILE=str(self.b.home), PYTHONIOENCODING="utf-8")
+        for var in ("PM_BRAIN_CONFIG", "BRAIN_CONFIG", "PM_BRAIN_HOME", "CLAUDE_CONFIG_DIR"):
+            base.pop(var, None)
+        base.update(env)
+        code = ("import sys, pathlib; sys.path.insert(0, sys.argv[1]); import ship, deslop; "
+                "a = ship.find_config(None, pathlib.Path(sys.argv[2])); b = deslop.find_config(sys.argv[2]); "
+                "print(a); print(b)")
+        r = subprocess.run([sys.executable, "-c", code, str(SHIP.parent), str(self.b.root / "x.md")],
+                           capture_output=True, text=True, encoding="utf-8", env=base, cwd=str(self.b.root))
+        lines = r.stdout.split("\n")
+        self.assertEqual(lines[0], lines[1], r.stderr)
+        return lines[0]
+
+    def point(self, folder):
+        folder.mkdir(parents=True, exist_ok=True)
+        (folder / "pm-brain.json").write_text(json.dumps({"brainConfig": str(self.b.config)}), encoding="utf-8")
+
+    def test_none(self):
+        self.assertEqual(self.find(), "None")
+
+    def test_home_pointer(self):
+        self.point(self.b.home / ".claude")
+        self.assertEqual(self.find(), str(self.b.config.resolve()))
+
+    def test_claude_config_dir(self):
+        self.point(self.cfg)
+        self.assertEqual(self.find(CLAUDE_CONFIG_DIR=str(self.cfg)), str(self.b.config.resolve()))
+        self.assertEqual(self.find(), "None")
+
+    def test_pm_brain_home_wins_over_config_dir(self):
+        self.point(self.given / ".claude")
+        self.assertEqual(self.find(PM_BRAIN_HOME=str(self.given), CLAUDE_CONFIG_DIR=str(self.cfg)),
+                         str(self.b.config.resolve()))
 
 
 if __name__ == "__main__":

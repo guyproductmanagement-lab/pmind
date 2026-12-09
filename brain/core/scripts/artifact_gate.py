@@ -297,10 +297,8 @@ def settings(config: dict, cid: str) -> dict:
 
 
 def _home() -> pathlib.Path:
-    for var in (("USERPROFILE", "HOME") if os.name == "nt" else ("HOME", "USERPROFILE")):
-        if os.environ.get(var):
-            return pathlib.Path(os.environ[var])
-    return pathlib.Path.home()
+    import claude_config  # one home-folder rule for every script
+    return claude_config.home_folder()
 
 
 def fire(config: dict, check: str, answer: str, rule, detail: str = "") -> None:

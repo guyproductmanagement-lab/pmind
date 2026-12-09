@@ -193,7 +193,6 @@ CALLABLE_REPL = {"bullet-trailing-period": _bullet_period}
 STYLE_DEFAULT = {"emDashes": "allowed", "bareLines": False, "bulletCeiling": 30, "bulletPeriods": "keep"}
 EM_DASH_VALUES = ("allowed", "avoid", "zero")
 CONFIG_NAME = "brain.config.json"
-POINTER = pathlib.Path(".claude") / "pm-brain.json"
 
 
 def _yes(v):
@@ -224,15 +223,13 @@ def style_of(writing=None):
 
 
 def _home():
-    for var in (("USERPROFILE", "HOME") if os.name == "nt" else ("HOME", "USERPROFILE")):
-        if os.environ.get(var):
-            return pathlib.Path(os.environ[var])
-    return pathlib.Path.home()
+    import claude_config  # one home-folder rule for every script
+    return claude_config.home_folder()
 
 
 def find_config(start=None, arg=None):
     """The brain.config.json to read: --config, PM_BRAIN_CONFIG, BRAIN_CONFIG, one in the file's
-    folder or above, then the cwd's, then the ~/.claude pointer (ship.py's order). None if none."""
+    folder or above, then the cwd's, then the --register pointer (ship.py's order). None if none."""
     if arg:
         p = pathlib.Path(arg).expanduser()
         return p.resolve() if p.is_file() else None
@@ -245,13 +242,9 @@ def find_config(start=None, arg=None):
         for d in [st, *st.parents]:
             if (d / CONFIG_NAME).is_file():
                 return (d / CONFIG_NAME).resolve()
-    try:
-        p = pathlib.Path(json.loads((_home() / POINTER).read_text("utf-8")).get("brainConfig", ""))
-        if p.is_file():
-            return p.resolve()
-    except (OSError, ValueError, AttributeError):
-        pass
-    return None
+    # The make_config.py --register pointer, in brain-config.ts pointerFiles order.
+    import claude_config
+    return claude_config.read_pointer()
 
 
 def config_writing(path):

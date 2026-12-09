@@ -78,7 +78,6 @@ KINDS = ("post", "ticket", "deck", "changelog", "page")
 KIND_ALIASES = {"linear": "ticket"}  # the first ticket tool this was written for
 KIND_DIR = ENGINE / "core" / "templates" / "kinds"
 CONFIG_NAME = "brain.config.json"
-POINTER = pathlib.Path(".claude") / "pm-brain.json"
 KEEP_DAYS = 30
 META_IDS = {"meta-scan", "placeholder"}
 CODE_IDS = {"word-count", "prd-headers", "edit-of", "vocab-unknown"}
@@ -154,10 +153,8 @@ def line_key(line: str) -> str:
 
 
 def home() -> pathlib.Path:
-    for var in (("USERPROFILE", "HOME") if os.name == "nt" else ("HOME", "USERPROFILE")):
-        if os.environ.get(var):
-            return pathlib.Path(os.environ[var])
-    return pathlib.Path.home()
+    import claude_config  # one home-folder rule for every script
+    return claude_config.home_folder()
 
 
 def expand(p: str) -> pathlib.Path:
@@ -171,7 +168,8 @@ def expand(p: str) -> pathlib.Path:
 
 def find_config(arg, draft: pathlib.Path):
     """Same order as core/mods/shared/brain-config.ts: flag, PM_BRAIN_CONFIG, BRAIN_CONFIG, a
-    brain.config.json in the draft's folder or above (then the cwd's), the ~/.claude pointer."""
+    brain.config.json in the draft's folder or above (then the cwd's), the --register pointer
+    (claude_config.pointer_files: PM_BRAIN_HOME, else CLAUDE_CONFIG_DIR, else ~/.claude; then ~/.claude)."""
     if arg:
         p = pathlib.Path(arg).expanduser()
         if not p.is_file():
@@ -185,14 +183,9 @@ def find_config(arg, draft: pathlib.Path):
         for d in [start, *start.parents]:
             if (d / CONFIG_NAME).is_file():
                 return (d / CONFIG_NAME).resolve()
-    ptr = home() / POINTER
-    try:
-        p = pathlib.Path(json.loads(ptr.read_text("utf-8")).get("brainConfig", ""))
-        if p.is_file():
-            return p.resolve()
-    except (OSError, ValueError, AttributeError):
-        pass
-    return None
+    # The make_config.py --register pointer, in brain-config.ts pointerFiles order.
+    import claude_config
+    return claude_config.read_pointer()
 
 
 def brain_root(config_path, config) -> pathlib.Path | None:
