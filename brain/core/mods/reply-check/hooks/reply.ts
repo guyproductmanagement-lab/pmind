@@ -218,7 +218,7 @@ export function findBareLines(text: string): Hit | undefined {
 
 // 6. Word count before and after, when the owner's prompt asked for a tighten pass.
 // Only a real ask on text: not a word inside a path, file or mod name (mods/deslop-auto,
-// deslop_verify.py) or a code span, and "cut" only when aimed at words ("cut it", "cut this down",
+// deslop_facts.py) or a code span, and "cut" only when aimed at words ("cut it", "cut this down",
 // "cut the draft"), not "cut a ticket" or "cut scope". "fix" is never a tighten ask.
 export const TIGHTEN_ASK =
   /(?<![\w.\\-]|[\w.]\/)\b(tighten\w*|de-?slop\w*|shorten\w*|cut(?=\s+(?:it|this|that|them|these|those|the (?:text|draft|post|reply|answer|copy|words|message|section|paragraph|doc|summary))\b|\s+(?:down|back)\b|\s+by\s+\d))\b(?![-_./\\]\w)/i

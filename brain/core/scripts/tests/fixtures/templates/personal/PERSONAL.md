@@ -100,7 +100,7 @@ Act and tell.
 ## Tightening strength
 
 - Floor: 10%
-<!-- A tighten pass must cut at least this share of words without losing a fact, or it goes again (deslop_verify.py). 0% turns it off; raise it, e.g. 15% or 25%, for a harder cut. -->
+<!-- A tighten pass must cut at least this share of words without losing a fact, or it goes again (deslop_facts.py verify). 0% turns it off; raise it, e.g. 15% or 25%, for a harder cut. -->
 - Bullet ceiling: 30 words
 <!-- The long-bullet flag and the bullet-words check fire over this. 0 turns them off; 20 is strict. -->
 - Chat and ticket floor: any cut

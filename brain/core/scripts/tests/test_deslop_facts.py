@@ -1,5 +1,5 @@
 """Tests for core/scripts/deslop_facts.py: attributed quotes, counts, the shared quote locate, and
-both CLI entry points (deslop_facts.py and the deslop_verify.py shim).
+the CLI (deslop_facts.py and deslop_facts.py verify).
 Run: py -3 core/scripts/tests/test_deslop_facts.py   (python3 on Mac and Linux)"""
 
 from __future__ import annotations
@@ -143,16 +143,15 @@ class Cli(Tmp):
         self.assertIn("WRONG (1)", r.stdout)
         self.assertIn("Dana Reyes's turns", r.stdout)
 
-    def test_verify_runs_from_both_entry_points(self):
+    def test_verify_runs_from_the_cli(self):
         before, after = self.dir / "before.md", self.dir / "after.md"
         before.write_text("In order to ship, Northwind Bank needs 1,200 seats by 2026-11-01, really.\n", encoding="utf-8")
         after.write_text("Northwind Bank needs 1,200 seats by 2026-11-01.\n", encoding="utf-8")
-        for cmd in (("deslop_facts.py", "verify"), ("deslop_verify.py",)):
-            r = self.run_script(*cmd, before, after, "--floor", "10")
-            self.assertEqual(r.returncode, 0, r.stdout + r.stderr)
-            self.assertIn("PASSED", r.stdout)
+        r = self.run_script("deslop_facts.py", "verify", before, after, "--floor", "10")
+        self.assertEqual(r.returncode, 0, r.stdout + r.stderr)
+        self.assertIn("PASSED", r.stdout)
         after.write_text("Northwind needs seats soon.\n", encoding="utf-8")
-        r = self.run_script("deslop_verify.py", before, after, "--quiet")
+        r = self.run_script("deslop_facts.py", "verify", before, after, "--quiet")
         self.assertEqual(r.returncode, 1, r.stdout + r.stderr)
 
 

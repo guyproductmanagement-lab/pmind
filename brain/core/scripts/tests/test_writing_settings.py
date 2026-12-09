@@ -1,5 +1,5 @@
 """The owner's writing settings drive the engine's rules: company/checks.json em dash, emoji,
-exclamation and never-words rows, deslop.py rewrites and flags, and deslop_verify.py's floor.
+exclamation and never-words rows, deslop.py rewrites and flags, and the deslop_facts.py verify floor.
 Nothing here is one person's taste: the defaults are neutral (PERSONAL.md § Writing taste)."""
 from __future__ import annotations
 
@@ -18,7 +18,7 @@ sys.path.insert(0, str(ENGINE / "core" / "scripts" / "checks"))
 sys.path.insert(0, str(HERE))
 from _fixture import template  # noqa: E402
 import deslop as D  # noqa: E402
-import deslop_facts as V  # noqa: E402  (the tightening guard; deslop_verify.py is its shim)
+import deslop_facts as V  # noqa: E402  (the tightening guard)
 import lib  # noqa: E402
 
 DASH = "Coverage is partial — four calendars return nothing.\n"

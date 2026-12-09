@@ -3,7 +3,6 @@
 
   deslop_facts.py <rewrite> <source> [<source>...] [--names "A,B"]     facts may not ARRIVE
   deslop_facts.py verify <before> <after> [flags]                        facts may not LEAVE
-  (deslop_verify.py <before> <after> runs the second; it is a shim kept for old callers.)
 
 ADDED FACTS. A rewrite that "tightens" by swapping a vague line for a confident number, name or
 date has invented a fact. This lists every fact in the rewrite that no source holds.
@@ -841,7 +840,7 @@ def claim_report(claims):
     return out
 
 
-# --- lost facts: the tightening guard (`deslop_facts.py verify`, deslop_verify.py) ------------
+# --- lost facts: the tightening guard (`deslop_facts.py verify`) ---------------------------------
 
 DEFAULT_FLOOR = 10.0
 

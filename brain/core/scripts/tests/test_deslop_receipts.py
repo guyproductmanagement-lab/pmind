@@ -1,4 +1,4 @@
-"""Tests for the receipt pruning in core/scripts/deslop_verify.py. Run: python3 -m unittest discover -s core/scripts/tests"""
+"""Tests for the receipt pruning in core/scripts/deslop_facts.py (verify). Run: python3 -m unittest discover -s core/scripts/tests"""
 
 from __future__ import annotations
 
@@ -13,7 +13,7 @@ from pathlib import Path
 HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE.parent))
 
-import deslop_facts as V  # noqa: E402  (the tightening guard; deslop_verify.py is its shim)
+import deslop_facts as V  # noqa: E402  (the tightening guard)
 
 DAY = 86400
 

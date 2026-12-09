@@ -52,7 +52,7 @@ Then cut what no rule sees: two sections on the same ground are one; a table and
 **4. Verify.**
 
 ```bash
-python3 <brain>/core/scripts/deslop_verify.py /tmp/deslop-before-$(basename <file>) <file>
+python3 <brain>/core/scripts/deslop_facts.py verify /tmp/deslop-before-$(basename <file>) <file>
 ```
 
 - Exit 0: report the `words before -> after` line
@@ -69,8 +69,8 @@ B=$(basename <file>); H="## <exact heading of the section that may change>"
 section(){ awk -v h="$H" 'index($0,h)==1{on=1;print;next} on&&/^##? /{on=0} on' "$1"; }
 section /tmp/deslop-before-$B > /tmp/deslop-section-before-$B
 section <file> > /tmp/deslop-section-after-$B
-python3 <brain>/core/scripts/deslop_verify.py /tmp/deslop-section-before-$B /tmp/deslop-section-after-$B
-python3 <brain>/core/scripts/deslop_verify.py /tmp/deslop-before-$B <file> --floor 0 --reason "only $H may change; section cut <N>%"
+python3 <brain>/core/scripts/deslop_facts.py verify /tmp/deslop-section-before-$B /tmp/deslop-section-after-$B
+python3 <brain>/core/scripts/deslop_facts.py verify /tmp/deslop-before-$B <file> --floor 0 --reason "only $H may change; section cut <N>%"
 ```
 
 - The section call must exit 0; its percent goes in `--reason` and in the reply
