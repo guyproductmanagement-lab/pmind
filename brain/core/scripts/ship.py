@@ -27,6 +27,8 @@ switches checks on or off and sets the de-slop destination, the floor and the re
               rows ship.py runs itself: word-count, prd-headers, deck slides and layout; and the
               code rows core/scripts/artifact_gate.py measures (ai-voice/measured)
   4 facts     deslop_facts.py against the named sources: numbers, dates, quotes, tickets, links;
+              a quote tied to a speaker must sit in that speaker's turns of the transcript it
+              names; an "N calls" count must match the list it sums (counts run with no source);
               meeting links are listed by meeting id for the session to fetch live: config
               meetingLinks, a list of regexes whose first group is the id (set it under
               overrides in brain.config.json), default meeting:<id>
@@ -70,8 +72,7 @@ sys.path.insert(0, str(HERE / "checks"))
 sys.path.insert(1, str(HERE))
 import lib  # noqa: E402
 import deslop as D  # noqa: E402
-import deslop_facts as F  # noqa: E402
-import deslop_verify as V  # noqa: E402
+import deslop_facts as F  # noqa: E402  (also the tightening guard, F.verify)
 
 VERSION = "1"
 KINDS = ("post", "ticket", "deck", "changelog", "page")
@@ -561,9 +562,15 @@ def masked(text: str, keep: set[int] | None) -> str:
     return "\n".join(l if n in keep else "" for n, l in enumerate(text.split("\n"), 1))
 
 
-def step_facts(text, sources_texts, n_paths, meetings, missing, names, answer, config, rows):
+def step_facts(text, sources_texts, n_paths, meetings, missing, names, answer, config, rows,
+               src_paths=(), base=None):
     rule = rule_for("facts", config, rows)
     out, notes = [], []
+    for no, kind, item, msg, _line in F.claim_problems(text, F.Library(src_paths, base)):
+        if kind == "note":
+            notes.append(f"facts: line {no}: {msg}")
+        else:
+            out.append(hit("facts", "facts", answer, no, item, f"{kind}: {msg}", rule))
     for mid in meetings:
         notes.append(f"facts: meeting {mid}: fetch it live in the session and check its quotes")
     for s in missing:
@@ -811,7 +818,7 @@ def run(a) -> int:
                                     "before": a.before, "writing": writing_style(config)},
                                    sort_keys=True, ensure_ascii=False).encode("utf-8"))
     report, hits = [], []
-    gone = V.prune_receipts(store, KEEP_DAYS) if store.is_dir() else 0
+    gone = F.prune_receipts(store, KEEP_DAYS) if store.is_dir() else 0
     if gone:
         report.append(f"receipts: pruned {gone} older than {KEEP_DAYS} days")
     report.append(f"ship: {file_key}  kind {kind}, goes to {meta.get('goes_to') or '?'}  ({rows_note})")
@@ -911,7 +918,7 @@ def run(a) -> int:
         bp = pathlib.Path(a.before).expanduser()
         if not bp.is_file():
             raise Usage(f"--before {a.before}: not found")
-        ok, _rc, vlines = V.verify(bp.read_text(encoding="utf-8-sig"), text, float(kind_cfg["floor"]))
+        ok, _rc, vlines = F.verify(bp.read_text(encoding="utf-8-sig"), text, float(kind_cfg["floor"]))
         report.append(f"floor {kind_cfg['floor']}%: " + (vlines[-1] if vlines else ""))
         if not ok:
             hits.append(hit("checks", "floor", "block", 0, "", vlines[-1] if vlines else "verify failed",
@@ -927,7 +934,7 @@ def run(a) -> int:
         people = [p for p in (config.get("people") or []) if isinstance(p, str)]
         names = {w.lower() for p in people for w in re.findall(r"[A-Z][a-z]+", p)}
         found, notes = step_facts(masked(checked, keep), src_texts, len(src_texts), meetings, missing, names,
-                                  str(kind_cfg.get("facts") or "warn"), config, rows)
+                                  str(kind_cfg.get("facts") or "warn"), config, rows, paths, draft.parent)
         hits += found
         report += notes
         report.append(f"facts: {len(src_texts)} source file(s), {len(meetings)} meeting(s) to fetch live")
@@ -1003,7 +1010,7 @@ def main(argv=None) -> int:
     ap.add_argument("--source", action="append", default=[])
     ap.add_argument("--check", action="store_true", help="report only: no fixes written, no receipt")
     ap.add_argument("--json", action="store_true")
-    ap.add_argument("--before", help="the text before this pass: deslop_verify.py at the kind's floor")
+    ap.add_argument("--before", help="the text before this pass: deslop_facts.py verify at the kind's floor")
     ap.add_argument("--edit-of", dest="edit_of")
     g = ap.add_mutually_exclusive_group()
     g.add_argument("--part")

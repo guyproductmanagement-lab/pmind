@@ -13,7 +13,7 @@ from pathlib import Path
 HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE.parent))
 
-import deslop_verify as V  # noqa: E402
+import deslop_facts as V  # noqa: E402  (the tightening guard; deslop_verify.py is its shim)
 
 DAY = 86400
 

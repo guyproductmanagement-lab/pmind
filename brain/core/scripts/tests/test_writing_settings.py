@@ -18,7 +18,7 @@ sys.path.insert(0, str(ENGINE / "core" / "scripts" / "checks"))
 sys.path.insert(0, str(HERE))
 from _fixture import template  # noqa: E402
 import deslop as D  # noqa: E402
-import deslop_verify as V  # noqa: E402
+import deslop_facts as V  # noqa: E402  (the tightening guard; deslop_verify.py is its shim)
 import lib  # noqa: E402
 
 DASH = "Coverage is partial — four calendars return nothing.\n"

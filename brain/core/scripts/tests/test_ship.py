@@ -587,6 +587,23 @@ class PrdTemplate(unittest.TestCase):
         self.assertIn("bold-leadins", ids(out), out["hits"])
 
 
+class Claims(unittest.TestCase):
+    """deslop_facts.claim_problems runs in the facts step: a count that does not match its list."""
+
+    def setUp(self):
+        self.b = Brain()
+
+    def tearDown(self):
+        self.b.done()
+
+    def test_count_mismatch_is_a_facts_hit(self):
+        d = self.b.brain / "drafts" / "post.md"
+        d.write_text("---\nkind: post\n---\n\nWe heard it on 3 calls (Northwind, Globex).\n", encoding="utf-8")
+        code, out = self.b.shipj(d, "--check")
+        msgs = [h["message"] for h in out["hits"] if h["id"] == "facts"]
+        self.assertTrue(any(m.startswith("count: says 3") for m in msgs), out["hits"])
+
+
 class Pointer(unittest.TestCase):
     """The --register pointer is found in brain-config.ts pointerFiles order: PM_BRAIN_HOME/.claude,
     else CLAUDE_CONFIG_DIR, else ~/.claude; then ~/.claude. ship.py and deslop.py read it the same way."""

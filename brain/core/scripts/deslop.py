@@ -733,7 +733,7 @@ def worklist(path, text, flags):
     list and a definition of done. Without it the instruction is "make this tighter", which is how
     every earlier pass ended up rewording instead of cutting.
 
-    Pair it with deslop_verify.py. Worklist says what to cut, verify says whether the cut was
+    Pair it with `deslop_facts.py verify`. Worklist says what to cut, verify says whether the cut was
     legitimate. Neither is useful alone: the first has no discipline, the second has no judgement.
     """
     import json
