@@ -66,10 +66,11 @@ Read from `company/prototype.md` § Options. A missing section, a blank value or
 6. **Check permissions.** App copy or worktree rounds on: list the file and shell access in `prototype.md` § Permissions a round needs. Default mode needs write access to `drafts/` only.
    - Ask once for anything missing, before fan-out; nothing gets asked mid-round
 7. **Build.** Default: build each item yourself, or one background agent per item, writing `drafts/prototypes/<slug>.html`; use the build brief without its worktree, flag and push lines.
-   - Worktree rounds on: one background agent per item, all in one message, each in its own git worktree; brief below
+   - Worktree rounds on: one background agent per item, all in one message, each in its own git worktree; [`briefs.md`](./briefs.md) § Build brief
    - Never two agents in one worktree or one file
    - The base folder is for the merge only
-8. **Merge and publish once** (worktree rounds or publish on), when the round's items are in. One background agent, brief below. Default mode skips this step.
+   - Optional setups (two machines share a base, machine limits, stalled polish): [`briefs.md`](./briefs.md) § Advanced
+8. **Merge and publish once** (worktree rounds or publish on), when the round's items are in. One background agent, [`briefs.md`](./briefs.md) § Merge brief. Default mode skips this step.
 9. **Live check yourself** (publish on). Run the deploy check and bundle check from `prototype.md` § Publish. Default mode: open the file in a headless browser (Playwright if installed) and check it renders with no page errors; no headless browser: the owner opens it, and the report says the render check was theirs.
    - Both must match the merge report before the word "live"
    - Until then, say plainly the round is not live
@@ -87,53 +88,6 @@ Read from `company/prototype.md` § Options. A missing section, a blank value or
 14. **Stop.** One round per go. Report what is left; build again only on the owner's word.
     - On "enough": stop agents, leave partial edits uncommitted in their worktree, list them
 15. **Learn.** Log per [`../_learn.md`](../_learn.md). Commit the brain.
-
-## Build brief
-
-Full brief for worktree rounds. Default mode drops the Worktree, Flags and Commit lines and writes `drafts/prototypes/<slug>.html` instead.
-
-```text
-You are a subagent. Do not load the brain AGENTS.md or INDEX.md. Em dashes per PERSONAL.md § Writing taste.
-Goal: <one line>. Source: <spec section or ticket>, owner's words: "<verbatim>".
-Reference to match: <file / branch + sha / site folder / none>.
-Worktree: git -C <base folder> fetch origin && git -C <base folder> worktree add <parent>/proto-<item> -b proto-<item> origin/<base branch>
-Install and run per company/prototype.md § Run: <commands, runtime>.
-Flags: <flag name> "<label>", declared per prototype.md § Flags, starting off. Child flags: <list or none>.
-Behaviors, each with its source; build no other: <behavior | source>, ...
-Design rulings (paste DESIGN-DECISIONS.md rows that apply):
-  <rows>
-Look rules:
-  Design system only: components from <library>, tokens from <tokens file>. No hardcoded colours, font sizes or spacing, no new UI library. Single HTML file: declare the tokens once as CSS variables in a :root block at the top; nothing hardcoded below it. List every spot you could not keep this.
-  Flag on and flag off look the same at a glance: same grid, row height, fonts, colours, columns. Only the feature's own pieces differ.
-  Port of an old prototype: keep its content and fake data; it must look like the real page it replaces.
-  "Like X": reuse X's own component or copy X's page layout; screenshot X next to the result at the same width.
-  New piece (app copy on): add it to the design system docs page in the same round.
-Demo data per prototype.md § Demo data: fictional company, app enums, every id resolves.
-Checks: <type check>; <demo build>; headless browser only, never a visible one.
-  Screenshot pairs in <scratchpad>/<item>-compare/: flag off vs on, reference vs result.
-Serve checks on a free port in <range>; stop it when done.
-Commit on proto-<item>, push the branch. Do not merge or publish.
-Never edit the base folder. Never stash, reset, restore or checkout there. The product repo is read only.
-No writes to chat, ticket tool or sheets.
-Report in under 8 lines: what you built, files, branch sha, checks, screenshot folder, gaps, design system spots you could not keep.
-```
-
-## Merge brief
-
-Worktree rounds or publish on only.
-
-```text
-You are a subagent. Do not load the brain AGENTS.md or INDEX.md. Em dashes per PERSONAL.md § Writing taste.
-In <base folder>: git fetch origin; git status (stop on changes you did not make); fast-forward to origin/<base branch>.
-Merge in order: <branch sha>, ...
-Conflicts in flag declarations, the flag panel, design system docs, navigation or demo data registries: keep both sides. Every prototype flag stays off by default.
-<type check>; <demo build>; headless check: the flag panel lists every prototype flag and each touched page renders with no page errors.
-git push origin <base branch>. Publish per company/prototype.md § Publish.
-Deploy check and bundle check per § Publish; both must pass.
-Remove each merged worktree with no changes; stop servers in <range> that serve them.
-Never open a visible browser. Never stash, reset, restore or checkout work you did not make.
-Report: conflicts, base sha, publish sha, deploy status, flags listed, worktrees removed.
-```
 
 ## Data check
 
@@ -200,31 +154,6 @@ For a project that changes how a product page looks or works. The spec comes aft
    - Success: done-lines
 6. **Stress it.** Run the stress skill, kind prd, on the draft; fix the holes it finds. Show the draft. Any write to the ticket tool waits for the owner's word, per COMPANY.md § Write gates.
 
-## Advanced
-
-Optional setups. Skip this section unless `prototype.md` fills the field it names.
-
-### Two machines share a base
-
-When `prototype.md` § Bases says two machines share a base:
-
-- Step 7: run its sync-before command before the first edit and its sync-after command after every build commit
-- A failed sync-before stops the build; a failed sync-after goes in the report
-- Build brief: add the line "Sync: <sync-before command> before the first edit, <sync-after command> after each commit."
-- Merge brief: add the line "Sync: <sync-before command> before the merge, <sync-after command> after the push."
-
-### Machine limits
-
-When `prototype.md` § Run names a CPU or memory cap: add it to the build brief's Install line, and run no more build agents at once than the cap allows.
-
-### Stalled polish
-
-When a prototype that already works is being improved, and the new route hits setup trouble (sign-in, headless browser, selectors, recording tools):
-
-- After 2 failed attempts on that route, stop and hand over the version that is ready
-- Apply the owner's latest small asks (a crop, a label) to the ready version first
-- Offer the better route as one owner call; try it again only on the owner's word
-
 ## What went wrong before, and the fix
 
 | Problem | Fix |
@@ -245,11 +174,11 @@ When a prototype that already works is being improved, and the new route hits se
 | Round replies narrated progress | Step 11: one ready line plus link |
 | A port regenerated fake data and counts went to zero | Keep the original fake data |
 | Design rulings got lost in chat | Step 12: every ruling goes to DESIGN-DECISIONS.md that turn |
-| A build ran on one machine without the other machine's last commits | § Advanced: sync before and after each build when two machines share a base |
+| A build ran on one machine without the other machine's last commits | [`briefs.md`](./briefs.md) § Advanced: sync before and after each build when two machines share a base |
 | A new prototype went to the wrong base | Step 3: pick the base by the kind of ask from § Bases |
 | The owner was shown the landing page and could not tell what changed | Step 11 and § Opening: compare first, open the changed page |
 | A spec written before the build promised more than the prototype showed | § UI/UX project flow: spec after the build, then stress kind prd |
-| Minutes of polish debugging held back a version that was ready | § Advanced, Stalled polish: 2 failed attempts, then ship what is ready |
+| Minutes of polish debugging held back a version that was ready | [`briefs.md`](./briefs.md) § Advanced, Stalled polish: 2 failed attempts, then ship what is ready |
 
 ## Learn and improve
 
