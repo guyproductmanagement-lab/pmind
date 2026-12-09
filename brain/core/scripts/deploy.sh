@@ -6,6 +6,12 @@
 # Upgrades: docs/install.md § Upgrade.
 # Needs git with your name and email set. No Python needed.
 set -euo pipefail
+# Windows cannot move a folder while bash reads a script inside it: run from a temp copy.
+if [ -z "${PMIND_DEPLOY_COPY:-}" ]; then
+  copy="$(mktemp)"; cp "$0" "$copy"
+  PMIND_DEPLOY_COPY="$copy" exec bash "$copy" "$@"
+fi
+trap 'rm -f "$PMIND_DEPLOY_COPY"' EXIT
 root="$(git rev-parse --show-toplevel 2>/dev/null)" || { echo "deploy: run this inside the pmind clone" >&2; exit 1; }
 cd "$root"
 if [ ! -f brain/AGENTS.md ]; then
