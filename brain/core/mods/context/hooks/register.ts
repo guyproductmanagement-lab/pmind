@@ -8,7 +8,6 @@ import { bodyOf, folderNote, forget, globBase, loadRules, loopOf, matches, note,
 import { DEFAULT_TYPE, enqueue, dequeue, foldersNamed, rulesIn, take, type Queued } from './agents'
 import { FAN_OUT_TOOLS, countCall, hasPending, launched, resetSolo, settings, takePending } from './solo'
 import { gatePickerContext } from './gates'
-import { brainCommits, brainPull, commitsContext, recurring, recurringContext, skipPatterns, startupOwnsPull } from './start'
 import {
   AGENT_LINES_FRAME,
   CHECK,
@@ -26,9 +25,8 @@ import {
 //   classic.SubagentStart  agent lines and the named folders
 //   classic.UserPromptSubmit  fan-out gate on a multi-part ask, correction check, mid-task note,
 //                        the gate picker, reply examples
-//   classic.SessionStart the gate picker (gates.ts), the brain pull (fast-forward only; left to
-//                        core/scripts/startup.py at the brain root, see start.ts), top recurring
-//                        rules, the brain's commits since yesterday
+//   classic.SessionStart the gate picker (gates.ts). The brain pull, top recurring rules and the
+//                        brain's commits are core/scripts/startup.py's, the brain's SessionStart hook
 // Never blocks, except solo-watch's one deny at twice the threshold when fanOut.block is on.
 // Every value comes from brain.config.json; every note logs one fire naming checks.<id>.rule.
 
@@ -71,6 +69,13 @@ function rulesOf($: Any$, l: Loaded): Promise<Rule[]> {
   return loadRules($, l.brainRoot, rulesRootsOf(cfg(l)))
 }
 
+// Claude Code loads .claude/rules/ by itself in a session whose folder is the brain root, so the
+// loader leaves that root out there. In the home folder, a brain subfolder or any other folder
+// nothing else loads it, so the loader keeps it.
+export const NATIVE_ROOT = '.claude/rules'
+const folderOf = (p: string | null | undefined) => (p ?? '').replace(/\\/g, '/').replace(/\/+$/, '').toLowerCase()
+export const nativeLoads = (l: Pick<Loaded, 'cwd' | 'brainRoot'>): boolean => folderOf(l.cwd) !== '' && folderOf(l.cwd) === folderOf(l.brainRoot)
+
 // ---------------------------------------------------------------------------
 // tool.call links
 
@@ -88,7 +93,8 @@ function relOf(call: Record<string, unknown>, l: Loaded): string | undefined {
 
 async function loaderAdds($: Any$, l: Loaded, call: Record<string, unknown>, rel: string): Promise<string[]> {
   const dirTool = call.tool === 'Grep' || call.tool === 'Glob'
-  const hit = (await rulesOf($, l)).filter(r => matches(r, rel) || (dirTool && matches(r, `${rel}/x.md`)))
+  const skipNative = nativeLoads(l)
+  const hit = (await rulesOf($, l)).filter(r => !(skipNative && r.root === NATIVE_ROOT) && (matches(r, rel) || (dirTool && matches(r, `${rel}/x.md`))))
   if (!hit.length) return []
   const fresh = await reserve($, loopOf(call.agentId), hit)
   for (const r of fresh) await log($, l, CHECK.loader, 'allow', r.path)
@@ -225,28 +231,6 @@ export async function sessionStart($: Any$, e: any, next: any) {
   const add: string[] = []
   // The gate picker is the main thread's: a subagent never gets it.
   if (e?.agent_id === undefined) await addGate($, l, add)
-  // The brain pull first, so the commit list below holds what it brought. At the brain root the
-  // brain's own startup hook pulls; the mod does not fetch a second time.
-  const pulled = (await startupOwnsPull($, l.brainRoot, l.cwd)) ? undefined : await brainPull($, l.brainRoot)
-  if (pulled) {
-    add.push(pulled)
-    await log($, l, CHECK.brainPull, pulled.startsWith('brain pulled') ? 'allow' : 'warn', pulled)
-  }
-  try {
-    const top = recurringContext(recurring(await rulesOf($, l)))
-    if (top) {
-      add.push(top)
-      await log($, l, CHECK.recurring, 'allow')
-    }
-  } catch {
-    // nothing added
-  }
-  const out = await brainCommits($, l.brainRoot)
-  const commits = out === undefined ? undefined : commitsContext(out, skipPatterns(cfg(l)), checkRule(cfg(l), CHECK.commits))
-  if (commits) {
-    add.push(commits)
-    await log($, l, CHECK.commits, 'allow')
-  }
   return add.length === 0 ? r : { ...r, additionalContext: [...(r.additionalContext ?? []), ...add] }
 }
 

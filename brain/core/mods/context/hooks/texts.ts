@@ -14,9 +14,6 @@ export const CHECK = {
   correction: 'correction',
   midTask: 'mid-task',
   replyExamples: 'reply-examples',
-  brainPull: 'brain-pull',
-  commits: 'commits',
-  recurring: 'recurring',
   changedUnderMe: 'changed-under-me',
   gatePicker: 'gate-picker',
 } as const
