@@ -253,7 +253,7 @@ export const PATH_RULES: readonly PathRule[] = [
   {
     rule: 'decision-schema',
     module: 'schema-check',
-    does: 'warns on a decision file missing Status, Date or reverse sections, a bad Status, or untagged evidence',
+    does: 'warns on a decision file with no Reopen if section (the provenance hook blocks on State, When and source tags)',
     paths: '<brain>/decisions/**/*.md (not INDEX.md, _SCHEMA.md, README.md)',
     covers: (p, roots) => decisionRel(p, roots) !== undefined,
     sample: 'decisions/2026-11-04-x.md',

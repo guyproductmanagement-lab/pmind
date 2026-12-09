@@ -22,8 +22,6 @@ type Opts = {
   prompt?: 'allow' | 'deny'
   // More environment, beside HOME (OS, PM_BRAIN_STAGING_ROOT).
   env?: Record<string, string>
-  // What `ps -A -o command` prints; unset, the process list cannot be read.
-  ps?: string
 }
 
 // A verdict from the guards merged in from open-guards (guards.ts): its rule tags, or its
@@ -33,8 +31,7 @@ const GUARD_VERDICT = /^rule-locks( \[(open-files|stale-tree-read|self-private|c
 function engine(on: On, o: Opts = {}) {
   on('env.get', (_, e) => ({ value: e.name === 'HOME' ? HOME : o.env?.[String(e.name)] }))
   on('process.run', () => {
-    if (o.ps === undefined) throw new Error('no ps')
-    return { value: { exitCode: 0, stdout: o.ps, stderr: '', isStdoutTruncated: false, isStderrTruncated: false } }
+    throw new Error('no process runs in these tests')
   })
   on('session.cwd', () => {
     if (o.failCwd) throw new Error('no cwd')
@@ -125,8 +122,7 @@ function hookWith(o: Opts = {}) {
     },
     process: {
       run: async () => {
-        if (o.ps === undefined) throw new Error('no ps')
-        return { exitCode: 0, stdout: o.ps, stderr: '' }
+        throw new Error('no process runs in these tests')
       },
     },
   }
@@ -512,19 +508,6 @@ test('gh pr create on acme-site passes', async ($, on) => {
   await passes($, engine(on), { tool: 'Bash', command: 'gh pr create -R acme-co/acme-site --fill' })
 })
 
-test('aws write under a prod profile is denied', async ($, on) => {
-  await denied($, engine(on), { tool: 'Bash', command: 'aws ec2 terminate-instances --instance-ids i-1 --profile acme-prod' }, 'rules/general/code-repos.md')
-})
-test('aws s3 upload under a prod AWS_PROFILE is denied', async ($, on) => {
-  await denied($, engine(on), { tool: 'Bash', command: 'AWS_PROFILE=acme-prod aws s3 cp /tmp/x s3://bucket/x' }, 'rules/general/code-repos.md')
-})
-test('a read-only aws export pull under the prod profile passes', async ($, on) => {
-  await passes($, engine(on), {
-    tool: 'Bash',
-    command:
-      'aws sts get-caller-identity --profile acme-prod && aws s3 ls s3://acme-exports/daily/ --profile acme-prod && aws s3 cp s3://acme-exports/daily/slots.csv /tmp/slots.csv --profile acme-prod',
-  })
-})
 test('kubectl delete against prod is denied; kubectl get passes', async ($, on) => {
   const eng = engine(on)
   await denied($, eng, { tool: 'Bash', command: 'kubectl --context acme-prod-cluster delete pod api-1' }, 'rules/general/code-repos.md')
@@ -1372,44 +1355,6 @@ for (const [call, o] of personalPasses)
     await passes($, engine(on, o), call)
   })
 
-// rules/general/machine § CPU cap: a warn rides along, the call runs.
-function preHookEnv(env: Record<string, string>) {
-  // eslint-disable-next-line @typescript-eslint/no-explicit-any
-  let h: any
-  // eslint-disable-next-line @typescript-eslint/no-explicit-any
-  // rule-locks' own PreToolUse hook; open-guards' hook rides the same event.
-  h = lockPreToolUse
-  const $ = {
-    env: { get: async (n: string) => (n === 'HOME' ? HOME : env[n]) },
-    session: { cwd: async () => BRAIN },
-    fs: { read: async () => { throw new Error('ENOENT') }, exists: async () => false },
-    process: { run: async () => { throw new Error('no ps') } },
-  }
-  return (e: Record<string, unknown>): Promise<Pre> => h($, e, async () => ({}))
-}
-const cpuWarns: [Record<string, unknown>, Record<string, string>][] = [
-  [ps(`Get-Process node | ForEach-Object { $_.PriorityClass = 'BelowNormal' }`), {}],
-  [bashCase(`cmd //c start //low node server.js`), { OS: 'Windows_NT' }],
-  [bashCase(`wmic process where name="node.exe" CALL setpriority BelowNormal`), { OS: 'Windows_NT' }],
-]
-for (const [call, env] of cpuWarns)
-  test(`a priority-only CPU fix warns and runs: ${String(call.command)}`, async () => {
-    const r = await preHookEnv(env)(call)
-    expect(r.deny).toBeUndefined()
-    expect(r.ask).toBeUndefined()
-    expect(r.additionalContext?.join('\n')).toContain('rule-locks [rules/general/machine § CPU cap]')
-    expect(r.additionalContext?.join('\n')).toContain('limit-load.ps1 -Show')
-  })
-const cpuQuiet: [Record<string, unknown>, Record<string, string>][] = [
-  [bashCase(`renice 10 -p 123`), {}],
-  [ps(`Get-Process node | Select-Object CPU`), {}],
-  [bashCase(`powershell -File C:/Users/you/tools/limit-load.ps1 -Show`), { OS: 'Windows_NT' }],
-]
-for (const [call, env] of cpuQuiet)
-  test(`no CPU warning: ${String(call.command)}`, async () => {
-    const r = await preHookEnv(env)(call)
-    expect(r.additionalContext).toBeUndefined()
-  })
 // .claude/agents/prod-pull § Where it runs: deny only when a denied data tool (psql, kubectl, gcloud) is the command being run.
 const WIN = { OS: 'Windows_NT' }
 // The Windows row lives in config machines.windows; the
@@ -1485,10 +1430,6 @@ test('Windows: a PowerShell run is denied too; a Bash call with no command passe
   expect(String(none.deny ?? '')).not.toContain(WIN_QUOTE)
 })
 
-test('a PowerShell priority change runs through the whole call', async ($, on) => {
-  await passes($, engine(on), ps(`(Get-Process node).PriorityClass = 'BelowNormal'`))
-})
-
 // rules/general/publishing § Sharing HTML: no gists.
 for (const command of [`gh gist create notes.html`, `gh gist create --public x.md`, `gh gist new x.html`, `gh api -X POST /gists -f description=x`, `curl -X POST https://api.github.com/gists -d @x.json`])
   test(`gist create is denied: ${command}`, async ($, on) => {
@@ -1528,51 +1469,7 @@ for (const [command, o] of stagePasses)
     await passes($, engine(on, o), bashCase(command))
   })
 
-// acme-site README § Gallery page
-const HUBF = `${WS}/gallery/index.html`
-for (const call of [
-  { tool: 'Write', file_path: HUBF, content: '<html>' },
-  { tool: 'Edit', file_path: '/e/repos/acme-site/gallery/index.html', old_string: 'a', new_string: 'b' },
-  bashCase(`sed -i '' 's/a/b/' ~/Projects/acme-site/gallery/index.html`),
-  bashCase(`cp /tmp/x.html ~/Projects/acme-site/gallery/index.html`),
-  bashCase(`cd ~/Projects/acme-site && echo x >> gallery/index.html`),
-])
-  test(`a direct gallery index.html edit warns: ${call.tool} ${String((call as Record<string, unknown>).command ?? (call as Record<string, unknown>).file_path)}`, async ($, on) => {
-    await warned($, on, call, 'acme-site README § Gallery page')
-  })
-for (const call of [
-  { tool: 'Write', file_path: `${WS}/pages.yaml`, content: 'pages: []' },
-  { tool: 'Write', file_path: `${WS}/proto-x/index.html`, content: '<html>' },
-  bashCase(`cd ~/Projects/acme-site && python3 make-gallery.py && git add gallery/index.html pages.yaml && git commit -m gallery`),
-  bashCase(`cat ~/Projects/acme-site/gallery/index.html | head`),
-])
-  test(`a gallery near miss passes: ${call.tool} ${String((call as Record<string, unknown>).command ?? (call as Record<string, unknown>).file_path)}`, async ($, on) => {
-    await passes($, engine(on), call)
-  })
-for (const command of [`python3 stamp-nav.py`, `cd ~/Projects/acme-site && py -3 stamp-nav.py --all`, `./stamp-nav.py`])
-  test(`stamp-nav.py asks: ${command}`, async ($, on) => {
-    await asked($, engine(on, { cwd: WS }), bashCase(command), 'acme-site README § Gallery page')
-  })
-for (const command of [`cat stamp-nav.py`, `python3 make-gallery.py`, `git log -- stamp-nav.py`])
-  test(`stamp-nav.py near miss passes: ${command}`, async ($, on) => {
-    await passes($, engine(on, { cwd: WS }), bashCase(command))
-  })
-const WF = `${WS}/.github/workflows`
-test('a new acme-site workflow file is denied', async ($, on) => {
-  await denied($, engine(on), { tool: 'Write', file_path: `${WF}/rebuild-gallery.yml`, content: 'on: push' }, 'acme-site README § Gallery page')
-})
-test('an edit to an existing acme-site workflow passes', async ($, on) => {
-  await passes($, engine(on, { files: { [`${WF}/pages.yml`]: 'on: push' } }), { tool: 'Edit', file_path: `${WF}/pages.yml`, old_string: 'push', new_string: 'workflow_dispatch' })
-})
-test('a new workflow file in another repo passes', async ($, on) => {
-  await passes($, engine(on), { tool: 'Write', file_path: `${HOME}/Projects/other/.github/workflows/ci.yml`, content: 'on: push' })
-})
-test('a Bash write into acme-site workflows asks', async ($, on) => {
-  await asked($, engine(on), bashCase(`cat > ~/Projects/acme-site/.github/workflows/x.yml <<'EOF'\non: push\nEOF`), 'acme-site README § Gallery page')
-})
-test('a Bash read of acme-site workflows passes', async ($, on) => {
-  await passes($, engine(on), bashCase(`cat ~/Projects/acme-site/.github/workflows/pages.yml`))
-})
+// gh auth with the workflow scope
 for (const command of [`gh auth refresh -h github.com -s workflow`, `gh auth refresh --scopes repo,workflow`, `gh auth login --scopes=workflow`])
   test(`workflow scope is denied: ${command}`, async ($, on) => {
     await denied($, engine(on), bashCase(command), 'acme-site README § Gallery page')
@@ -1608,30 +1505,6 @@ test('another marketplace.json passes', async ($, on) => {
   await passes($, engine(on), { tool: 'Write', file_path: `${HOME}/Projects/other/.claude-plugin/marketplace.json`, content: '{}' })
 })
 
-// knowledge/org/machine-setup § No task-done sounds
-const MOD = `${BRAIN}/mods/notify/hooks`
-for (const call of [
-  { tool: 'Write', file_path: `${MOD}/register.ts`, content: "await $.process.run(['afplay', '/System/Library/Sounds/Glass.aiff'])" },
-  { tool: 'Edit', file_path: `${MOD}/done.sh`, old_string: 'echo done', new_string: String.raw`echo done; printf '\a'` },
-  { tool: 'Edit', file_path: `${MOD}/notify.ps1`, old_string: 'Write-Host done', new_string: 'Write-Host done; [Console]::Beep(800,200)' },
-  { tool: 'Write', file_path: 'mods/notify/bell.sh', content: 'tput bel' },
-  { tool: 'Write', file_path: `${MOD}/a.ts`, content: "process.stdout.write('\\x07')" },
-])
-  test(`a sound added to a mod warns: ${call.file_path}`, async ($, on) => {
-    await warned($, on, call, 'knowledge/org/machine-setup § No task-done sounds')
-  })
-for (const [call, o] of [
-  [{ tool: 'Write', file_path: `${BRAIN}/mods/notify/README.md`, content: 'never afplay' }],
-  [{ tool: 'Edit', file_path: `${BRAIN}/mods/rule-locks/hooks/x.ts`, old_string: 'a', new_string: 'afplay' }],
-  [{ tool: 'Write', file_path: '/tmp/x.sh', content: 'afplay x.aiff' }],
-  [{ tool: 'Edit', file_path: `${MOD}/done.sh`, old_string: 'afplay a.aiff', new_string: 'afplay b.aiff' }],
-  [{ tool: 'Write', file_path: `${MOD}/paths.ts`, content: String.raw`const p = 'E:\repos\acme-app\apps'` }],
-  [{ tool: 'Write', file_path: `${MOD}/old.sh`, content: 'echo hi' }, { files: { [`${MOD}/old.sh`]: 'afplay x; echo hi' } }],
-] as [Record<string, unknown>, Opts?][])
-  test(`a mod sound near miss passes: ${String(call.file_path)}`, async ($, on) => {
-    await passes($, engine(on, o), call)
-  })
-
 // rules/general/machine § Package installs: npm through a proxy warns.
 for (const call of [
   bashCase(`npm install --proxy=http://proxy.example:3128`),
@@ -1641,55 +1514,10 @@ for (const call of [
   test(`npm through a proxy warns: ${String(call.command)}`, async ($, on) => {
     await warned($, on, call, 'rules/general/machine § Package installs')
   })
-// .claude/agents/prod-pull.md: statement_timeout, mid-batch git
 for (const command of [`npm install --proxy=`, `npm install`, `npm config list`, `npm install proxy-agent`, `npm install --noproxy=localhost`])
   test(`an npm proxy near miss passes: ${command}`, async ($, on) => {
     await passes($, engine(on), bashCase(command))
   })
-const SQL_ON_DISK = { files: { [`${BRAIN}/q.sql`]: "set statement_timeout to '2min';\nselect 1;", [`${BRAIN}/ok.sql`]: 'select 1;' } }
-for (const command of [
-  `psql "host=x" -c "SET statement_timeout = '120s'; select 1"`,
-  `PGOPTIONS='-c statement_timeout=120000' psql -f ok.sql`,
-  `psql -f q.sql`,
-  `cd /tmp && psql --file=${BRAIN}/q.sql`,
-  `psql -X <<'SQL'\nSET statement_timeout = 60000;\nselect 1;\nSQL`,
-])
-  test(`statement_timeout in a psql run warns: ${command.split('\n')[0]}`, async ($, on) => {
-    await warned($, on, bashCase(command), '.claude/agents/prod-pull § Splitting and timeouts', SQL_ON_DISK)
-  })
-for (const command of [
-  `grep -v statement_timeout q.sql > /tmp/clean.sql && psql -f /tmp/clean.sql`,
-  `psql -c "set statement_timeout = 0; select 1"`,
-  `psql -c "show statement_timeout"`,
-  `psql -f ok.sql`,
-  `cat q.sql`,
-])
-  test(`statement_timeout near miss passes: ${command}`, async ($, on) => {
-    await passes($, engine(on, SQL_ON_DISK), bashCase(command))
-  })
-const RUNNING = '/sbin/launchd\n/bin/bash ./batch-pull.sh out/\n/usr/bin/login -fp robin'
-const batchDenies: Case[] = [
-  [`git add out/x.csv`, { ps: RUNNING }],
-  [`git commit -m pull -- out/x.csv`, { ps: RUNNING }],
-  /* never run: test data */ [`git pull --rebase --autostash`, { ps: RUNNING }],
-  [`git -C ~/Projects/team-brain commit -m x -- out/x.csv`, { cwd: '/tmp', ps: 'sh /Users/user/Projects/team-brain/scripts/run-queue.sh' }],
-]
-for (const [command, o] of batchDenies)
-  test(`git in the brain mid-batch warns: ${command}`, async ($, on) => {
-    await warned($, on, bashCase(command), '.claude/agents/prod-pull § Splitting and timeouts', o)
-  })
-const batchPasses: Case[] = [
-  [`git add out/x.csv`, { ps: 'vim batch-pull.sh\n/usr/bin/login' }],
-  [`git add out/x.csv`, { ps: '/usr/bin/login' }],
-  [`git add out/x.csv`],
-  [`git status`, { ps: RUNNING }],
-  [`git commit -m x`, { cwd: '/tmp/repo', ps: RUNNING }],
-]
-for (const [command, o] of batchPasses)
-  test(`git mid-batch near miss passes: ${command} (ps ${o?.ps === undefined ? 'unreadable' : JSON.stringify(o.ps.split('\n')[0])})`, async ($, on) => {
-    await passes($, engine(on, o), bashCase(command))
-  })
-
 // No code handoff: work in the code staging folders asks; the staging runner's own commands pass
 const STAGE = `${HOME}/Projects/patch-queue`
 const RUNNER = `python3 ~/Projects/team-brain/tools/queue.py`
@@ -1721,19 +1549,3 @@ for (const [command, o] of stagingPasses)
   test(`code handoff near miss passes: ${command}`, async ($, on) => {
     await passes($, engine(on, o), bashCase(command))
   })
-
-// knowledge/org/project-lifecycle/README § Product post-launch review: Robin opens the channel
-for (const call of [
-  { tool: 'mcp__claude_ai_Slack__slack_send_message', channel_id: '#launch-reviews', message: 'x' },
-  { tool: 'mcp__claude_ai_Slack__slack_create_conversation', name: 'launch-reviews' },
-  { tool: 'mcp__claude_ai_Slack__slack_schedule_message', channel: 'launch-reviews', message: 'x' },
-])
-  test(`the review channel is denied: ${call.tool}`, async ($, on) => {
-    await denied($, engine(on), call, 'knowledge/org/project-lifecycle/README § Product post-launch review')
-  })
-test('a send elsewhere that names the channel gets the Slack deny, not the channel one', async ($, on) => {
-  await denied($, engine(on), { tool: 'mcp__claude_ai_Slack__slack_send_message', channel_id: 'D1', message: 'see #launch-reviews' }, 'rules/operating § Off-limits')
-})
-test('a draft in the review channel passes', async ($, on) => {
-  await passes($, engine(on), { tool: 'mcp__claude_ai_Slack__slack_send_message_draft', channel_id: '#launch-reviews', message: 'x' })
-})

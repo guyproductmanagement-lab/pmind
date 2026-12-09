@@ -73,7 +73,7 @@ export function gitShared(command: string, x: Pick<Ctx, 'cwd' | 'home'>): string
   if (!roots.length) return undefined
   const names = [...new Set([brainName(), ...roots.map(r => r.split('/').pop() ?? '')].filter(Boolean))]
   const text = new RegExp(String.raw`(${names.map(esc).join('|')})(?![\w.-])`, 'i')
-  return eachIn(command, { ...x, engRoots: [], awsProfile: undefined, read: async () => '', exists: async () => false } as Ctx, (w, dir) => {
+  return eachIn(command, { ...x, engRoots: [], read: async () => '', exists: async () => false } as Ctx, (w, dir) => {
     if ((w[0] ?? '').replace(/^.*[\\/]/, '').toLowerCase().replace(/\.exe$/, '') !== 'git') return undefined
     const g = gitAt(w.slice(1), dir, x.home)
     const what = gitDiscard(g.sub, g.rest)

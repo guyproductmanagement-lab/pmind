@@ -31,15 +31,11 @@ export async function lockPreToolUse($: EngineInterface, e: Parameters<HookOf<'c
     return {
       home,
       cwd: await $.session.cwd(),
-      awsProfile: await $.env.get('AWS_PROFILE'),
       // repos.readOnly: no writes, runs or pushes; repos.pushLocked: writes and builds pass, push denied.
       engRoots: engReadOnly(home),
       pushRoots: pushLocked(home),
       read: path => $.fs.read(path),
       exists: path => $.fs.exists(path),
-      windows: (await $.env.get('OS')) === 'Windows_NT' || /^([A-Za-z]:|\/[a-zA-Z])\//.test(home),
-      // Read only when a git write in the brain needs it (pull-batch-git).
-      procs: async () => (await $.process.run(['ps', '-A', '-o', 'command'], { timeoutMs: 5_000 })).stdout,
       // The staging runner names its root in PM_BRAIN_STAGING_ROOT (a literal name: the engine lists the variables a mod reads).
       stagingRoot: await $.env.get('PM_BRAIN_STAGING_ROOT'),
       deniedCommands: machine?.deniedCommands ?? [],

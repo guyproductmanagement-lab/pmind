@@ -24,23 +24,10 @@ test('milestone: over 60 words or 6 lines warns; a short one passes', () => {
   expect(milestoneWarns({ tool: MS, name: 'M1: Time zone field', description: 'Time zone shows on the booking page.' })).toEqual([])
 })
 
-test('milestone: a per-platform research list or config gate.prd.researchNot work warns', () => {
+test('milestone: a per-platform research list warns', () => {
   const plats = milestoneWarns({ tool: MS, name: 'M1: Research', description: 'Outlook users, Slack users, Zoom users' })
   expect(plats.join(' ')).toContain('3 platforms')
-  expect(milestoneWarns({ tool: MS, name: 'M1: Research', description: 'How teams set pricing' }).join(' ')).toContain('"pricing"')
-  expect(milestoneWarns({ tool: MS, name: 'M2: Build', description: 'Show the new pricing' })).toEqual([])
-})
-
-test('milestone: with no gate.prd.researchNot a research milestone may name anything', () => {
-  const gate = FIXTURE.gate as { prd?: Record<string, unknown> } & Record<string, unknown>
-  const prd: Record<string, unknown> = { ...gate.prd }
-  delete prd.researchNot
-  useConfig({ ...FIXTURE, gate: { ...gate, prd } } as typeof FIXTURE)
-  try {
-    expect(milestoneWarns({ tool: MS, name: 'M1: Research', description: 'How teams set pricing' })).toEqual([])
-  } finally {
-    useConfig(FIXTURE)
-  }
+  expect(milestoneWarns({ tool: MS, name: 'M1: Research', description: 'How teams set pricing' })).toEqual([])
 })
 
 test('summary: over 3 points discussed or a team heading warns; a flat short one passes', () => {

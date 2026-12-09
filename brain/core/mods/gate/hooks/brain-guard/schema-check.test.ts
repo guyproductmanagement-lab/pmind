@@ -15,21 +15,7 @@ const GOOD = [
   '# Decision record: x',
   '',
   '## State',
-  '**SUPERSEDED 2026-11-05** by [y](./2026-11-05-y.md).',
-  '',
-  '## When',
-  '2026-11-04',
-  '',
-  '## Backing evidence',
-  '<!-- - untagged example in a comment -->',
-  '- Robin said so  [src: chat only]',
-  '- Acme asked  [src: Acme note](../source/adhoc/a.md)',
-  '- Code does it  [src: code, build.py:214-215,234, abc1234]',
-  '- Owner thinks so  [src: hunch, Robin, 2026-11-03]',
-  '',
-  '## Out of scope',
-  '- Not the API  [src: said, Sam, 2026-11-01]',
-  '- Not mobile  [src: known pattern]',
+  'decided',
   '',
   '## Reopen if',
   'A customer churns over it.',
@@ -78,25 +64,15 @@ test('a decision that fits the schema adds nothing', async ($, on) => {
   expect((await write($, DEC)).additionalContext).toEqual(['from beneath'])
 })
 
-test('a bad State, a missing section and an untagged row each warn', async ($, on) => {
-  const bad = GOOD.replace('**SUPERSEDED 2026-11-05** by [y](./2026-11-05-y.md).', 'agreed')
-    .replace('## Reopen if\nA customer churns over it.\n', '')
-    .replace('- Acme asked  [src', '- Three customers asked for it\n- Old style  (chat, no artifact)\n- Acme asked  [src')
-  world(on, { [DEC]: bad })
+test('a decision with no Reopen if section warns; State, When and tags are left to the provenance hook', async ($, on) => {
+  world(on, { [DEC]: GOOD.replace('## Reopen if\nA customer churns over it.\n', '').replace('decided', 'agreed') })
   const r = await write($, DEC, 'Edit')
   expect(r.additionalContext).toHaveLength(2)
   const n = r.additionalContext[1] as string
   expect(n).toContain('schema-check: decisions/2026-11-04-x.md does not match decisions/_SCHEMA.md')
   expect(n).toContain('no `## Reopen if` section')
-  expect(n).toContain('State "agreed" is not one of')
-  expect(n).toContain('Backing evidence row with no source tag: - Three customers asked for it')
-  expect(n).toContain('Backing evidence row with no source tag: - Old style  (chat, no artifact)')
-  expect(n).not.toContain('untagged example')
-  expect(n).not.toContain('\u2014')
-})
-
-test('proposed, on hold and closed, not answered are accepted', () => {
-  for (const s of ['proposed', 'on hold', 'closed, not answered']) expect(problems(GOOD.replace(/^\*\*SUPERSEDED.*$/m, s))).toEqual([])
+  expect(n).not.toContain('agreed')
+  expect(problems(GOOD)).toEqual([])
 })
 
 test('INDEX, _SCHEMA and files outside decisions/ are skipped', async ($, on) => {

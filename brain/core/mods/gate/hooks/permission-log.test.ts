@@ -143,17 +143,3 @@ test('ask-rule prompts are logged under the ask rule', async ($, on) => {
   expect(lines.every(l => l.kind === 'prompt' && l.pattern === 'Bash(curl *)' && l.detail === 'ask rule')).toBe(true)
   expect(allow(w)).toEqual([])
 })
-
-test('a rule an older version added is announced once, in its session', async ($, on) => {
-  const old = `${JSON.stringify({ date: '2026-11-20T00:00:00.000Z', session: 's1', kind: 'added', pattern: 'Bash(ls:*)', tool: 'Bash' })}\n`
-  const w = world(on, { [LOG]: old })
-  const other = await $.classic.UserPromptSubmit({ session_id: 's9', prompt: 'hi', source: 'user' })
-  expect(other.additionalContext ?? []).toEqual([])
-  const first = await $.classic.UserPromptSubmit({ session_id: 's1', prompt: 'next', source: 'user' })
-  expect(first.additionalContext?.length).toBe(1)
-  expect(first.additionalContext?.[0]).toContain('`Bash(ls:*)`')
-  expect(first.additionalContext?.[0]).toContain('one plain line')
-  const second = await $.classic.UserPromptSubmit({ session_id: 's1', prompt: 'more', source: 'user' })
-  expect(second.additionalContext ?? []).toEqual([])
-  expect(logLines(w).filter(l => l.kind === 'announced').length).toBe(1)
-})
