@@ -9,7 +9,7 @@ Input: a feature slug (`/risk <slug>`), a plan, or a pasted draft PRD.
 
 ## Steps
 
-1. **Load.** Read `lessons/risk.md`, then [`core/skills/discovery/SKILL.md`](../../core/skills/discovery/SKILL.md) § E and its step 16 loads: the feature file, `knowledge/strategy.md` § Non-goals, `knowledge/users/insights.md`, decisions that bound the feature, and `knowledge/users/hypotheses/<slug>.md` if it exists. A pasted PRD with no feature file: copy it to `source/docs/` first.
+1. **Load.** Read `lessons/risk.md` if it exists, then [`core/skills/discovery/SKILL.md`](../../core/skills/discovery/SKILL.md) § E and its step 16 loads: the feature file, `knowledge/strategy.md` § Non-goals, `knowledge/users/insights.md`, decisions that bound the feature, and `knowledge/users/hypotheses/<slug>.md` if it exists. A pasted PRD with no feature file: copy it to `source/docs/` first.
 2. **Rate each area:** value, usability, feasibility, viability, other. Status is one of: has hypothesis, stub drafted, confirmed, demoted. Add one line on what is missing.
 3. **Stub the gaps** per PERSONAL.md § Autonomy setting, following `discovery` § E steps 17, 19 and 20:
    - Act and tell: write the stub into the hypothesis file and its INDEX row the same turn

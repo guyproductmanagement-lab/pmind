@@ -1,6 +1,6 @@
 # Learn and improve
 
-Every skill and command links here instead of carrying its own copy. Each keeps a `lessons.md` next to its SKILL.md (commands: `.claude/commands/lessons/<name>.md`), unless its Skill rules row names another file (§ Where a skill's files live).
+Every skill and command links here instead of carrying its own copy. Each keeps a `lessons.md` next to its SKILL.md (commands: `.claude/commands/lessons/<name>.md`), unless its Skill rules row names another file (§ Where a skill's files live). The file does not ship: the first lesson creates it with the header in § Lesson file header.
 
 ## Where a skill's files live
 
@@ -13,12 +13,12 @@ A skill's rules folder, lessons file, checks file and run log may live outside t
 
 ## Before each run
 
-1. Read the lessons file (§ Where a skill's files live), and every file in the rules folder. Lessons not marked "in skill" apply on top of the steps. One that contradicts a step goes to the owner as a call; it never overrides the step silently.
+1. Read the lessons file (§ Where a skill's files live) if it exists, and every file in the rules folder. Lessons not marked "in skill" apply on top of the steps. One that contradicts a step goes to the owner as a call; it never overrides the step silently.
 2. If the owner edited or sent a version of the last output, compare it with what the skill produced (`git log -p` on the file, or the sent text) and log each change as a lesson
 
 ## After each run, and on every correction
 
-1. Append one line to the lessons file:
+1. Append one line to the lessons file; no file yet: create it with § Lesson file header first:
    `<date> | <step> | <what happened, the owner's words verbatim> | <rule it implies> | count 1`
 2. Same rule seen again: raise its count instead of adding a line
 3. Count 2 or more, or the owner states it as a rule: edit the step it belongs to, add a row to the skill's "What went wrong before" table if it has one, and mark the lesson "in skill"

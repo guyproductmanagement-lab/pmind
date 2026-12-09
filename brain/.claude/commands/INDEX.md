@@ -21,7 +21,7 @@
 | [`/tickets`](./tickets.md) | A PRD passed the stress test: split it into issues (epic and stories, project and issues, or labeled issues), shown as a draft, written to the ticket tool only on your yes |
 | [`/publish`](./publish.md) | A finished draft (a PRD that passed the stress test, a decision, a post-launch review) as a page in your docs tool (Notion, Confluence, Google Docs), only on your yes; the page link recorded back in the brain |
 
-Skills live in [`../../core/skills/`](../../core/skills/). Lessons for these commands live in [`lessons/`](./lessons/).
+Skills live in [`../../core/skills/`](../../core/skills/). Lessons for these commands go in `lessons/<name>.md`, made at the first lesson.
 
 ## Shared behaviour
 

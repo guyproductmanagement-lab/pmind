@@ -49,8 +49,8 @@ Every rule has one line here; longer text sits in `core/rules/` and `.claude/rul
 
 ### Skills learn
 
-- Every skill ships with a `lessons.md` next to its SKILL.md and links [`core/skills/_learn.md`](./core/skills/_learn.md)
-- Before a run it reads its lessons
+- Every skill links [`core/skills/_learn.md`](./core/skills/_learn.md); its `lessons.md` sits next to its SKILL.md, made at its first lesson
+- Before a run it reads its lessons, if any
 - After every run or correction it logs one
 - A lesson seen twice, or one the owner states, moves into the skill step it belongs to
 
@@ -68,7 +68,7 @@ Claude Code runs all of this on its own. In Codex, Cursor, Copilot, Gemini CLI o
 
 - Session start: run `py -3 core/scripts/startup.py` (Windows) or `python3 core/scripts/startup.py`, and follow what it prints: the files to read, the pull, the config check, the reads due today
 - A command such as `/ingest` is the file `.claude/commands/<name>.md`: when the owner types the command or asks for what it does, read that file and follow it
-- A skill is `core/skills/<name>/SKILL.md`: when an ask fits the table below, read that file and its `lessons.md` before you start
+- A skill is `core/skills/<name>/SKILL.md`: when an ask fits the table below, read that file and its `lessons.md`, if any, before you start
 - Path-scoped rules: before you read or edit a file, read every `.claude/rules/*.md` whose `paths` glob matches it
 
 | Command | What it does |

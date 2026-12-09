@@ -9,7 +9,7 @@ Input: a pasted transcript or notes, a file path, a link, a screenshot, or a fre
 
 ## Steps
 
-1. **Load.** Read `lessons/ingest.md`, `knowledge/strategy.md` and `INDEX.md`.
+1. **Load.** Read `lessons/ingest.md` if it exists, `knowledge/strategy.md` and `INDEX.md`.
 2. **Name the kind.** One of the source kinds in [`source/README.md`](../../source/README.md):
 
    | Input | Kind | Digest |

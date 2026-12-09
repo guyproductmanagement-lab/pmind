@@ -9,7 +9,7 @@ Input: a feature slug (`/hypothesize <slug>`), a problem (`/hypothesize "week 2 
 
 ## Steps
 
-1. **Load.** Read `lessons/hypothesize.md`, then [`core/skills/discovery/SKILL.md`](../../core/skills/discovery/SKILL.md) § E and [`knowledge/users/hypotheses/_TEMPLATE.md`](../../knowledge/users/hypotheses/_TEMPLATE.md).
+1. **Load.** Read `lessons/hypothesize.md` if it exists, then [`core/skills/discovery/SKILL.md`](../../core/skills/discovery/SKILL.md) § E and [`knowledge/users/hypotheses/_TEMPLATE.md`](../../knowledge/users/hypotheses/_TEMPLATE.md).
 2. **Pick the mode.**
    - Pre-ship (no launch yet): all five areas, `discovery` § E step 17
    - Post-ship (a number or a call pattern moved): beliefs that would explain it, Came from names the data, step 18

@@ -17,7 +17,7 @@ One command, one pass/fail table. Brain root: see [`load.md`](./load.md).
 2. Show the table as printed, in a code fence
 3. For each FAIL row, show the lines printed under its step and fix what the brain owns:
    - `deslop`: a check or fixture broke. Fix the check in `core/scripts/deslop.py`; never delete a fixture to make it pass
-   - `structure`: add the missing `SKILL.md`, `lessons.md` or Learn and improve section; fix or remove each broken link
+   - `structure`: add the missing `SKILL.md` or Learn and improve section; fix or remove each broken link
    - `config`: fill the named fields in `company/COMPANY.md` or `personal/PERSONAL.md`, or ask the owner for them
    - `tests`: read the failing test's output and fix the code it tests
    - `shared`: run `core/scripts/sync_shared.py` to copy the shared hook files again
@@ -34,7 +34,7 @@ Fourteen rows, in this order. `loader` and `pull` need Node on PATH and skip wit
 | Step | Checks |
 | --- | --- |
 | deslop | `core/scripts/deslop.py --selftest`: every fixture in `core/scripts/deslop-fixtures.txt` |
-| structure | Every skill has `SKILL.md`, `lessons.md` and a Learn and improve pointer; every markdown link in README.md, AGENTS.md, .claude/CLAUDE.md, INDEX.md, `core/rules/`, `core/skills/`, `core/templates/`, `docs/`, `.claude/commands/` resolves |
+| structure | Every skill has `SKILL.md` and a Learn and improve pointer; every markdown link in README.md, AGENTS.md, .claude/CLAUDE.md, INDEX.md, `core/rules/`, `core/skills/`, `core/templates/`, `docs/`, `.claude/commands/` resolves |
 | shared | `core/scripts/sync_shared.py --check`: each mod's copy of the shared hook files in `core/mods/shared/` matches the original |
 | config | Required fields in COMPANY.md and PERSONAL.md are filled; a fresh clone warns, and so does a COMPANY.md § Write gates that still holds `<...>`. With `Name: none`, only PERSONAL.md is checked |
 | tests | Every `tests/` folder under `core/skills/` and `core/mods/`; `claude plugin test` for each mod whose hooks name modules |

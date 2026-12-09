@@ -9,7 +9,7 @@ Input: a slug (`/decide <slug>`) or a one-line framing (`/decide "ship export be
 
 ## Steps
 
-1. **Load.** Read `lessons/decide.md`, [`core/skills/prioritize/SKILL.md`](../../core/skills/prioritize/SKILL.md) § B and [`decisions/_SCHEMA.md`](../../decisions/_SCHEMA.md).
+1. **Load.** Read `lessons/decide.md` if it exists, [`core/skills/prioritize/SKILL.md`](../../core/skills/prioritize/SKILL.md) § B and [`decisions/_SCHEMA.md`](../../decisions/_SCHEMA.md).
 2. **Pick the path.**
    - Several candidates and no pick yet: `prioritize` § A first, then come back
    - "Synthesize, then decide": the case first (task type B), pause for the owner, then this command
