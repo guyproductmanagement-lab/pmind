@@ -89,7 +89,7 @@ def git_out(brain, *args):
 
 
 def version_at(brain, rev, rel):
-    code, text = git_out(brain, "show", f"{rev}:{rel}")
+    code, text = git_out(brain, "show", f"{rev}:./{rel}")  # ./: relative to the brain, which may sit in a subfolder
     if code:
         return None
     try:
