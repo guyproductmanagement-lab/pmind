@@ -71,25 +71,9 @@ export const readOptions = (o: PluginOptions | undefined): Options => {
 export const firstWords = (prompt: string): string =>
   prompt.split(/\s+/).filter(Boolean).slice(0, 3).join(' ')
 
-/**
- * Line starts the harness writes that shared/prompt.ts does not treat as a machine prompt
- * (those mark a whole prompt only when it opens with one): system notices, a reminder block
- * spread over lines, local-command records.
- */
-const MORE_MACHINE_MARKERS = [
-  '[SYSTEM NOTIFICATION',
-  '<system-reminder',
-  '<local-command-caveat',
-  '<local-command-stdout',
-  '<local-command-stderr',
-  '<command-name',
-  '<command-message',
-  '<command-args',
-]
-
 const isMachineLine = (line: string): boolean => {
   const t = line.trimStart()
-  return t !== '' && (isMachinePrompt(t) || MORE_MACHINE_MARKERS.some(m => t.startsWith(m)))
+  return t !== '' && isMachinePrompt(t)
 }
 
 /**
