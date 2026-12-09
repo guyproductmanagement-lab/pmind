@@ -18,6 +18,12 @@ What the model reads, never what it may do. It loads rules, primes subagents and
 
 Prompt, solo and session-start notes act in a session inside the brain or started in the home folder (or anywhere with `"scope": "global"`). Every note logs one fire to the fire log (config `fires.dir`, else `<brain>/.pm-brain/mod-fires/`) naming `checks.<id>.rule`; ids: loader, agent-lines, agent-folder, fan-out, solo-watch, correction, mid-task, reply-examples, changed-under-me, gate-picker.
 
+## Setup
+
+```bash
+claude plugin install context@pmind
+```
+
 ## Config
 
 `brainRoot`, `rulesRoots`, `rulesIndex`, `agentLines`, `replyExamples`, `fanOut`, `agentTypes`, `owner.name`, `checks`, `scope` from `brain.config.json` (see [`docs/mods.md`](../../../docs/mods.md)).

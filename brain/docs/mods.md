@@ -102,7 +102,7 @@ Every mod finds the file the same way, first hit wins:
 | --- | --- |
 | [gate](../core/mods/gate/README.md) | One door before every tool call, every value from `brain.config.json`: the lock table (sends, deletes, history rewrites, private files), denied agent types, write gates, and the send door (ticket guard, PRD checks, a ship receipt on any send of draft text) |
 | [reply-check](../core/mods/reply-check/README.md) | Checks each main-thread reply at turn end and each question dialog against the check rows; a short list of hard rules blocks once, the rest warn on the next prompt |
-| [context](../core/mods/context/README.md) | What the model reads, never what it may do: rules whose `loads_on` glob matches a touched file, agent lines on each subagent start, the fan-out nudge, the gate picker, and the brain pull at session start |
+| [context](../core/mods/context/README.md) | What the model reads, never what it may do: rules whose `loads_on` glob matches a touched file, agent lines on each subagent start, the fan-out nudge and the gate picker; the brain pull at session start is `core/scripts/startup.py`'s |
 | [command-fixes](../core/mods/command-fixes/README.md) | Rewrites known-bad shell commands before they run, such as BSD `sed -i` on the Mac or `clip.exe` in Git Bash |
 | [auto-title](../core/mods/auto-title/README.md) | Names an untitled session from its first prompt, then renames it when the work moves on; a title you set stays |
 | [next-steps](../core/mods/next-steps/README.md) | Suggests up to three next prompts after each turn; press 1, 2 or 3 to put one in the prompt box |

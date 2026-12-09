@@ -628,8 +628,8 @@ const sendAsks = [
 ]
 for (const tool of sendAsks)
   test(`asks: ${tool}`, async ($, on) => {
-    // guard-hook.sh is there and prints nothing (ps ''): the ticket guard runs it on save_release.
-    await asked($, engine(on, { ps: '', files: { [`${BRAIN}/scripts/guard-hook.sh`]: '' } }), { tool }, 'CLAUDE § Never store or send')
+    // guard-hook.sh is there: the ticket guard reads it on save_release.
+    await asked($, engine(on, { files: { [`${BRAIN}/scripts/guard-hook.sh`]: '' } }), { tool }, 'CLAUDE § Never store or send')
   })
 const sendReads = [
   'mcp__claude_ai_Zoom_for_Claude__capabilities_invoke_read',

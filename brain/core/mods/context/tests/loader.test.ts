@@ -122,7 +122,7 @@ test('an unchanged rules file is parsed once', async ($, on) => {
 })
 
 test('Windows spellings and a path relative to the session folder', async ($, on) => {
-  engine(on, { cwd: SUB, files: classic(), cwd: '/work', env: { PM_BRAIN_CONFIG: `${BRAIN}/brain.config.json` } })
+  engine(on, { files: classic(), cwd: '/work', env: { PM_BRAIN_CONFIG: `${BRAIN}/brain.config.json` } })
   expect(shown((await read($, String.raw`\work\brain\drafts\x.md`)).context)).toEqual(['.claude/rules/drafts-and-archiving.md'])
   expect(shown((await read($, 'brain/source/y.md')).context)).toEqual(['.claude/rules/filing.md', '.claude/rules/source-preservation.md'])
 })

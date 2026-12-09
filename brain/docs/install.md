@@ -93,7 +93,7 @@ The hook runs `.claude/hooks/startup.sh`, which starts `startup.py` with the fir
 - `/load`: the same load again, mid-session
 - `/load full`: also the upkeep steps, each only when its setting is on or its check finds something broken: the rules check, learning from silent edits, the done-log build, later gates, mod versions
 - Turn startup off for one machine: put `{"env": {"PM_BRAIN_STARTUP": "off"}}` in `.claude/settings.local.json` (git ignores it); the hook then prints nothing, and `/load` still loads on demand
-- A session started in the home folder or a brain subfolder does not run the hook; the `context` mod (§ Mods), when installed, pulls the brain there instead
+- A session started in the home folder or a brain subfolder does not run the hook, so the brain is not pulled there; run `/load` to pull and load it
 
 ## Machine sync
 
