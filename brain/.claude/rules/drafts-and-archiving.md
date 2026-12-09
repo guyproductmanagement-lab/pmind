@@ -6,8 +6,10 @@ paths:
 
 ### Archive done work
 
-- Archive done work verbatim, never delete it, and log one dated line in [`archive/README.md`](../../archive/README.md) § Log in the same commit
-- Tiers: [`core/rules/archiving.md`](../../core/rules/archiving.md)
+- Live: current, load-bearing, stays
+- Archived: done, superseded or irrelevant today. Moves verbatim to `archive/` or a sibling `-archive.md`.
+- Never deleted, never summarized on the way out
+- Log one dated line in [`archive/README.md`](../../archive/README.md) § Log in the same commit: what moved, where it lives now. The done-log is for finished work, not archive moves
 
 ### A draft a canonical file depends on is not a draft
 

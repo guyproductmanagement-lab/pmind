@@ -19,8 +19,6 @@ House rules, loaded when the workflow they cover runs. They are the brain's defa
 | [open-items.md](./open-items.md) | Open items carry a Closes when line; close only on a quoted source line |
 | [dates-and-ids.md](./dates-and-ids.md) | Ingest: absolute dates from the source's date, "no date stated", IDs copied |
 | [mentions-are-the-signal.md](./mentions-are-the-signal.md) | Chat triage: outside the scope PERSONAL.md § Chat triage sets, not tagged means someone else owns it |
-| [linking.md](./linking.md) | Relative link depth table |
 | [memory-promotion.md](./memory-promotion.md) | Audit trail for promoting an insight |
-| [archiving.md](./archiving.md) | Archive tiers; the draft rules are in `.claude/rules/drafts-and-archiving.md` |
 | [local-folders.md](./local-folders.md) | Folders on this machine read in place, never committed; the list is `local/folders.md` |
 | [no-company.md](./no-company.md) | Running with no employer: `Name: none` in COMPANY.md skips the company layer |

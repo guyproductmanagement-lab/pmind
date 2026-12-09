@@ -30,7 +30,7 @@ Input: none, one check (`/review hypotheses`), or a decision in flight (`/review
 ## Limits
 
 - Compression keeps dissent: a minority signal stays as its own row
-- Archive moves files verbatim ([`core/rules/archiving.md`](../../core/rules/archiving.md)); nothing is deleted
+- Archive moves files verbatim ([`drafts-and-archiving.md`](../rules/drafts-and-archiving.md)); nothing is deleted
 - Skip `self/`
 - A long report nobody reads is a failure mode: keep it to what needs a call
 

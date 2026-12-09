@@ -47,4 +47,4 @@ The key question each time: does the brain improve thinking, or only record it?
 - Every file, command and schema must earn its load cost; rarely used and not strategic means simplify or remove
 - The brain is a compressed, possibly stale copy of reality; question its own assumptions
 - Build for the brain that still works and is still trusted in 6 months, not the most elaborate one
-- Archive moves files verbatim ([`../core/rules/archiving.md`](../core/rules/archiving.md)); pruning never deletes history
+- Archive moves files verbatim ([`../.claude/rules/drafts-and-archiving.md`](../.claude/rules/drafts-and-archiving.md)); pruning never deletes history
