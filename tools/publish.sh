@@ -1,12 +1,12 @@
 #!/usr/bin/env bash
-# Publish pmind, then the pmind plugin, in one run.
+# Publish pmind, then the pmind plugin, in one run. For whoever publishes pmind: it is not part of a brain.
 # 1. Each local commit not yet public is copied onto origin/main with the same files and message.
 #    The local history itself never goes out.
 # 2. Leak scan on what goes out: home paths, and as whole words the terms in every file that
 #    git config pmind.leakTerms names in this clone (git config --add pmind.leakTerms <file>).
 # 3. Push, and move the local "public" branch to it.
 # 4. Rebuild the plugin repo with plugin_copy.sh, commit it, push it.
-#   bash brain/core/scripts/publish.sh [plugin repo folder]    (default: pmind-plugin next to pmind)
+#   bash tools/publish.sh [plugin repo folder]    (default: pmind-plugin next to pmind)
 set -euo pipefail
 bs='\'; src="${BASH_SOURCE[0]//"$bs"//}"; here="${src%/*}"; [ "$here" = "$src" ] && here=.
 root="$(git -C "$here" rev-parse --show-toplevel)"
@@ -49,7 +49,7 @@ if [ -n "$commits" ]; then
 else
   echo "publish: pmind is already public"
 fi
-bash "$root/brain/core/scripts/plugin_copy.sh" "$plugin"
+bash "$root/tools/plugin_copy.sh" "$plugin"
 if git -C "$plugin" diff --cached --quiet; then
   echo "publish: the plugin is already up to date"
 else

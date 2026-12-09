@@ -27,6 +27,7 @@ if git remote get-url origin >/dev/null 2>&1 && ! git remote get-url upstream >/
   git branch --unset-upstream 2>/dev/null || true
 fi
 git rm -q README.md
+git rm -r -q --ignore-unmatch tools  # pmind's publish scripts, not part of a brain
 shopt -s dotglob nullglob
 for f in brain/*; do git mv "$f" .; done
 rmdir brain 2>/dev/null || true

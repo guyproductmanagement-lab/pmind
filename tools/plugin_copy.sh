@@ -2,7 +2,7 @@
 # Build the pmind plugin repo from this brain, as committed: brain/ copied in as the pmind plugin
 # (pmind/), the plugin's own files from core/installer/plugin/, and one marketplace file at the root
 # listing pmind and the mods. Run it after every pmind commit that should reach the plugin.
-#   bash brain/core/scripts/plugin_copy.sh <plugin repo folder>
+#   bash tools/plugin_copy.sh <plugin repo folder>
 set -euo pipefail
 bs='\'; src="${BASH_SOURCE[0]//"$bs"//}"; here="${src%/*}"; [ "$here" = "$src" ] && here=.
 root="$(git -C "$here" rev-parse --show-toplevel)"
