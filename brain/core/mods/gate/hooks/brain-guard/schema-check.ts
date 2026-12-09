@@ -32,9 +32,6 @@ export function note(rel: string, list: string[]): string {
 // - no code fence;
 // - no "What went wrong" table (a heading naming it with a `|` row under it,
 //   or a table whose header names it);
-// - skills only: no lessons.md beside SKILL.md, unless SKILL.md names another
-//   lessons path with a folder (a skill may keep its lessons beside its
-//   output, as CLAUDE.md allows);
 // - under 60 lines.
 // INDEX.md and README.md in commands/ are skipped. Never blocks.
 export const MIN_LINES = 60
@@ -74,13 +71,12 @@ export function hasBriefTemplate(text: string): boolean {
   return false
 }
 
-export function playbookProblems(text: string, kind: 'skill' | 'command', hasLessons: boolean): string[] {
+export function playbookProblems(text: string): string[] {
   const out: string[] = []
   if (launchesAgents(text) && !hasBriefTemplate(text)) out.push('launches agents but has no brief template to copy (a fence or quote under a brief or prompt line)')
   if (!/^## \d|^\d+\. /m.test(text)) out.push('no numbered steps (`## 1` headings or `1. ` lines)')
   if (!/^\s*(```|~~~)/m.test(text)) out.push('no code fence with the exact commands')
   if (!hasWentWrongTable(text)) out.push('no "What went wrong" table (what broke before, and its fix)')
-  if (kind === 'skill' && !hasLessons && !/[\w.-]+\/[\w./-]*lessons[\w.-]*\.md/i.test(text)) out.push('no lessons.md beside SKILL.md')
   const n = text.replace(/\n$/, '').split('\n').length
   if (n < MIN_LINES) out.push(`${n} lines, under about ${MIN_LINES}: a playbook, not a summary`)
   return out
@@ -90,8 +86,7 @@ export function playbookNote(rel: string, list: string[]): string {
   return (
     `schema-check: ${rel} is not shaped as a playbook (mods/README § Skills are playbooks):\n` +
     `${list.map(p => `  - ${p}`).join('\n')}\n` +
-    'Fix it in this turn: numbered steps, exact commands in a fence, a What went wrong table with each fix' +
-    (rel.startsWith('mods/') ? ', and lessons.md beside the skill.' : '.')
+    'Fix it in this turn: numbered steps, exact commands in a fence, a What went wrong table with each fix.'
   )
 }
 
@@ -128,9 +123,8 @@ export async function schemaPreToolUse($: EngineInterface, e: Parameters<HookOf<
   let warn: string | undefined
   const play = playbookRel(fp)
   if (play) {
-    const hasLessons = play.kind === 'skill' ? await $.fs.exists(fp.replace(/[^/]+$/, 'lessons.md')) : true
     const text = await textAfter($, input, fp)
-    const list = text === undefined ? [] : playbookProblems(text, play.kind, hasLessons)
+    const list = text === undefined ? [] : playbookProblems(text)
     if (list.length) warn = playbookNote(play.rel, list)
   } else {
     const rel = decisionRel(fp, brainRoots(home))

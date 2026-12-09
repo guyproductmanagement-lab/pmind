@@ -114,8 +114,8 @@ const PLAY = [
   '',
 ].join('\n')
 
-test('a full skill with lessons.md beside it adds nothing', async ($, on) => {
-  world(on, { [SKILL]: PLAY, [SKILL.replace('SKILL.md', 'lessons.md')]: '' })
+test('a full skill adds nothing, with no lessons.md beside it', async ($, on) => {
+  world(on, { [SKILL]: PLAY })
   expect((await write($, SKILL, 'Edit')).additionalContext).toEqual(['from beneath'])
 })
 
@@ -125,22 +125,16 @@ test('a short summary skill warns on every missing part', async ($, on) => {
   expect(r.additionalContext).toHaveLength(2)
   const n = r.additionalContext[1] as string
   expect(n).toContain('schema-check: skills/demo/SKILL.md is not shaped as a playbook')
-  for (const s of ['no numbered steps', 'no code fence', 'no "What went wrong" table', 'no lessons.md', '5 lines, under about 60']) expect(n).toContain(s)
+  for (const s of ['no numbered steps', 'no code fence', 'no "What went wrong" table', '5 lines, under about 60']) expect(n).toContain(s)
 })
 
-test('a command needs no lessons.md; a short one warns on length only', async ($, on) => {
+test('a short command warns on length only', async ($, on) => {
   const short = PLAY.split('\n').filter(l => !/^\d+\. step/.test(l) || /^[2-9]\. /.test(l)).join('\n')
   world(on, { [CMD]: PLAY, [`${BRAIN}/.claude/commands/short.md`]: short })
   expect((await write($, CMD)).additionalContext).toEqual(['from beneath'])
   const r = await write($, `${BRAIN}/.claude/commands/short.md`)
   expect(r.additionalContext[1]).toContain('under about 60')
-  expect(r.additionalContext[1]).not.toContain('  - no lessons')
   expect(r.additionalContext[1]).not.toContain('  - no numbered')
-})
-
-test('a skill naming its lessons path elsewhere passes the lessons check', () => {
-  expect(playbookProblems(`${PLAY}Read \`knowledge/product/demo/lessons.md\`.\n`, 'skill', false)).toEqual([])
-  expect(playbookProblems(`${PLAY}Log to lessons.md.\n`, 'skill', false)).toEqual(['no lessons.md beside SKILL.md'])
 })
 
 test('the What went wrong table needs a table, not a mention', () => {
@@ -165,18 +159,18 @@ test('paths: skills, commands, worktrees; INDEX, README and other files skipped'
 
 test('hit: a skill that launches agents with no brief template warns', async ($, on) => {
   const text = `${PLAY}\n## 3. Fan out\n\nLaunch one background agent per source and wait.\n`
-  expect(playbookProblems(text, 'skill', true).join()).toMatch(/no brief template/)
-  expect(playbookProblems(`${PLAY}\nSpawn a fresh agent that did not write the text.\n`, 'skill', true).join()).toMatch(/no brief template/)
-  world(on, { [SKILL]: text, [SKILL.replace('SKILL.md', 'lessons.md')]: '' })
+  expect(playbookProblems(text).join()).toMatch(/no brief template/)
+  expect(playbookProblems(`${PLAY}\nSpawn a fresh agent that did not write the text.\n`).join()).toMatch(/no brief template/)
+  world(on, { [SKILL]: text })
   expect((await write($, SKILL)).additionalContext[1]).toContain('no brief template')
 })
 
 test('near miss: a brief in a fence, a brief heading, or a pointer to the skill with the briefs passes', () => {
   const base = `${PLAY}\nLaunch one background agent per source.\n`
-  expect(playbookProblems(`${base}\nBrief for each agent:\n\n\`\`\`text\nRead X. Report Y.\n\`\`\`\n`, 'skill', true)).toEqual([])
-  expect(playbookProblems(`${base}\n## Agent brief template\n\nRead X.\n`, 'skill', true)).toEqual([])
-  expect(playbookProblems(`${base}\nPrompt:\n> Read X and report Y.\n`, 'skill', true)).toEqual([])
-  expect(playbookProblems(`${base}\nBuild briefs follow \`skills/prototype/SKILL.md\`.\n`, 'skill', true)).toEqual([])
+  expect(playbookProblems(`${base}\nBrief for each agent:\n\n\`\`\`text\nRead X. Report Y.\n\`\`\`\n`)).toEqual([])
+  expect(playbookProblems(`${base}\n## Agent brief template\n\nRead X.\n`)).toEqual([])
+  expect(playbookProblems(`${base}\nPrompt:\n> Read X and report Y.\n`)).toEqual([])
+  expect(playbookProblems(`${base}\nBuild briefs follow \`skills/prototype/SKILL.md\`.\n`)).toEqual([])
 })
 
 test('near miss: a skill that names agents without launching any needs no brief', () => {
