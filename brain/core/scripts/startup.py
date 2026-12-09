@@ -199,7 +199,7 @@ UPSTREAM_ADD = "git remote add upstream https://github.com/guyproductmanagement-
 def engine_clone(brain):
     """True for a brain cloned from pmind (it ships the mods marketplace), set up by its owner
     (PERSONAL.md Name filled): one that should have an upstream remote. Not the engine's own
-    work clone, whose PERSONAL.md is the blank template, and not a brain install.py made."""
+    work clone, whose PERSONAL.md is the blank template."""
     if not (brain / ".claude-plugin" / "marketplace.json").is_file():
         return False
     name = field(section(read(brain / "personal" / "PERSONAL.md"), "Owner"), "Name")

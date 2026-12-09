@@ -1,7 +1,7 @@
 """Shared fixtures for the script tests.
 
 Config templates: the tests never read the brain's own company/, personal/ or knowledge/ files,
-which setup fills. In the engine they read the engine's blank templates; in an installed brain
+which setup fills. In the engine they read the engine's blank templates; in a set-up brain
 they read the pristine copies under core/scripts/tests/fixtures/templates/, which ship with the engine.
 test_fixtures.py fails in the engine when a copy drifts from its template; refresh them with
   py -3 core/scripts/tests/_fixture.py --refresh      (python3 on Mac and Linux)
@@ -19,7 +19,7 @@ SCRIPTS = ENGINE / "core" / "scripts"
 TEMPLATES = HERE / "fixtures" / "templates"
 
 # The engine ships blank config templates: its company name is still the <...> placeholder. A brain
-# setup has filled (a real name, or none) and an installed brain (it has an install record) are not.
+# setup has filled (a real name, or none) and a brain upgrade.py has run in (it has an install record) are not.
 def _blank_company():
     try:
         text = (ENGINE / "company" / "COMPANY.md").read_text(encoding="utf-8-sig")
@@ -30,10 +30,10 @@ def _blank_company():
 
 IN_ENGINE = _blank_company() and not (ENGINE / ".pm-brain" / "install.json").is_file()
 
-# core/mods/ ships only in the engine clone: core/scripts/install.py leaves it out of a brain (the mods install
-# as plugins). A test that reads the engine's core/mods/ skips there instead of failing.
+# core/mods/ ships in every brain deploy.sh makes. A brain made before by install.py's copy mode (since
+# removed) left it out and installs the mods as plugins: a test that reads core/mods/ skips there instead of failing.
 HAS_MODS = (ENGINE / "core" / "mods").is_dir()
-needs_mods = unittest.skipUnless(HAS_MODS, "no core/mods/ here: the mods live in the engine clone")
+needs_mods = unittest.skipUnless(HAS_MODS, "no core/mods/ here: this brain installs the mods as plugins")
 
 # Owner-owned config templates: the files the setup questions write to, plus config a skill reads
 # by heading (test_config_headings.py), plus company/checks.json (the starter check rows the owner
