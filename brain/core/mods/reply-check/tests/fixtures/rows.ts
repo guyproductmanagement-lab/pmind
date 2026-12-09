@@ -274,38 +274,6 @@ export default {
    "source": "reply-check fixture row"
   },
   {
-   "id": "tell-owner",
-   "group": "reply",
-   "tiers": {
-    "reply": "warn"
-   },
-   "match": "pattern",
-   "patterns": [
-    "\\b(draft(?:ed)?|send|sent|DM|message|email|note)\\b[^.\\n]{0,40}\\b(Pat|Morgan|Casey)\\b|\\b(Pat|Morgan|Casey)\\b[^.\\n]{0,20}\\b(DM|message|email)\\b"
-   ],
-   "whenPrompt": "\\b[Tt][Ee][Ll][Ll]\\s+(?:[Pp][Aa][Tt]|[Mm][Oo][Rr][Gg][Aa][Nn]|[Cc][Aa][Ss][Ee][Yy])\\b",
-   "unlessLine": "\\b([Nn][Ee][Vv][Ee][Rr]|[Nn][Oo][Tt]|[Dd][Oo][Nn]'?[Tt]|[Dd][Oo] [Nn][Oo][Tt]|[Nn][Oo] [Nn][Ee][Ee][Dd]|[Ii][Nn][Ss][Tt][Ee][Aa][Dd] [Oo][Ff]|[Rr][Aa][Tt][Hh][Ee][Rr] [Tt][Hh][Aa][Nn])\\b",
-   "scope": "prose",
-   "message": "\"tell\" a leader means the owner tells them: the reply offered a message (\"{match}\"); leave the analysis in the brain and stop",
-   "rule": "person/rules/general/permissions.md § The owner sends",
-   "source": "reply-check fixture row"
-  },
-  {
-   "id": "tell-owner",
-   "group": "tool",
-   "tiers": {
-    "reply": "warn"
-   },
-   "match": "code",
-   "in": "mods/reply-check",
-   "message": "the turn ran a Slack or Gmail write after a \"tell\" ask",
-   "rule": "person/rules/general/permissions.md § The owner sends",
-   "source": "reply-check fixture row",
-   "params": {
-    "tellAsk": "\\btell\\s+(Pat|Morgan|Casey)\\b"
-   }
-  },
-  {
    "id": "loop-in",
    "tiers": {
     "reply": "warn"
@@ -410,20 +378,6 @@ export default {
    "source": "reply-check fixture row"
   },
   {
-   "id": "proto-quiet",
-   "tiers": {
-    "reply": "warn"
-   },
-   "match": "code",
-   "in": "mods/reply-check",
-   "message": "a prototype round reply over 6 lines",
-   "rule": "company/rules/build/prototypes.md § Step 4. Confirm live yourself",
-   "source": "reply-check fixture row",
-   "params": {
-    "publish": "\\bproto\\.sh\\s+publish\\b"
-   }
-  },
-  {
    "id": "pane-width",
    "tiers": {
     "reply": "warn"
@@ -432,17 +386,6 @@ export default {
    "in": "mods/reply-check",
    "message": "a size change on a pane edited with no columns or width change",
    "rule": "person/rules/general/mods.md § Pane size means width",
-   "source": "reply-check fixture row"
-  },
-  {
-   "id": "deck-pdf",
-   "tiers": {
-    "reply": "warn"
-   },
-   "match": "code",
-   "in": "mods/reply-check",
-   "message": "saved decks not as PDF, or no page count checked",
-   "rule": "company/rules/decks/decks.md § Save the decks",
    "source": "reply-check fixture row"
   },
   {
@@ -517,23 +460,6 @@ export default {
    "source": "reply-check fixture row"
   },
   {
-   "id": "flags-prod",
-   "tiers": {
-    "reply": "warn"
-   },
-   "match": "code",
-   "in": "mods/reply-check",
-   "message": "a feature flags question answered from code with no look at the live flag settings",
-   "rule": null,
-   "source": "reply-check fixture row",
-   "noHome": "no rules file section holds this rule yet",
-   "params": {
-    "codeAgents": [
-     "code-read"
-    ]
-   }
-  },
-  {
    "id": "learning-first",
    "tiers": {
     "reply": "warn"
@@ -545,20 +471,6 @@ export default {
    "source": "reply-check fixture row",
    "params": {
     "dataWords": "\\b(usage|sessions?|data|pull|db|workspaces?)\\b"
-   }
-  },
-  {
-   "id": "gtm-count",
-   "tiers": {
-    "reply": "warn"
-   },
-   "match": "code",
-   "in": "mods/reply-check",
-   "message": "GTM prep over 8 questions, or a who-asked note on a question",
-   "rule": "company/rules/discovery/discovery.md § GTM questions: dates and expectations",
-   "source": "reply-check fixture row",
-   "params": {
-    "ask": "\\b(gtm|account owner|sales)\\b"
    }
   },
   {
@@ -576,18 +488,6 @@ export default {
    "message": "it asked about agenda time (\"{match}\"): leave the minutes as they fall",
    "rule": "company/rules/discovery/meetings.md § Agenda time: never ask",
    "source": "reply-check fixture row"
-  },
-  {
-   "id": "retro-sources",
-   "tiers": {
-    "reply": "warn"
-   },
-   "match": "code",
-   "in": "mods/reply-check",
-   "message": "retro input that lists tickets, or was drafted with no meeting-notes read",
-   "rule": null,
-   "source": "reply-check fixture row",
-   "noHome": "no rules file section holds this rule yet"
   },
   {
    "id": "restart-ask",

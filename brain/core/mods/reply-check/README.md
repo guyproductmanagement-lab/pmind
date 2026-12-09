@@ -37,7 +37,7 @@ The Stop check on each main-thread reply, and the checks on each question dialog
 | --- | --- |
 | checks.json rows | every pattern check: em dash, words ruled out, bullet ceiling and joined bullets over 150 words, the reply rules, the turn-habit pattern notes |
 | `hooks/reply.ts` | the reply checks (checks 2 to 56) and the receipt lookups |
-| `hooks/turn-habits.ts` | the turn habit checks (tell-owner, loop-in, agent-scope, read-order and more); their owner words come from each row's `params` |
+| `hooks/turn-habits.ts` | the turn habit checks (loop-in, agent-scope, pane-width, read-order and more; pane-width reads any mod's `hooks/*.tsx` pane file); their owner words come from each row's `params` |
 | `hooks/vocab.ts` | the row runner, bare ticket id, memory file names, two names, vocab-unknown (runs only while its row has a reply tier) |
 | `hooks/ask.ts` | the question checks |
 | `hooks/notes.ts` | each note's text and its row id |

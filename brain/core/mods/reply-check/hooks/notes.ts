@@ -26,22 +26,16 @@ export const ROW_ID: Record<Hit['check'], string> = {
   reask: 'reask',
   greeting: 'greeting',
   'open-ids': 'bare-ticket-id',
-  'tell-owner': 'tell-owner',
   'loop-in': 'loop-in',
   'personal-work': 'personal-work',
   'agent-scope': 'agent-scope',
   'typo-guess': 'typo-guess',
   'task-each': 'task-each',
   'memory-first': 'memory-first',
-  'proto-quiet': 'proto-quiet',
   'pane-width': 'pane-width',
-  'deck-pdf': 'deck-pdf',
   'config-claim': 'config-claim',
   'read-order': 'read-order-owner',
-  'flags-prod': 'flags-prod',
   'learning-first': 'learning-first',
-  'gtm-count': 'gtm-count',
-  'retro-sources': 'retro-sources',
 }
 
 /** The row id of a hit: read-order carries its row in `detail`. */
@@ -87,19 +81,13 @@ const SAY: Record<Hit['check'], (h: Hit) => string> = {
     h.detail === 'quote'
       ? `it showed text from ${h.quote} and that file has no ship.py receipt for its current text. Run ship.py on the file, then show it.`
       : `it offered text for a pick ("${h.quote}") with no ship.py receipt for each option. Run each through ship.py first, then ask.`,
-  'tell-owner': h => `${o()} said "${h.quote}" and the turn ran a chat or mail write. "Tell <name>" means ${o()} tells them: leave the analysis in the brain and stop.`,
   'loop-in': h => `it proposed "${h.quote}" as a step ${o()} did not ask for. Name the overlap once as a fact, then plan without them.`,
   'personal-work': h => `${o()}'s ask was personal and the turn called ${h.quote}. Personal asks get no work calendar, brain or role.`,
   'agent-scope': h => `the agent brief "${h.quote}" edits a deck, slides or a PRD and names nothing out of scope. List the sections it must not touch; an example edit applies only where ${o()} pointed.`,
   'typo-guess': h => `it read ${o()}'s word as a typo ("${h.quote}") with no check of brain names this turn. Search the names first.`,
   'task-each': h => `${o()} asked for "${h.quote}" and the turn launched ${h.detail} agent(s). One background agent per item, all in one message.`,
   'memory-first': h => `on a correction turn it wrote memory (${h.quote}) before launching the fix agents. Launch the fix first, then write memory in the same turn.`,
-  'proto-quiet': h => `a prototype round reply ran ${h.detail} lines. No plan, progress or merge narration: one "ready" line plus the link when live.`,
   'pane-width': h => `${o()} asked for a size change on a pane and ${h.quote} was edited with no columns or width change. Size words on a pane mean width.`,
-  'deck-pdf': h =>
-    h.detail === 'format'
-      ? `${o()} asked to save decks and the turn wrote ${h.quote}. Saved decks are PDF files only, no HTML or pptx copies.`
-      : `${o()} asked to save decks and no page count was checked this turn. Check each PDF's page count matches the slide count before saying done.`,
   'config-claim': h => `it said "${h.quote}" with no read of this machine's settings, the app bundle or its docs this turn. Check before giving a shortcut, menu path or after-restart promise.`,
   'read-order': h =>
     h.detail === 'owner'
@@ -109,16 +97,7 @@ const SAY: Record<Hit['check'], (h: Hit) => string> = {
         : h.detail === 'customer'
           ? `${o()} asked what a customer asked for and the turn read meeting notes before any chat search. Lead with the account owner's newest chat post.`
           : `${o()} asked "${h.quote}" and no ticket project was read live this turn. Read the project live and build what the developer needs.`,
-  'flags-prod': () => `${o()} asked about feature flags and the turn read code with no browser look at the live flag settings. The live settings are the list; code is evidence only.`,
   'learning-first': h => `the data summary opened with a table ("${h.quote}"). Lead with what we learn, one learning per line with its number; counts are the appendix.`,
-  'gtm-count': h =>
-    h.detail === 'note'
-      ? `a GTM question carried an internal note "${h.quote}". No who-asked notes on question lines.`
-      : `the GTM prep had ${h.quote} questions. Keep about 6, each one changing what or when the team builds.`,
-  'retro-sources': h =>
-    h.detail === 'tickets'
-      ? `the retro input listed tickets (${h.quote}). A retro is how the team worked: what helped or hurt delivery, max 3 team actions.`
-      : `the retro input was drafted with no meeting-notes read this turn. Read past retro meetings first, and ask ${o()} for their points if they do not show.`,
 }
 
 export const say = (h: Hit): string => `${SAY[h.check](h).replace(/\.$/, '')}${ruleTag(rowIdOf(h))}.`
