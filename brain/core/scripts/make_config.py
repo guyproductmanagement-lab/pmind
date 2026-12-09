@@ -115,6 +115,9 @@ import sys
 import time
 from pathlib import Path
 
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+import install  # noqa: E402  (the one front matter reader)
+
 CONFIG_NAME = "brain.config.json"
 POINTER_NAME = "pm-brain.json"
 
@@ -864,36 +867,6 @@ def ticket_prefixes(body: str) -> dict:
     return {"projects": ids("Projects"), "issues": ids("Issues by team")}
 
 
-def front_matter(text: str) -> str:
-    text = text.replace("\r\n", "\n")
-    if not text.startswith("---\n"):
-        return ""
-    end = text.find("\n---", 4)
-    return text[4:end] if end > 0 else ""
-
-
-def fm_list(fm: str, key: str) -> list[str]:
-    """`key: [a, b]` or a block list under `key:`, quotes dropped."""
-    m = re.search(rf"^{re.escape(key)}:[ \t]*(.*)$", fm, flags=re.M)
-    if not m:
-        return []
-    inline = m.group(1).strip()
-    if inline.startswith("["):
-        items = inline.strip("[]").split(",")
-    elif inline:
-        items = [inline]
-    else:
-        items = []
-        for line in fm[m.end():].split("\n")[1:]:
-            b = re.match(r"^\s+-\s+(.*)$", line)
-            if not b:
-                if line.strip():
-                    break
-                continue
-            items.append(b.group(1))
-    return [i.strip().strip("'\"").strip() for i in items if i.strip().strip("'\"").strip()]
-
-
 def rules_roots(brain: Path, layers: Layers) -> list[str]:
     roots = [f"{l}/rules" for l in (layers.person, layers.company) if (brain / l / "rules").is_dir()]
     if not roots:
@@ -929,7 +902,8 @@ def checks_map(brain: Path, layers: Layers, roots: list[str], problem) -> dict:
     for path in check_files(brain, layers, roots):
         text = read(path)
         rel = path.relative_to(brain).as_posix()
-        for item in fm_list(front_matter(text), "checks"):
+        listed = install.front_matter(text)[0].get("checks") or []
+        for item in [listed] if isinstance(listed, str) else listed:
             cid, _, section = (s.strip() for s in item.partition("§"))
             if not cid:
                 continue
@@ -1298,8 +1272,6 @@ def write_if_changed(path: Path, text: str) -> bool:
 def gates_off(path: Path, config: dict, home: Path | None) -> dict:
     """Drop the keys and lock rows of each gate turned off for this config (core/scripts/gates.py)."""
     try:
-        here = Path(__file__).resolve().parent
-        sys.path.insert(0, str(here))
         import gates
     except ImportError:
         return config
@@ -1307,7 +1279,6 @@ def gates_off(path: Path, config: dict, home: Path | None) -> dict:
 
 
 def register(config_file: Path, home: Path | None) -> tuple[Path, bool]:
-    sys.path.insert(0, str(Path(__file__).resolve().parent))
     import claude_config  # <home>/.claude when given, else CLAUDE_CONFIG_DIR, else ~/.claude
     pointer = claude_config.claude_dir(home) / POINTER_NAME
     pointer.parent.mkdir(parents=True, exist_ok=True)

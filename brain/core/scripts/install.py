@@ -11,14 +11,19 @@ pmind plugin's /pmind:deploy (docs/install.md), not from this script.
                                                    points at <brain>/core/skills/<name>/SKILL.md, lessons in
                                                    <brain>/core/skills/<name>/lessons.md), write
                                                    ~/.claude/pm-brain-root, and record each in
-                                                   ~/.claude/pm-brain-installs.json. A full skill folder an
-                                                   earlier install copied becomes a stub (backed up if edited).
-                                                   Asks first: with no yes on record it lists what it would
-                                                   write, writes nothing and exits 3
+                                                   ~/.claude/pm-brain-installs.json. Asks first: with
+                                                   no yes on record it lists what it would write,
+                                                   writes nothing and exits 3
   python3 core/scripts/install.py --claude-home --yes   the owner said yes: record it, then copy
   python3 core/scripts/install.py --claude-home --no    the owner said no: record it, write nothing, never ask again
   python3 core/scripts/install.py --claude-home --ask   ask again although a no is on record
   python3 core/scripts/install.py --claude-home --dry-run
+
+  python3 core/scripts/install.py --record [--brain <path>] [--engine <path>]
+                                                   write <brain>/.pm-brain/install.json, the hash of each
+                                                   engine file (owner-owned ones as seeds), which upgrade.py
+                                                   reads. deploy.sh and /pmind:deploy run it once, on the
+                                                   fresh copy; --engine defaults to the brain itself
 
   python3 core/scripts/install.py --engine <path> --brain <path>
                                                    write a short ~/.claude/skills/<name>/SKILL.md stub per
@@ -89,11 +94,8 @@ def load_manifest(engine):
 
 
 def read_version(root):
-    """core/VERSION; a brain or engine from before the root cleanup keeps it at the root."""
-    for f in (root / "core" / "VERSION", root / "VERSION"):
-        if f.is_file():
-            return f.read_text("utf-8").strip()
-    return None
+    f = root / "core" / "VERSION"
+    return f.read_text("utf-8").strip() if f.is_file() else None
 
 
 def matches(rel, pattern):
@@ -131,13 +133,6 @@ def digest_bytes(data):
 
 def digest(path):
     return digest_bytes(path.read_bytes())
-
-
-def digest_dir(path):
-    h = hashlib.sha256()
-    for f in sorted(p for p in path.rglob("*") if p.is_file() and "__pycache__" not in p.parts):
-        h.update(f.relative_to(path).as_posix().encode("utf-8") + b"\0" + digest(f).encode() + b"\n")
-    return h.hexdigest()
 
 
 def engine_files(engine, manifest):
@@ -184,6 +179,23 @@ def write_state(brain, state):
             fh.write("backups/\nincoming/\n")
 
 
+def record_install(brain, engine=None):
+    """Write <brain>/.pm-brain/install.json: the hash of each engine file as the brain holds it, so
+    upgrade.py tells the owner's edits from engine changes. deploy.sh and /pmind:deploy run it on the
+    fresh copy (--record); engine defaults to the brain, which is then still a copy of it."""
+    brain = pathlib.Path(brain)
+    engine = pathlib.Path(engine) if engine else brain
+    manifest = load_manifest(engine)
+    version = read_version(engine)
+    state = {"engine_version": version, "installed": today(), "engine": engine.resolve().as_posix(),
+             "files": {}, "seeds": {}, "history": [{"date": today(), "action": "install", "version": version}]}
+    for rel in engine_files(engine, manifest):
+        if (brain / rel).is_file():
+            state["seeds" if is_owner_owned(rel, manifest) else "files"][rel] = digest(brain / rel)
+    write_state(brain, state)
+    return state
+
+
 def claude_dir(home=None):
     """<home>/.claude for a home given on purpose (--home, tests); else CLAUDE_CONFIG_DIR, else
     ~/.claude (core/scripts/claude_config.py, the rule every script and mod uses)."""
@@ -205,9 +217,8 @@ def load_record(claude):
 
 
 def is_brain(path):
-    """A brain has its manual (AGENTS.md, or CLAUDE.md in a brain from before AGENTS.md) and company/COMPANY.md."""
-    return (((path / "AGENTS.md").is_file() or (path / "CLAUDE.md").is_file())
-            and (path / "company" / "COMPANY.md").is_file())
+    """A brain has its manual, AGENTS.md, and company/COMPANY.md."""
+    return (path / "AGENTS.md").is_file() and (path / "company" / "COMPANY.md").is_file()
 
 
 def inside(path, parent):
@@ -239,7 +250,7 @@ def brain_stub_text(skill_dir):
     """The ~/.claude stub for a brain skill: its name and description, and a pointer at the brain
     copy, so the skill's relative links resolve and its lessons stay in the brain."""
     brain = skill_dir.parent.parent
-    fm = front_matter((skill_dir / "SKILL.md").read_text("utf-8"))
+    fm = front_matter((skill_dir / "SKILL.md").read_text("utf-8"))[0]
     name = fm.get("name") or skill_dir.name
     lessons = (skill_dir / "lessons.md").resolve().as_posix()
     return stub_text(skill_dir, skill_dir.name, fm.get("description", ""),
@@ -248,8 +259,6 @@ def brain_stub_text(skill_dir):
 
 
 def hash_of(path, kind):
-    if kind == "dir":
-        return digest_dir(path) if path.is_dir() else None
     if kind == "stub" and path.is_dir():  # the skill folder in the brain: hash the stub it makes
         return digest_bytes(brain_stub_text(path).encode("utf-8"))
     return digest(path) if path.is_file() else None
@@ -260,10 +269,6 @@ def copy_item(src, dest, kind):
         dest.parent.mkdir(exist_ok=True, parents=True)
         with open(dest, "w", encoding="utf-8", newline="\n") as fh:
             fh.write(brain_stub_text(src))
-    elif kind == "dir":
-        if dest.exists():
-            shutil.rmtree(dest)
-        shutil.copytree(src, dest, ignore=shutil.ignore_patterns("__pycache__", "*.pyc"))
     else:
         dest.parent.mkdir(exist_ok=True, parents=True)
         shutil.copy2(src, dest)
@@ -272,10 +277,7 @@ def copy_item(src, dest, kind):
 def backup_item(path, claude, stamp, rel):
     dest = claude / BACKUPS / stamp / rel
     dest.parent.mkdir(exist_ok=True, parents=True)
-    if path.is_dir():
-        shutil.copytree(path, dest)
-    else:
-        shutil.copy2(path, dest)
+    shutil.copy2(path, dest)
     return dest.relative_to(claude).as_posix()
 
 
@@ -303,7 +305,7 @@ def write_consent(brain, answer, claude):
 def claude_home(brain, home, dry_run, force, consent=None):
     """consent: "yes" (--yes), "no" (--no), "ask" (--ask) or None (use the answer on record)."""
     if not is_brain(brain):
-        print(f"install: {brain} is not a brain (no AGENTS.md or CLAUDE.md, and company/COMPANY.md)", file=sys.stderr)
+        print(f"install: {brain} is not a brain (no AGENTS.md and company/COMPANY.md)", file=sys.stderr)
         return 2
     claude = claude_dir(home)
     cfg = os.environ.get("CLAUDE_CONFIG_DIR")
@@ -319,7 +321,6 @@ def claude_home(brain, home, dry_run, force, consent=None):
     others = {rel: k for k, e in record["brains"].items() if k != key for rel in e.get("items", {})}
     stamp = now_stamp()
     pointer = claude / ROOT_POINTER
-    legacy = pointer.is_file() and pointer.read_text("utf-8").strip() in (str(brain), key)
     root_tmp = None
     actions = []
 
@@ -329,16 +330,7 @@ def claude_home(brain, home, dry_run, force, consent=None):
         new = hash_of(src, kind)
         cur = hash_of(dest, kind)
         mine = rel in items
-        old_rel = rel.rsplit("/", 1)[0] if kind == "stub" else None
-        old_copy = items.get(old_rel) if old_rel else None
-        if old_copy and old_copy.get("kind") == "dir" and not dest.parent.is_symlink():
-            # An earlier install copied the whole skill folder: its relative links broke and lessons
-            # logged there were lost on reinstall. Replace it with a stub; keep an edited copy.
-            edited = hash_of(claude / old_rel, "dir") not in (None, old_copy.get("sha256"))
-            actions.append(("migrate", rel, kind, src, "folder" if edited else "drop",
-                            "full copy becomes a stub" + ("; the edited copy is backed up, merge its lessons "
-                                                          f"into {(src / 'lessons.md').as_posix()}" if edited else "")))
-        elif dest.is_symlink():
+        if dest.is_symlink():
             actions.append(("skip", rel, kind, src, None, "a symlink; left alone, remove or replace it by hand"))
         elif cur is None:
             actions.append(("add", rel, kind, src, None, None))
@@ -353,9 +345,6 @@ def claude_home(brain, home, dry_run, force, consent=None):
             actions.append(("update", rel, kind, src, bk, None))
         elif rel in others and not force:
             actions.append(("skip", rel, kind, src, None, f"installed by another brain, {others[rel]}"))
-        elif legacy and not force:
-            actions.append(("update", rel, kind, src, "folder" if kind == "stub" else "backup",
-                            "earlier /load copy of this brain"))
         elif force:
             actions.append(("replace", rel, kind, src, "restore", None))
         else:
@@ -415,16 +404,7 @@ def claude_home(brain, home, dry_run, force, consent=None):
     for act, rel, kind, src, bk, why in changed:
         dest = claude / rel
         backup = None
-        if bk in ("folder", "drop"):  # a full skill copy from an earlier install: the folder goes
-            folder = dest.parent
-            if bk == "folder" and folder.is_dir():
-                backup = backup_item(folder, claude, stamp, folder.relative_to(claude).as_posix())
-                print(f"  backup   {folder.relative_to(claude).as_posix()} -> {backup}")
-            if folder.is_dir() and not folder.is_symlink():
-                shutil.rmtree(folder)
-            items.pop(folder.relative_to(claude).as_posix(), None)
-            bk = None
-        elif bk and dest.exists():
+        if bk and dest.exists():
             backup = backup_item(dest, claude, stamp, rel)
         if kind == "pointer":
             dest.parent.mkdir(exist_ok=True, parents=True)
@@ -439,7 +419,7 @@ def claude_home(brain, home, dry_run, force, consent=None):
         restore = old.get("restore")
         if bk == "restore" and backup:
             restore = backup
-        items[rel] = {"kind": "file" if kind in ("pointer", "stub") else kind, "sha256": h,
+        items[rel] = {"kind": "file", "sha256": h,
                       "installed": old.get("installed", today()), "updated": today()}
         if restore:
             items[rel]["restore"] = restore
@@ -519,33 +499,69 @@ TRIGGER_FILES = [  # first one that exists wins, per config
 ]
 
 
+FRONT = re.compile(r"\A---[ \t]*\n(.*?)\n---[ \t]*(?:\n|\Z)", re.S)
+BLOCK = (">", ">-", ">+", "|", "|-", "|+")
+NEXT_ITEM = re.compile(r"\s*(?:['\"]|[\w.-]+\s*(?:§|,|$))")
+
+
+def split_list(text):
+    """The items of a front matter list, [a, b] without its brackets. A comma inside quotes, or in the
+    § section of an item (`id § Ingest = index, then stop`) unless an id or a quote follows it, is part of
+    the item."""
+    items, cur, quote = [], "", None
+    for i, ch in enumerate(text):
+        if quote:
+            quote = None if ch == quote else quote
+        elif ch in "\"'" and not cur.strip():
+            quote = ch
+        elif ch == "," and ("§" not in cur or cur.strip()[:1] in "\"'" or NEXT_ITEM.match(text, i + 1)):
+            items.append(cur)
+            cur = ""
+            continue
+        cur += ch
+    items.append(cur)
+    return [x for x in (unquote(i) for i in items) if x]
+
+
+def unquote(v):
+    v = v.strip()
+    return v[1:-1].strip() if len(v) >= 2 and v[0] == v[-1] and v[0] in "\"'" else v
+
+
 def front_matter(text):
-    """The name, description and version fields of a SKILL.md front matter, as plain strings."""
-    lines = text.replace("\r\n", "\n").split("\n")
-    if not lines or lines[0].strip() != "---":
-        return {}
-    out, key, block = {}, None, []
-    for line in lines[1:]:
-        if line.strip() == "---":
-            break
-        if key and (line.startswith((" ", "\t")) or not line.strip()):
+    """(fields, number of lines the front matter takes: 0 when there is none). The one front matter
+    reader of the scripts: a value is a string (quotes dropped, a > or | block folded into one line,
+    a trailing # comment dropped) or a list ([a, b], or `- item` lines under an empty key)."""
+    t = text.lstrip("\ufeff").replace("\r\n", "\n")
+    m = FRONT.match(t)
+    if not m:
+        return {}, 0
+    out, key, block = {}, None, None
+    for line in m.group(1).split("\n"):
+        if block is not None and (line.startswith((" ", "\t")) or not line.strip()):
             block.append(line.strip())
             continue
-        if key:
-            out[key] = " ".join(x for x in block if x)
-            key, block = None, []
-        if ":" in line and not line.startswith((" ", "\t")):
-            k, v = line.split(":", 1)
-            k, v = k.strip(), v.strip()
-            if v in (">", ">-", "|", "|-", ">+", "|+"):
-                key = k
-            else:
-                if len(v) >= 2 and v[0] == v[-1] and v[0] in "'\"":
-                    v = v[1:-1]
-                out[k] = v
-    if key:
+        if block is not None:
+            out[key], block = " ".join(x for x in block if x), None
+        if not line.strip() or line.lstrip().startswith("#"):
+            continue
+        item = re.match(r"^\s*-\s+(.*)$", line)
+        if item and key and (out[key] == "" or isinstance(out[key], list)):
+            out[key] = (out[key] or []) + [unquote(item.group(1))]
+            continue
+        kv = re.match(r"^([A-Za-z_][\w-]*)[ \t]*:[ \t]*(.*)$", line)
+        if not kv:
+            continue
+        key, v = kv.group(1), kv.group(2).strip()
+        if v in BLOCK:
+            block = []
+            continue
+        if not v.startswith(("'", '"')):
+            v = re.sub(r"[ \t]+#.*$", "", v)
+        out[key] = split_list(v[1:-1]) if v.startswith("[") and v.endswith("]") else unquote(v)
+    if block is not None:
         out[key] = " ".join(x for x in block if x)
-    return out
+    return out, m.group(0).count("\n") + (0 if m.group(0).endswith("\n") else 1)
 
 
 def section_rows(text, heading):
@@ -656,7 +672,7 @@ def skill_stubs(engine, brain, home, dry_run):
     actions = []  # (act, rel, text, meta, why)
     for folder_name in sorted(sources):
         d, from_engine = sources[folder_name]
-        fm = front_matter((d / "SKILL.md").read_text("utf-8"))
+        fm = front_matter((d / "SKILL.md").read_text("utf-8"))[0]
         name = fm.get("name") or d.name
         meta = {"version": fm.get("version") or (engine_version if from_engine else ""),
                 "description": fm.get("description", ""),
@@ -719,6 +735,7 @@ def main(argv):
     p.add_argument("--force", action="store_true",
                    help="back up, then replace a file in ~/.claude this script did not put there")
     p.add_argument("--claude-home", action="store_true", help="copy commands and skills into ~/.claude")
+    p.add_argument("--record", action="store_true", help="write the brain's install record, .pm-brain/install.json")
     yn = p.add_mutually_exclusive_group()
     yn.add_argument("--yes", action="store_true",
                     help="with --claude-home: the owner said yes to writing in ~/.claude; record it and copy")
@@ -739,6 +756,12 @@ def main(argv):
         brain = pathlib.Path(args.brain).resolve() if args.brain else repo_root()
         consent = "yes" if args.yes else "no" if args.no else "ask" if args.ask else None
         return claude_home(brain, args.home, args.dry_run, args.force, consent)
+    if args.record:
+        brain = pathlib.Path(args.brain).expanduser().resolve() if args.brain else repo_root()
+        state = record_install(brain, pathlib.Path(args.engine).expanduser().resolve() if args.engine else None)
+        print(f"install: recorded {len(state['files'])} engine files and {len(state['seeds'])} starting copies "
+              f"in {brain / STATE_DIR / STATE_FILE}")
+        return 0
     if args.yes or args.no or args.ask:
         p.error("--yes, --no and --ask go with --claude-home")
     if args.engine and args.brain:

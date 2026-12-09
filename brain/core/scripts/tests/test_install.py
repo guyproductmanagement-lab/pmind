@@ -54,7 +54,7 @@ class ClaudeHomeTest(unittest.TestCase):
         (self.brain / "AGENTS.md").unlink()
         code, out, err = self.raw_install("--yes")
         self.assertEqual(code, 2)
-        self.assertIn("no AGENTS.md or CLAUDE.md", err)
+        self.assertIn("no AGENTS.md", err)
 
     def test_yes_writes_and_records_consent(self):
         code, out, err = self.raw_install("--yes")
@@ -135,42 +135,6 @@ class ClaudeHomeTest(unittest.TestCase):
         self.assertIn(f"Read `{src}/SKILL.md` on disk and follow it.", text)
         self.assertIn(f"Log lessons in `{src}/lessons.md`", text)
         self.assertLess(len(text.splitlines()), 10)
-
-    def test_full_copy_from_an_earlier_install_becomes_a_stub(self):
-        self.home_install()
-        key = self.brain.resolve().as_posix()
-        rec_path = self.claude / "pm-brain-installs.json"
-        mod = load_install()
-        for name, edit in [("notes", False), ("stress", True)]:
-            folder = self.claude / "skills" / name
-            shutil.rmtree(folder)
-            shutil.copytree(self.brain / "core" / "skills" / name, folder)
-            rec = json.loads(read(rec_path))
-            items = rec["brains"][key]["items"]
-            items.pop(f"skills/{name}/SKILL.md")
-            items[f"skills/{name}"] = {"kind": "dir", "sha256": mod.digest_dir(folder)}
-            write(rec_path, json.dumps(rec))
-            if edit:
-                write(folder / "lessons.md", "- a lesson logged in the copy\n")
-        code, out, err = self.home_install()
-        self.assertEqual(code, 0, err)
-        self.assertRegex(out, r"migrate\s+skills/notes/SKILL.md")
-        self.assertRegex(out, r"migrate\s+skills/stress/SKILL.md.*backed up")
-        for name in ["notes", "stress"]:
-            self.assertEqual([p.name for p in (self.claude / "skills" / name).iterdir()], ["SKILL.md"])
-            self.assertIn("on disk and follow it", read(self.claude / "skills" / name / "SKILL.md"))
-        kept = list((self.claude / "pm-brain-backups").rglob("stress/lessons.md"))
-        self.assertEqual([read(k) for k in kept], ["- a lesson logged in the copy\n"])
-        self.assertFalse(list((self.claude / "pm-brain-backups").rglob("notes")))
-        items = json.loads(read(rec_path))["brains"][key]["items"]
-        self.assertNotIn("skills/notes", items)
-        self.assertNotIn("skills/stress", items)
-        self.assertEqual(items["skills/notes/SKILL.md"]["kind"], "file")
-        code, out, _ = self.home_install()
-        self.assertIn("everything current", out)
-        code, out, _ = run("uninstall.py", "--brain", self.brain, "--home", self.home)
-        self.assertEqual(code, 0)
-        self.assertFalse((self.claude / "skills/notes/SKILL.md").exists())
 
     def test_brain_skill_change_updates_its_stub(self):
         self.home_install()

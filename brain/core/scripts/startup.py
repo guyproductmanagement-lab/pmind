@@ -404,35 +404,22 @@ TOP_RECURRING = 5
 COMMIT_LINES = 40
 DEFAULT_ROOTS = (".claude/rules",)
 SKIP_DIRS = {"archive", "node_modules", ".git"}
-FRONT = re.compile(r"^---\n([\s\S]*?)\n---[ \t]*(?:\n|$)")
 
 
 def obj(v):
     return v if isinstance(v, dict) else {}
 
 
-def unquote(v):
-    return re.sub(r"^[\"']|[\"']$", "", v.strip()).strip()
-
-
 def front_matter(text):
-    """(list values by key, body), or None with no front matter. As the context mod's loader reads it."""
-    t = text[1:] if text.startswith("﻿") else text
-    t = t.replace("\r\n", "\n")
-    m = FRONT.match(t)
-    if not m:
+    """(list values by key, body), or None with no front matter. As the context mod's loader reads
+    it: a plain value is a comma list too."""
+    sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
+    import install  # the one front matter reader; imported here, so the hook still starts without it
+    fields, n = install.front_matter(text)
+    if not n:
         return None
-    fields, at = {}, None
-    for line in m.group(1).split("\n"):
-        k = re.match(r"^(\w[\w-]*):\s*(.*)$", line, re.A)
-        if k:
-            at = k.group(1)
-            fields[at] = [unquote(v) for v in re.sub(r"^\[|\]$", "", k.group(2).strip()).split(",") if unquote(v)]
-            continue
-        item = re.match(r"^\s*-\s*(.+?)\s*$", line)
-        if at and item and unquote(item.group(1)):
-            fields[at].append(unquote(item.group(1)))
-    return fields, t[m.end():].strip()
+    lists = {k: v if isinstance(v, list) else install.split_list(v) for k, v in fields.items()}
+    return lists, "\n".join(text.lstrip("\ufeff").replace("\r\n", "\n").split("\n")[n:]).strip()
 
 
 def rules_roots(config):
@@ -501,10 +488,19 @@ def recurring_line(brain, config):
             + "; ".join(f"{r['heading']} ({r['path']} § {r['heading']})" for r in top))
 
 
+# The commit that made the brain: deploy.sh's, or /pmind:deploy's first commit. It and the pmind
+# history under it are the engine's, not the owner's work.
+DEPLOY_COMMITS = ("^Deploy the brain: brain/ becomes the root$", "^pmind brain$")
+
+
 def commits_block(brain, config, log=None):
-    """The brain's commits since yesterday, or None. `log` is the git log output (tests)."""
+    """The owner's commits since yesterday, or None: none from before the deploy commit, nor any
+    upstream (pmind) brought in. `log` is the git log output (tests)."""
     if log is None:
-        code, log, _ = git(brain, "log", "--since=yesterday", "--oneline")
+        code, deploy, _ = git(brain, "log", "-1", "--format=%H", *(f"--grep={g}" for g in DEPLOY_COMMITS))
+        not_before = [f"^{deploy.strip()}"] if code == 0 and deploy.strip() else []
+        code, log, _ = git(brain, "log", "--since=yesterday", "--oneline", "HEAD", *not_before,
+                           "--not", "--remotes=upstream")
         if code != 0:
             return None
     skip = []

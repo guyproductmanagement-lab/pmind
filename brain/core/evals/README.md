@@ -76,23 +76,12 @@ summary: floor 0/3  brain 2/3  oracle 3/3
   brain vs previous run: broke 1: tasks/kpi-definition-home
 ```
 
-- Fixed: the case failed in the previous saved run of that mode and passes now
-- Broken: the case passed in the previous saved run and fails now
-- Count both, not only the net score
-- A change that fixes 3 cases and breaks 1 moves the score by 2
-- That change still broke a case
+- Fixed: the case failed in the previous saved run of that mode and passes now; broken: the reverse
+- Count both: a change that fixes 3 cases and breaks 1 moves the score by 2 and still broke a case. A broken case blocks the change until you fix it or show the grader was wrong
 - The change helped when the brain score moves toward the oracle score and nothing broke
-- Any broken case blocks the change until you fix it or show the grader was wrong
-- The gap line is (brain minus floor) divided by (oracle minus floor)
-- A gap of 100% means the brain finds the right file every time
-- A brain score at the floor means the brain adds nothing for those cases
-- A wide brain-to-oracle gap means the brain misses a file that holds the answer
-- Fix that with routing or the skill description
+- The gap line is (brain minus floor) divided by (oracle minus floor): 100% means the brain finds the right file every time, 0% that it adds nothing. A wide brain-to-oracle gap means it misses a file that holds the answer: fix that with routing or the skill description
 - With `--run`, each case also prints `ran, cost $X` before its grade, and the cost lines appear
-- The exit code is 0 when every graded brain case passed and no run broke
-- It is 1 when a brain grader failed or a run broke (claude errored or reported an error), in any mode
-- Floor and oracle grades are reference points and never set the exit code
-- A skipped run (floor with no API key) is not a broken run
+- Exit 1 when a brain grader failed or a run broke (claude errored or reported an error), in any mode; else 0. Floor and oracle grades never set it, and a skipped run (floor with no API key) is not a broken run
 
 ## Cases now
 
@@ -114,7 +103,7 @@ summary: floor 0/3  brain 2/3  oracle 3/3
 - A case from a failure holds the input that failed plus a grader that fails on the bad output
 - Give each case an oracle when one file holds the answer
 - Write a task case as `prompt` plus `input.md`; the prompt says "answer only" so the run writes nothing
-- Aim for 20 to 50 cases per skill; three starters only prove the runner works
+- Aim for 20 to 50 cases per skill; a few starters only prove the runner works
 - Regression cases cover what the skill already gets right; they should pass close to every time
 - A failing regression case blocks the skill change
 - Capability cases cover what the skill cannot do yet: they live in `core/evals/<skill>/capability/<case>/`

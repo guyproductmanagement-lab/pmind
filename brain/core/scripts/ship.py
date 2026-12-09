@@ -73,6 +73,7 @@ sys.path.insert(1, str(HERE))
 import lib  # noqa: E402
 import deslop as D  # noqa: E402
 import deslop_facts as F  # noqa: E402  (also the tightening guard, F.verify)
+import install  # noqa: E402  (the one front matter reader)
 
 VERSION = "1"
 KINDS = ("post", "ticket", "deck", "changelog", "page")
@@ -81,14 +82,12 @@ KIND_DIR = ENGINE / "core" / "templates" / "kinds"
 CONFIG_NAME = "brain.config.json"
 KEEP_DAYS = 30
 META_IDS = {"meta-scan", "placeholder"}
-CODE_IDS = {"word-count", "prd-headers", "edit-of", "vocab-unknown"}
 # deslop.py flags the library holds better (config ceiling, one home): dropped or folded, but only
 # when the library has the matching ship row; with no such row deslop.py's own flag stays.
 FLAG_DROPPED = {"long-bullet": "bullet-words"}  # bullet-words reads config writing.bulletCeiling
 FLAG_SAME = {"compound-bullet": "joined-bullet", "spaced-hyphen": "em-dash", "banlist-word": "banlist"}
 MEETING_LINKS = [r"\bmeeting:([A-Za-z0-9_-]+)"]
 URL = re.compile(r"^https?://", re.I)
-FRONT = re.compile(r"\A---[ \t]*\r?\n(.*?)\r?\n---[ \t]*(?:\r?\n|\Z)", re.S)
 HEADING = re.compile(r"^(#{1,6})[ \t]+(.+?)[ \t]*#*[ \t]*$")
 NAME_TOKEN = re.compile(r"\b[A-Z][a-z]{2,}\b")
 
@@ -99,43 +98,21 @@ class Usage(Exception):
 
 # --- small readers -------------------------------------------------------------------------
 
-def parse_value(v: str):
-    v = v.strip()
-    if v.startswith("[") and v.endswith("]"):
-        inner = v[1:-1].strip()
-        return [parse_value(x) for x in inner.split(",")] if inner else []
-    if len(v) >= 2 and v[0] == v[-1] and v[0] in "\"'":
-        return v[1:-1]
+def typed(v):
+    """A front matter value with yes/no/true/false as booleans and whole numbers as ints."""
+    if isinstance(v, list):
+        return [typed(x) for x in v]
     if v.lower() in ("true", "yes"):
         return True
     if v.lower() in ("false", "no"):
         return False
-    if re.fullmatch(r"-?\d+", v):
-        return int(v)
-    return v
+    return int(v) if re.fullmatch(r"-?\d+", v) else v
 
 
 def front_matter(text: str):
-    """(meta, number of lines the front matter takes, 0 when none). Flat keys, [a, b] lists and
-    `- item` lists under a key; a # comment after a value is dropped."""
-    m = FRONT.match(text)
-    if not m:
-        return {}, 0
-    meta, key = {}, None
-    for line in m.group(1).splitlines():
-        if not line.strip() or line.lstrip().startswith("#"):
-            continue
-        item = re.match(r"^[ \t]+-[ \t]+(.*)$", line) or re.match(r"^-[ \t]+(.*)$", line)
-        if item and key:
-            if not isinstance(meta.get(key), list):
-                meta[key] = []
-            meta[key].append(parse_value(item.group(1)))
-            continue
-        kv = re.match(r"^([A-Za-z_][\w-]*)[ \t]*:[ \t]*(.*)$", line)
-        if kv:
-            key, val = kv.group(1), re.sub(r"[ \t]+#.*$", "", kv.group(2))
-            meta[key] = parse_value(val) if val.strip() else []
-    return meta, m.group(0).count("\n") + (0 if m.group(0).endswith("\n") else 1)
+    """(meta, number of lines the front matter takes, 0 when none), from install.py's reader."""
+    meta, n = install.front_matter(text)
+    return {k: typed(v) for k, v in meta.items()}, n
 
 
 def blank_front(text: str, n: int) -> str:

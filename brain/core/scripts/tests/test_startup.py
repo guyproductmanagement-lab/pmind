@@ -85,7 +85,8 @@ class Brain:
             f = self.root / rel
             f.parent.mkdir(parents=True, exist_ok=True)
             f.write_text(text, encoding="utf-8")
-        shutil.copy2(STARTUP, self.root / "core" / "scripts" / "startup.py")
+        for script in ("startup.py", "install.py", "claude_config.py"):  # install.py: the front matter reader
+            shutil.copy2(STARTUP.parent / script, self.root / "core" / "scripts" / script)
         (self.root / "brain.config.json").write_text("{}", encoding="utf-8")
         if git:
             self.git("init", "-q", "-b", "main")
@@ -291,7 +292,7 @@ class StartupTest(unittest.TestCase):
     @unittest.skipUnless(HAS_GIT, "git not on PATH")
     def test_engine_work_clone_and_installed_brain_get_no_upstream_line(self):
         b = self.brain()
-        self.assertNotIn("No upstream remote", b.run()[1], "no marketplace: a brain install.py made")
+        self.assertNotIn("No upstream remote", b.run()[1], "no marketplace: a brain /pmind:deploy made")
         (b.root / ".claude-plugin").mkdir()
         (b.root / ".claude-plugin" / "marketplace.json").write_text("{}\n")
         (b.root / "personal" / "PERSONAL.md").write_text("# Personal config\n\n## Owner\n\n- Name: <your first name>\n")
@@ -558,6 +559,23 @@ class StartListsTest(unittest.TestCase):
                             "aaaa005 Reminder copy uses the booking time zone")
         self.assertIsNone(self.m.commits_block(self.brain, self.CONFIG, "aaaa001 autosave: snapshot b.md"))
         self.assertIn("aaaa004", self.m.commits_block(self.brain, {"commits": {"skip": ["(bad"]}}, log))
+
+    @unittest.skipUnless(HAS_GIT, "git not on PATH")
+    def test_commits_leave_out_the_deploy_and_the_pmind_history(self):
+        def g(*args):
+            return subprocess.run(["git", "-c", "user.name=T", "-c", "user.email=t@example.com", "-C",
+                                   str(self.brain), *args], check=True, capture_output=True, text=True).stdout.strip()
+        g("init", "-q", "-b", "main")
+        for msg in ("pmind fix one", "pmind fix two", "Deploy the brain: brain/ becomes the root"):
+            g("commit", "-q", "--allow-empty", "-m", msg)
+        deploy = g("rev-parse", "HEAD")
+        g("commit", "-q", "--allow-empty", "-m", "My first note")
+        later = g("commit-tree", f"{deploy}^{{tree}}", "-p", deploy, "-m", "pmind fix three")
+        g("update-ref", "refs/remotes/upstream/main", later)
+        g("merge", "-q", "--no-edit", later)
+        t = self.m.commits_block(self.brain, {})
+        self.assertIn("My first note", t)
+        self.assertNotRegex(t, "pmind fix|Deploy the brain")
 
     @unittest.skipUnless(HAS_GIT, "git not on PATH")
     def test_startup_and_clear_print_both_lists_after_the_reads(self):

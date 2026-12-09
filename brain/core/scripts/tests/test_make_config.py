@@ -415,7 +415,7 @@ LAYERED_COMPANY = COMPANY + r"""
 
 | Id | File | Repo | Written by | Hand edit |
 | --- | --- | --- | --- | --- |
-| done-log | `knowledge/org/done-log.md` | `brain` | `core/scripts/build-done-log.py` | deny |
+| done-log | `knowledge/org/done-log.md` | `brain` | `core/scripts/write-log.py` | deny |
 | <id> | <file> | <repo> | <script> | <deny / warn> |
 
 ## Locks
@@ -563,7 +563,7 @@ class LayersTest(unittest.TestCase):
         c, _, _ = self.build(layered_brain(self.tmp / "b"))
         self.assertEqual(c["repos"], {"shared": ["D:/code/brain", "~/Projects/brain"], "readOnly": ["~/Projects/code"]})
         self.assertEqual(c["generatedFiles"], [{"id": "done-log", "file": "knowledge/org/done-log.md", "repo": "brain",
-                                                "by": "core/scripts/build-done-log.py", "action": "deny"}])
+                                                "by": "core/scripts/write-log.py", "action": "deny"}])
         self.assertEqual(c["private"], {"brain": ["self/"],
                                         "personalData": ["~/Private/Receipts", "E:/Filed/taxes-2025.pdf"],
                                         "personalDataWords": ["signal"]})
@@ -627,6 +627,17 @@ class LayersTest(unittest.TestCase):
             "test-accounts": {"rule": "layers/company/rules/data/pull.md § Test accounts: exclude all"},
         })
         self.assertNotIn("dead", c["checks"], "archive/ folders are skipped")
+        self.assertEqual(problems, [])
+
+    def test_a_comma_in_a_check_section_stays_in_it(self):
+        root = layered_brain(self.tmp / "b")
+        (root / "layers/company/rules/ingest.md").write_text(
+            "---\nchecks: [ingest-index § Ingest = index, then stop, ingest-ask]\n---\n\n"
+            "## Ingest = index, then stop\n\ntext\n", encoding="utf-8")
+        c, _, problems = self.build(root)
+        self.assertEqual(c["checks"]["ingest-index"], {"rule": "layers/company/rules/ingest.md § Ingest = index, then stop"})
+        self.assertEqual(c["checks"]["ingest-ask"], {"rule": "layers/company/rules/ingest.md"})
+        self.assertNotIn("then stop", c["checks"])
         self.assertEqual(problems, [])
 
     def test_check_fails_on_a_check_with_no_rule_or_a_missing_section(self):

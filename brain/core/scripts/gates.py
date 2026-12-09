@@ -183,15 +183,6 @@ def marketplace(config: dict | None) -> str:
 MISSING = object()
 
 
-def get_key(data: dict, dotted: str):
-    cur = data
-    for part in dotted.split("."):
-        if not isinstance(cur, dict) or part not in cur:
-            return MISSING
-        cur = cur[part]
-    return cur
-
-
 def pop_key(data: dict, dotted: str):
     """Remove a dotted key; returns (value, its place among its siblings) or MISSING."""
     *parents, last = dotted.split(".")
