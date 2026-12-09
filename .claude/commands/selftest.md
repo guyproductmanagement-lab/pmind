@@ -34,7 +34,7 @@ Fourteen rows, in this order. `loader` and `pull` need Node on PATH and skip wit
 | Step | Checks |
 | --- | --- |
 | deslop | `core/scripts/deslop.py --selftest`: every fixture in `core/scripts/deslop-fixtures.txt` |
-| structure | Every skill has `SKILL.md`, `lessons.md` and a Learn and improve pointer; every markdown link in README.md, AGENTS.md, CLAUDE.md, GEMINI.md, INDEX.md, `core/rules/`, `core/skills/`, `core/templates/`, `docs/`, `.claude/commands/` resolves |
+| structure | Every skill has `SKILL.md`, `lessons.md` and a Learn and improve pointer; every markdown link in README.md, AGENTS.md, .claude/CLAUDE.md, INDEX.md, `core/rules/`, `core/skills/`, `core/templates/`, `docs/`, `.claude/commands/` resolves |
 | shared | `core/scripts/sync_shared.py --check`: each mod's copy of the shared hook files in `core/mods/shared/` matches the original |
 | config | Required fields in COMPANY.md and PERSONAL.md are filled; a fresh clone warns, and so does a COMPANY.md § Write gates that still holds `<...>`. With `Name: none`, only PERSONAL.md is checked |
 | tests | Every `tests/` folder under `core/skills/` and `core/mods/`; `claude plugin test` for each mod whose hooks name modules |

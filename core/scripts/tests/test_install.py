@@ -30,7 +30,7 @@ class InstallTest(unittest.TestCase):
     def test_copies_only_what_a_brain_needs(self):
         code, out, err = self.install("--no-start")
         self.assertEqual(code, 0, err)
-        for rel in ["CLAUDE.md", "INDEX.md", "VERSION", "core/rules/a.md", "core/skills/stress/SKILL.md",
+        for rel in ["CLAUDE.md", "INDEX.md", "core/VERSION", "core/rules/a.md", "core/skills/stress/SKILL.md",
                     "core/installer/questions.json", "core/installer/manifest.json", "core/scripts/start.py", "core/evals/run_evals.py"]:
             self.assertTrue((self.brain / rel).is_file(), rel)
         for rel in EXCLUDED:
@@ -130,7 +130,7 @@ class InstallTest(unittest.TestCase):
         tops = set(re.findall(r"^  (\S+)\s+\d+$", out, re.M))
         for top in ["examples", "mods", ".github", ".claude-plugin", "CONTRIBUTING.md", ".git"]:
             self.assertNotIn(top, tops)
-        for top in ["CLAUDE.md", "core", "company"]:
+        for top in ["AGENTS.md", ".claude", "core", "company"]:
             self.assertIn(top, tops)
 
 
@@ -358,7 +358,7 @@ class SkillStubTest(unittest.TestCase):
     def setUp(self):
         self.tmp = pathlib.Path(tempfile.mkdtemp(prefix="pm-brain-stubs-"))
         self.engine = self.tmp / "engine"
-        write(self.engine / "VERSION", "0.1.0\n")
+        write(self.engine / "core/VERSION", "0.1.0\n")
         write(self.engine / "core/skills/stress/SKILL.md",
               "---\nname: stress\ndescription: >-\n  Stress-test an artifact.\n  Use for \"stress test\".\n---\n# Stress\n")
         write(self.engine / "core/skills/notes/SKILL.md", "---\nname: notes\ndescription: Take notes.\n---\n# Notes\n")
@@ -442,7 +442,7 @@ class SkillStubTest(unittest.TestCase):
 
     def test_rewrites_when_version_changes(self):
         self.stubs()
-        write(self.engine / "VERSION", "0.2.0\n")
+        write(self.engine / "core/VERSION", "0.2.0\n")
         code, out, _ = self.stubs()
         self.assertRegex(out, r"update\s+skills/notes/SKILL.md")
         self.assertRegex(out, r"update\s+skills/stress/SKILL.md")

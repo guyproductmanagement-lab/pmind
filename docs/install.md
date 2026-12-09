@@ -8,7 +8,7 @@ Your brain is a clone of this repo. You clone it once, answer the setup question
 | --- | --- | --- |
 | Claude Code, with an account | Runs the brain, in a terminal | `claude --version` |
 | git, with your name and email set | The brain is a repo; startup and `/save` sync it, and `/save` and an upgrade's merge make commits | `git --version`, `git config user.email`; to set them once: `git config --global user.name "Your Name"` and `git config --global user.email you@example.com` |
-| Python 3.9 or later | Start, config, connect, selftest and de-slop scripts; standard library only | `python3 --version`, Windows: `py -3 --version` |
+| Python 3.9 or later, optional | The startup checks (pull, new-version line, reads due), the source check on saves, and the start, connect, selftest and de-slop scripts; standard library only. Without it the brain still loads and works, and `/start` writes your answers itself | `python3 --version`, Windows: `py -3 --version` |
 | Git Bash, Windows only | `bash core/scripts/selftest.sh` and the `.sh` helpers | `bash --version` |
 | Node 20 or later | Only for the mods (Claude Code plugins with hooks) | `node --version` |
 
@@ -94,7 +94,7 @@ Opening Claude Code in the brain folder runs the load; there is no command to ty
 - It asks Claude for the orientation: what is open and due today
 - It writes only inside the brain, never commits or pushes, and exits 0 with one `FAILED:` line when something breaks
 
-The hook command is `py -3 ... || python3 ... || py -3 core/scripts/startup.py`: the Windows launcher first, `python3` on Mac and Linux, and a path relative to the brain folder as the last try. Run it by hand to see what Claude gets: `py -3 core/scripts/startup.py` (`python3` on Mac). `--offline` skips the fetches.
+The hook runs `.claude/hooks/startup.sh`, which starts `startup.py` with the first working Python 3.9+: the Windows launcher first, then `python3`, then `python`. With no Python it prints one line telling Claude to read `AGENTS.md` and `INDEX.md`, and the session goes on. Run it by hand to see what Claude gets: `py -3 core/scripts/startup.py` (`python3` on Mac). `--offline` skips the fetches.
 
 - `/load`: the same load again, mid-session
 - `/load full`: also the upkeep steps, each only when its setting is on or its check finds something broken: the rules check, learning from silent edits, the done-log build, later gates, mod versions
@@ -183,7 +183,7 @@ git pull --no-rebase upstream main
 - No `upstream` remote, as in a brain cloned from your own private copy on a second computer: add it once with `git remote add upstream https://github.com/guyproductmanagement-lab/pmind`, then run the lines above. Startup says so in one line until you do
 - Startup checks `upstream` each session and puts one line in the orientation when a new version is out. It never merges on its own
 - The pull makes a merge commit when your brain has commits of its own, so git needs your name and email (§ Prerequisites); without them it stops with "unable to auto-detect email address"
-- Read the [CHANGELOG](../CHANGELOG.md) entries newer than your `VERSION` first; each names any step you must take
+- Read the [CHANGELOG](CHANGELOG.md) entries newer than your `core/VERSION` first; each names any step you must take
 - The merge happens in your clone only. Your history keeps your commits and the new version's; nothing goes to the public repo
 - `--no-rebase` makes git merge, which is what you want here: newer git refuses a pull on a branch with your own commits unless you say how to combine them
 - Files you own are config and content. They are `owner_owned` in [`core/installer/manifest.json`](../core/installer/manifest.json): `company/`, `personal/`, `knowledge/`, `decisions/`, `source/`, `drafts/`, `notes/`, `archive/`, `self/`, the root `INDEX.md`, every `lessons.md`, `.claude/commands/lessons/`, and the stress skill's `runs.md` and `checks/`
@@ -228,4 +228,4 @@ Some mods keep their own files under `~/.claude`, such as `~/.claude/mod-fires/`
 
 ## Other agent tools
 
-The operating manual is `AGENTS.md`, which Codex, Cursor and GitHub Copilot read; Gemini CLI reads it through `GEMINI.md`. Cursor and GitHub Copilot also find the skills in `.claude/skills/`. The startup load, the provenance hook and the mods run only in Claude Code.
+The operating manual is `AGENTS.md`, which Codex, Cursor and GitHub Copilot read; Gemini CLI reads it through `.gemini/settings.json`. Cursor and GitHub Copilot also find the skills in `.claude/skills/`. The startup load, the provenance hook and the mods run only in Claude Code.

@@ -381,11 +381,27 @@ class HookEntryTest(unittest.TestCase):
         self.assertIn("startup", groups[0]["matcher"].split("|"))
         hook = groups[0]["hooks"][0]
         self.assertEqual(hook["type"], "command")
-        self.assertIn("core/scripts/startup.py", hook["command"])
+        self.assertRegex(hook["command"], r'^bash ".*\.claude/hooks/startup\.sh"$')
         self.assertLessEqual(hook["timeout"], 60)
-        # Each alternative is a Python launcher on startup.py: py -3 on Windows, python3 elsewhere.
-        for alt in hook["command"].split("||"):
-            self.assertRegex(alt.strip(), r"^(py -3|python3) .*core/scripts/startup\.py\"?$")
+        # The wrapper runs startup.py with the first working Python, and exits 0 without one.
+        wrapper = (ENGINE / ".claude" / "hooks" / "startup.sh").read_text("utf-8")
+        self.assertIn("core/scripts/startup.py", wrapper)
+        for launcher in ('"py -3"', "python3", "python"):
+            self.assertIn(launcher, wrapper)
+
+    def test_wrapper_without_python_says_what_to_read(self):
+        bash = shutil.which("bash")
+        if not bash:
+            self.skipTest("no bash")
+        env = {k: v for k, v in os.environ.items() if k.upper() != "PATH"}
+        env["PATH"] = str(pathlib.Path(bash).parent)
+        r = subprocess.run([bash, str(ENGINE / ".claude" / "hooks" / "startup.sh")], input="{}",
+                           capture_output=True, text=True, env=env, timeout=30)
+        if "PM Brain startup load" in r.stdout:
+            self.skipTest("a Python sits next to bash here")
+        self.assertEqual(r.returncode, 0, r.stderr)
+        self.assertIn("no Python 3.9+ found", r.stdout)
+        self.assertIn("INDEX.md", r.stdout)
 
     def test_open_pipe_with_no_input_does_not_hang(self):
         # A bare run from a tool gets a pipe that never closes; startup must not wait on it.

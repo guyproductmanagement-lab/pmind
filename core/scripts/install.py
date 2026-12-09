@@ -47,7 +47,7 @@
 
 The copy skips what a brain does not need (core/installer/manifest.json "exclude"): examples/,
 .github/, .claude-plugin/, core/mods/ (installed as plugins), core/evals/results/, __pycache__, .git
-and CONTRIBUTING.md. The target must be empty or hold no file the
+and docs/CONTRIBUTING.md. The target must be empty or hold no file the
 copy would overwrite. It writes <target>/.pm-brain/install.json: the engine version and a hash of
 every file copied, so core/scripts/upgrade.py can tell your edits from engine changes.
 
@@ -100,8 +100,11 @@ def load_manifest(engine):
 
 
 def read_version(root):
-    f = root / "VERSION"
-    return f.read_text("utf-8").strip() if f.is_file() else None
+    """core/VERSION; a brain or engine from before the root cleanup keeps it at the root."""
+    for f in (root / "core" / "VERSION", root / "VERSION"):
+        if f.is_file():
+            return f.read_text("utf-8").strip()
+    return None
 
 
 def matches(rel, pattern):
@@ -140,7 +143,7 @@ def is_engine_clone(root):
 def engine_only_test(root):
     """In a brain install() made: a function rel -> True for a path the copy leaves out on purpose
     (manifest "exclude", and not one the brain makes itself, such as brain.config.json or local/).
-    A link or cite to such a path points at the engine clone: examples/, core/mods/, CONTRIBUTING.md.
+    A link or cite to such a path points at the engine clone: examples/, core/mods/, docs/CONTRIBUTING.md.
     In the engine, or with no manifest, every path is checked: the function says False."""
     root = pathlib.Path(root)
     try:

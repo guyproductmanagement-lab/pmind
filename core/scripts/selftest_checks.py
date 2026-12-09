@@ -4,7 +4,7 @@
 Usage: selftest_checks.py <check> [--root DIR]
   structure   every skill has SKILL.md, lessons.md and a Learn and improve pointer;
               every script directly in core/scripts/ (.py, .sh, .ps1, .mjs, no leading _) has a row in core/scripts/README.md;
-              every markdown link in AGENTS.md, CLAUDE.md, GEMINI.md, INDEX.md, README.md, core/rules/, core/skills/, core/templates/, docs/ resolves
+              every markdown link in AGENTS.md, .claude/CLAUDE.md, INDEX.md, README.md, core/rules/, core/skills/, core/templates/, docs/ resolves
               (in a brain core/scripts/install.py made, a link into what the copy leaves out, such as
               examples/ or core/mods/, points at the engine clone and is counted, not failed)
   config      COMPANY.md and PERSONAL.md have no unfilled required placeholder
@@ -99,7 +99,7 @@ import bisect, json, os, pathlib, re, shutil, subprocess, sys, unicodedata
 PASS, FAIL, WARN, SKIP = 0, 1, 3, 4
 
 LINK_DIRS = ["core/rules", "core/skills", "core/templates", "docs", ".claude/commands"]
-LINK_FILES = ["AGENTS.md", "CLAUDE.md", "GEMINI.md", "INDEX.md", "README.md"]
+LINK_FILES = ["AGENTS.md", ".claude/CLAUDE.md", "CLAUDE.md", "INDEX.md", "README.md"]
 LINK_RE = re.compile(r"(?<!!)\[[^\]]*\]\(([^)\s]+)(?:\s+\"[^\"]*\")?\)")
 FENCE_RE = re.compile(r"^\s*(```|~~~)")
 IMPORT_RE = re.compile(r"^@(\S+\.md)\s*$")
@@ -197,7 +197,7 @@ def check_structure(root):
     problems += [f"core/scripts/README.md: no row for {name}" for name in unlisted_scripts(root)]
     # The shared hook files (brain-config.ts and the rest) are checked by core/scripts/sync_shared.py --check,
     # its own selftest step.
-    # In an installed brain, a link into what the copy leaves out (examples/, core/mods/, CONTRIBUTING.md)
+    # In an installed brain, a link into what the copy leaves out (examples/, core/mods/, docs/CONTRIBUTING.md)
     # points at the engine clone: counted, not broken. The engine itself checks every link.
     sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
     import install  # noqa: E402

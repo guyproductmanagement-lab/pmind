@@ -7,14 +7,14 @@ This repo is generic: it is what every new brain is cloned from. Anything compan
 - Run `bash core/scripts/selftest.sh`; every row must pass, warn or skip
 - Changed a mod: run `claude plugin validate --strict core/mods/<name>` and `claude plugin test core/mods/<name>`, and bump its version
 - Changed a skill, rule or checks file: run `py -3 core/evals/run_evals.py --run` (`python3` on Mac and Linux) if you can spend the model cost, and say which cases moved
-- No company, customer or real person names; use the fictional Acme Notes from [`examples/`](examples/README.md)
-- No em dashes; write in the style of [`AGENTS.md`](AGENTS.md) § Output style
+- No company, customer or real person names; use the fictional Acme Notes from [`examples/`](../examples/README.md)
+- No em dashes; write in the style of [`AGENTS.md`](../AGENTS.md) § Output style
 
 ## Where things go
 
 - A new skill: `core/skills/<name>/` with `SKILL.md`, `lessons.md`, a "Not for:" clause, and `tests/` with a copy of `test_skill.py` plus its own `expect.json`
-- A new mod: `core/mods/<name>/` with `.claude-plugin/plugin.json` and `.claude-plugin/icon.png` (a 512x512 PNG; every mod has one, though strict validate passes without it), tests, and a row in [`.claude-plugin/marketplace.json`](.claude-plugin/marketplace.json)
-- A new template: `core/templates/` plus a row in [`core/templates/INDEX.md`](core/templates/INDEX.md) and a row in the templates table in [the overview](docs/how-it-works.md) § Outputs
+- A new mod: `core/mods/<name>/` with `.claude-plugin/plugin.json` and `.claude-plugin/icon.png` (a 512x512 PNG; every mod has one, though strict validate passes without it), tests, and a row in [`.claude-plugin/marketplace.json`](../.claude-plugin/marketplace.json)
+- A new template: `core/templates/` plus a row in [`core/templates/INDEX.md`](../core/templates/INDEX.md) and a row in the templates table in [the overview](how-it-works.md) § Outputs
 - A rule: one line in `AGENTS.md`, longer text in `core/rules/`
 
 ## Skill tests
@@ -23,4 +23,4 @@ This repo is generic: it is what every new brain is cloned from. Anything compan
 
 ## Licensing
 
-By contributing you agree your work is released under the [MIT license](LICENSE).
+By contributing you agree your work is released under the [MIT license](../LICENSE).

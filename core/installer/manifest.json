@@ -8,7 +8,7 @@
     "core/mods/",
     "archive/mods/",
     "core/evals/results/",
-    "CONTRIBUTING.md",
+    "docs/CONTRIBUTING.md",
     ".pm-brain/",
     "brain.config.json",
     "local/",

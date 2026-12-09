@@ -66,8 +66,8 @@ FAKE = {
     "CLAUDE.md": "# CLAUDE.md\n\n@AGENTS.md\n",
     "GEMINI.md": "# GEMINI.md\n\n@AGENTS.md\n",
     "INDEX.md": "# Index\n",
-    "VERSION": "0.1.0\n",
-    "CHANGELOG.md": "# Changelog\n\n## 0.1.0 (2026-01-01)\n\n- First\n",
+    "core/VERSION": "0.1.0\n",
+    "docs/CHANGELOG.md": "# Changelog\n\n## 0.1.0 (2026-01-01)\n\n- First\n",
     "README.md": "# Engine\n",
     "core/rules/a.md": "# A\n\nold rule\n",
     "core/rules/c.md": "# C\n\nto be dropped\n",
@@ -91,13 +91,13 @@ FAKE = {
     "core/mods/rules-loader/plugin.json": "{}\n",
     ".github/workflows/ci.yml": "on: push\n",
     ".claude-plugin/marketplace.json": "{}\n",
-    "CONTRIBUTING.md": "# Contributing\n",
+    "docs/CONTRIBUTING.md": "# Contributing\n",
     "core/evals/results/run.json": "{}\n",
     "core/scripts/__pycache__/start.cpython-313.pyc": "x",
 }
 
 EXCLUDED = ["examples", "core/mods", ".github", ".claude-plugin",
-            "CONTRIBUTING.md", "core/evals/results", "core/scripts/__pycache__"]
+            "docs/CONTRIBUTING.md", "core/evals/results", "core/scripts/__pycache__"]
 
 
 def template(rel):

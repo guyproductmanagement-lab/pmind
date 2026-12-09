@@ -226,10 +226,10 @@ def upstream_notice(brain, offline, fetches=None):
             if not n:
                 return None
             branch = ref.split("/", 1)[1] if ref != "upstream/HEAD" else "main"
-            version = read(brain / "VERSION").strip() or "?"
+            version = (read(brain / "core" / "VERSION") or read(brain / "VERSION")).strip() or "?"
             return (f"New version available: upstream has {n} commit{'s' if n != 1 else ''} this brain lacks. "
                     f"Tell the owner in one line; they merge it with git pull --no-rebase upstream {branch} "
-                    f"after reading the CHANGELOG.md entries newer than VERSION {version}. Never merge it yourself.")
+                    f"after reading the docs/CHANGELOG.md entries newer than version {version}. Never merge it yourself.")
     return None
 
 

@@ -26,8 +26,8 @@ class UpgradeTest(unittest.TestCase):
         write(b / "company/COMPANY.md", "# Company config\n\nmine\n")
         write(b / "core/skills/stress/lessons.md", "# Lessons\n\n- my lesson\n")
         # the engine moves on
-        write(e / "VERSION", "0.2.0\n")
-        write(e / "CHANGELOG.md", "# Changelog\n\n## 0.2.0 (2026-02-01)\n\n- Better rule A\n\n## 0.1.0 (2026-01-01)\n\n- First\n")
+        write(e / "core/VERSION", "0.2.0\n")
+        write(e / "docs/CHANGELOG.md", "# Changelog\n\n## 0.2.0 (2026-02-01)\n\n- Better rule A\n\n## 0.1.0 (2026-01-01)\n\n- First\n")
         write(e / "core/rules/a.md", "# A\n\nnew rule\n")
         write(e / "core/rules/b.md", "# B\n")
         (e / "core/rules/c.md").unlink()
@@ -167,7 +167,7 @@ class ManualMoveTest(unittest.TestCase):
         self.brain = self.tmp / "brain"
         code, _, err = run("install.py", self.brain, "--engine", self.engine, "--no-start")
         self.assertEqual(code, 0, err)
-        write(self.engine / "VERSION", "0.2.0\n")
+        write(self.engine / "core/VERSION", "0.2.0\n")
         write(self.engine / "AGENTS.md", "# Manual\n\n## Output style\n\n- rule\n")
         write(self.engine / "CLAUDE.md", "# Claude Code entry\n\n@AGENTS.md\n")
         write(self.engine / "GEMINI.md", "# Gemini CLI entry\n\n@AGENTS.md\n")
@@ -208,7 +208,7 @@ class SchemaOwnershipTest(unittest.TestCase):
         self.assertEqual(code, 0, err)
         write(self.brain / "decisions/INDEX.md", "# Decisions\n\n- mine\n")
         write(self.brain / "decisions/2026-01-02-my-call.md", "# My call\n")
-        write(self.engine / "VERSION", "0.2.0\n")
+        write(self.engine / "core/VERSION", "0.2.0\n")
         write(self.engine / "decisions/_SCHEMA.md", "# Decision schema\n\nv2\n")
         write(self.engine / "decisions/INDEX.md", "# Decisions\n\nnew template\n")
 

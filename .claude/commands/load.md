@@ -7,7 +7,7 @@ Opening Claude Code in the brain folder loads the brain by itself: the SessionSt
 
 Brain root (`<brain>`): the folder that holds this repo's `AGENTS.md`; from a copy in `~/.claude`, the path in `~/.claude/pm-brain-root`. Python: `py -3` on Windows, `python3` on Mac and Linux.
 
-1. Run `py -3 <brain>/core/scripts/startup.py --source load` and do what it prints, in order: read the files it names, start the due reads (§ Recurring reads), then give the orientation it asks for
+1. Run `bash <brain>/.claude/hooks/startup.sh` (or `py -3 <brain>/core/scripts/startup.py --source load`) and do what it prints, in order: read the files it names, start the due reads (§ Recurring reads), then give the orientation it asks for
 2. What it does, so nothing here repeats it:
    - Pulls `origin` only when a remote named `origin` exists and no tracked file has changes: a fetch plus a fast-forward, never `git pull`, force, stash or reset. No `origin`: the brain lives on one computer and nothing is said
    - Checks `upstream`, the public repo, for a new version and prints one line; never merges from or pushes to it

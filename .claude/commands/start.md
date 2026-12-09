@@ -28,12 +28,14 @@ The talking version of `core/scripts/start.py`. Same questions, same writes: the
 
 8. **Ask about each "kept" row.** A kept row is a filled field the new answer would replace. Ask "Replace X with Y?" one row at a time. Add each yes to `"_overwrite": [ids]` in the answers file. Never pass `--overwrite` for the whole file unless the owner says replace them all.
 9. **Write.** Run the same command without `--dry-run`. Show the "Wrote N files" line.
+
+   No Python 3.9+ (`py -3 --version` and `python3 --version` both fail): skip steps 6 to 9 and write each answer yourself into the file and section its question's `targets` name, replacing only a field that still holds `<...>`. Ask before replacing a filled one, as in step 8. Show every change as BEFORE and AFTER first, and write on the owner's yes. A company name goes into `company/leak-terms.txt` too, unless it is `none`.
 10. **Check.** Run `bash core/scripts/selftest.sh` and name its result. The config row passes once company name, product line, owner name and role are all filled. The leaks row flags the names just added to `company/leak-terms.txt` wherever the brain holds them; say so, since that check guards a shared copy. Then delete the temp answers file.
 11. **Next steps.** Give the next steps `start.py` printed, with its load step said as: from now on, opening Claude Code in the brain folder loads it by itself, no command to type (`/load` reloads mid-session). Then `/selftest`, a first ingest of one real call or doc, and its `/connect` line. Then each line under "Needed before a skill can run", with the skill that needs it; the optional sections are the one count line. Last, one line: a private copy on GitHub is optional ([`docs/install.md`](../../docs/install.md) § Installing, step 6), and machine sync is only for a second computer ([`docs/machine-sync.md`](../../docs/machine-sync.md))
 
 ## Do not
 
-- Write to COMPANY.md or PERSONAL.md by hand in this command; `start.py` does the writes, so the two paths never drift
+- Write to COMPANY.md or PERSONAL.md by hand in this command when Python is there; `start.py` does the writes, so the two paths never drift
 - Commit; `/save` does that
 - The extra questions under `installer_questions` (write gates, data, design, prototype, voice examples) run after the core interview when the owner says yes; `start.py` writes them too. The tools go through `/connect`; for the rest, point the owner at the file and section each question names
 

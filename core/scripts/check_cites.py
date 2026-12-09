@@ -131,7 +131,7 @@ class Repo:
 
     def engine_only(self, src: pathlib.Path, target: str) -> bool:
         """A missing target in a brain install.py made, that the copy leaves out on purpose
-        (core/mods/, examples/, CONTRIBUTING.md): it lives in the engine clone, so it is no failure."""
+        (core/mods/, examples/, docs/CONTRIBUTING.md): it lives in the engine clone, so it is no failure."""
         target = LINE_SUFFIX_RE.sub("", target.split("#", 1)[0]).lstrip("/")
         if not target:
             return False

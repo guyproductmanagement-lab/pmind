@@ -21,7 +21,7 @@ No employer right now? Answer `none` to the company name. COMPANY.md then says `
 | Part | Role |
 | --- | --- |
 | `AGENTS.md` | Operating rules, one line each; longer text sits in `core/rules/`. Loaded every session |
-| `CLAUDE.md`, `GEMINI.md` | Entry files for Claude Code and Gemini CLI: each imports `AGENTS.md` with `@AGENTS.md`. Claude Code also loads `.claude/rules/` by path; other agents read those rules by their globs, as `AGENTS.md` § Path-scoped rules says |
+| `.claude/CLAUDE.md`, `.gemini/settings.json` | Entry files for Claude Code and Gemini CLI: the first imports `AGENTS.md` with `@../AGENTS.md`, the second names `AGENTS.md` as Gemini's context file. Claude Code also loads `.claude/rules/` by path; other agents read those rules by their globs, as `AGENTS.md` § Path-scoped rules says |
 | `INDEX.md` | Routing: where each open thread lives |
 | `company/COMPANY.md` | Everything company-specific: people, tools, channels, quarters, write gates |
 | `personal/PERSONAL.md` | Everything about the owner: autonomy, writing taste, cadence |

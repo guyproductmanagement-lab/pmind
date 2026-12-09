@@ -14,7 +14,7 @@ What it does for you:
 
 ## Try it (1 minute)
 
-Needs Claude Code, git and Python 3.9+. Python runs the session start and the source check on every save.
+Needs Claude Code and git.
 
 ```bash
 git clone https://github.com/guyproductmanagement-lab/pmind my-brain
@@ -28,4 +28,4 @@ Paste a customer call and say "ingest this". Type `/start` when you want it to l
 
 [Every command](docs/commands.md) · [How it works](docs/how-it-works.md) · [Data and privacy](docs/privacy.md) · [Connect your tools](connectors/README.md) · [Upgrade](docs/install.md#upgrade) · [Uninstall](docs/install.md#uninstall)
 
-MIT license ([LICENSE](LICENSE)), except `core/mods/next-steps/`, a fork of next-steps by Thariq Shihipar ([its license](core/mods/next-steps/LICENSE)). Contributing: [CONTRIBUTING.md](CONTRIBUTING.md).
+MIT license ([LICENSE](LICENSE)), except `core/mods/next-steps/`, a fork of next-steps by Thariq Shihipar ([its license](core/mods/next-steps/LICENSE)). Contributing: [CONTRIBUTING.md](docs/CONTRIBUTING.md).

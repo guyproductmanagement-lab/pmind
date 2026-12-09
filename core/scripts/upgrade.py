@@ -39,8 +39,8 @@ def vtuple(v):
 
 
 def changelog_since(engine, version):
-    f = engine / "CHANGELOG.md"
-    if not f.is_file():
+    f = next((p for p in (engine / "docs" / "CHANGELOG.md", engine / "CHANGELOG.md") if p.is_file()), None)
+    if f is None:
         return []
     out, keep = [], False
     for line in f.read_text("utf-8").splitlines():
@@ -220,7 +220,7 @@ def main(argv):
         print("  The brain has uncommitted changes; commit first so git can undo the upgrade.")
     notes = changelog_since(engine, old_v)
     if notes:
-        print("\n== What changed (CHANGELOG.md)")
+        print("\n== What changed (docs/CHANGELOG.md)")
         for line in notes:
             print("  " + line)
 
