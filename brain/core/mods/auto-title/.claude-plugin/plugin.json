@@ -1,9 +1,32 @@
 {
   "name": "auto-title",
-  "version": "0.1.2",
-  "description": "Names an untitled session from its first real prompt: the first three words at once, then a 2-3 word Haiku title from the title rules file config titles.rulesFile names (its Session title rules section, the newest titles.examplesKept examples). Every 5 real prompts it asks Haiku again and updates the title when the work has moved on. A title set by hand is never changed, unless it is harness words. Haiku titles made of harness words are dropped. Each check logs one fire. The turn never waits on the model.",
-  "author": { "name": "guyproductmanagement-lab" },
+  "version": "0.2.0",
+  "description": "Names an untitled session from its first real prompt: the first three words at once, then a 2-3 word title from the model option names (default Haiku), read against the title rules file config titles.rulesFile names (its Session title rules section, the newest titles.examplesKept examples), else the seed rules. Every 5 real prompts it asks again and updates the title when the work has moved on. A title set by hand is never changed, unless it is harness words. A prompt that comments on the title is saved verbatim to the rules file and acted on: \"the title should be X\" sets X, \"keep the title\" keeps it, other comments ask again. Haiku titles made of harness words are dropped. Each check logs one fire. The turn never waits on the model.",
+  "author": {
+    "name": "guyproductmanagement-lab"
+  },
   "license": "MIT",
-  "keywords": ["pm-brain", "titles", "session", "mod"],
-  "types": "./types/index.d.ts"
+  "keywords": [
+    "pm-brain",
+    "titles",
+    "session",
+    "mod"
+  ],
+  "types": "./types/index.d.ts",
+  "userConfig": {
+    "model": {
+      "type": "string",
+      "title": "Title model",
+      "description": "The model that writes session titles.",
+      "required": false,
+      "default": "claude-haiku-5-5"
+    },
+    "learnFromComments": {
+      "type": "boolean",
+      "title": "Learn from comments on titles",
+      "description": "A prompt that comments on the session title (\"the title should be X\", \"bad title\", \"keep the title\") is appended verbatim, with the date, to the title rules file and acted on.",
+      "required": false,
+      "default": true
+    }
+  }
 }
