@@ -181,7 +181,7 @@ git pull --no-rebase -X subtree=brain upstream main
 - The merge happens in your clone only. Your history keeps your commits and the new version's; nothing goes to the public repo
 - `-X subtree=brain` lines the repo's `brain/` folder up with your brain's root. A brain deployed before the `brain/` folder existed needs it too, from the first upgrade after it
 - `--no-rebase` makes git merge, which is what you want here: newer git refuses a pull on a branch with your own commits unless you say how to combine them
-- Files you own are config and content. They are `owner_owned` in [`core/installer/manifest.json`](../core/installer/manifest.json): `company/`, `personal/`, `knowledge/`, `decisions/`, `source/`, `drafts/`, `notes/`, `archive/`, `self/`, the root `INDEX.md`, every `lessons.md`, `.claude/commands/lessons/`, and the stress skill's `runs.md` and `checks/`
+- Files you own are config and content. They are `owner_owned` in [`core/installer/manifest.json`](../core/installer/manifest.json): `company/`, `personal/`, `knowledge/`, `decisions/`, `source/`, `drafts/`, `notes/`, `archive/`, `self/`, the root `INDEX.md` and `README.md`, every `lessons.md`, `.claude/commands/lessons/`, and the stress skill's `runs.md` and `checks/`
 - A merge conflict in a file you own: keep your version. In any other file: take the new version, unless you changed it on purpose
 - A skill that learned a step edits its own `core/skills/<name>/SKILL.md`. A conflict there holds your learned lines on one side: keep them and the new version's changes both
 - After the merge: `py -3 core/scripts/make_config.py`, then `/selftest`, then `/save`
