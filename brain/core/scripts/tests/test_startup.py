@@ -405,16 +405,16 @@ class HookEntryTest(unittest.TestCase):
 
     def test_open_pipe_with_no_input_does_not_hang(self):
         # A bare run from a tool gets a pipe that never closes; startup must not wait on it.
+        # Output goes to DEVNULL: an undrained stdout pipe blocks the child once the load text
+        # passes the pipe buffer (4 KB on Windows), which reads as a hang that is not startup's.
         p = subprocess.Popen([sys.executable, str(ENGINE / "core" / "scripts" / "startup.py"), "--offline"],
-                             stdin=subprocess.PIPE, stdout=subprocess.PIPE, stderr=subprocess.PIPE)
+                             stdin=subprocess.PIPE, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
         try:
             p.wait(timeout=20)
         finally:
             if p.poll() is None:
                 p.kill()
             p.stdin.close()
-            p.stdout.close()
-            p.stderr.close()
         self.assertEqual(p.returncode, 0)
 
 
