@@ -108,7 +108,7 @@ Every mod finds the file the same way, first hit wins:
 | my-messages | Frames each message you typed, and your answers to question dialogs, with the time you sent it |
 | [next-steps](../core/mods/next-steps/README.md) | Suggests up to three next prompts after each turn; press 1, 2 or 3 to put one in the prompt box |
 | tab-status | Colours each terminal tab by Claude's state: running, needs your OK, input required, done. Works only in the cmux (Mac) or wmux (Windows) terminal; elsewhere it does nothing |
-| agents-pane | An Agents pane listing every agent of the session with its status, type, goal and time, plus the open items from the waiting list |
+| agents-pane | An Agents pane listing every agent of the session with its status, type, goal and time, and type colours on the band and Agent rows |
 | [save-check](../core/mods/save-check/README.md) | A line above the prompt showing whether the brain and your other repos are committed and pushed; `/saved` for details |
 
 Files mods keep under `~/.claude`: `state/gate/` (the gate's send state), `permission-watch/` (the gate's log of permission dialogs) and `deslop-receipts/` (ship receipts, `receiptsDir`). Delete them by hand after removing the mods. Fire logs (one line per check that fired: the mods, `core/scripts/ship.py` and `core/scripts/artifact_gate.py`) go to config `fires.dir`, else `<brain>/.pm-brain/mod-fires/` (gitignored); with no config found, nothing is logged. Config `meetingLinks` (under `overrides`) lists regexes for meeting links whose first group is the meeting id; the default matches `meeting:<id>`.

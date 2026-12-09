@@ -232,11 +232,11 @@ test('pressing a row opens that agent transcript', async ($, on) => {
 test('/agents and /agents-pane open the pane', async ($, on) => {
   const opened: string[] = []
   engine(on, opened)
-  for (const command of ['agents', 'agents-pane', 'open', 'waiting']) {
+  for (const command of ['agents', 'agents-pane']) {
     const ran = await $.command.run({ command, args: '' } as never)
-    expect(ran).toMatchObject({ text: 'Waiting on you and Agents pane opened.' })
+    expect(ran).toMatchObject({ text: 'Agents pane opened.' })
   }
-  expect(opened).toEqual(['agents', 'agents', 'agents', 'agents'])
+  expect(opened).toEqual(['agents', 'agents'])
 })
 
 test('an empty pane says so', async ($, on) => {
@@ -244,7 +244,7 @@ test('an empty pane says so', async ($, on) => {
   mock.clock(on, { now: 0 })
   const ui = await $.ui.mount({ ...PANE, surface: 'terminal' })
   const texts = (await ui.findAll({ type: 'Text' })).map(t => t.text.trim())
-  expect(texts).toContain('Nothing waiting on you')
+  expect(texts).not.toContain('Nothing waiting on you')
   expect(texts).toContain('No agents launched yet.')
   await ui.unmount()
 })
@@ -536,61 +536,6 @@ test('every colored Agent row carries a bar of its type color; unknown types and
     expect(await bar('mystery')).toBeUndefined()
     expect(await bar('Explore', 'Bash')).toBeUndefined()
   }
-})
-
-test('open items from the open-items mod draw on top, top 3 bold, then the agents', async ($, on) => {
-  engine(on, [])
-  mock.clock(on, { now: Date.parse('2026-11-04T12:00:00Z') })
-  let held: unknown
-  const items = Array.from({ length: 10 }, (_, i) => ({
-    rank: String(i + 1),
-    text: i === 1 ? '[Do the thing, Sam] Sam, 11-09, a long line' : `Item ${i + 1}`,
-    ...(i === 0 ? { added: '2026-11-01' } : {}),
-  }))
-  on('state.get', ((_: unknown, e: { plugin: string; key: string }, next: (e: unknown) => unknown) =>
-    e.plugin === 'agents-pane' && e.key === 'openItems'
-      ? { value: { value: held, version: 1 } }
-      : next(e)) as never)
-  await spawn($, 'Sweep Slack', 'research')
-
-  for (const wrapped of [false, true]) {
-  held = wrapped ? { shape: 'items-1', value: items } : items
-  const ui = await $.ui.mount({ ...PANE, surface: 'terminal' })
-  const texts = await ui.findAll({ type: 'Text' })
-  const words = texts.map(t => t.text.trim())
-  expect(words.indexOf('Waiting on you')).toBeLessThan(words.indexOf('Agents'))
-  expect(words.indexOf('Agents')).toBeLessThan(words.indexOf('Sweep Slack'))
-  const row = (n: number) => texts.find(t => t.text.trim() === `${n}. Item ${n}`)
-  expect(row(3)?.props.bold).toBe(true)
-  expect(row(4)?.props.bold).not.toBe(true)
-  expect(row(9)).toBeUndefined()
-  expect(words).toContain('2. Do the thing, Sam')
-  expect(words).toContain('+2 more')
-  expect(words).toContain('3d')
-  await ui.unmount()
-  }
-})
-
-test('a changed open-items list redraws within 120 seconds with no agent running', async ($, on) => {
-  engine(on, [])
-  const clock = mock.clock(on, { now: 0 })
-  let held: unknown = [{ rank: '1', text: 'Old ask' }]
-  on('state.get', ((_: unknown, e: { plugin: string; key: string }, next: (e: unknown) => unknown) =>
-    e.plugin === 'agents-pane' && e.key === 'openItems'
-      ? { value: { value: held, version: 1 } }
-      : next(e)) as never)
-  await $.session.start({ cwd: '/', surface: 'terminal', isInteractive: true })
-  const ui = await $.ui.mount({ ...PANE, surface: 'terminal' })
-  const words = async () => (await ui.findAll({ type: 'Text' })).map(t => t.text.trim())
-  expect(await words()).toContain('1. Old ask')
-
-  held = [{ rank: '1', text: 'New ask' }]
-  await clock.advance(60_000)
-  expect(await words()).toContain('1. Old ask')
-  await clock.advance(60_000)
-  expect(await words()).toContain('1. New ask')
-  expect(await words()).not.toContain('1. Old ask')
-  await ui.unmount()
 })
 
 test('a refused /agents-pane name still loads the agent file colors', async ($, on) => {
