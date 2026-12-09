@@ -7,7 +7,7 @@ test_fixtures.py fails in the engine when a copy drifts from its template; refre
   py -3 core/scripts/tests/_fixture.py --refresh      (python3 on Mac and Linux)
 
 make_engine() builds a small fake engine in a temp folder for the install, upgrade and uninstall
-tests. Only core/installer/manifest.json, core/installer/questions.json, core/scripts/start.py and the config
+tests; make_brain() copies it into a brain with an install record. Only core/installer/manifest.json, core/installer/questions.json, core/scripts/start.py and the config
 templates come from the real engine; the rest are one-line stand-ins, so the tests never depend
 on files other work is changing.
 """
@@ -126,6 +126,24 @@ def make_engine(root):
         dest.write_text(text, encoding="utf-8", newline="\n")
     return root
 
+
+def make_brain(engine, brain):
+    """A brain with an install record: every engine file the manifest keeps, plus .pm-brain/install.json
+    with each file's hash, which upgrade.py reads to tell the owner's edits from engine changes."""
+    sys.path.insert(0, str(SCRIPTS))
+    import install  # noqa: E402
+    engine, brain = pathlib.Path(engine), pathlib.Path(brain)
+    manifest = install.load_manifest(engine)
+    version = install.read_version(engine)
+    state = {"engine_version": version, "installed": install.today(), "engine": engine.resolve().as_posix(),
+             "files": {}, "seeds": {}, "history": [{"date": install.today(), "action": "install", "version": version}]}
+    for rel in install.engine_files(engine, manifest):
+        dest = brain / rel
+        dest.parent.mkdir(exist_ok=True, parents=True)
+        shutil.copy2(engine / rel, dest)
+        state["seeds" if install.is_owner_owned(rel, manifest) else "files"][rel] = install.digest(dest)
+    install.write_state(brain, state)
+    return brain
 
 def run(script, *args, stdin=None):
     r = subprocess.run([sys.executable, "-I", str(SCRIPTS / script), *map(str, args)], input=stdin,

@@ -23,7 +23,7 @@ The engine's scripts: the de-slop helpers `/deslop` runs, setup, install and upg
 | `publish.sh` | Publishes pmind and then the plugin in one run: copies new local commits onto the public history (never the local history), leak scans them, pushes, rebuilds the plugin repo with `plugin_copy.sh` and pushes it |
 | `plugin_copy.sh` | Builds the pmind plugin repo (Cowork and the desktop app) from `brain/` as committed: the copy, the plugin files in `core/installer/plugin/`, one marketplace file at the root |
 | `start.sh`, `start.ps1` | Run `start.py` with the first Python 3 found: `start.sh` on Mac, Linux and Git Bash, `start.ps1` in Windows PowerShell or PowerShell 7; same flags as `start.py` |
-| `install.py <target>` | Install a PM Brain from a clone of the engine into `<target>`, then run `start.py` there; `--dry-run`, `--no-start`, `--answers <file>`; `--claude-home` puts the brain's commands and skill stubs into `~/.claude` |
+| `install.py --claude-home` | Puts the brain's commands and skill stubs into `~/.claude` (asks first); `--brain <path>` writes the `~/.claude/pm-brain.json` pointer; `--engine <path> --brain <path>` writes engine skill stubs; `--dry-run`, `--force`. A new brain comes from `deploy.sh` |
 | `upgrade.py <brain> <engine>` | Upgrade a brain to a newer engine: engine-owned files only, every diff shown first, backup kept; `--dry-run`, `--yes`, `--theirs`, `--merged` |
 | `uninstall.py` | Remove what a brain put in `~/.claude`, never the brain folder itself; `--dry-run`, `--brain <dir>`, `--force` |
 | `startup.py` | The startup load the SessionStart hook runs and `/load` reruns: which files to read, the pull from origin, the version check; `--root`, `--offline` |

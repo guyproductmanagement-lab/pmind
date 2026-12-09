@@ -10,7 +10,7 @@ import tempfile
 import unittest
 
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
-from _fixture import make_engine, read, run, write  # noqa: E402
+from _fixture import make_brain, make_engine, read, run, write  # noqa: E402
 
 
 class UpgradeTest(unittest.TestCase):
@@ -18,8 +18,7 @@ class UpgradeTest(unittest.TestCase):
         self.tmp = pathlib.Path(tempfile.mkdtemp(prefix="pm-brain-upgrade-"))
         self.engine = make_engine(self.tmp / "engine")
         self.brain = self.tmp / "brain"
-        code, _, err = run("install.py", self.brain, "--engine", self.engine, "--no-start")
-        self.assertEqual(code, 0, err)
+        make_brain(self.engine, self.brain)
         e, b = self.engine, self.brain
         # the owner works in the brain
         write(b / "CLAUDE.md", "# CLAUDE.md\n\nRule one, my way.\n")
@@ -165,8 +164,7 @@ class ManualMoveTest(unittest.TestCase):
             (self.engine / rel).unlink()
         write(self.engine / "CLAUDE.md", "# Manual\n\n## Output style\n\n- rule\n")
         self.brain = self.tmp / "brain"
-        code, _, err = run("install.py", self.brain, "--engine", self.engine, "--no-start")
-        self.assertEqual(code, 0, err)
+        make_brain(self.engine, self.brain)
         write(self.engine / "core/VERSION", "0.2.0\n")
         write(self.engine / "AGENTS.md", "# Manual\n\n## Output style\n\n- rule\n")
         write(self.engine / "CLAUDE.md", "# Claude Code entry\n\n@AGENTS.md\n")
@@ -204,8 +202,7 @@ class SchemaOwnershipTest(unittest.TestCase):
         write(self.engine / "decisions/_SCHEMA.md", "# Decision schema\n\nv1\n")
         write(self.engine / "knowledge/product/features/_SCHEMA.md", "# Feature schema\n\nv1\n")
         self.brain = self.tmp / "brain"
-        code, _, err = run("install.py", self.brain, "--engine", self.engine, "--no-start")
-        self.assertEqual(code, 0, err)
+        make_brain(self.engine, self.brain)
         write(self.brain / "decisions/INDEX.md", "# Decisions\n\n- mine\n")
         write(self.brain / "decisions/2026-01-02-my-call.md", "# My call\n")
         write(self.engine / "core/VERSION", "0.2.0\n")
@@ -274,8 +271,7 @@ class CoreMoveTest(unittest.TestCase):
         self.tmp = pathlib.Path(tempfile.mkdtemp(prefix="pm-brain-core-move-"))
         self.engine = make_engine(self.tmp / "engine")
         self.brain = self.tmp / "brain"
-        code, _, err = run("install.py", self.brain, "--engine", self.engine, "--no-start")
-        self.assertEqual(code, 0, err)
+        make_brain(self.engine, self.brain)
         b = self.brain
         # Put the brain back in the old layout: rules/, skills/, ... at the root, the record to match.
         for d in sorted((b / "core").iterdir()):
