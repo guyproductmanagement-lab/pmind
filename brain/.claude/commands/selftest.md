@@ -47,7 +47,7 @@ Thirteen rows, in this order. `loader` needs Node on PATH and skips without it.
 | cites | `core/scripts/check_cites.py . --ignore core/scripts/check_cites-ignore.txt`: every `<file>.md § Section` cite and file path in `core/mods/`, `core/scripts/`, `.claude/`, `core/skills/`, `prompts/`, `core/rules/` resolves, no pull command, every `loads_on:` glob matches a file |
 | evals | Only with `--evals`: [`core/evals/run_evals.py`](../../core/evals/run_evals.py) `--run`. Otherwise a SKIP |
 
-Before sharing a copy of the brain: keep the term list in a leak-terms.txt in the git-ignored `local/` folder and leave `company/leak-terms.txt` blank, commit, then run `py -3 core/scripts/share_copy.py <new folder>` (`python3` on Mac and Linux) and share that folder, never this one: a git copy of this folder carries every commit, the filled term list among them. `--share` reads the history and fails on a name there.
+Before sharing a copy of the brain: [`docs/install.md`](../../docs/install.md) § Tests and selftest.
 
 Hook cost per turn is a separate report: [`docs/hook-cost.md`](../../docs/hook-cost.md).
 

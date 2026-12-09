@@ -4,7 +4,7 @@ This repo is a product manager's working memory, and you run it. Read the right 
 
 Every rule has one line here; longer text sits in `core/rules/` and `.claude/rules/`. Config files fill in the specifics; read the first two at the start of every session. When COMPANY.md § Company says `Name: none`, read only PERSONAL.md ([`core/rules/no-company.md`](./core/rules/no-company.md)):
 
-- [`company/COMPANY.md`](./company/COMPANY.md): company name, customers, stage, product terms file, people and roles, tools, design and prototypes, channels, ticket prefixes, ticket defaults, quarter dates, write gates, competitor tiers, skill rules, paths, skill triggers, templates
+- [`company/COMPANY.md`](./company/COMPANY.md): company name, customers, stage, product terms file, people and roles, tools, channels, ticket prefixes, ticket defaults, quarter dates, write gates, competitor tiers, skill rules, paths, skill triggers, templates
 - [`personal/PERSONAL.md`](./personal/PERSONAL.md): the owner's name, area and manager, autonomy mode, writing taste, chat posts, frozen text, tightening strength, cadence, replies, skill rules, skill triggers, machine sync, titles
 - [`company/data.md`](./company/data.md): database connection, read-only role, test accounts to exclude (their one home), schema notes path
 - [`company/prototype.md`](./company/prototype.md) and [`company/design/`](./company/design/design-system.md): prototype repo, flags, design system, design rulings
@@ -220,7 +220,6 @@ These live in `.claude/rules/`. Claude Code loads each when a matching file is r
 ## Output style
 
 - Apply PERSONAL.md § Writing taste on top of everything here. Taste (em dashes, bare lines, bold, emoji, exclamation marks, PRD header case) lives there, not in this file.
-- Bullets for parallel points, one idea per bullet; prose for a story or an argument
 - Lead with the outcome for the reader, not the mechanism or the steps
 - Build what was asked, nothing around it: no unasked risk section, caveats, scoring or options
 - If more is needed, say so in one line
@@ -245,7 +244,7 @@ Every reply gets the baseline: plain words, tight, no filler. Anything that leav
 
 ### Tightening is measured
 
-- One bullet, one idea. A bullet joined by ", and", ", so", ", which" or ", because" usually holds two.
+- Bullets for parallel points, prose for a story or an argument. One bullet, one idea: a bullet joined by ", and", ", so", ", which" or ", because" usually holds two.
 - The bullet ceiling is PERSONAL.md § Tightening strength (30 words by default, 0 for off)
 - Recount before handing over. If another pass can still cut the PERSONAL.md tightening floor without losing a fact, cut again.
 - Cut structure before words: two sections on the same ground are one section; a table and prose saying the same thing are the table

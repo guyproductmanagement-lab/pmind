@@ -9,7 +9,7 @@ Input: a person (`/prep <first-last>`), a meeting name, or a meeting type (`/pre
 
 ## Steps
 
-1. **Load.** Read `lessons/prep.md` if it exists. Per attendee: `knowledge/org/stakeholders/<first-last>.md` and their line in `knowledge/org/team.md`. A 1:1: also read [`core/templates/one-on-one.md`](../../core/templates/one-on-one.md) now, since its prep lines set what steps 2 to 4 pull. No stakeholder file: say so and offer one from [`core/templates/stakeholder.md`](../../core/templates/stakeholder.md); in draft mode, note it in the draft and go on.
+1. **Load.** Read `<brain>/.claude/commands/lessons/prep.md` if it exists. Per attendee: `knowledge/org/stakeholders/<first-last>.md` and their line in `knowledge/org/team.md`. A 1:1: also read [`core/templates/one-on-one.md`](../../core/templates/one-on-one.md) now, since its prep lines set what steps 2 to 4 pull. No stakeholder file: say so and offer one from [`core/templates/stakeholder.md`](../../core/templates/stakeholder.md); in draft mode, note it in the draft and go on.
 2. **Last touch.** Find the latest digest with them: `grep -ril "<name>" knowledge/org/meetings/ knowledge/users/voc/calls/`. Note its date.
 3. **What changed since.** Decisions in `decisions/INDEX.md` dated after the last touch that touch their area or concerns. Hypotheses where their judgment matters. `knowledge/strategy.md` § Open tensions that cross their concerns.
 4. **What is owed.** Items in `knowledge/org/waiting-on-owner.md` that they asked for, or that need them.

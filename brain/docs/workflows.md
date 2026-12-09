@@ -45,7 +45,7 @@ What to say, and what runs. Terms such as task type: [the overview](./how-it-wor
 | "run the tests", `/selftest` | `core/scripts/selftest.sh`: one pass/fail table |
 | "schedule a job" | [`../core/scripts/jobs/README.md`](../core/scripts/jobs/README.md) |
 
-## A week, roughly
+## A week
 
 - Once: `core/scripts/start.py` asks the setup questions after the clone; `/start` reruns them, `/connect` names your tools
 - Every session: `/load`, work, `/save`
@@ -59,5 +59,5 @@ What to say, and what runs. Terms such as task type: [the overview](./how-it-wor
 - On request: `brain-audit`
 - Every write under `knowledge/` or `decisions/`: the provenance hook checks the title and evidence tags ([`../.claude/hooks/validate_brain_file.py`](../.claude/hooks/validate_brain_file.py))
 - Keeping the brain small over time: [`system-evolution.md`](./system-evolution.md)
-- Sharing a copy: share a fresh copy, never this folder: keep your term list in `local/leak-terms.txt` (git ignores `local/`, and the scan reads it) and leave `company/leak-terms.txt` (and `personal/leak-terms.txt`) blank, commit, then run `py -3 core/scripts/share_copy.py <new folder>` (`python3` on Mac and Linux). It writes your committed files as one commit with no history, no `local/` and nothing git ignores, and runs `--share` on the copy with your term list. A git copy of this folder (a push, a clone, a zip) carries every commit, and the first ones hold the filled term list and your setup answers. The daily `/selftest` only warns on hits in your own folders ([`install.md`](./install.md) § Tests and selftest)
+- Sharing a copy: share a fresh copy from `core/scripts/share_copy.py`, never this folder ([`install.md`](./install.md) § Tests and selftest)
 - Changing the shared files to send back upstream: work in a separate clone that holds no company data. The `engleaks` step of `bash core/scripts/selftest.sh` fails on any name from a private term list in a file outside `archive/`. It reads the list from `local/leak-terms.txt` (git ignores `local/`) or from the brain the `PM_BRAIN` folder names; with neither it skips. Never write the terms into a tracked file

@@ -219,7 +219,7 @@ Act and tell.
 ## Browser
 
 - Mac app: <app name, e.g. Google Chrome / none>
-<!-- The app a bare `open <page>` goes to on the Mac; none leaves the command as written. -->
+<!-- Mac only: the app a bare `open <page>` goes to; none leaves the command as written. -->
 
 ## Commits
 

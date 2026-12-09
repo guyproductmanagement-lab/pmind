@@ -12,7 +12,7 @@ Input: the PRD that passed `stress`, at `knowledge/product/specs/<slug>.md` ([`_
 1. **Load.** Read the lessons file in § Learn and improve when it exists, [`core/rules/ticket-writing.md`](../../core/rules/ticket-writing.md) and [`core/templates/issue.md`](../../core/templates/issue.md).
    - The PRD in full
    - COMPANY.md § Work tools, § Ticket defaults (with its `Jira project key:` and `Issue type:` lines), § Ticket prefixes and § Write gates
-   - The kickoff post, when there is one ([`core/templates/kickoff.md`](../../core/templates/kickoff.md)), for its Milestones line
+   - The kickoff post, when there is one ([`core/templates/kickoff.md`](../../core/templates/kickoff.md)), for its Milestones line. No kickoff yet: offer the pre-kickoff chat post from [`core/templates/kickoff-brief.md`](../../core/templates/kickoff-brief.md), filled from the PRD into `drafts/`
 2. **Stress first.** `sha256sum` the PRD; the stress run log needs a `prd` line with that sha and result `pass` ([`runs.md`](../../core/skills/stress/runs.md) § Line format).
    - A `holes open` line, no line, or the text changed since: run [`stress`](../../core/skills/stress/SKILL.md) first, unless the owner says skip
    - Ticket-tool project input: save its live text to a file and hash that

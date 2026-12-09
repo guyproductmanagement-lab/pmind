@@ -9,7 +9,7 @@ Input: none, one check (`/review hypotheses`), or a decision in flight (`/review
 
 ## Steps
 
-1. **Load.** Read `lessons/review.md` if it exists, [the drift guide](../../docs/system-evolution.md) § Failure modes, `INDEX.md`, and the last report: `ls drafts/*-review.md | tail -1`.
+1. **Load.** Read `<brain>/.claude/commands/lessons/review.md` if it exists, [the drift guide](../../docs/system-evolution.md) § Failure modes, `INDEX.md`, and the last report: `ls drafts/*-review.md | tail -1`.
 2. **Run the checks.** Per check: the count, then the top item with its file.
    1. **Stale knowledge:** files linked from INDEX untouched 6+ weeks (`git log -1 --format=%cs -- <file>`)
    2. **Stale evidence:** a competitor file older than 60 days, an interview older than 90, a strategy assumption nobody rechecked this quarter

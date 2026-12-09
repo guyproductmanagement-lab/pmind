@@ -9,16 +9,17 @@ Brain root: see [`load.md`](./load.md). Python: `python3` on Mac and Linux, `py 
 
 ## How to cut
 
-- The owner's language: words the owner and the team use, or plain everyday ones (PERSONAL.md § Writing taste, Vocabulary). No coined labels, no audit or template terms.
+- Words and missing facts: [`AGENTS.md`](../../AGENTS.md) § Output style; no audit or template terms either
 - Tighten, keep the context: every line still makes sense alone to its reader
 - Clarity beats the floor when they conflict: pass `--floor N --reason "<why>"` and say why in the reply
 - Chat and ticket text uses PERSONAL.md § Tightening strength, the chat and ticket floor row (default any cut: fewer words than before; 0: may cut nothing). The fact check still runs
-- Never invent: a fact, number, name or example you do not have from a source is written `[NEED SPECIFIC: what is missing]`. List every one for the owner before the final version; fill or cut each
+- List every `[NEED SPECIFIC: ...]` for the owner before the final version; fill or cut each
 
 ## When the file is the owner's own text
 
-Frozen text (PERSONAL.md § Frozen text) stays byte for byte. If the owner asks you to edit their own document:
-Only part of a file may change when the rest is frozen: cut that section alone, measure the floor on it, and run the fact check on the whole file (stage 4, section only).
+Frozen text (PERSONAL.md § Frozen text) stays byte for byte. Only part of a file may change when the rest is frozen: cut that section alone, measure the floor on it, and run the fact check on the whole file (stage 4, section only).
+
+If the owner asks you to edit their own document:
 
 1. List their stock phrases from the original and count them; reuse them wherever one does the job
 2. Match their formatting exactly: bold labels, bullet form, closers

@@ -1,7 +1,7 @@
 ---
 name: prioritize
 description: >-
-  Score a list of candidates (features, bets, asks, the owner's own tasks) with one simple method, sort the owner's own time with LNO, and record the pick as a decision in decisions/ for sign-off. Use for "prioritize", "rank these", "what first", "score the backlog", "which bet", "what should I work on", "LNO", "/decide", "log the decision", "decide", "let's decide X", "we decided X", "draft the decision", "record this call". Not for: ranking roadmap themes (use roadmap); listing what waits on the owner right now (use whats-open).
+  Score a list of candidates (features, bets, asks, the owner's own tasks) with one simple method, sort the owner's own time with LNO, and record the pick as a decision in decisions/ for sign-off. Use for "prioritize", "rank these", "what first", "score the backlog", "which bet", "what should I work on", "LNO", "log the decision", "decide", "let's decide X", "we decided X", "draft the decision", "record this call". Not for: ranking roadmap themes (use roadmap); listing what waits on the owner right now (use whats-open).
 ---
 
 # Prioritize
@@ -53,7 +53,7 @@ For the owner's own tasks, not the product backlog. Each task gets one label:
 
 ### B. Record the pick
 
-Task type C ([`../../rules/task-types.md`](../../rules/task-types.md)). Input: a slug (`/decide <slug>`) or a one-line framing (`/decide "ship export before import"`), naming the hypothesis it resolves if there is one.
+Task type C ([`../../rules/task-types.md`](../../rules/task-types.md)). Input: a slug ("decide <slug>") or a one-line framing ("decide: ship export before import"), naming the hypothesis it resolves if there is one.
 
 7. **Load the schema.** Read [`../../../decisions/_SCHEMA.md`](../../../decisions/_SCHEMA.md) and `decisions/INDEX.md` for decisions this one supersedes or depends on. Pick the path:
    - Several candidates and no pick yet: § A first, then come back

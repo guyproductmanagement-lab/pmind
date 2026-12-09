@@ -12,7 +12,7 @@ Runs three ways:
 
 ## Steps
 
-1. **Load.** Read `lessons/brief.md` if it exists, `personal/PERSONAL.md` § Owner and § Cadence settings, and the `Daily brief` row of `knowledge/org/recurring-reads.md`. Its last run is the window start; no date there means the last 24 hours. Today's draft `drafts/YYYY-MM-DD-brief.md` exists already: show it and stop, unless the owner asked for a fresh one.
+1. **Load.** Read `<brain>/.claude/commands/lessons/brief.md` if it exists, `personal/PERSONAL.md` § Owner and § Cadence settings, and the `Daily brief` row of `knowledge/org/recurring-reads.md`. Its last run is the window start; no date there means the last 24 hours. Today's draft `drafts/YYYY-MM-DD-brief.md` exists already: show it and stop, unless the owner asked for a fresh one.
 2. **Which tools.** Read `company/COMPANY.md` § Company and § Work tools. A tool is read only when its row names it and it is connected in this session.
    - Rows read: Calendar, Team chat, Tickets and projects, Meeting transcripts, and when connected Errors and monitoring, Product feedback and roadmap
    - A row that says `none`, has no row, or whose tool is not connected: skip it and add one line under § Skipped

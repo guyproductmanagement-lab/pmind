@@ -12,7 +12,7 @@ Read at the start of every session, after AGENTS.md. Fill every `<...>` field. L
 - Stage and size: <e.g. "Series B, 120 people" / "public, 5,000 people">
 - Product terms file: [`product-terms.md`](./product-terms.md)
 - Feature names come from: <docs, the app's navigation, a glossary>
-<!-- The product terms file holds the real names of features, pages, columns and fields. Skills map competitor features and changelog items to these names. Never invent a product name that is not in it. -->
+<!-- The product terms file holds the real names of features, pages, columns and fields, plus internal words and acronyms. Skills map competitor features and changelog items to these names. Never invent a product name that is not in it. -->
 
 ## People and roles
 
@@ -48,12 +48,6 @@ Read at the start of every session, after AGENTS.md. Fill every `<...>` field. L
 | Calendar | <Google Calendar / Outlook / none> | /brief reads today's and tomorrow's events; 1:1 prep a day ahead |
 | Code repo | <path or URL, read-only, default branch name> | used by the optional `code-read` agent |
 | Production database | <none, or read-only connection notes> | used by the optional `prod-pull` agent |
-
-## Design and prototypes
-
-- Design rulings, the one home: [`design/DESIGN-DECISIONS.md`](./design/DESIGN-DECISIONS.md)
-- Where the design system lives: [`design/design-system.md`](./design/design-system.md)
-- Prototype repo, flags, publish and demo data: [`prototype.md`](./prototype.md)
 
 ## Channels
 
