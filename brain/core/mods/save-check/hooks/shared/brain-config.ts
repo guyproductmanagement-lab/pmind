@@ -1,15 +1,20 @@
 import type { EngineInterface } from 'claude-code'
 
 // brain.config.json: the one file every PM Brain mod reads (docs/mods.md).
-// This file is identical in every mod, so each plugin stands alone. Edit one
-// copy, then copy it to the other mods (core/scripts/selftest.sh checks they match).
+// One copy: core/mods/shared/brain-config.ts. Plugins cannot import each other, so
+// core/scripts/sync_shared.py copies it into hooks/shared/ of every mod whose
+// hooks/shared.list names it; `sync_shared.py --check` (a selftest step) fails
+// on a copy that differs. Edit core/mods/shared/, never a mod's copy.
 //
 // Where it is looked for, first hit wins:
 //   1. PM_BRAIN_CONFIG in the environment, a path to the file
 //   2. BRAIN_CONFIG in the environment, a path to the file
 //   3. brain.config.json in the session's folder or any folder above it
-//   4. ~/.claude/pm-brain.json, a pointer `{ "brainConfig": "<path>" }` that
-//      `core/scripts/make_config.py --register` writes, for sessions started outside the brain
+//   4. pm-brain.json, a pointer `{ "brainConfig": "<path>" }` that
+//      `core/scripts/make_config.py --register` writes, for sessions started outside the brain.
+//      Looked for in this order (pointerFiles): PM_BRAIN_HOME/.claude when set, else
+//      CLAUDE_CONFIG_DIR, else ~/.claude; then ~/.claude, where make_config.py writes it
+//      and where a pointer from before CLAUDE_CONFIG_DIR was read still sits.
 // A variable that names a missing file is skipped. `brainRoot` in the file is
 // absolute, or relative to the file's folder.
 //
@@ -31,6 +36,7 @@ type $ = Pick<EngineInterface, 'env' | 'fs' | 'session'>
 export const CONFIG_NAME = 'brain.config.json'
 export const CONFIG_FILE = CONFIG_NAME
 export const POINTER = '.claude/pm-brain.json'
+export const POINTER_NAME = 'pm-brain.json'
 
 /** The parsed file. Known keys are typed; any other key reads as unknown. */
 export type BrainConfig = {
@@ -52,6 +58,35 @@ export type BrainConfig = {
   receiptsDir?: string
   /** "global": the session-wide gates act in every project, not only inside brainRoot. */
   scope?: string
+  // Keys make_config.py writes from the person and company layers.
+  // Typed loosely here: each mod reads its own with `section`, `strings`, `int`.
+  layers?: unknown
+  rulesRoots?: string[]
+  rulesIndex?: string
+  agentLines?: unknown
+  replyExamples?: unknown
+  titles?: { rulesFile?: string; examplesKept?: number; [key: string]: unknown }
+  paths?: Record<string, unknown>
+  repos?: Record<string, unknown>
+  private?: unknown
+  generatedFiles?: unknown
+  locks?: unknown
+  testAccounts?: unknown
+  machines?: Record<string, unknown>
+  deniedAgentTypes?: string[]
+  /** Ticket team keys: a list, or `{ teamKeys, projectPrefix, maxDigits }` (shared/tickets.ts). */
+  ticketPrefixes?: unknown
+  templates?: Record<string, unknown>
+  /** One row per check id: `checks.<id>.rule` is "<rules file> § <section>". */
+  checks?: Record<string, { rule?: string; [key: string]: unknown }>
+  fires?: unknown
+}
+
+/** The rule a check names, from `checks.<id>.rule`, or undefined when the config has none. */
+export function checkRule(config: Record<string, unknown> | undefined, id: string): string | undefined {
+  if (!config) return undefined
+  const row = section(section(config, 'checks'), id)
+  return typeof row.rule === 'string' && row.rule.trim() !== '' ? row.rule.trim() : undefined
 }
 
 export type Loaded = {
@@ -223,12 +258,34 @@ async function locate($: $, cwd: string | null, home: string, win: boolean): Pro
       if (await exists($, p)) return p
     }
   }
-  if (home) {
-    const pointer = await readJson($, `${home}/${POINTER}`)
+  for (const ptr of await pointerFiles($, cwd, home, win)) {
+    const pointer = await readJson($, ptr)
     const target = pointer.ok && typeof pointer.value.brainConfig === 'string' ? norm(pointer.value.brainConfig, home, home, win) : null
     if (target && (await exists($, target))) return target
   }
   return undefined
+}
+
+/** Where the make_config.py --register pointer is looked for, in order:
+ *  PM_BRAIN_HOME/.claude when set, else CLAUDE_CONFIG_DIR, else ~/.claude; then ~/.claude,
+ *  the place a pointer from before CLAUDE_CONFIG_DIR was read sits. No duplicates. */
+export async function pointerFiles($: Pick<EngineInterface, 'env'>, cwd: string | null, home: string, win: boolean): Promise<string[]> {
+  const out: string[] = []
+  const add = (p: string | null) => {
+    if (p && !out.some(o => o.toLowerCase() === p.toLowerCase())) out.push(p)
+  }
+  // $.env.get takes a literal name, so each variable is read by name.
+  const given = ((await $.env.get('PM_BRAIN_HOME')) || '').trim()
+  const cfg = ((await $.env.get('CLAUDE_CONFIG_DIR')) || '').trim()
+  if (given) {
+    const h = norm(given, cwd, home, win)
+    add(h ? `${h.replace(/\/+$/, '')}/${POINTER}` : null)
+  } else if (cfg) {
+    const d = norm(cfg, cwd, home, win)
+    add(d ? `${d.replace(/\/+$/, '')}/${POINTER_NAME}` : null)
+  }
+  if (home) add(`${home}/${POINTER}`)
+  return out
 }
 
 /** The config, or a hint that says why there is none. Never throws. */

@@ -219,7 +219,7 @@ claude plugin uninstall <mod>@pmind
 claude plugin marketplace remove pmind
 ```
 
-Some mods keep their own files under `~/.claude`, such as `~/.claude/mod-fires/` and `~/.claude/permission-watch/`; [`mods.md`](./mods.md) names them. Delete those folders by hand after removing the mod.
+Some mods keep their own files under `~/.claude`, such as `~/.claude/permission-watch/`; [`mods.md`](./mods.md) names them. Delete those folders by hand after removing the mod. Fire logs sit in the brain, under config `fires.dir`, else `<brain>/.pm-brain/mod-fires/` (gitignored), and go with it.
 
 ## Other agent tools
 

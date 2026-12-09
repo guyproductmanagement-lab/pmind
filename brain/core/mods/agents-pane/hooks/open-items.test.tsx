@@ -36,7 +36,7 @@ const CONFIG = {
     [CHECK.duplicate]: { rule: RULE.duplicate },
   },
 }
-const FIRES = `${HOME}/.claude/mod-fires/2027-03.jsonl`
+const FIRES = `${BRAIN}/.pm-brain/mod-fires/2027-03.jsonl`
 
 // The engine hands fs.read native paths: on Windows /Users/user arrives as
 // D:\Users\user. Compare with slashes and no drive letter.

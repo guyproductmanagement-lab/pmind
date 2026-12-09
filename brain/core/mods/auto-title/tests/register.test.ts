@@ -46,7 +46,7 @@ const world = (
   })
   on('fs.read', (_, e) => {
     const p = norm(e.path)
-    if (p !== CONFIG_PATH && !p.endsWith('/.claude/pm-brain.json') && !p.includes('/.claude/mod-fires/')) w.reads.push(p)
+    if (p !== CONFIG_PATH && !p.endsWith('/.claude/pm-brain.json') && !p.includes('/.pm-brain/mod-fires/')) w.reads.push(p)
     if (!(p in files)) throw new Error('ENOENT')
     return { value: files[p]! }
   })
@@ -393,7 +393,7 @@ test('a lost Haiku ask (timer dropped by a reload) does not freeze the title: th
 
 const fires = (w: World) =>
   Object.entries(w.files)
-    .filter(([k]) => k.includes('/.claude/mod-fires/'))
+    .filter(([k]) => k.includes('/.pm-brain/mod-fires/'))
     .flatMap(([, v]) => v.trim().split('\n').map(l => JSON.parse(l)))
 
 // The shape of the brain's titles file: front matter, other sections around the rules section.

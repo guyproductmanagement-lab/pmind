@@ -99,7 +99,7 @@ test('hook: draft text with no receipt blocks the Stop once and logs a block fir
   const r = await stop($, answer)
   expect(r.block).toContain('no ship.py receipt for its current text')
   expect((await stop($, answer)).block).toBeUndefined()
-  const log = files[`${HOME}/.claude/mod-fires/2026-11.jsonl`]!.trim().split('\n').map(l => JSON.parse(l))
+  const log = files[`${BRAIN}/.pm-brain/mod-fires/2026-11.jsonl`]!.trim().split('\n').map(l => JSON.parse(l))
   expect(log.find(l => l.check === 'draft-receipt')).toMatchObject({ mod: 'reply-check', answer: 'block', rule: 'person/rules/writing/voice.md § De-slop' })
 })
 
@@ -108,6 +108,6 @@ test('hook: a warn-tier hit never blocks the Stop and logs a warn fire', async (
   world(on, files)
   await $.classic.UserPromptSubmit({ prompt: 'what is next' })
   expect((await stop($, 'Done. Want me to push it?')).block).toBeUndefined()
-  const log = files[`${HOME}/.claude/mod-fires/2026-11.jsonl`]!.trim().split('\n').map(l => JSON.parse(l))
+  const log = files[`${BRAIN}/.pm-brain/mod-fires/2026-11.jsonl`]!.trim().split('\n').map(l => JSON.parse(l))
   expect(log.find(l => l.check === 'save-offer')).toMatchObject({ answer: 'warn', rule: 'person/rules/general/how-i-work.md § Commit without asking' })
 })

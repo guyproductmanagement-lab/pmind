@@ -315,7 +315,7 @@ test('an rm of a temp file in a repo gets the note with the scratchpad seen earl
 const RM_RULE = 'person/rules/general/agent-lines.md § Agents'
 const fires = (w: World) =>
   Object.entries(w.files)
-    .filter(([k]) => k.includes('/.claude/mod-fires/'))
+    .filter(([k]) => k.includes('/.pm-brain/mod-fires/'))
     .flatMap(([, v]) => v.trim().split('\n').map(l => JSON.parse(l)))
 
 test('with a config: the scratch-rm note names the owner and its rule, and logs one warn fire', async ($, on) => {

@@ -109,7 +109,7 @@ export function isNotesFile(filePath: string, cwd: string | null): boolean {
   return brainName() !== '' && new RegExp(String.raw`(^|\/)${brainTree()}$`, 'i').test(m[1]!)
 }
 
-/** done-log: knowledge/org/done-log.md, written only by scripts/build-done-log.py (any machine, any clone). */
+/** done-log: the file config generatedFiles names with id done-log, written only by the script its `by` names (any machine, any clone). No such row: no done log, no check. */
 export const isDoneLog = (path: string): boolean => isGenerated('done-log', slash(path))
 
 /** source-links: the path under source/ of a .md (e.g. "source/adhoc/x.md"). */
@@ -298,7 +298,7 @@ export const PATH_RULES: readonly PathRule[] = [
   {
     rule: 'done-log-by-script',
     module: 'done-log',
-    does: 'denies an Edit, Write or shell write of the done log; scripts/build-done-log.py writes it',
+    does: 'denies an Edit, Write or shell write of the done log; the script config generatedFiles names writes it (off with no done-log row)',
     paths: '<brain>/knowledge/org/done-log.md',
     covers: p => isDoneLog(p),
     sample: 'knowledge/org/done-log.md',

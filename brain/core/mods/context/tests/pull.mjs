@@ -38,6 +38,8 @@ const brain = path.join(scratch, 'brain')
 git(scratch, 'init', '-q', '--bare', '-b', 'main', origin)
 git(scratch, 'clone', '-q', origin, writer)
 commit(writer, 'a.md', 'one\n')
+// Like a real brain, the clone ignores .pm-brain/, where mods write their fire log.
+commit(writer, '.gitignore', '.pm-brain/\n')
 git(writer, 'push', '-q', 'origin', 'HEAD:main')
 git(scratch, 'clone', '-q', origin, brain)
 

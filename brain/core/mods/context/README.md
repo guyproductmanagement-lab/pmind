@@ -17,7 +17,7 @@ What the model reads, never what it may do. It loads rules, primes subagents, nu
 - Gate picker, first turn-on: at session start and on each owner prompt, when `core/scripts/gates.py next --json` names an unanswered gate, a note to ask that one gate's question (`gates.py ask-text <id>`) before other work, wait for on, off or later, and run `gates.py set <id> <answer>`; one gate per prompt, nothing once all are answered, never to a subagent. gates.py comes from `PM_BRAIN_ENGINE`, then `brainRoot`, then the engine in `.pm-brain/install.json`; missing or failing, it adds nothing
 - An Edit or Write refused because the file changed since the read: one note to read it again and merge
 
-Prompt, solo and session-start notes act in a session inside the brain or started in the home folder (or anywhere with `"scope": "global"`). Every note logs one fire to `~/.claude/mod-fires/` naming `checks.<id>.rule`; ids: loader, agent-lines, agent-folder, fan-out, solo-watch, correction, mid-task, reply-examples, brain-pull, commits, recurring, changed-under-me, gate-picker.
+Prompt, solo and session-start notes act in a session inside the brain or started in the home folder (or anywhere with `"scope": "global"`). Every note logs one fire to the fire log (config `fires.dir`, else `<brain>/.pm-brain/mod-fires/`) naming `checks.<id>.rule`; ids: loader, agent-lines, agent-folder, fan-out, solo-watch, correction, mid-task, reply-examples, brain-pull, commits, recurring, changed-under-me, gate-picker.
 
 ## Config
 

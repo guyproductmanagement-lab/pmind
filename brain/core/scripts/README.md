@@ -44,4 +44,4 @@ The engine's scripts: the de-slop helpers `/deslop` runs, setup, install and upg
 
 Names at a sentence start are read from `knowledge/org/team.md`.
 
-Fire logs from `ship.py` and `artifact_gate.py` go to `<brain>/.pm-brain/mod-fires/` (gitignored), or config `fires.dir`.
+Fire logs from the mods, `ship.py` and `artifact_gate.py` go to config `fires.dir`, else `<brain>/.pm-brain/mod-fires/` (gitignored); no config found, no log.

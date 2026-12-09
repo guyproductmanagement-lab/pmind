@@ -89,7 +89,7 @@ Every mod finds the file the same way, first hit wins:
 1. `PM_BRAIN_CONFIG`, a path to the file
 2. `BRAIN_CONFIG`, a path to the file
 3. `brain.config.json` in the session folder or a folder above it
-4. `~/.claude/pm-brain.json`, the pointer `{ "brainConfig": "<path>" }` that `make_config.py --register` writes
+4. `pm-brain.json`, the pointer `{ "brainConfig": "<path>" }` that `make_config.py --register` writes to `~/.claude`. A mod looks in Claude Code's config folder first: `PM_BRAIN_HOME/.claude` when set, else `CLAUDE_CONFIG_DIR`; then `~/.claude`
 
 - A variable that names a missing file is skipped
 - No file, or one that does not parse: the mod passes every call and shows one hint to run `core/scripts/make_config.py`
@@ -111,7 +111,7 @@ Every mod finds the file the same way, first hit wins:
 | agents-pane | An Agents pane listing every agent of the session with its status, type, goal and time, plus the open items from the waiting list |
 | [save-check](../core/mods/save-check/README.md) | A line above the prompt showing whether the brain and your other repos are committed and pushed; `/saved` for details |
 
-Files mods keep under `~/.claude`: `mod-fires/` (one line per check that fired, most mods), `state/gate/` (the gate's send state), `permission-watch/` (the gate's log of permission dialogs) and `deslop-receipts/` (ship receipts, `receiptsDir`). Delete them by hand after removing the mods. `core/scripts/ship.py` and `core/scripts/artifact_gate.py` log their fires inside the brain instead, under `.pm-brain/mod-fires/` (gitignored). Config `meetingLinks` (under `overrides`) lists regexes for meeting links whose first group is the meeting id; the default matches `meeting:<id>`.
+Files mods keep under `~/.claude`: `state/gate/` (the gate's send state), `permission-watch/` (the gate's log of permission dialogs) and `deslop-receipts/` (ship receipts, `receiptsDir`). Delete them by hand after removing the mods. Fire logs (one line per check that fired: the mods, `core/scripts/ship.py` and `core/scripts/artifact_gate.py`) go to config `fires.dir`, else `<brain>/.pm-brain/mod-fires/` (gitignored); with no config found, nothing is logged. Config `meetingLinks` (under `overrides`) lists regexes for meeting links whose first group is the meeting id; the default matches `meeting:<id>`.
 
 ## Ship receipts
 
