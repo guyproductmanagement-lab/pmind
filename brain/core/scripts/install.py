@@ -122,29 +122,6 @@ def is_owner_owned(rel, manifest):
             and not matches_any(rel, manifest.get("engine_owned", [])))
 
 
-def is_engine_clone(root):
-    """True for the engine (it holds core/mods/ or the plugin marketplace, which the copy leaves out),
-    False for a brain install() made."""
-    root = pathlib.Path(root)
-    return (root / "core" / "mods").is_dir() or (root / ".claude-plugin" / "marketplace.json").is_file()
-
-
-def engine_only_test(root):
-    """In a brain install() made: a function rel -> True for a path the copy leaves out on purpose
-    (manifest "exclude", and not one the brain makes itself, such as brain.config.json or local/).
-    A link or cite to such a path points at the engine clone: examples/, core/mods/, docs/CONTRIBUTING.md.
-    In the engine, or with no manifest, every path is checked: the function says False."""
-    root = pathlib.Path(root)
-    try:
-        manifest = json.loads((root / "core" / "installer" / "manifest.json").read_text(encoding="utf-8-sig"))
-    except (OSError, ValueError):
-        manifest = None
-    if manifest is None or is_engine_clone(root):
-        return lambda rel: False
-    exclude = manifest.get("exclude", [])
-    return lambda rel: matches_any(rel, exclude) and not is_owner_owned(rel, manifest)
-
-
 def digest_bytes(data):
     """sha256 of the file; text files hash with LF line ends, so a CRLF checkout is not an edit."""
     if b"\0" not in data:
