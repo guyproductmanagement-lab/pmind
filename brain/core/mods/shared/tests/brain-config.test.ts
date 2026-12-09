@@ -31,13 +31,13 @@ test('pointerFiles: CLAUDE_CONFIG_DIR first, then ~/.claude; PM_BRAIN_HOME wins 
     `${TEMP_HOME}/.claude/pm-brain.json`,
   ])
   // Windows: backslashes and a Git Bash path read as a drive path.
-  expect(await pointerFiles(outside({ CLAUDE_CONFIG_DIR: 'D:\\cc' }).$, null, 'C:/Users/x', true)).toEqual([
+  expect(await pointerFiles(outside({ CLAUDE_CONFIG_DIR: 'D:\\cc' }).$, null, 'E:/profiles/x', true)).toEqual([
     'D:/cc/pm-brain.json',
-    'C:/Users/x/.claude/pm-brain.json',
+    'E:/profiles/x/.claude/pm-brain.json',
   ])
-  expect(await pointerFiles(outside({ CLAUDE_CONFIG_DIR: '/d/cc' }).$, null, 'C:/Users/x', true)).toEqual([
+  expect(await pointerFiles(outside({ CLAUDE_CONFIG_DIR: '/d/cc' }).$, null, 'E:/profiles/x', true)).toEqual([
     'D:/cc/pm-brain.json',
-    'C:/Users/x/.claude/pm-brain.json',
+    'E:/profiles/x/.claude/pm-brain.json',
   ])
 })
 
