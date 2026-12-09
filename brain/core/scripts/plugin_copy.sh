@@ -9,7 +9,7 @@ root="$(git -C "$here" rev-parse --show-toplevel)"
 out="${1:?usage: plugin_copy.sh <plugin repo folder>}"
 git -C "$out" rev-parse --git-dir >/dev/null 2>&1 || { echo "plugin_copy: $out is not a git repo" >&2; exit 1; }
 git -C "$root" cat-file -e HEAD:brain/AGENTS.md || { echo "plugin_copy: run it from pmind, which keeps the brain in brain/" >&2; exit 1; }
-git -C "$out" rm -r -q --ignore-unmatch -- pmind .claude-plugin README.md LICENSE
+git -C "$out" rm -r -q -f --ignore-unmatch -- pmind .claude-plugin README.md LICENSE
 p="$out/pmind"
 mkdir -p "$p"
 git -C "$root" archive HEAD:brain | tar -x -C "$p"
