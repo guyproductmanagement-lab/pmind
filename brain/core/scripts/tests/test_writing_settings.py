@@ -86,7 +86,7 @@ class Deslop(unittest.TestCase):
             env = {k: v for k, v in os.environ.items() if k not in ("PM_BRAIN_CONFIG", "BRAIN_CONFIG")}
             env.update(HOME=str(tmp), USERPROFILE=str(tmp), PYTHONIOENCODING="utf-8")
             deslop = str(ENGINE / "core" / "scripts" / "deslop.py")
-            subprocess.run([sys.executable, deslop, str(f)], env=env, capture_output=True, cwd=tmp)
+            subprocess.run([sys.executable, deslop, "--write", str(f)], env=env, capture_output=True, cwd=tmp)
             self.assertNotIn("—", f.read_text("utf-8"), "zero in the config: rewritten")
             cfg.write_text(json.dumps({"writing": {"emDashes": "avoid"}}), encoding="utf-8")
             f.write_text(DASH, encoding="utf-8")

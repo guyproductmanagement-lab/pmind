@@ -85,7 +85,7 @@ CODE_IDS = {"word-count", "prd-headers", "edit-of", "vocab-unknown"}
 # deslop.py flags the library holds better (config ceiling, one home): dropped or folded, but only
 # when the library has the matching ship row; with no such row deslop.py's own flag stays.
 FLAG_DROPPED = {"long-bullet": "bullet-words"}  # bullet-words reads config writing.bulletCeiling
-FLAG_SAME = {"compound-bullet": "joined-bullet", "spaced-hyphen": "em-dash"}
+FLAG_SAME = {"compound-bullet": "joined-bullet", "spaced-hyphen": "em-dash", "banlist-word": "banlist"}
 MEETING_LINKS = [r"\bmeeting:([A-Za-z0-9_-]+)"]
 URL = re.compile(r"^https?://", re.I)
 FRONT = re.compile(r"\A---[ \t]*\r?\n(.*?)\r?\n---[ \t]*(?:\r?\n|\Z)", re.S)

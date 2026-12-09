@@ -34,7 +34,8 @@ That is the complaint this file exists to answer. Three properties, all enforced
      number is not a tighten pass."
 
 Usage:
-  deslop.py <file> [file...]         rewrite in place, print the report
+  deslop.py <file> [file...]         report only, change nothing, exit 1 if slop remains
+  deslop.py --write <file> [file...] rewrite the file in place, print the report (--in-place too)
   deslop.py --check <file> [file...] report only, change nothing, exit 1 if slop remains
   deslop.py --stdin                  read stdin, write de-slopped text to stdout, report to stderr
   deslop.py --dest ticket|answer|internal|artifact   where the text is going, default internal
@@ -47,6 +48,7 @@ Usage:
   deslop.py --copies <file> [--in <dir>]   other files holding the same passages
   deslop.py --banlist-copies [<dir>]       prose files carrying a second copy of the banlist
   deslop.py --selftest               run core/scripts/deslop-fixtures.txt
+  deslop.py --help                   this text
 
 Exit: 0 clean or fully fixed, 1 slop remains (flags outstanding), 2 usage or read error.
 
@@ -445,6 +447,35 @@ def flag_spaced_hyphen(text, style=None):
             yield n, line.strip()[:90], "spaced hyphen, check it is not a swapped em dash"
 
 
+# The words AGENTS.md § De-slop, the banlist names outright: promotional adjectives, AI vocabulary
+# (leverage only as a verb; its noun is plain prioritisation talk), announced importance,
+# signposts and summary closers. Flagged, not rewritten: "crucial" or "enhance" has no swap that
+# is right in every sentence. Before this flag, deslop.py knew only the words with an exact
+# plain equivalent (REWRITES), so a line holding six banlist words reported one rewrite and passed.
+BANLIST_WORDS = re.compile(
+    r"\b(?:vibrant|seamless(?:ly)?|cutting[- ]edge|game[- ]chang(?:er|ers|ing)|transformative"
+    r"|delv(?:e|es|ed|ing)|underscor(?:e|es|ed|ing)|testament|tapestr(?:y|ies)|pivotal|crucial(?:ly)?"
+    r"|enhanc(?:e|es|ed|ing|ement|ements)|foster(?:s|ed|ing)?|showcas(?:e|es|ed|ing)"
+    r"|multi-?faceted|vital(?:ly)?|paramount|synerg(?:y|ies|istic)"
+    r"|important to (?:note|remember|mention)|worth noting|in conclusion|let['’]s dive in"
+    r"|experts (?:argue|say|agree)|serves as|utm_source=chatgpt\.com|contentReference)\b"
+    r"|\b(?:to|can|could|will|would|should|must|may|might|we|you|they|I|and|or|helps?|lets?) leverage\b"
+    r"|\bleverage (?=(?:the|our|your|their|its|this|these|that|those|existing|it|them|every|each|all)\b)"
+    r"|\bleveraged\b",
+    re.I)
+
+
+def flag_banlist_words(text):
+    """A word or phrase the banlist names. Code spans and fenced code are not prose."""
+    masked = S.fence_mask(text)
+    for n, line in enumerate(text.split("\n"), 1):
+        if n in masked:
+            continue
+        hits = [m.group(0) for m in BANLIST_WORDS.finditer(S.CODE_SPAN.sub("X", line))]
+        if hits:
+            yield n, line.strip()[:90], f"banlist: {', '.join(repr(h.strip()) for h in hits)}; the plain word, or cut it"
+
+
 # (name, finder, why, scope, dests)
 #   scope  "md"  needs markdown source: bullets, headings, fences, ** lead-ins. On HTML these
 #                constructs are gone, so the check is SKIPPED and the report says how many were
@@ -459,6 +490,7 @@ FLAGS = [
     ("scene-opener", S.flag_scene_opener, "section opens on the state of the world", "md", None),
     ("vague-quantifier", flag_vague_quantifiers, "soft quantifier instead of a count", "any", None),
     ("vague-subject", flag_vague_subjects, "unnamed subject", "any", None),
+    ("banlist-word", flag_banlist_words, "a word the banlist names", "any", None),
     # DESTINATION-SCOPED, same reasoning as dash-bullet below. Unscoped, with the heading arm,
     # it fires on most brain files, which is how a check gets tuned out. Brain notes earn many short sections; a ticket does not. The rule is
     # about what leaves this chat.
@@ -748,7 +780,7 @@ def report(label, before, after, applied, flags, out=sys.stderr, skipped=(), des
                 print(f"since HEAD: {wp} -> {wa} words, cut {d:.1f}%", file=out)
 
     if applied:
-        verb = "to rewrite (--check, not applied)" if check_only else "rewritten"
+        verb = "to rewrite (not applied; --write applies)" if check_only else "rewritten"
         print(f"\n{verb}, {sum(n for _, n, _ in applied)} change(s):", file=out)
         for name, n, why in applied:
             print(f"  {name:24} {n:3}x   {why}", file=out)
@@ -1048,6 +1080,10 @@ def main(argv):
 
     if args and args[0] == "--selftest":
         return selftest()
+    if any(a in ("-h", "--help") for a in args):
+        print("Usage:\n  " + __doc__.split("Usage:")[1].split("WRITING SETTINGS.")[0].strip())
+        return 0
+    write = False
 
     rest = []
     i = 0
@@ -1055,6 +1091,8 @@ def main(argv):
         a = args[i]
         if a == "--check":
             check_only = True
+        elif a in ("--write", "--in-place"):
+            write = True
         elif a == "--since-head":
             since_head = True
         elif a == "--worklist":
@@ -1115,6 +1153,11 @@ def main(argv):
         print(__doc__.split("Usage:")[1].split("Exit:")[0].strip(), file=sys.stderr)
         return 2
 
+    if check_only and write:
+        print("deslop: --check and --write do not go together", file=sys.stderr)
+        return 2
+    # A file is rewritten only on --write: running it to look never changes the file.
+    check_only = check_only or not write
     rc = 0
     for a in args:
         p = pathlib.Path(a)
@@ -1153,6 +1196,8 @@ def main(argv):
         head = S.head_text(p) if since_head else None
         n = report(str(p), before, new, applied, flags, skipped=skipped, dest=dest, fmt=fmt,
                    head=head, check_only=check_only)
+        if not write and applied and p.suffix.lower() in FIX_EXT:
+            print(f"not written: run deslop.py --write {p} to apply the rewrites", file=sys.stderr)
         # --check: a rewrite still waiting to be applied is slop that remains, same as a flag.
         if n or (check_only and applied and p.suffix.lower() in FIX_EXT):
             rc = max(rc, 1)

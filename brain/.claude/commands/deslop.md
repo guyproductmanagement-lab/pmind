@@ -33,7 +33,7 @@ Only part of a file may change when the rest is frozen: cut that section alone, 
 
 ```bash
 cp <file> /tmp/deslop-before-$(basename <file>)
-python3 <brain>/core/scripts/deslop.py <file>
+python3 <brain>/core/scripts/deslop.py --write <file>
 ```
 
 **2. Judged.** `python3 <brain>/core/scripts/deslop.py --worklist <file>` prints one record per item. Work it item by item:
