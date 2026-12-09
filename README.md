@@ -26,6 +26,8 @@ Type `/start` when you want it to learn your company and you.
 
 Or tell Claude Code: "install pmind from https://github.com/guyproductmanagement-lab/pmind using its brain/docs/install.md".
 
+In Claude Cowork or the Claude desktop app, use the same brain as a plugin: [pmind-plugin](https://github.com/guyproductmanagement-lab/pmind-plugin).
+
 ## More
 
 [Every command](brain/docs/commands.md) · [How it works](brain/docs/how-it-works.md) · [Data and privacy](brain/docs/privacy.md) · [Connect your tools](brain/connectors/README.md) · [Upgrade](brain/docs/install.md#upgrade) · [Uninstall](brain/docs/install.md#uninstall)
