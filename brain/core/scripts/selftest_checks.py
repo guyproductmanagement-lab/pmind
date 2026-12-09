@@ -5,8 +5,6 @@ Usage: selftest_checks.py <check> [--root DIR]
   structure   every skill has SKILL.md and a Learn and improve pointer;
               every script directly in core/scripts/ (.py, .sh, .ps1, .mjs, no leading _) has a row in core/scripts/README.md;
               every markdown link in AGENTS.md, .claude/CLAUDE.md, INDEX.md, README.md, core/rules/, core/skills/, core/templates/, docs/ resolves
-              (in a brain core/scripts/install.py made, a link into what the copy leaves out, such as
-              examples/ or core/mods/, points at the engine clone and is counted, not failed)
   config      COMPANY.md and PERSONAL.md have no unfilled required placeholder
               (a fresh install, where none is filled yet, is a warning, not a failure);
               warns while COMPANY.md § Write gates still holds <...> placeholders (a line only the
@@ -195,12 +193,7 @@ def check_structure(root):
     problems += [f"core/scripts/README.md: no row for {name}" for name in unlisted_scripts(root)]
     # The shared hook files (brain-config.ts and the rest) are checked by core/scripts/sync_shared.py --check,
     # its own selftest step.
-    # In an installed brain, a link into what the copy leaves out (examples/, core/mods/, docs/CONTRIBUTING.md)
-    # points at the engine clone: counted, not broken. The engine itself checks every link.
-    sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
-    import install  # noqa: E402
-    engine_only = install.engine_only_test(root)
-    links = broken = elsewhere = 0
+    links = 0
     for f in md_files(root):
         for n, line in enumerate(strip_code(f.read_text("utf-8")), 1):
             for target in LINK_RE.findall(line):
@@ -212,16 +205,10 @@ def check_structure(root):
                     continue
                 dest = (root / path.lstrip("/")) if path.startswith("/") else (f.parent / path)
                 if not dest.exists():
-                    rel = os.path.relpath(os.path.abspath(dest), os.path.abspath(root)).replace(os.sep, "/")
-                    if not rel.startswith("../") and engine_only(rel):
-                        elsewhere += 1
-                        continue
-                    broken += 1
                     problems.append(f"{f.relative_to(root).as_posix()}:{n}: broken link {target}")
     for p in problems:
         out("  " + p)
-    tail = f" ({elsewhere} into the engine clone only)" if elsewhere else ""
-    out(f"{len(names)} skills, {links} links{tail}, {len(problems)} problems")
+    out(f"{len(names)} skills, {links} links, {len(problems)} problems")
     return FAIL if problems else PASS
 
 
