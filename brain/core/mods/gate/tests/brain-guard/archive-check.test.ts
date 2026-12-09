@@ -1,9 +1,9 @@
 import { expect } from 'claude-code/testing'
-import { test } from '../../tests/fixture'
+import { test } from '../fixture'
 import type { On } from 'claude-code'
-import { archiveMoves, archivedInCommit, commitDir, inArchiveDrafts } from './archive-check'
-import { FIXTURE } from '../../tests/fixture'
-import { useConfig } from '../data'
+import { archiveMoves, archivedInCommit, commitDir, inArchiveDrafts } from '../../hooks/brain-guard/archive-check'
+import { FIXTURE } from '../fixture'
+import { useConfig } from '../../hooks/data'
 
 useConfig(FIXTURE)
 

@@ -1,9 +1,9 @@
 import { expect } from 'claude-code/testing'
-import { test, FIXTURE } from '../../tests/fixture'
-import { useConfig } from '../data'
+import { test, FIXTURE } from '../fixture'
+import { useConfig } from '../../hooks/data'
 import type { On } from 'claude-code'
 import type { Engine } from 'claude-code/testing'
-import { isOwnersPrompt, isTicketYes, readFirstReason } from './ticket'
+import { isOwnersPrompt, isTicketYes, readFirstReason } from '../../hooks/send/ticket'
 
 useConfig(FIXTURE)
 

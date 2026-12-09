@@ -1,8 +1,8 @@
 import { expect } from 'claude-code/testing'
-import { test, FIXTURE } from '../../tests/fixture'
-import { useConfig } from '../data'
-import { PRD_TEMPLATE } from '../../tests/send-fixture'
-import { templateOf, templateSections } from './prd-check'
+import { test, FIXTURE } from '../fixture'
+import { useConfig } from '../../hooks/data'
+import { PRD_TEMPLATE } from '../send-fixture'
+import { templateOf, templateSections } from '../../hooks/send/prd-check'
 
 useConfig(FIXTURE)
 const TPL = () => templateOf(templateSections(PRD_TEMPLATE))
@@ -10,7 +10,7 @@ const prdVerifyAsk = (call: Record<string, unknown>, verified: boolean) => verif
 
 import type { On } from 'claude-code'
 import { ticketWorld } from './test-world'
-import { milestoneSummaryWarns, milestoneWarns, prdVerifyAsk as verifyWith, summaryWarns } from './prd-check'
+import { milestoneSummaryWarns, milestoneWarns, prdVerifyAsk as verifyWith, summaryWarns } from '../../hooks/send/prd-check'
 
 const MS = 'mcp__claude_ai_Linear__save_milestone'
 const DOC = 'mcp__claude_ai_Linear__save_document'

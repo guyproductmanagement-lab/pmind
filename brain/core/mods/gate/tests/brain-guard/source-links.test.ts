@@ -1,12 +1,12 @@
 import { expect } from 'claude-code/testing'
-import { test } from '../../tests/fixture'
+import { test } from '../fixture'
 import type { On } from 'claude-code'
-import { newLinks, srcPreToolUse } from './source-links'
-import { bashTargets, psTargets, retargetOnly } from './preserve'
-import { lineCites } from './cite'
-import { linkCheck } from './links'
-import { FIXTURE } from '../../tests/fixture'
-import { useConfig } from '../data'
+import { newLinks, srcPreToolUse } from '../../hooks/brain-guard/source-links'
+import { bashTargets, psTargets, retargetOnly } from '../../hooks/brain-guard/preserve'
+import { lineCites } from '../../hooks/brain-guard/cite'
+import { linkCheck } from '../../hooks/brain-guard/links'
+import { FIXTURE } from '../fixture'
+import { useConfig } from '../../hooks/data'
 
 useConfig(FIXTURE)
 

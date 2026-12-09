@@ -1,11 +1,11 @@
 import { expect } from 'claude-code/testing'
-import { test } from '../tests/fixture'
+import { test } from './fixture'
 import type { On } from 'claude-code'
 import type { Engine } from 'claude-code/testing'
-import { STAYS, callOf, gatePermissionRequestCatch } from './decide'
-import { testAccountRows } from './data'
-import { FIXTURE } from '../tests/fixture'
-import { useConfig } from './data'
+import { STAYS, callOf, gatePermissionRequestCatch } from '../hooks/decide'
+import { testAccountRows } from '../hooks/data'
+import { FIXTURE } from './fixture'
+import { useConfig } from '../hooks/data'
 
 useConfig(FIXTURE)
 

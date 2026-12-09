@@ -1,7 +1,7 @@
 {
   "name": "auto-title",
-  "version": "0.2.0",
-  "description": "Names an untitled session from its first real prompt: the first three words at once, then a 2-3 word title from the model option names (default Haiku), read against the title rules file config titles.rulesFile names (its Session title rules section, the newest titles.examplesKept examples), else the seed rules. Every 5 real prompts it asks again and updates the title when the work has moved on. A title set by hand is never changed, unless it is harness words. A prompt that comments on the title is saved verbatim to the rules file and acted on: \"the title should be X\" sets X, \"keep the title\" keeps it, other comments ask again. Haiku titles made of harness words are dropped. Each check logs one fire. The turn never waits on the model.",
+  "version": "0.2.1",
+  "description": "Names an untitled session from its first real prompt and renames it as the work moves on, never over a title set by hand.",
   "author": {
     "name": "guyproductmanagement-lab"
   },

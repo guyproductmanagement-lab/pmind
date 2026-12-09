@@ -1,9 +1,9 @@
 import { expect } from 'claude-code/testing'
-import { test } from '../../tests/fixture'
+import { test } from '../fixture'
 import type { On } from 'claude-code'
-import { check, dataPreToolUse, findPii, kindOf, openerProblems, sourceBreaks, spansBreak, withoutSqlFences } from './data-handoff'
-import { FIXTURE } from '../../tests/fixture'
-import { useConfig } from '../data'
+import { check, dataPreToolUse, findPii, kindOf, openerProblems, sourceBreaks, spansBreak, withoutSqlFences } from '../../hooks/brain-guard/data-handoff'
+import { FIXTURE } from '../fixture'
+import { useConfig } from '../../hooks/data'
 
 useConfig(FIXTURE)
 

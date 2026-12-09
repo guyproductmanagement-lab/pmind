@@ -3,7 +3,8 @@ import { expect, test, type Engine } from 'claude-code/testing'
 import { BLOCK_TIER, blocks, tierIdOf } from '../hooks/tiers'
 import { BLOCK_ROWS } from '../hooks/vocab'
 import { ROW_ID } from '../hooks/notes'
-import { findDraftReceipt, sha256, type ReceiptFs, type Turn } from '../hooks/reply'
+import { findDraftReceipt, type ReceiptFs, type Turn } from '../hooks/reply'
+import { sha256Hex as sha256 } from '../hooks/shared/checks'
 import { BRAIN, HOME, ROWS, mountBrain } from './fixture'
 
 // The block tier is exactly BLOCK_TIER (em dash, spaced hyphen, a word ruled out with blocks: true,

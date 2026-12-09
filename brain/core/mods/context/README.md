@@ -36,7 +36,3 @@ claude plugin test core/mods/context
 node core/mods/context/tests/acme.mjs                       # loader cases and the folder fixture on acme (selftest row loader)
 node core/mods/context/tests/disk.mjs --config <brain.config.json>   # the folder fixture on any brain
 ```
-
-## Licensing
-
-MIT

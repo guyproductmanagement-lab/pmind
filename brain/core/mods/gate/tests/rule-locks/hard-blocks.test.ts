@@ -1,8 +1,8 @@
 import { expect, test as plain } from 'claude-code/testing'
 import type { On } from 'claude-code'
-import { FIXTURE, test } from '../../tests/fixture'
-import { useConfig } from '../data'
-import { gitDiscard, typeDenied } from './hard-blocks'
+import { FIXTURE, test } from '../fixture'
+import { useConfig } from '../../hooks/data'
+import { gitDiscard, typeDenied } from '../../hooks/rule-locks/hard-blocks'
 
 useConfig(FIXTURE)
 

@@ -5,8 +5,7 @@
 
 import { brainName, brainRoots as dataBrainRoots, gateKeys, isGenerated } from '../data'
 import { strings } from '../shared/brain-config'
-
-const esc = (s: string) => s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')
+import { escapeRx as esc } from '../shared/checks'
 
 export const slash = (p: string) => p.replace(/\\/g, '/')
 
@@ -19,19 +18,7 @@ export const brainTree = (): string => String.raw`${esc(brainName())}(?:\/\.clau
 const brainSeg = (): RegExp => new RegExp(`/${esc(brainName())}/`, 'i')
 
 // An absolute, normalised path: ~ expanded, relative paths against cwd, . and .. resolved.
-export function norm(p: string, cwd: string | null, home: string): string | null {
-  let x = p.replace(/\\/g, '/')
-  if (x === '~' || x.startsWith('~/')) x = home + x.slice(1)
-  const abs = x.startsWith('/') || /^[A-Za-z]:\//.test(x) ? x : cwd ? `${cwd.replace(/\\/g, '/')}/${x}` : null
-  if (!abs) return null
-  const parts: string[] = []
-  for (const seg of abs.split('/')) {
-    if (seg === '' || seg === '.') continue
-    if (seg === '..') parts.pop()
-    else parts.push(seg)
-  }
-  return /^[A-Za-z]:$/.test(parts[0] ?? '') ? parts.join('/') : `/${parts.join('/')}`
-}
+export { norm } from '../shared/brain-config'
 
 // --- Archives ---------------------------------------------------------------------------------
 // Archives live under one top-level archive/ folder, drafts in archive/drafts/YYYY-MM/<slug>/.

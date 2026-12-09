@@ -1,4 +1,5 @@
 import { isConfigSendTool, isReadTool } from './shared/brain-config'
+import { escapeRx, sha256Hex } from './shared/checks'
 import { prNumberRx, ticketIdRx, ticketIdSource } from './shared/tickets'
 import { S, paramList, paramRx } from './settings'
 import { type HabitCheck, checkHabits } from './turn-habits'
@@ -324,7 +325,6 @@ export function findBrainOnly(t: Turn): Hit | undefined {
 // reply's own prose says so; a quote of the owner's or a customer's words stays a quote.
 const CLIPBOARD = /\bpbcopy\b|Set-Clipboard|osascript[\s\S]*\bclipboard\b/i
 const PASTE_WORDS = /\b(paste|clipboard|copy|draft|post|message|reply text|cells?|send)\b/i
-const escapeRx = (s: string): string => s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')
 const isDraftPath = (p: string): boolean => new RegExp(`(^|/)${escapeRx(S.draftsDir)}/`).test(p)
 
 // A prose fence counts as paste-ready only when it is plainly text to send: the two prose lines
@@ -760,23 +760,12 @@ export function checkTurn(t: Turn): Hit[] {
 }
 
 
-// 4 and draft-receipt. Receipts. Two stores share config receiptsDir:
-//   - ship.py's: <sha>.json, `{ sha, file, kind, at, checks }`, keyed on the sha256 of the shipped
-//     file's bytes (core/scripts/checks/SCHEMA.md § Logic). receiptFor in ./shared/checks reads one.
-//   - the de-slop gate's older one: <sha>.receipt with review_sha256=<sha>, and text copies in
-//     text/<sha>.txt. Kept so a receipt written before ship.py still counts.
+// 4 and draft-receipt. Receipts: ship.py's <receiptsDir>/<sha>.json, `{ sha, file, kind, at, checks }`,
+// keyed on the sha256 of the shipped file's bytes (core/scripts/checks/SCHEMA.md § Logic).
 export type ReceiptFs = {
   read: (path: string) => Promise<string | undefined>
   list: (path: string) => Promise<{ name: string; mtimeMs: number }[]>
 }
-
-export const sha256 = async (s: string): Promise<string> =>
-  [...new Uint8Array(await crypto.subtle.digest('SHA-256', new TextEncoder().encode(s)))]
-    .map(b => b.toString(16).padStart(2, '0'))
-    .join('')
-
-const field = (receipt: string, name: string): string =>
-  receipt.split(/\r?\n/).find(l => l.startsWith(`${name}=`))?.slice(name.length + 1).trim() ?? ''
 
 const shipReceipt = async (fs: ReceiptFs, dir: string, sha: string): Promise<Record<string, unknown> | undefined> => {
   const raw = await fs.read(`${dir}/${sha}.json`)
@@ -789,32 +778,17 @@ const shipReceipt = async (fs: ReceiptFs, dir: string, sha: string): Promise<Rec
   }
 }
 
-// A receipt for this exact sha: ship.py's, or the older gate's when review_sha256 equals it.
-export const receiptOk = async (fs: ReceiptFs, dir: string, sha: string): Promise<boolean> => {
-  if ((await shipReceipt(fs, dir, sha)) !== undefined) return true
-  const r = await fs.read(`${dir}/${sha}.receipt`)
-  return r !== undefined && field(r, 'review_sha256') === sha
-}
+const receiptOk = async (fs: ReceiptFs, dir: string, sha: string): Promise<boolean> => (await shipReceipt(fs, dir, sha)) !== undefined
 
 const joinPath = (root: string, rel: string): string =>
   /^([A-Za-z]:)?\//.test(rel) ? rel : `${root.replace(/\/+$/, '')}/${rel.replace(/^\.?\//, '')}`
 
-// Whether a receipt covers this block: its exact text (with or without a final newline), a
-// section of one of the TEXT_SCAN newest receipted text copies, or a section of a file one of the
-// TEXT_SCAN newest ship.py receipts names, when that file's current sha still matches.
+// Whether a receipt covers this block: its exact text (with or without a final newline), or a
+// section of a file one of the TEXT_SCAN newest receipts names, when that file's current sha still matches.
 export async function hasReceipt(fs: ReceiptFs, dir: string, block: string, brainRoot = S.brainRoot): Promise<boolean> {
-  for (const t of [block, `${block}\n`]) if (await receiptOk(fs, dir, await sha256(t))) return true
-  const want = normDraft(block)
-  const copies = (await fs.list(`${dir}/text`))
-    .filter(e => /^[0-9a-f]{64}\.txt$/.test(e.name))
-    .sort((a, b) => b.mtimeMs - a.mtimeMs)
-    .slice(0, TEXT_SCAN)
-  for (const c of copies) {
-    const body = await fs.read(`${dir}/text/${c.name}`)
-    if (body === undefined || !normDraft(body).includes(want)) continue
-    if (await receiptOk(fs, dir, c.name.slice(0, 64))) return true
-  }
+  for (const t of [block, `${block}\n`]) if (await receiptOk(fs, dir, await sha256Hex(t))) return true
   if (brainRoot === '') return false
+  const want = normDraft(block)
   const ships = (await fs.list(dir))
     .filter(e => /^[0-9a-f]{64}\.json$/.test(e.name))
     .sort((a, b) => b.mtimeMs - a.mtimeMs)
@@ -824,7 +798,7 @@ export async function hasReceipt(fs: ReceiptFs, dir: string, block: string, brai
     if (r === undefined || typeof r.file !== 'string') continue
     const body = await fs.read(joinPath(brainRoot, r.file))
     if (body === undefined || !normDraft(body).includes(want)) continue
-    if ((await sha256(body)) === r.sha) return true
+    if ((await sha256Hex(body)) === r.sha) return true
   }
   return false
 }
@@ -865,8 +839,8 @@ export async function findDraftReceipt(t: Turn, fs: ReceiptFs, dir: string | und
     const have = normDraft(body)
     const quoted = blocks.filter(b => have.includes(normDraft(b)))
     if (quoted.length === 0) continue
-    if (await receiptOk(fs, dir, await sha256(body))) continue
-    // A receipt for the exact text shown (the older de-slop receipts) covers it too.
+    if (await receiptOk(fs, dir, await sha256Hex(body))) continue
+    // A receipt that covers the text shown (hasReceipt) covers it too.
     let covered = true
     for (const b of quoted) if (!(await hasReceipt(fs, dir, b))) covered = false
     if (covered) continue

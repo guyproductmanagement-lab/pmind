@@ -29,8 +29,6 @@ export function tierIdOf(id: string, group: string): string {
   return id
 }
 
-export type TierNotes = { block: string[]; warn: string[] }
-
 const TAIL = /\s*(?:Do it right from the next reply)?[;,.]?\s*do not apologise or re-send the last reply over it\.\s*$/i
 
 export const STOP_HEAD = 'REPLY CHECK, before the owner reads this reply: it breaks their rules, so it is not done.'

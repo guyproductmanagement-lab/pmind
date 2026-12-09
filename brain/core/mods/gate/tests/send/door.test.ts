@@ -1,10 +1,10 @@
 import { expect, test as base } from 'claude-code/testing'
 import type { On } from 'claude-code'
-import { test, FIXTURE, withFixture } from '../../tests/fixture'
-import { sha256Hex } from '../shared/checks'
-import { gateStatus } from '../status'
-import { useConfig } from '../data'
-import { isSendVerb, kindOf, pageText, receiptReason } from './door'
+import { test, FIXTURE, withFixture } from '../fixture'
+import { sha256Hex } from '../../hooks/shared/checks'
+import { gateStatus } from '../../hooks/status'
+import { useConfig } from '../../hooks/data'
+import { isSendVerb, kindOf, pageText, receiptReason } from '../../hooks/send/door'
 
 useConfig(FIXTURE)
 

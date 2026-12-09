@@ -13,6 +13,7 @@
 // writeGates, ticketTool, chat, receiptsDir, draftsDir, templates.prd, and `gate` (the gate's own values: see GateKeys).
 
 import { loadOrHint, section, strings, type BrainConfig } from './shared/brain-config'
+import { escapeRx as esc } from './shared/checks'
 
 type $ = Parameters<typeof loadOrHint>[0]
 
@@ -100,7 +101,6 @@ export type Data = {
   gate: GateKeys
 }
 
-const esc = (s: string) => s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')
 const base = (p: string) => p.replace(/\\/g, '/').replace(/\/+$/, '').split('/').pop() ?? ''
 
 /** A test account's name and id as one pattern: the name with flexible spacing (a CamelCase word
@@ -306,7 +306,6 @@ export const personalDataRoots = (winHome: string): string[] => expandAll(D.pers
 // ---------------------------------------------------------------------------------------------
 // Generated files (generatedFiles): written by a script, never by hand.
 
-export const generatedList = (): readonly Generated[] => D.generated
 export const generated = (id: string): Generated | undefined => D.generated.find(g => g.id === id)
 
 /** A path, in any clone or worktree, that is this generated file (by its tail). */

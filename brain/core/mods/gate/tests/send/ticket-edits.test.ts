@@ -1,15 +1,15 @@
 import { expect } from 'claude-code/testing'
-import { test, FIXTURE } from '../../tests/fixture'
-import { useConfig } from '../data'
-import { PRD_TEMPLATE } from '../../tests/send-fixture'
-import { templateOf, templateSections } from './prd-check'
+import { test, FIXTURE } from '../fixture'
+import { useConfig } from '../../hooks/data'
+import { PRD_TEMPLATE } from '../send-fixture'
+import { templateOf, templateSections } from '../../hooks/send/prd-check'
 
 useConfig(FIXTURE)
 const TPL = () => templateOf(templateSections(PRD_TEMPLATE))
 
 import type { On } from 'claude-code'
 import type { Engine } from 'claude-code/testing'
-import { claimsNoTicket, deckHits, deckText, nextRemoved, searchOf } from './ticket-checks'
+import { claimsNoTicket, deckHits, deckText, nextRemoved, searchOf } from '../../hooks/send/ticket-checks'
 
 // Ticket edit checks: delete gate, retitle gate, re-added removed line, no-ticket claim at Stop, ticket and slide together at Stop.
 

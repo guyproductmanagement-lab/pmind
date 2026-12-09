@@ -1,10 +1,10 @@
 import { expect } from 'claude-code/testing'
-import { test } from '../../tests/fixture'
+import { test } from '../fixture'
 import type { On } from 'claude-code'
-import { askCommitStopped, askStopped, denyFailed, gatedCommand, gatedCommit, readPrompt } from './gate'
-import { buildPreToolUse, buildPreToolUseCatch } from './register'
-import { FIXTURE } from '../../tests/fixture'
-import { useConfig } from '../data'
+import { askCommitStopped, askStopped, denyFailed, gatedCommand, gatedCommit, readPrompt } from '../../hooks/build-gate/gate'
+import { buildPreToolUse, buildPreToolUseCatch } from '../../hooks/build-gate/register'
+import { FIXTURE } from '../fixture'
+import { useConfig } from '../../hooks/data'
 
 useConfig(FIXTURE)
 

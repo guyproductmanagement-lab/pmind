@@ -34,7 +34,6 @@ import type { EngineInterface } from 'claude-code'
 type $ = Pick<EngineInterface, 'env' | 'fs' | 'session'>
 
 export const CONFIG_NAME = 'brain.config.json'
-export const CONFIG_FILE = CONFIG_NAME
 export const POINTER = '.claude/pm-brain.json'
 export const POINTER_NAME = 'pm-brain.json'
 
@@ -152,29 +151,6 @@ export function ancestors(dir: string): string[] {
     d = d.slice(0, i)
   }
   return out
-}
-
-/** The folders from `dir` up to the root, nearest first. */
-export function upward(dir: string): string[] {
-  const out: string[] = []
-  let d = dir.replace(/\\/g, '/').replace(/\/+$/, '')
-  while (d !== '') {
-    out.push(d)
-    const i = d.lastIndexOf('/')
-    if (i <= 0 || /^[A-Za-z]:$/.test(d)) break
-    d = d.slice(0, i)
-  }
-  if (dir.replace(/\\/g, '/').startsWith('/') && !out.includes('/')) out.push('')
-  return out
-}
-
-/** The folder above `dir`, or undefined at the root. */
-export const parentOf = (dir: string): string | undefined => {
-  const d = slash(dir)
-  const at = d.lastIndexOf('/')
-  if (at < 0) return undefined
-  if (at === 0) return d === '/' ? undefined : '/'
-  return d.slice(0, at)
 }
 
 type Env$ = Pick<EngineInterface, 'env' | 'session'>
@@ -373,7 +349,6 @@ export function strings(value: unknown): string[] {
   if (!Array.isArray(value)) return []
   return value.filter((v): v is string => typeof v === 'string').map(v => v.trim()).filter(v => v !== '')
 }
-export const listOf = strings
 
 /** The object at `key`, or an empty one. */
 export function section(config: Record<string, unknown>, key: string): Record<string, unknown> {

@@ -15,12 +15,12 @@
 // files. Only a check that cannot run denies, in prdPreToolUseCatch.
 import type { CatchHandler, EngineInterface, HookOf } from 'claude-code'
 import { strings } from '../shared/brain-config'
+import { escapeRx as esc } from '../shared/checks'
 import { config, data, gateKeys, owner, owners, quoteNote, ruleNote } from '../data'
 import { ticketRx } from './tools'
 
 export const TAG = 'prd-check'
 const msg = (id: string, text: string) => `${TAG} [${id}]: ${text}`
-const esc = (s: string) => s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')
 
 // ---------------------------------------------------------------------------------------------
 // The template and its extras.
@@ -441,9 +441,6 @@ export function milestoneSummaryWarns(call: Record<string, unknown>): string[] {
 // Per module load: a source-check agent launched since the last full PRD save. The unlock resets
 // after each full PRD save that runs, so each PRD needs its own check.
 let verified = false
-export const resetVerified = () => {
-  verified = false
-}
 
 export async function prdToolCall($: EngineInterface, e: Parameters<HookOf<'tool.call'>>[1], next: Parameters<HookOf<'tool.call'>>[2]) {
   const call = e as unknown as Record<string, unknown>

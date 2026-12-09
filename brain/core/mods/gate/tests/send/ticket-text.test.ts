@@ -1,8 +1,8 @@
 import { expect } from 'claude-code/testing'
 import type { On } from 'claude-code'
-import { test, FIXTURE } from '../../tests/fixture'
-import { useConfig } from '../data'
-import { cleanupWarns, designTicketChecks, rawUrls, ticketTextWarns } from './ticket-text'
+import { test, FIXTURE } from '../fixture'
+import { useConfig } from '../../hooks/data'
+import { cleanupWarns, designTicketChecks, rawUrls, ticketTextWarns } from '../../hooks/send/ticket-text'
 
 useConfig(FIXTURE)
 

@@ -2,7 +2,7 @@ import type { On } from 'claude-code'
 import { expect, mock, test, type Engine } from 'claude-code/testing'
 import {
   checkReply, findBareLines, findDeslop, findDeslopAsk, findWordCount, findLineCites, freshHits, hasReceipt, isBrainMd,
-  noteText, outboundBlocks, proseWords, sha256, toastText, type ReceiptFs,
+  noteText, outboundBlocks, proseWords, toastText, type ReceiptFs,
   checkTurn, findBrainOnly, findClipboard, findMdFence, findOtherThreads,
   findRestartAsk, restartPhrases, findSaveOffer, type Hit, type ToolRec, type Turn,
   findAskedAlready, findReask, findRetryDenied, findNoPush,
@@ -10,6 +10,7 @@ import {
   findOpenIds, isOpenListTurn, pushTicketRx,
 } from '../hooks/register'
 import { KEYS as LINEAR_TEAM_KEYS, mountBrain } from './fixture'
+import { sha256Hex as sha256 } from '../hooks/shared/checks'
 
 const dashNoteText = (n: number) => `VOCAB-CHECK: your last reply had ${n} em dash${n === 1 ? '' : 'es'}. Use a comma, colon, full stop or split sentence instead; do not apologise or re-send the last reply over it.`
 const hyphenNoteText = (n: number) => `VOCAB-CHECK: your last reply had ${n} spaced hyphen${n === 1 ? '' : 's'} as a dash. Use a comma, colon, full stop or split sentence instead; do not apologise or re-send the last reply over it.`
@@ -195,7 +196,7 @@ const DRAFT =
   'Shipped reminder emails for every booking today. Each guest now gets one the day before, set in the calendar settings.'
 const SLACK_ASK = `Slack post for #product-team:\n\n\`\`\`\n${DRAFT}\n\`\`\`\n\nGood to go?`
 
-// A receipt store in memory: files by path, text copies listed under text/.
+// A receipt store in memory: files by path.
 const store = (files: Record<string, string> = {}): ReceiptFs => ({
   read: async p => files[p],
   list: async p =>
@@ -203,11 +204,13 @@ const store = (files: Record<string, string> = {}): ReceiptFs => ({
       .filter(f => f.startsWith(`${p}/`))
       .map((f, i) => ({ name: f.slice(p.length + 1), mtimeMs: i })),
 })
-const receipt = async (text: string, reviewed = true): Promise<Record<string, string>> => {
-  const k = await sha256(text)
+// A ship.py receipt for the text, and the drafts file it names under ROOT.
+const ROOT = '/brain'
+const receipt = async (text: string): Promise<Record<string, string>> => {
+  const sha = await sha256(text)
   return {
-    [`${DIR}/${k}.receipt`]: `path=/x/drafts/a.md\nsha256=${k}\nreader=Robin\n${reviewed ? `review_sha256=${k}\n` : ''}`,
-    [`${DIR}/text/${k}.txt`]: text,
+    [`${DIR}/${sha}.json`]: JSON.stringify({ sha, file: 'drafts/a.md', kind: 'post', at: '', checks: {} }),
+    [`${ROOT}/drafts/a.md`]: text,
   }
 }
 
@@ -236,21 +239,23 @@ test('deslop trigger near-miss: status replies, code fences, no ask, no destinat
   expect(outboundBlocks(`> ${DRAFT}`)).toEqual([])
 })
 
-test('deslop receipt: exact text, text plus newline, or a section of a reviewed text copy passes', async () => {
-  expect(await hasReceipt(store(await receipt(DRAFT)), DIR, DRAFT)).toBe(true)
-  expect(await hasReceipt(store(await receipt(`${DRAFT}\n`)), DIR, DRAFT)).toBe(true)
+test('deslop receipt: exact text, text plus newline, or a section of a receipted file passes', async () => {
+  expect(await hasReceipt(store(await receipt(DRAFT)), DIR, DRAFT, '')).toBe(true)
+  expect(await hasReceipt(store(await receipt(`${DRAFT}\n`)), DIR, DRAFT, '')).toBe(true)
   const file = `# Reminder emails post\n\n${DRAFT.replace('. ', '.  ')}\n\nReader: Robin\n`
-  expect(await hasReceipt(store(await receipt(file)), DIR, DRAFT)).toBe(true)
+  expect(await hasReceipt(store(await receipt(file)), DIR, DRAFT, ROOT)).toBe(true)
   expect(await findDeslop(SLACK_ASK, store(await receipt(DRAFT)), DIR)).toBeUndefined()
 })
 
-test('deslop receipt near-miss: none, unreviewed, stale review, edited text, no receipt dir', async () => {
-  expect(await hasReceipt(store(), DIR, DRAFT)).toBe(false)
-  expect(await hasReceipt(store(await receipt(DRAFT, false)), DIR, DRAFT)).toBe(false)
+test('deslop receipt near-miss: none, a receipt for another sha, an edited file, edited text, no receipt dir', async () => {
+  expect(await hasReceipt(store(), DIR, DRAFT, ROOT)).toBe(false)
   const k = await sha256(DRAFT)
-  const stale = { [`${DIR}/${k}.receipt`]: `sha256=${k}\nreview_sha256=${'0'.repeat(64)}\n` }
-  expect(await hasReceipt(store(stale), DIR, DRAFT)).toBe(false)
-  expect(await hasReceipt(store(await receipt(DRAFT.replace('today', 'this week'))), DIR, DRAFT)).toBe(false)
+  const stale = { [`${DIR}/${k}.json`]: JSON.stringify({ sha: '0'.repeat(64), file: 'drafts/a.md' }) }
+  expect(await hasReceipt(store(stale), DIR, DRAFT, ROOT)).toBe(false)
+  const file = `# Post\n\n${DRAFT}\n`
+  const edited = { ...(await receipt(file)), [`${ROOT}/drafts/a.md`]: `${file}One more line.\n` }
+  expect(await hasReceipt(store(edited), DIR, DRAFT, ROOT)).toBe(false)
+  expect(await hasReceipt(store(await receipt(DRAFT.replace('today', 'this week'))), DIR, DRAFT, ROOT)).toBe(false)
   const hit = await findDeslop(SLACK_ASK, store(), undefined)
   expect(hit?.check).toBe('deslop')
   expect(hit?.quote).toBe('Shipped reminder emails for every booking today...')

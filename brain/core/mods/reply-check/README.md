@@ -43,7 +43,13 @@ The Stop check on each main-thread reply, and the checks on each question dialog
 | `hooks/notes.ts` | each note's text and its row id |
 | `hooks/settings.ts` | every config value the checks read |
 
-Receipts: ship.py's `<receiptsDir>/<sha>.json`, and the older de-slop gate's `<sha>.receipt` with `text/` copies.
+Receipts: ship.py's `<receiptsDir>/<sha>.json` (unset: ship.py's `~/.claude/deslop-receipts`).
+
+## Setup
+
+```bash
+claude plugin install reply-check@pmind
+```
 
 ## Config
 

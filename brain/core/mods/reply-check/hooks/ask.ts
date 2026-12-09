@@ -8,6 +8,7 @@
 //   ask-names    file paths or bare ticket ids in the question text
 //   recommendation-log  a question answered this turn and the log not written
 import { ticketIdRx } from './shared/tickets'
+import { escapeRx } from './shared/checks'
 import { S, ruleTag } from './settings'
 
 export const OTHER_LINE = /type your own[\s\S]*\bother\b/i
@@ -89,7 +90,6 @@ export function shapeWarns(call: Record<string, unknown>, isMain: boolean, prevC
   return out
 }
 
-const escapeRx = (s: string) => s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')
 
 /** A Write, Edit or shell write into the recommendation log (config paths.recommendationLog). */
 export const writesLog = (call: Record<string, unknown>): boolean => {

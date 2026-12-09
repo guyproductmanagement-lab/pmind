@@ -1,8 +1,8 @@
 {
   "name": "agents-pane",
-  "version": "0.2.0",
+  "version": "0.2.1",
   "author": { "name": "guyproductmanagement-lab" },
   "license": "MIT",
-  "description": "An Agents pane listing every agent launched in this session: status (running, done, failed), agent type, goal and elapsed time. Opens on the first launch and with /agents. A band above the prompt and a bar on each Agent row show the type colour.",
+  "description": "An Agents pane listing every agent launched in this session: status (running, done, failed), agent type, goal and elapsed time.",
   "types": "./types/index.d.ts"
 }

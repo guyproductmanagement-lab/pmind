@@ -96,14 +96,15 @@ async function ready($: EngineInterface): Promise<{ receiptsDir?: string } | und
     brainTops.set(root, tops)
   }
   configure(settingsOf(l.config, rows, root, brainTops.get(root)))
-  const rd = typeof l.config.receiptsDir === 'string' ? l.config.receiptsDir.trim() : ''
-  const receiptsDir = rd === '' ? undefined : rd.startsWith('~') ? `${l.home}${rd.slice(1)}` : /^([A-Za-z]:)?\//.test(rd) ? rd : `${root}/${rd}`
+  // Unset: ship.py's default store.
+  const rd = (typeof l.config.receiptsDir === 'string' ? l.config.receiptsDir.trim() : '') || '~/.claude/deslop-receipts'
+  const receiptsDir = rd.startsWith('~') ? `${l.home}${rd.slice(1)}` : /^([A-Za-z]:)?\//.test(rd) ? rd : `${root}/${rd}`
   if (!memoryRx.has(root)) memoryRx.set(root, slugRx(await memoryNames($, l.home)))
   if (!termsText.has(root)) {
     const t = section(l.config, 'paths').productTerms
     termsText.set(root, typeof t === 'string' && t !== '' ? await $.fs.read(`${root}/${t}`).then(String, () => '') : '')
   }
-  return { receiptsDir: receiptsDir?.replace(/\\/g, '/').replace(/\/+$/, '') }
+  return { receiptsDir: receiptsDir.replace(/\\/g, '/').replace(/\/+$/, '') }
 }
 
 // The memory folder's names, else a copy the memory-name row's params.copies names.
@@ -385,30 +386,6 @@ export const register: Register = on => {
     }
     return r
   }).catch(($, e, next) => next(e))
-}
-
-/** For tests: forget this module load's state. */
-export function resetState(): void {
-  pending = []
-  stopBlocked = false
-  copiedEarlier = false
-  lastPrompt = undefined
-  previous = new Set()
-  prevAsk = undefined
-  prevOptions = []
-  tools = []
-  turnOpen = false
-  queued = undefined
-  ownerText = ''
-  toolText = ''
-  answered = false
-  logged = false
-  owed = false
-  lastAskCount = undefined
-  stopCheck.ran = false
-  brainTops.clear()
-  memoryRx.clear()
-  termsText.clear()
 }
 
 export * from './reply'

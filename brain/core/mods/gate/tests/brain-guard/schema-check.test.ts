@@ -1,9 +1,9 @@
 import { expect } from 'claude-code/testing'
-import { test } from '../../tests/fixture'
+import { test } from '../fixture'
 import type { On } from 'claude-code'
-import { hasBriefTemplate, hasWentWrongTable, launchesAgents, playbookProblems, playbookRel, problems, schemaPreToolUse } from './schema-check'
-import { FIXTURE } from '../../tests/fixture'
-import { useConfig } from '../data'
+import { hasBriefTemplate, hasWentWrongTable, launchesAgents, playbookProblems, playbookRel, problems, schemaPreToolUse } from '../../hooks/brain-guard/schema-check'
+import { FIXTURE } from '../fixture'
+import { useConfig } from '../../hooks/data'
 
 useConfig(FIXTURE)
 

@@ -1,7 +1,7 @@
 import { expect, test } from 'claude-code/testing'
 import type { On } from 'claude-code'
-import { ACME } from '../tests/acme-config'
-import { withFixture } from '../tests/fixture'
+import { ACME } from './acme-config'
+import { withFixture } from './fixture'
 
 // The acme config run: the gate on a brain whose config has
 // no Repos, Locks, Machines, Private paths or test accounts. The gate loads, passes ordinary calls,

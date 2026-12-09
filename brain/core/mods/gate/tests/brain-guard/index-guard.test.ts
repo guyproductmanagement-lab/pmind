@@ -1,9 +1,9 @@
 import { expect } from 'claude-code/testing'
-import { test } from '../../tests/fixture'
+import { test } from '../fixture'
 import type { On } from 'claude-code'
-import { after, capCheckFailed, NAMES_INDEX, emojis, indexPreToolUse, indexPreToolUseCatch, isMemoryIndex, linkTargets, pairedLines, wordyLines } from './index-guard'
-import { FIXTURE } from '../../tests/fixture'
-import { useConfig } from '../data'
+import { after, capCheckFailed, NAMES_INDEX, emojis, indexPreToolUse, indexPreToolUseCatch, isMemoryIndex, linkTargets, pairedLines, wordyLines } from '../../hooks/brain-guard/index-guard'
+import { FIXTURE } from '../fixture'
+import { useConfig } from '../../hooks/data'
 
 useConfig(FIXTURE)
 

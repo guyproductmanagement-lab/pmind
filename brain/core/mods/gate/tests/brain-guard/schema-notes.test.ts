@@ -1,8 +1,8 @@
 import { expect } from 'claude-code/testing'
-import { test } from '../../tests/fixture'
-import { addedText, agendaProblems, contributionsProblems, isOneOnOneAgenda, summaryProblems, noteShapeWarn } from './schema-notes'
-import { FIXTURE } from '../../tests/fixture'
-import { useConfig } from '../data'
+import { test } from '../fixture'
+import { addedText, agendaProblems, contributionsProblems, isOneOnOneAgenda, summaryProblems, noteShapeWarn } from '../../hooks/brain-guard/schema-notes'
+import { FIXTURE } from '../fixture'
+import { useConfig } from '../../hooks/data'
 
 useConfig(FIXTURE)
 

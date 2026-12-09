@@ -1,10 +1,10 @@
 import { expect } from 'claude-code/testing'
-import { test } from '../../tests/fixture'
+import { test } from '../fixture'
 import type { On } from 'claude-code'
-import { lockPreToolUse } from './register'
-import { hardBlocksPreToolUse } from './hard-blocks'
-import { FIXTURE } from '../../tests/fixture'
-import { useConfig } from '../data'
+import { lockPreToolUse } from '../../hooks/rule-locks/register'
+import { hardBlocksPreToolUse } from '../../hooks/rule-locks/hard-blocks'
+import { FIXTURE } from '../fixture'
+import { useConfig } from '../../hooks/data'
 
 useConfig(FIXTURE)
 

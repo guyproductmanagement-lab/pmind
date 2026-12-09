@@ -30,7 +30,7 @@ export const fanOutGate = (owner: string | undefined, rule: string | undefined, 
 /** On a prompt that reads like a correction. `index` is config rulesIndex. */
 export const correctionCheck = (index: string | undefined): string =>
   'CORRECTION CHECK: if this message corrects you, repeats an earlier instruction, or overrides your output, launch the task first, then in the same turn put the fix where it runs: ' +
-  'a check a script can make goes into the mod that enforces it (pattern, test), steps go into the skill that runs them (its SKILL.md step or lessons.md). ' +
+  'a check a script can make goes into the mod that enforces it (pattern, test), steps go into the skill that runs them (its SKILL.md step, or its lessons.md, created at the first lesson). ' +
   `Write or harden a rule (its rules file plus its line in ${index ?? 'the rules index'}, or edit the existing one) only for judgment no mod or skill can carry, ` +
   "and add the current date to its Recurred: line if the rule already existed."
 

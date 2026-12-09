@@ -1,9 +1,9 @@
 import { expect } from 'claude-code/testing'
-import { test } from '../../tests/fixture'
+import { test } from '../fixture'
 import type { On } from 'claude-code'
-import { doneLogPreToolUse, isDoneLog, shellWrites } from './done-log'
-import { FIXTURE } from '../../tests/fixture'
-import { useConfig } from '../data'
+import { doneLogPreToolUse, isDoneLog, shellWrites } from '../../hooks/brain-guard/done-log'
+import { FIXTURE } from '../fixture'
+import { useConfig } from '../../hooks/data'
 
 useConfig(FIXTURE)
 

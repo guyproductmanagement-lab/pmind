@@ -5,6 +5,7 @@ import {
   sharedRoots, sharedText, stagingRoots as dataStagingRoots, stagingText, strategyFiles,
 } from '../data'
 import { strings } from '../shared/brain-config'
+import { escapeRx as esc } from '../shared/checks'
 
 // The lock table. The rows come from config `locks` (COMPANY § Locks, built by
 // make_config.py): which tool calls each covers (`tool`, a name pattern; `bash`, a pattern on a
@@ -30,10 +31,6 @@ export type Ctx = {
   fileRoots?: boolean
   // The staging runner's root, from the env var config gate.staging.env names.
   stagingRoot?: string
-  // Commands this machine denies (config machines.<os>.deniedCommands), and the owner's
-  // words and what to do instead, for the deny.
-  deniedCommands?: string[]
-  machineNote?: string
 }
 
 export type Lock = {
@@ -392,9 +389,6 @@ function globRe(seg: string): RegExp {
   } catch {
     return /^/ // unreadable: it may match anything
   }
-}
-function esc(s: string): string {
-  return s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')
 }
 
 function land(p: string, sc: Scope, x: Ctx): Land {
@@ -1089,13 +1083,12 @@ export function clusterWrite(command: string): string | undefined {
   return undefined
 }
 
-// .claude/agents/prod-pull § Where it runs: two tests. runsDataTool denies only when a data tool is the
-// command being run, not when the word sits in quoted text, a heredoc or a grep pattern; then
-// guard-hook.sh's word match runs on every call runsDataTool let through.
+// A machine's denied commands (hard-blocks.ts machineHit) take two tests: runsDataTool, the data tool is a
+// command the line runs, not a word in quoted text, a heredoc or a grep pattern; then dataWord.
 const DATA_SHELLS = new Set(['bash', 'sh', 'zsh', 'dash', 'ksh', 'pwsh', 'powershell', 'cmd'])
 const headOf = (word: string): string => word.replace(/^.*[\\/]/, '').toLowerCase().replace(/\.(exe|cmd|bat)$/, '')
-// guard-hook.sh's grep -E, line by line: a command word after the start of a line, whitespace,
-// a separator, a subshell, a path slash or a quote.
+// Line by line: a command word after the start of a line, whitespace, a separator, a subshell,
+// a path slash or a quote.
 export const dataWord = (tools: string[]): RegExp =>
   new RegExp(`(^|[\\s;&|({\`/"'])(${tools.map(esc).join('|')})(\\.exe)?([\\s;&|)}"']|$)`, 'm')
 
@@ -1130,15 +1123,6 @@ export function runsDataTool(command: string, tools: readonly string[], depth = 
     }
   }
   return false
-}
-
-/** On a machine that denies data tools, a Bash command that runs one. A PowerShell call (checked
- *  here as Bash) and a call with no command string pass. */
-export function machineDataTool(c: Call, x: Ctx): string | undefined {
-  const tools = (x.deniedCommands ?? []).map(t => t.toLowerCase())
-  if (!tools.length || typeof c.command !== 'string') return undefined
-  const command = c.shell === 'PowerShell' ? String(c.psCommand ?? c.command) : c.command
-  return runsDataTool(c.command, tools) && dataWord(tools).test(command) ? `${c.shell === 'PowerShell' ? 'PowerShell' : 'Bash'} on this machine${x.machineNote ? `. ${x.machineNote}` : ''}` : undefined
 }
 
 const WRITE_SQL =/\b(insert\s+into|update\s+[\w."]+\s+set|delete\s+from|drop\s+(table|schema|database|index|view|materialized|function|role|user|extension)|alter\s+(table|schema|database|role|user|system|index|view)|truncate\b|create\s+(table|schema|database|index|view|materialized|function|role|user|extension)|grant\s|revoke\s|copy\s+[\w."]+\s+from|vacuum\b|reindex\b)/i

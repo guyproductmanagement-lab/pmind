@@ -1,5 +1,6 @@
 import type { CatchHandler, EngineInterface, HookOf } from 'claude-code'
 import { strings } from '../shared/brain-config'
+import { escapeRx as esc } from '../shared/checks'
 import { under } from '../shared/shell'
 import { toBash } from './powershell'
 import { brainName, brainRoots, config, machineDeny, machineOf, owner, pushLocked, ruleNote, stagingRoots, engReadOnly, type Machine } from '../data'
@@ -83,7 +84,6 @@ export function gitShared(command: string, x: Pick<Ctx, 'cwd' | 'home'>): string
   })
 }
 
-const esc = (s: string) => s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')
 
 /** The code repos a fix agent's prompt may name: their paths and folder names. */
 function codeRepoNamed(prompt: string, home: string): string | undefined {

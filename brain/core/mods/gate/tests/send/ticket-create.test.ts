@@ -1,16 +1,16 @@
 import { expect } from 'claude-code/testing'
-import { test, FIXTURE } from '../../tests/fixture'
-import { useConfig } from '../data'
-import { PRD_TEMPLATE } from '../../tests/send-fixture'
-import { templateOf, templateSections } from './prd-check'
+import { test, FIXTURE } from '../fixture'
+import { useConfig } from '../../hooks/data'
+import { PRD_TEMPLATE } from '../send-fixture'
+import { templateOf, templateSections } from '../../hooks/send/prd-check'
 
 useConfig(FIXTURE)
 const TPL = () => templateOf(templateSections(PRD_TEMPLATE))
 
 import type { On } from 'claude-code'
 import type { Engine } from 'claude-code/testing'
-import { BAD_TITLE, changedLines, createVerdict, normLine } from './ticket-checks'
-import { sha256Hex } from '../shared/checks'
+import { BAD_TITLE, changedLines, createVerdict, normLine } from '../../hooks/send/ticket-checks'
+import { sha256Hex } from '../../hooks/shared/checks'
 
 
 // Ticket create checks: create gate, the owner's lines, no date clear.

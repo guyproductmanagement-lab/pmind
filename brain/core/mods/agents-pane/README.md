@@ -11,6 +11,12 @@ What waits on you is the `whats-open` skill (`core/skills/whats-open/SKILL.md`) 
 
 No `brain.config.json`: the built-in colours stand and the pane works the same.
 
+## Setup
+
+```bash
+claude plugin install agents-pane@pmind
+```
+
 ## How it works
 
 It is a function-hooks plugin. `hooks/register.tsx` hooks `session.start` (colours, the tick timer) and `turn.complete` (finished rows); `agent.spawn` adds and updates agent rows; `ui.render` draws the pane, the band above the prompt and the Agent row bars. It uses the shared `brain-config.ts` (`hooks/shared.list`).

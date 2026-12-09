@@ -1,5 +1,5 @@
 import type { CatchHandler, EngineInterface, HookOf } from 'claude-code'
-import { machineOf, pushLocked, engReadOnly } from '../data'
+import { pushLocked, engReadOnly } from '../data'
 import { SHEETS_WRITE } from '../decide'
 
 const sheetsYes = { plugin: 'gate', key: 'sheetsYes' } as const
@@ -26,7 +26,6 @@ export async function lockPreToolUse($: EngineInterface, e: Parameters<HookOf<'c
   const call = e as unknown as Call
   if (!candidate(String(call.tool))) return next(e)
   const ctx = async (): Promise<Ctx> => {
-    const machine = await machineOf($)
     const home = ((await $.env.get('HOME')) ?? (await $.env.get('USERPROFILE')) ?? '').replace(/\\/g, '/')
     return {
       home,
@@ -38,8 +37,6 @@ export async function lockPreToolUse($: EngineInterface, e: Parameters<HookOf<'c
       exists: path => $.fs.exists(path),
       // The staging runner names its root in PM_BRAIN_STAGING_ROOT (a literal name: the engine lists the variables a mod reads).
       stagingRoot: await $.env.get('PM_BRAIN_STAGING_ROOT'),
-      deniedCommands: machine?.deniedCommands ?? [],
-      machineNote: machine ? `${machine.quote}${machine.instead ? ` Instead, ${machine.instead}.` : ''}`.trim() : '',
     }
   }
   // Google Sheets: one yes per session (hooks/decide.ts sheetsYes); after it the sheets-write row

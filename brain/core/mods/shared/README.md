@@ -10,9 +10,9 @@ The hook files more than one mod uses, one copy each. Not a mod and never instal
 
 | File | What it holds | Used by |
 | --- | --- | --- |
-| `brain-config.ts` | finds and reads `brain.config.json`; `checkRule(config, id)` reads `checks.<id>.rule` | every mod with hooks |
-| `combine.ts` | `chain()`: several modules' hooks on one event, in order, each with its own next and catch | gate, agents-pane, context |
-| `prompt.ts` | `isMachinePrompt`, `isOwnerPrompt`, `isOwnerPromptStrict`: whether a prompt is the owner's or machine-made | gate, reply-check, context |
+| `brain-config.ts` | finds and reads `brain.config.json`; `checkRule(config, id)` reads `checks.<id>.rule` | every mod with hooks but next-steps |
+| `combine.ts` | `chain()`: several modules' hooks on one event, in order, each with its own next and catch | gate, context |
+| `prompt.ts` | `isMachinePrompt`, `isOwnerPrompt`, `isOwnerPromptStrict`: whether a prompt is the owner's or machine-made | gate, reply-check, context, auto-title |
 | `correction.ts` | `isCorrection`: whether the owner's prompt corrects the model; imports `prompt.ts` | reply-check, context |
 | `tickets.ts` | ticket and PR id patterns; team keys from config `ticketPrefixes` | reply-check |
 | `python.ts` | finds a real python, skips Store stubs, reports a missing one | reply-check |

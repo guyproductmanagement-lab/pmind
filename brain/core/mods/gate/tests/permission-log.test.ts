@@ -1,11 +1,11 @@
 import type { On } from 'claude-code'
 import type { Engine } from 'claude-code/testing'
 import { expect, mock } from 'claude-code/testing'
-import { test } from '../tests/fixture'
+import { test } from './fixture'
 
-import { askRuleHit, askRulesOf, patternOf } from './permission-log'
-import { FIXTURE } from '../tests/fixture'
-import { useConfig } from './data'
+import { askRuleHit, askRulesOf, patternOf } from '../hooks/permission-log'
+import { FIXTURE } from './fixture'
+import { useConfig } from '../hooks/data'
 
 useConfig(FIXTURE)
 

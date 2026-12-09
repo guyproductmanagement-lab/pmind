@@ -36,7 +36,7 @@ Options, in `/config` or `settings.json` under `pluginConfigs["save-check@pmind"
 | --- | --- | --- |
 | `repos` | empty | Extra repo paths shown after the brain. Relative paths start at the working directory. Paths that do not exist are skipped. |
 | `versionCheck` | `true` | Turns the version-bump warning on or off. It runs only if the mods folder exists. |
-| `pluginsFolder` | `mods` | The folder holding one mod per child folder. Relative paths start at `brainRoot`. |
+| `pluginsFolder` | `core/mods` | The folder holding one mod per child folder. Relative paths start at `brainRoot`. |
 
 ## Trust
 

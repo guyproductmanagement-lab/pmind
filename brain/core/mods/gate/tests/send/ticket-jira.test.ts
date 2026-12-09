@@ -1,10 +1,10 @@
 import { expect, test as base } from 'claude-code/testing'
 import type { On } from 'claude-code'
-import { test, FIXTURE, withFixture } from '../../tests/fixture'
-import { useConfig } from '../data'
-import { isReadTool } from '../shared/brain-config'
-import { createVerdict, fieldChanges, fieldVerdict, newTitle } from './ticket-checks'
-import { kindOf, needsYes } from './door'
+import { test, FIXTURE, withFixture } from '../fixture'
+import { useConfig } from '../../hooks/data'
+import { isReadTool } from '../../hooks/shared/brain-config'
+import { createVerdict, fieldChanges, fieldVerdict, newTitle } from '../../hooks/send/ticket-checks'
+import { kindOf, needsYes } from '../../hooks/send/door'
 
 // The ticket guard with Jira as the ticket tool: the Atlassian Rovo MCP server's tool names
 // (support.atlassian.com/atlassian-rovo-mcp-server/docs/supported-tools/), under the prefix

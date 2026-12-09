@@ -1,8 +1,8 @@
 import { expect } from 'claude-code/testing'
-import { test } from '../../tests/fixture'
+import { test } from '../fixture'
 import type { On } from 'claude-code'
-import { continueWarn, asksOpen, citeWarn, asksSelf, runsContinue, selfRead, shellOpenArgs, staleRead } from './guards'
-import { citePreToolUse, openGuardsPreToolUse } from './open-guards'
+import { continueWarn, asksOpen, citeWarn, asksSelf, runsContinue, selfRead, shellOpenArgs, staleRead } from '../../hooks/rule-locks/guards'
+import { citePreToolUse, openGuardsPreToolUse } from '../../hooks/rule-locks/open-guards'
 
 // Hooks registered here sit beneath the plugin and stand for the engine.
 
@@ -656,10 +656,10 @@ test('a hand-back that opens with a system-reminder never opens self/', async ($
 })
 
 // self/ exclude rewrite -------------------
-import { SELF_REWRITE_NOTE } from './open-guards'
-import { selfExcludeRewrite } from './guards'
-import { FIXTURE } from '../../tests/fixture'
-import { useConfig } from '../data'
+import { SELF_REWRITE_NOTE } from '../../hooks/rule-locks/open-guards'
+import { selfExcludeRewrite } from '../../hooks/rule-locks/guards'
+import { FIXTURE } from '../fixture'
+import { useConfig } from '../../hooks/data'
 
 useConfig(FIXTURE)
 
