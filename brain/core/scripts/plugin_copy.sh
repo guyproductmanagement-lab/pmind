@@ -24,6 +24,7 @@ cp "$root/LICENSE" "$out/LICENSE"
 mkdir -p "$out/.claude-plugin"
 # The mods marketplace, moved under pmind/ and opened with the pmind plugin itself.
 sed -e '0,/"name": "pmind"/s//"name": "pmind-plugin"/' \
+    -e 's#"description": "The pmind mods: [^"]*"#"description": "pmind, the PM brain, and its optional session add-ons."#' \
     -e 's#"source": "\./core/mods/#"source": "./pmind/core/mods/#' \
     -e '0,/"plugins": \[/s//"plugins": [\n    {\n      "name": "pmind",\n      "source": ".\/pmind",\n      "description": "The PM brain: \/pmind:deploy sets it up in your folder, then every command, skill and helper agent works there."\n    },/' \
     "$out/marketplace.tmp" > "$out/.claude-plugin/marketplace.json"
