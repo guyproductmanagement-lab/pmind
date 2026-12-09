@@ -16,9 +16,8 @@ Commands start with `/`. The rest run when you ask in plain words, such as "stre
 | slack-post | A team chat post in your voice, for any chat tool, including a weekly status update (shipped, in progress, blocked, asks, one metric); never sent without your yes |
 | data-pull | A read-only pull from your database or your analytics tool (Amplitude, Mixpanel, PostHog, Google Analytics), saved with its query and raw output, checked by a second agent |
 | release-notes | Weekly release notes from what shipped; opens a launch watch per shipped item and drafts the post-launch review at its check date |
-| promises | What you promised each customer, quoted from the source, flagged before it comes due and closed when it ships |
 | discovery | Customer themes from your calls, ranked by sources, accounts and the known revenue behind them |
-| whats-open | What waits on you, ranked and checked live, as plain questions or A or B with a pick, per your settings |
+| whats-open | What waits on you, ranked and checked live, as plain questions or A or B with a pick, per your settings; customer promises due within 7 days among them |
 | competitors | One file per competitor, and what they ship that you do not |
 | `/ideate`, `/hypothesize` | Solution directions from what the brain holds; a hypothesis file per feature, or a five-area risk scan on a feature or PRD |
 | roadmap | A Now, Next, Later roadmap, built, reviewed or changed |
@@ -28,6 +27,7 @@ Commands start with `/`. The rest run when you ask in plain words, such as "stre
 | prototype | A prototype built from a spec, then handed off |
 | notes | Your words taken down verbatim; nothing built until you say "build" |
 | `/publish` | Finished work published as a page in your team's docs tool |
+| `/start`, `/gates`, `/deslop`, `/selftest` | Setup by talking; turn checks on, off or later; cut a draft hard without losing a fact; run every self-test |
 | brain-audit | The whole brain checked for what to keep, merge, archive or fix |
 
 Every command and skill: [How the brain works, Outputs](how-it-works.md#outputs). Templates for PRDs, kickoffs, 1:1s and more: [`core/templates/INDEX.md`](../core/templates/INDEX.md).

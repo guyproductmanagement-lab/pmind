@@ -106,7 +106,7 @@ Every mod finds the file the same way, first hit wins:
 | [command-fixes](../core/mods/command-fixes/README.md) | Rewrites known-bad shell commands before they run, such as BSD `sed -i` on the Mac or `clip.exe` in Git Bash |
 | [auto-title](../core/mods/auto-title/README.md) | Names an untitled session from its first prompt, then renames it when the work moves on; a title you set stays |
 | [next-steps](../core/mods/next-steps/README.md) | Suggests up to three next prompts after each turn; press 1, 2 or 3 to put one in the prompt box |
-| agents-pane | An Agents pane listing every agent of the session with its status, type, goal and time, and type colours on the band and Agent rows |
+| [agents-pane](../core/mods/agents-pane/README.md) | An Agents pane listing every agent of the session with its status, type, goal and time, and type colours on the band and Agent rows |
 | [save-check](../core/mods/save-check/README.md) | A line above the prompt showing whether the brain and your other repos are committed and pushed; `/saved` for details |
 
 Files mods keep under `~/.claude`: `state/gate/` (the gate's send state), `permission-watch/` (the gate's log of permission dialogs) and `deslop-receipts/` (ship receipts, `receiptsDir`). Delete them by hand after removing the mods. Fire logs (one line per check that fired: the mods, `core/scripts/ship.py` and `core/scripts/artifact_gate.py`) go to config `fires.dir`, else `<brain>/.pm-brain/mod-fires/` (gitignored); with no config found, nothing is logged. Config `meetingLinks` (under `overrides`) lists regexes for meeting links whose first group is the meeting id; the default matches `meeting:<id>`.
