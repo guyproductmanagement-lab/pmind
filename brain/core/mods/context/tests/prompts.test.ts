@@ -23,7 +23,7 @@ const examples = { [`${BRAIN}/rules/replies/examples.md`]: rule(['index'], EXAMP
 
 test('a one-line ask gets no gate; a multi-part ask gets it; a correction gets the correction check, after what settings hooks added', async ($, on) => {
   const w = engine(on, { config: CONFIG })
-  for (const prompt of ['first', 'second', 'what is open', 'fix the typo in INDEX.md']) {
+  for (const prompt of ['first', 'second', 'what is open', 'fix the typo in INDEX.md', 'what is open? who owns the deck?', 'what changed in INDEX.md and CLAUDE.md?']) {
     expect((await $.classic.UserPromptSubmit({ prompt })).additionalContext).toEqual(['from beneath'])
   }
   for (const prompt of ['check Slack and Linear for the Outlook ask', '1. draft the post\n2. update the deck', 'read CLAUDE.md and INDEX.md']) {
@@ -32,7 +32,9 @@ test('a one-line ask gets no gate; a multi-part ask gets it; a correction gets t
   for (const prompt of ['no, the other file', 'I already told you to skip Documents', 'that is wrong', 'you should have used the brain copy']) {
     expect((await $.classic.UserPromptSubmit({ prompt })).additionalContext).toEqual(['from beneath', CHECK])
   }
-  expect(GATE.startsWith("FAN-OUT GATE (Pat's standing order): Before any other action")).toBe(true)
+  expect(GATE.startsWith("FAN-OUT (Pat's standing order): fan work that splits into independent pieces out to parallel background agents")).toBe(true)
+  expect(GATE).not.toMatch(/up to 20|always|overrides|hand-sized/)
+  expect(fanOutGate('Pat', undefined, 'Keep total machine CPU under 90%')).toContain('without asking. Keep total machine CPU under 90%. Stay solo only')
   expect(GATE.endsWith('Rules: CLAUDE.md § Fan out.')).toBe(true)
   expect(CHECK.startsWith('CORRECTION CHECK: if this message corrects you')).toBe(true)
   expect(CHECK).toContain('its line in rules/INDEX.md')
@@ -67,7 +69,7 @@ test('a prompt while a background agent runs gets the mid-task note after the ga
   const r = await $.classic.UserPromptSubmit({ prompt: 'also add a filter to the people page. Then update the deck.', source: 'user' })
   expect(r.additionalContext).toEqual(['from beneath', GATE, MID_TASK_ASK])
   expect(MID_TASK_ASK).toBe(
-    'this ask came mid-task: if it is a new idea, append it verbatim to notes/YYYY-MM-DD.md and launch nothing for it; if it is a direct instruction, do it',
+    'this ask came mid-session: if it is a new idea, save it to the brain and ask before building it; if it is a direct instruction, do it',
   )
 })
 
@@ -153,4 +155,16 @@ test('a session outside the brain and the home folder gets no prompt notes; the 
 test('a session started in the home folder gets the notes through the pointer', async ($, on) => {
   engine(on, { config: CONFIG, cwd: HOME, files: { [`${HOME}/.claude/pm-brain.json`]: JSON.stringify({ brainConfig: `${BRAIN}/brain.config.json` }) } })
   expect((await $.classic.UserPromptSubmit({ prompt: 'no, read CLAUDE.md and INDEX.md' })).additionalContext).toEqual(['from beneath', GATE, CHECK])
+})
+
+test('checks.<id>.off turns the correction, fan-out and mid-task notes off; fanOut.limit rides the fan-out note', async ($, on) => {
+  engine(on, { config: { ...CONFIG, checks: { correction: { off: true }, 'mid-task': { off: true } }, fanOut: { limit: 'Keep total machine CPU under 90%.' } }, agents: ['running'] })
+  expect((await $.classic.UserPromptSubmit({ prompt: 'no, the other file', source: 'user' })).additionalContext).toEqual(['from beneath'])
+  const r = await $.classic.UserPromptSubmit({ prompt: '1. draft the post\n2. update the deck', source: 'user' })
+  expect(r.additionalContext).toEqual(['from beneath', fanOutGate('Pat', undefined, 'Keep total machine CPU under 90%.')])
+})
+
+test('checks.fan-out.off turns the fan-out note off', async ($, on) => {
+  engine(on, { config: { ...CONFIG, checks: { 'fan-out': { off: true } } } })
+  expect((await $.classic.UserPromptSubmit({ prompt: '1. draft the post\n2. update the deck', source: 'user' })).additionalContext).toEqual(['from beneath'])
 })

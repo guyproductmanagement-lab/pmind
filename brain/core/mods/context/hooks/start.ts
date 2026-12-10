@@ -66,7 +66,7 @@ export function commitsContext(stdout: string, skip: readonly RegExp[] = [], rul
   const more = lines.length > COMMIT_LINES ? [`...and ${lines.length - COMMIT_LINES} more`] : []
   return [
     `BRAIN COMMITS SINCE YESTERDAY (git log --since=yesterday --oneline${skip.length ? ', automatic commits left out' : ''}). ` +
-      `Before scoping an ask, find the project it feeds here, name it in the first reply, and answer for that project${rule ? ` (${rule})` : ''}:`,
+      `Before scoping a research ask, find the project it feeds here and answer for that project${rule ? ` (${rule})` : ''}:`,
     ...shown,
     ...more,
   ].join('\n')

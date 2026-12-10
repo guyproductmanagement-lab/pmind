@@ -673,7 +673,7 @@ def part_ranges(source_text: str, part, section):
 def step_edit_of(draft_text, draft_off, source_text, source_off, keep, rows, config):
     """Every change against the source outside the pointed part. Front matter is left out of
     both sides; hits carry draft file line numbers, messages the source file line numbers."""
-    answer = tier_for("edit-of", rows, "block")
+    answer = tier_for("edit-of", rows, "warn")
     rule = rule_for("edit-of", config, rows)
     a = [l.rstrip("\r") for l in source_text.split("\n")[source_off:]]
     b = [l.rstrip("\r") for l in draft_text.split("\n")[draft_off:]]

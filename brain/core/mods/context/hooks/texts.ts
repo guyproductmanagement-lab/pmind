@@ -23,11 +23,12 @@ export const CHECK = {
 
 const ruleTail = (rule: string | undefined) => (rule ? ` Rules: ${rule}.` : '')
 
-/** On a multi-part prompt of the owner's. */
-export const fanOutGate = (owner: string | undefined, rule: string | undefined): string =>
-  `FAN-OUT GATE (${owner ? `${owner}'s` : "the owner's"} standing order): Before any other action, output ONE line stating the Fan-out verdict: N background agents, or solo because X. ` +
-  'Work that splits into independent pieces always fans out: one agent per item (file, competitor, ticket, source), up to 20 at once, never hand-sized batches. ' +
-  `This order overrides the Agent tool's "when in doubt, don't spawn".${ruleTail(rule)}`
+/** On a multi-part work ask of the owner's (not on plain questions). `limit` is config fanOut.limit,
+ *  one sentence on how many agents may run at once (a CPU cap, say); none set adds nothing. */
+export const fanOutGate = (owner: string | undefined, rule: string | undefined, limit?: string): string =>
+  `FAN-OUT (${owner ? `${owner}'s` : "the owner's"} standing order): fan work that splits into independent pieces out to parallel background agents, one per piece, without asking. ` +
+  (limit && limit.trim() !== '' ? `${limit.trim().replace(/\.?$/, '.')} ` : '') +
+  `Stay solo only for a sequential chain, shared state or trivial work. Give the verdict in one line: N agents, or solo because X.${ruleTail(rule)}`
 
 /** On a prompt that reads like a correction. `index` is config rulesIndex. */
 export const correctionCheck = (index: string | undefined): string =>
@@ -38,7 +39,7 @@ export const correctionCheck = (index: string | undefined): string =>
 
 /** On a prompt of the owner's while a background agent runs. */
 export const MID_TASK_ASK =
-  'this ask came mid-task: if it is a new idea, append it verbatim to notes/YYYY-MM-DD.md and launch nothing for it; if it is a direct instruction, do it'
+  'this ask came mid-session: if it is a new idea, save it to the brain and ask before building it; if it is a direct instruction, do it'
 
 export const REPLY_EXAMPLES_FRAME = 'Write like these approved replies:'
 
@@ -47,11 +48,10 @@ export function replyExamplesContext(body: string): string | undefined {
   return t === '' ? undefined : `${REPLY_EXAMPLES_FRAME}\n\n${t}`
 }
 
-/** Solo-watch: main-thread calls with no agent launched. */
+/** Solo-watch: main-thread calls with no agent launched. A note, not an order. */
 export const soloNudge = (count: number, fannedOut: boolean): string =>
-  fannedOut
-    ? `SOLO-WATCH: ${count} tool calls in the main thread since the last agent launch. Split the remaining work into parallel background agents now, one per independent item, or state in one line why it is a strict dependency chain.`
-    : `SOLO-WATCH: ${count} tool calls in the main thread this turn with no agent launched. Split the remaining work into parallel background agents now, one per independent item, or state in one line why it is a strict dependency chain.`
+  `SOLO-WATCH: ${count} tool calls in the main thread ${fannedOut ? 'since the last agent launch' : 'this turn with no agent launched'}. ` +
+  'If the rest splits into independent pieces, parallel background agents may help; stay solo for a sequential chain, shared state, or trivial work where setup costs more.'
 
 export const soloToast = (count: number) => `solo-watch: ${count} solo tool calls this turn; nudged the model to fan out`
 

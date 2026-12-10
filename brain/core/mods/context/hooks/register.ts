@@ -3,7 +3,7 @@ import { checkRule, hintIfMissing, loadConfig, norm, relToBrain, section, type L
 import { fire, type FireAnswer } from './shared/fires'
 import { isCorrection, isOwnerPrompt } from './shared/correction'
 import { chain } from './shared/combine'
-import { isMultiPart } from './multi-part'
+import { isMultiPartWork } from './multi-part'
 import { bodyOf, folderNote, forget, globBase, loadRules, loopOf, matches, note, reserve, rulesRootsOf, touchedPath, type Rule } from './loader'
 import { DEFAULT_TYPE, enqueue, dequeue, foldersNamed, rulesIn, take, type Queued } from './agents'
 import { FAN_OUT_TOOLS, countCall, hasPending, launched, resetSolo, settings, takePending } from './solo'
@@ -49,6 +49,9 @@ function log($: Any$, l: Loaded, check: string, answer: FireAnswer, detail?: str
 }
 
 const cfg = (l: Loaded) => l.config as Record<string, unknown>
+
+/** A prompt note the owner turned off: config checks.<id>.off is true. */
+export const checkOff = (config: Record<string, unknown>, id: string): boolean => section(section(config, 'checks'), id).off === true
 
 const stringAt = (config: Record<string, unknown>, key: string): string | undefined => {
   const v = config[key]
@@ -187,15 +190,16 @@ export async function promptSubmit($: Any$, e: any, next: any) {
   if (!l || !acts(l)) return r
   const c = cfg(l)
   const add: string[] = []
-  if (isMultiPart(e.prompt ?? '')) {
-    add.push(fanOutGate((section(c, 'owner').name as string | undefined) || undefined, checkRule(c, CHECK.fanOut)))
+  if (!checkOff(c, CHECK.fanOut) && isMultiPartWork(e.prompt ?? '')) {
+    const limit = section(c, 'fanOut').limit
+    add.push(fanOutGate((section(c, 'owner').name as string | undefined) || undefined, checkRule(c, CHECK.fanOut), typeof limit === 'string' ? limit : undefined))
     await log($, l, CHECK.fanOut, 'warn')
   }
-  if (isCorrection(e.prompt)) {
+  if (!checkOff(c, CHECK.correction) && isCorrection(e.prompt)) {
     add.push(correctionCheck(stringAt(c, 'rulesIndex')))
     await log($, l, CHECK.correction, 'warn')
   }
-  if (await agentsRunning($)) {
+  if (!checkOff(c, CHECK.midTask) && (await agentsRunning($))) {
     add.push(MID_TASK_ASK)
     await log($, l, CHECK.midTask, 'warn')
   }

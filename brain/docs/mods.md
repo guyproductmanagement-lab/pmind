@@ -34,7 +34,9 @@ claude plugin install <name>@pmind                          # once per mod
 ```
 
 - `fanOut.threshold`: solo main-thread tool calls before the context mod's fan-out nudge; `0` turns it off
-- `fanOut.block`: `true` denies one call at twice the threshold; `false` sends a second nudge instead
+- `fanOut.block`: `true` denies one call at twice the threshold; `false` or unset sends a second note instead
+- `fanOut.limit`: one sentence the fan-out note adds on how many agents may run at once, for example "Keep total machine CPU under 90%."
+- `checks.<id>.off`: `true` turns the context mod's fan-out, correction or mid-task note off
 - `writing`: PERSONAL.md § Writing taste and § Tightening strength; deslop.py, ship.py, deslop_verify.py and the checks.json rows (`whenConfig`, `unlessConfig`, `configWords`) read it, so taste is set there and nowhere in the engine
 - The file is generated per brain and git ignores it
 
