@@ -12,6 +12,12 @@ What it does for you:
 - **Learns from you.** Gets better with each correction you make
 - **Comes with helpers.** Agents for research, audits, fixes, reading code and pulling data, plus optional [session add-ons](brain/docs/mods.md)
 
+## See how data moves through it
+
+[![pmind data flow map: inputs, intake, stores, transforms, checks and outputs, with one path lit](https://guyproductmanagement-lab.github.io/pmind/flow.png)](https://guyproductmanagement-lab.github.io/pmind/)
+
+[Open the interactive map](https://guyproductmanagement-lab.github.io/pmind/). Click any box to light its path, from the inputs that feed it to the outputs it reaches.
+
 ## Try it (1 minute)
 
 Needs Claude Code and git.
