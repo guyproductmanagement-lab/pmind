@@ -251,6 +251,18 @@ export default {
    "source": "reply-check fixture row"
   },
   {
+   "id": "yes-no-ask",
+   "tiers": {
+    "reply": "warn",
+    "ask": "warn"
+   },
+   "match": "code",
+   "in": "mods/reply-check",
+   "message": "a Yes/No question with no named options",
+   "rule": "person/rules/replies/replies.md § Questions as A or B",
+   "source": "reply-check fixture row"
+  },
+  {
    "id": "colorful",
    "tiers": {
     "reply": "warn"

@@ -98,7 +98,7 @@ const SAY: Record<Hit['check'], (h: Hit) => string> = {
   'open-ids': h => `it listed what waits on ${o()} with ${h.quote}. Give the title instead of the id; a link is fine.`,
   'run-cost': () => `Run costs: ${o()} does not want them shown. Drop the cost figures.`,
   'line-cite': h => `it cited brain markdown by line number: "${h.quote}". Cite by section (the file, then § and its heading); line numbers move on every edit. Code files keep path:line.`,
-  'no-color': h => `it had no heading, code span or fenced block (${h.detail}, opening "${h.quote}"). Every reply gets at least one colored element.`,
+  'no-color': h => `it had no heading, code span or fenced block (${h.detail}, opening "${h.quote}"), so it read all grey.`,
   dump: h => `it was a dump (${h.detail}, opening "${h.quote}"). Give the points one line each, then let ${o()} pick which first.`,
   'bare-lines': h => {
     const n = h.detail.split('+').find(x => /^\d+$/.test(x))

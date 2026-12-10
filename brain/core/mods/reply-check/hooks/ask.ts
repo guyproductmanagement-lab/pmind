@@ -2,7 +2,8 @@
 // Every AskUserQuestion is read before it reaches the owner and the warns ride after the answer
 // (never a deny); after the owner answers, the recommendation log (config
 // paths.recommendationLog) is owed in the same turn, else a note rides on the next prompt.
-//   a-or-b       no "type your own in Other" line, or options all Yes or No
+//   a-or-b       no "type your own in Other" line
+//   yes-no-ask   options all Yes or No, with no named options
 //   afk-ask      a question while the owner is AFK ("afk" or "just run" until their next prompt)
 //   second-ask   a second dialog this turn after one with fewer than 4 questions
 //   ask-names    file paths or bare ticket ids in the question text
@@ -52,8 +53,8 @@ export const WARN_OTHER = (q: string): AskWarn => ({
   text: `ASK-CHECK: the question "${q.slice(0, 80)}" does not point ${S.owner} to free text. End it with "Or type your own in Other"${ruleTag('a-or-b')}.`,
 })
 export const WARN_YES_NO = (q: string): AskWarn => ({
-  id: 'a-or-b',
-  text: `ASK-CHECK: "${q.slice(0, 80)}" is a Yes/No question. Give two or more named options (A vs B), each saying what it does, with your pick${ruleTag('a-or-b')}.`,
+  id: 'yes-no-ask',
+  text: `ASK-CHECK: "${q.slice(0, 80)}" is a Yes/No question. Give two or more named options (A vs B), each saying what it does, with your pick${ruleTag('yes-no-ask')}.`,
 })
 export const WARN_NAMES = (bits: string[]): AskWarn => ({
   id: 'ask-names',
