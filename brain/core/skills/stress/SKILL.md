@@ -1,7 +1,7 @@
 ---
 name: stress
 description: >-
-  Stress-test and adversarially review an artifact before it goes out, then fix what it finds. One loop for every artifact type, one checks file per type (prd, deck, changelog; add more), and the checks learn from every run and every owner correction. Use for "stress test", "adversarial" (any spelling), "devil's advocate", "check this PRD", "check the deck", "check the changelog", "fix the holes", "work through the holes", and before any ticket-tool create or push of project text. Not for: auditing the whole brain (use brain-audit); checking decisions against the strategy (use strategy-check); checking that a KPI measures the right thing (use metrics).
+  Stress-test and adversarially review an artifact before it goes out, then fix what it finds. One loop for every artifact type, one checks file per type (prd, deck, changelog, analysis; add more), and the checks learn from every run and every owner correction. Use for "stress test", "adversarial" (any spelling), "devil's advocate", "check this PRD", "check the deck", "check the changelog", "check this analysis", "check the readout before I share it", "fix the holes", "work through the holes", and before any ticket-tool create or push of project text. Not for: auditing the whole brain (use brain-audit); checking decisions against the strategy (use strategy-check); checking that a KPI measures the right thing (use metrics).
 ---
 
 # Stress test
@@ -15,6 +15,7 @@ Worked example: [`examples.md`](./examples.md).
 | prd | the team lead who gets it, with nobody to ask | [`checks/prd.md`](./checks/prd.md) |
 | deck | the person it is presented to, reading at a glance | [`checks/deck.md`](./checks/deck.md) |
 | changelog | customer-facing teams first, then customers | [`checks/changelog.md`](./checks/changelog.md) |
+| analysis | the person deciding on the number | [`checks/analysis.md`](./checks/analysis.md) |
 
 A new type is a new checks file with the same sections (Reader checks, Fact checks, Owner's rulings, Proposed, Not checks) and a row in this table. Run log for every type: the run log in its Skill rules row, else [`runs.md`](./runs.md).
 
@@ -124,6 +125,12 @@ Then one line: items that passed every check.
 - A fix never makes an item longer: cut a false or too-wide claim instead of qualifying it, and keep each line's conditions and scope words. The one exception is a setup step a customer cannot follow without the added words.
 - Any line changed: re-run the fact agent, then the reader agent. After the first full round, re-test only the changed lines.
 - Owner's-voice pass on the final post, after the last round: compare it with the voice examples (PERSONAL.md § Writing taste) and the last post the owner sent; keep their sent words where they still work, rewrite agent wording into theirs, and list each line changed for voice.
+
+### analysis
+
+- A data pull, KPI readout, experiment or flag readout, or the story under a dashboard. Runs after `data-pull` (or the `metrics` readout); the fact agent also gets the pull folder (README, query or request files, raw output) and the KPI file in `knowledge/metrics/`
+- Never edit a number by hand. A number that fails a fact check goes back to `data-pull` and is pulled again; the fix here is the text around it, or a cut
+- The report ends on the verdict line in `checks/analysis.md` § Verdict: Ready to share, Share with caveats, or Needs revision
 
 ## What went wrong before, and the fix
 

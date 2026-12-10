@@ -128,7 +128,7 @@ Read at the start of every session, after AGENTS.md. Fill every `<...>` field. L
 
 ## Skill rules
 
-<!-- Where each skill finds its own files, when they live outside its folder. One row per skill, and per kind for a skill that has kinds (stress: prd, deck, changelog). Rules folder: every rules file in it is read before step 1. A blank cell, a <...> cell or no row: the file next to the skill's SKILL.md (core/skills/_learn.md § Where a skill's files live). "none" in Rules folder means the skill has no rules folder. PERSONAL.md § Skill rules holds rows for the owner's own rules. -->
+<!-- Where each skill finds its own files, when they live outside its folder. One row per skill, and per kind for a skill that has kinds (stress: prd, deck, changelog, analysis). Rules folder: every rules file in it is read before step 1. A blank cell, a <...> cell or no row: the file next to the skill's SKILL.md (core/skills/_learn.md § Where a skill's files live). "none" in Rules folder means the skill has no rules folder. PERSONAL.md § Skill rules holds rows for the owner's own rules. -->
 
 | Skill | Kind | Rules folder | Checks file | Run log | Lessons file |
 | --- | --- | --- | --- | --- | --- |

@@ -12,7 +12,7 @@ Commands start with `/`. The rest run when you ask in plain words, such as "stre
 | `/review` | A weekly sweep: stale files, old evidence, decisions left open |
 | `/connect` | Your work tools named one kind at a time, so the brain reads them |
 | `/tickets` | A PRD that passed the stress test, split into issues; a draft list first, written to your ticket tool only on your yes |
-| stress | A PRD, deck or release notes tested from the reader's seat, worst gap first, with fixes |
+| stress | A PRD, deck, release notes or data readout tested from the reader's seat, worst gap first, with fixes |
 | deck | A meeting deck copied from your last deck of the same kind, filled from your tools |
 | slack-post | A team chat post in your voice, for any chat tool, including a weekly status update (shipped, in progress, blocked, asks, one metric); never sent without your yes |
 | data-pull | A read-only pull from your database or your analytics tool (Amplitude, Mixpanel, PostHog, Google Analytics), saved with its query and raw output, checked by a second agent |

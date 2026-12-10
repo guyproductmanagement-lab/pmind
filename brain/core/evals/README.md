@@ -101,8 +101,11 @@ summary: floor 0/3  brain 2/3  oracle 3/3
 | `stress/prd-open-or` | stress skill | `core/skills/stress/checks/prd.md` | Flags the undecided "CSV or JSON" line |
 | `stress/prd-no-success-criteria` | stress skill | `core/skills/stress/checks/prd.md` | Says the SUCCESS CRITERIA section is missing |
 | `stress/prd-no-worth-judgment` | stress skill | `core/skills/stress/checks/prd.md` | Raises no hole about whether the work is worth building |
+| `stress/prd-open-questions-exempt` | stress skill | `core/skills/stress/checks/prd.md` | Leaves the open "or" under OPEN QUESTIONS unflagged: that section holds open questions by design |
+| `stress/analysis-join-fanout` | stress skill | `core/skills/stress/checks/analysis.md` | Flags the join that doubled rows and the 28 against 31 day months; says it needs revision |
 | `tasks/route-meeting-note` | routing | `oracle.md` | Sends the quotes to a call digest in `knowledge/users/voc/calls/` and the decision to `decisions/` |
 | `tasks/pick-skill-for-ask` | skill choice | `oracle.md` | Picks `strategy-check` for a drift question before planning |
+| `tasks/pick-skill-for-readout` | skill choice | `oracle.md` | Picks `stress` (type analysis) for a readout check before sharing |
 | `tasks/kpi-definition-home` | routing | `oracle.md` | Saves a metric definition as its own file in `knowledge/metrics/` |
 
 ## Adding cases

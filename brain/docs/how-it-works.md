@@ -190,7 +190,7 @@ Every week, if you turn them on in `personal/PERSONAL.md` § Cadence settings:
 
 The reads `/load` runs, and when each last ran: [`knowledge/org/recurring-reads.md`](../knowledge/org/recurring-reads.md).
 
-Before something leaves the chat: `stress` for PRDs, decks and release notes, then `/deslop` and the leak and name scan.
+Before something leaves the chat: `stress` for PRDs, decks, release notes and data readouts, then `/deslop` and the leak and name scan.
 
 Before quarter planning: `strategy-check`, then a `roadmap` build.
 

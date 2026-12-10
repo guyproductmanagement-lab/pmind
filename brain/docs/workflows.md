@@ -22,7 +22,7 @@ What to say, and what runs. Terms such as task type: [the overview](./how-it-wor
 | "plan this objective", `/plan` | Discovery plan in six blocks (`metrics` skill § B) |
 | "break the PRD into tickets", `/tickets` | Issues split from a PRD that passed the stress test, shown as a draft, written to the ticket tool only on your yes |
 | "publish the PRD", "put it in Notion", `/publish` | A finished draft as a page in your docs tool, only on your yes; the page link recorded back in the brain |
-| "stress test this PRD / deck / changelog" | `stress` skill, matching checks file |
+| "stress test this PRD / deck / changelog / analysis" | `stress` skill, matching checks file |
 | "fix the holes" | `stress` skill, step 7 |
 | "draft a post" | `slack-post` skill |
 | "draft my weekly update", "status update" | `slack-post` skill § Weekly update: shipped, in progress, blocked, asks; a draft, sent only on your yes |
