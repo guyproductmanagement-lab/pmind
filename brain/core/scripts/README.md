@@ -32,6 +32,7 @@ The engine's scripts: the de-slop helpers `/deslop` runs, setup, install and upg
 | `share_copy.py <new folder>` | A copy of the brain to share: HEAD's committed files as one commit by a neutral identity with no history, no reflog, no `local/` and nothing git ignores, on top of the pmind version the brain is on; then runs `leaks --share` on it with the brain's term lists. Exit 0 clean, 1 a hit |
 | `selftest_checks.py <check>` | The checks `selftest.sh` runs: structure, config, connectors, tests, leaks, rules, alwayson; exit 0 pass, 1 fail, 3 warn, 4 nothing to run |
 | `near_dup.py <root>` | Line pairs in two different rules files that say the same thing in other words (Jaccard score, `--threshold`, `--exclude`) |
+| `pull_check.py <pull folder>` | A data pull before its answer goes out: Checked by filled with a pass, every query numbered with non-empty output, no subfolder; `--answer` checks the cited files and notes numbers no saved output holds |
 | `answer_check.py <answer.md>` | A lookup answer keeps only lines that cite a source that exists; "Not in the sources." when none is left (`--write`, `--brain`) |
 | `fix_shipped.py [<brain>]` | Open themes in `knowledge/users/insights.md` that a shipped feature links, for the owner to close, keep or call wrong (`/review` check 10); never closes one itself |
 | `skill_stubs.py` | Writes `.claude/skills/<name>/SKILL.md` stubs that point at each `core/skills/<name>/`; `--check` writes nothing and exits 1 on a missing, stale or left-over stub |

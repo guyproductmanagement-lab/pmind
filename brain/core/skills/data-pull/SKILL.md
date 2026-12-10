@@ -18,6 +18,7 @@ Config: [`company/data.md`](../../../company/data.md). Schema notes: [`knowledge
 - SELECT only. No INSERT, UPDATE, DELETE, DDL, `COPY ... TO`, temp tables or functions that write.
 - Connect only with the read-only role in `company/data.md`. Never write a password, API key or connection secret into any file.
 - Every customer number excludes every account in `company/data.md` § Test accounts to exclude. Say which filter you used.
+- Every query you run for the pull, a check or a look at the data included, is a numbered file in the pull folder with its raw output next to it, before its numbers are read. No output to `nul` or `/dev/null`, no SQL typed inline or kept in a temp file, no `scratch/` or other subfolder. A number from a query that was not saved this way is never quoted.
 - No number leaves the pull folder without its source line (step 7).
 - No PII in saved files: no person names, emails, phone numbers or IP addresses. Customer company names are fine.
 - A number you cannot pull is parked with the query that would answer it. Never infer it. If the owner asks for a guess, give one and label it a guess.
@@ -39,16 +40,22 @@ Config: [`company/data.md`](../../../company/data.md). Schema notes: [`knowledge
    - Falsifier: the result that would prove the expected answer wrong
 4. **Make the folder.** `knowledge/data/<YYYY-MM-DD>-<slug>/` with:
    - `README.md` from the template below
-   - one `NN-<name>.sql` per query, numbered in run order; on the analytics route one `NN-<name>.request.md` per request instead
+   - one `NN-<name>.sql` per query, numbered in run order; on the analytics route one `NN-<name>.request.md` per request instead. Check queries (row counts before and after a filter, duplicates, nulls, a sanity count) are numbered files too, in the same run order.
    - one `NN-<name>.tsv` (or `.csv`, or `.json` as the tool returned it) per query, the raw output, header row included
-5. **Write and run the SQL** through the `prod-pull` agent. Brief it with the folder path, the file names, the test-account filter and the limits above.
+   - nothing else but `answer.md` (step 8): no subfolders, no unnumbered files. The README's Files it uses table names every query file.
+5. **Write and run the SQL** through the `prod-pull` agent. Brief it with the folder path, the file names, the test-account filter and the limits above, and say: every query it runs, checks included, is saved as the next numbered file with its output.
    - Keep predicates on indexed columns. Never scan a large log or event table without a time bound.
    - A big query is split (per account, per week), never skipped and never given a timeout that drops it
    - An empty output file is a failure, not a zero. A zero is a header row plus a row that says 0.
    - Cannot connect: stop and report the error. Never hand the owner a command you can run.
-6. **Review.** A fresh `audit` agent that did not write the SQL or the request checks joins (or the tool's event and property filters), date window, grain, the test-account filter and the definition against step 3. It changes nothing and returns its verdict: pass or fail, and why. The main session writes that verdict into the README under Checked by, word for word, with the agent and the date. The writer never signs off its own number. A fail goes back to step 5.
+6. **Review.** A fresh `audit` agent that did not write the SQL or the request checks joins (or the tool's event and property filters), date window, grain, the test-account filter and the definition against step 3.
+   - It re-runs every saved query read-only with the client in `company/data.md` and compares the result to the saved output. A client that writes its output to a file writes it to a new temp folder outside the brain (`mktemp -d`, or `%TEMP%` on Windows), never into the brain. On the analytics route it repeats the saved request. A result that differs from the saved output is a fail. A reviewer that could not re-run a query says so in its verdict, and that is a fail, not a pass by reading.
+   - Its own checks run the same way, output in its temp folder. A check that finds a problem comes back in the verdict; the writer saves it as a numbered file in step 5 before any number from it is quoted.
+   - It changes nothing in the brain and returns its verdict: pass or fail, and why.
+   - The main session writes the `- Checked by:` line in the README, all on that one line: `<agent>, <date>, <pass or fail>: <the verdict's reason in one line>`. The full verdict, word for word, goes in a quote block under it. A second review replaces the line; the first one's fail moves to Known errors.
+   - The writer never signs off its own number. A fail goes back to step 5.
 7. **Source every number.** Each quoted number carries: query or request file, newest date in the data, filters, reviewer, pulled date. Example: `412 active accounts (01-active.sql, data to 2026-05-03, test accounts out, checked by audit agent, pulled 2026-05-04)`.
-8. **Report.** Lead with what we learn. Counts are the appendix.
+8. **Check, then report.** Write the answer to `<pull folder>/answer.md` and run `py -3 core/scripts/pull_check.py <pull folder> --answer <pull folder>/answer.md` (`python3` on Mac and Linux). The answer goes out only when the last line is `pull check: passed`: a filled `Checked by` line with a pass, every query numbered with non-empty output, no subfolder, every cited file present. Each `note:` line names a number no saved output holds: show how it is worked out from saved output, or save the query it came from (step 5) and run the check again, or cut it. Then report. Lead with what we learn. Counts are the appendix.
    - One learning per line, the number that backs it after it
    - A learning from one account or one session is a lead, not a pattern; say so
    - Then the evidence checks from `core/rules/data.md` § How strong the evidence is: N, confounders, correlation only unless the method shows cause
@@ -91,7 +98,9 @@ Same steps, folder, review and footer as a SQL pull; these replace step 5.
 - Definition: <numerator / denominator, or link to the metric definition>
 - Window: <start> to <end>; newest date in the data: <date>
 - Filters: test accounts out (<filter used>); <other filters>
-- Checked by: <reviewer agent or person>, <date>, <pass / fail and why>
+- Checked by: <reviewer agent or person>, <date>, <pass or fail>: <why, one line>
+
+  > <the reviewer's verdict, word for word>
 
 ## What we learn
 
@@ -126,6 +135,10 @@ Same steps, folder, review and footer as a SQL pull; these replace step 5.
 | A pull went ahead with the read-only role still a `<...>` placeholder | Step 1: any placeholder in § Connection or § Read-only role stops the pull and names the field |
 | The analytics tool was the only source, and the skill stopped at "database not configured" | Step 1 route pick; § Analytics-tool route |
 | The review brief told the `audit` agent to write into the README, and that agent changes nothing | Step 6: the agent returns its verdict; the main session writes Checked by |
+| An answer quoted numbers from a check query whose output went to `nul` and was never saved | Hard limit and step 4: every query, checks included, is a numbered file with its output; step 8's `pull_check.py` notes a number no saved output holds |
+| Numbers came from check queries in a `scratch/` subfolder outside the numbered list | Step 4: no subfolders, checks are numbered files; `pull_check.py` fails a subfolder |
+| The audit agent was called, but Checked by was left empty with the verdict in sub-bullets | Step 6: one `Checked by` line with the verdict on it; step 8: `pull_check.py` must pass before the answer goes out |
+| The reviewer signed off by reading only, since the client writes its output to a file and the reviewer changes nothing | Step 6: the reviewer re-runs every query with output in a temp folder outside the brain; could not re-run is a fail |
 
 ## Learn and improve
 

@@ -1,0 +1,208 @@
+#!/usr/bin/env python3
+"""Check a data-pull folder before its answer goes out (data-pull skill, step 8).
+
+  py -3 core/scripts/pull_check.py <pull folder> [--answer <answer.md>]   (python3 on Mac and Linux)
+
+Fails when:
+  - README.md is missing, or its "- Checked by:" line is empty, a <...> placeholder, spread over
+    sub-bullets, or carries no pass verdict (step 6 not done)
+  - the folder holds a subfolder (a scratch/ folder of check queries) or a file not named
+    NN-<name>.<ext>, README.md and answer.md aside
+  - a query file (NN-<name>.sql, or NN-<name>.request.md on the analytics route) has no raw output
+    next to it (NN-<name>.tsv, .csv or .json), or the output is empty or a header with no row
+  - an output file has no query file
+  - the README does not name every query file
+  - with --answer: the answer names no file of the folder, names a query or output file the folder
+    does not hold, or points at output that was thrown away (nul, /dev/null, a temp or scratch path)
+
+With --answer it also lists, as "note:" lines, numbers in the answer that no saved output holds as a
+value, a column total, or a percent or ratio of two values, and that the README fields above
+"## What we learn" (filters, window, definition) do not name. A note does not fail the check; each one
+is either worked out from saved output (say how on its source line) or cut: it came from a query that
+was not saved.
+
+Prints one line per problem, then "pull check: passed" or "pull check: failed (N)".
+Exit 0 passed, 1 failed, 2 usage error. Python 3, standard library only.
+"""
+from __future__ import annotations
+
+import re
+import sys
+from pathlib import Path
+
+QUERY_EXT = (".sql", ".request.md")
+OUTPUT_EXT = (".tsv", ".csv", ".json")
+NAME_RE = re.compile(r"^\d{2}-[A-Za-z0-9][A-Za-z0-9_.-]*$")
+CHECKED_RE = re.compile(r"(?im)^\s*-\s*Checked by:[ \t]*(.*)$")
+CITED_RE = re.compile(r"\b(\d{2}-[A-Za-z0-9_.-]+?(?:\.request\.md|\.sql|\.tsv|\.csv|\.json))\b")
+NUM_RE = re.compile(r"(?<![\w.-])\d{1,3}(?:,\d{3})+(?:\.\d+)?(?![\w])|(?<![\w.-])\d+(?:\.\d+)?(?![\w])")
+SKIP_RE = re.compile(r"`[^`]*`|\b\d{4}-\d{2}(?:-\d{2})?(?:[ T]\d{2}:\d{2}(?::\d{2})?)?\b|\b\d{2}-[A-Za-z0-9_.-]+|"
+                     r"\b\d{1,2}:\d{2}\b")
+THROWN_RE = re.compile(r"(?i)(?<![\w/])(?:nul|/dev/null)(?![\w.])|\bscratch/|/tmp/|\\temp\\|%temp%|\$tmpdir")
+
+
+def stem(name: str) -> str:
+    for ext in QUERY_EXT + OUTPUT_EXT:
+        if name.endswith(ext):
+            return name[: -len(ext)]
+    return name
+
+
+def output_rows(path: Path) -> int:
+    """Data rows in an output file: lines after the header for TSV and CSV, 1 for non-empty JSON."""
+    text = path.read_text(encoding="utf-8", errors="replace").strip()
+    if not text:
+        return 0
+    if path.suffix == ".json":
+        return 0 if text in ("[]", "{}", "null") else 1
+    return len([ln for ln in text.splitlines()[1:] if ln.strip()])
+
+
+def output_values(folder: Path) -> tuple[set[float], list[list[float]]]:
+    """Every number in the folder's TSV and CSV outputs, and each output column's numbers."""
+    import csv
+    values, columns = set(), []
+    for o in sorted(folder.glob("*")):
+        if o.suffix not in (".tsv", ".csv") or not o.is_file():
+            continue
+        with open(o, encoding="utf-8", errors="replace", newline="") as f:
+            rows = list(csv.reader(f, delimiter="\t" if o.suffix == ".tsv" else ","))
+        cols: dict[int, list[float]] = {}
+        for row in rows[1:]:
+            for i, cell in enumerate(row):
+                for n in NUM_RE.findall(cell):
+                    v = float(n.replace(",", ""))
+                    values.add(v)
+                    if n == cell.strip():
+                        cols.setdefault(i, []).append(v)
+        columns.extend(cols.values())
+    return values, columns
+
+
+def shown_as(value: float, text: str) -> bool:
+    """value read at the precision text shows."""
+    places = len(text.split(".")[1]) if "." in text else 0
+    return round(value, places) == float(text.replace(",", "")) or (
+        places == 0 and abs(value - float(text.replace(",", ""))) < 0.5 + 1e-9)
+
+
+def untraced(answer: str, folder: Path) -> list[str]:
+    values, columns = output_values(folder)
+    pool = values | {sum(c) for c in columns if len(c) > 1}
+    vals = sorted(values)[:400]
+    derived = {a / b * k for a in vals for b in vals if b for k in (1, 100)}
+    readme = folder / "README.md"
+    head = readme.read_text(encoding="utf-8", errors="replace").split("## What we learn")[0] if readme.exists() else ""
+    pinned = set(NUM_RE.findall(head))  # ids, thresholds and windows pinned in the README fields
+    out = []
+    for n in NUM_RE.findall(SKIP_RE.sub(" ", answer)):
+        if n in pinned:
+            continue
+        v = float(n.replace(",", ""))
+        if v < 10 and "." not in n:  # small whole numbers: counts of things, too easy to match
+            continue
+        if any(shown_as(x, n) for x in pool) or any(shown_as(x, n) for x in derived):
+            continue
+        if n not in out:
+            out.append(n)
+    return out
+
+
+def check_readme(readme: Path, problems: list[str]) -> str:
+    if not readme.exists():
+        problems.append("README.md missing: step 4 makes it from the template")
+        return ""
+    text = readme.read_text(encoding="utf-8", errors="replace")
+    m = CHECKED_RE.search(text)
+    if not m:
+        problems.append('README.md has no "- Checked by:" line: step 6 not done')
+        return text
+    value = m.group(1).strip()
+    if not value:
+        problems.append('"Checked by" is empty on its line (a verdict in sub-bullets does not count): '
+                        "write the reviewer, date and verdict on that one line")
+    elif value.startswith("<"):
+        problems.append('"Checked by" still holds the template placeholder: step 6 not done')
+    elif not re.search(r"(?i)\bpass(ed)?\b", value):
+        problems.append(f'"Checked by" has no pass verdict ({value[:80]}): a fail goes back to step 5')
+    return text
+
+
+def check(folder: Path, answer: str | None = None) -> list[str]:
+    problems: list[str] = []
+    readme_text = check_readme(folder / "README.md", problems)
+    queries, outputs = {}, {}
+    for p in sorted(folder.iterdir()):
+        if p.is_dir():
+            problems.append(f"{p.name}/: no subfolders; every query that feeds a number is a numbered file "
+                            "in the pull folder (step 4)")
+            continue
+        if p.name in ("README.md", "answer.md"):
+            continue
+        s = stem(p.name)
+        if s == p.name or not NAME_RE.match(s):
+            problems.append(f"{p.name}: not a numbered query or output file (NN-<name>.sql and its .tsv)")
+            continue
+        if p.name.endswith(QUERY_EXT):
+            queries[s] = p
+        else:
+            outputs.setdefault(s, []).append(p)
+    if not queries:
+        problems.append("no query file: every query is saved as NN-<name>.sql (or .request.md)")
+    for s, q in queries.items():
+        outs = outputs.get(s)
+        if not outs:
+            problems.append(f"{q.name}: no raw output next to it ({s}.tsv, .csv or .json)")
+            continue
+        for o in outs:
+            if output_rows(o) == 0:
+                problems.append(f"{o.name}: empty, or a header with no row; an empty result is a failure, "
+                                "a zero is a row that says 0")
+        if q.name not in readme_text:
+            problems.append(f"{q.name}: not named in the README table of files it uses")
+    for s, outs in outputs.items():
+        if s not in queries:
+            problems.extend(f"{o.name}: output with no query file ({s}.sql)" for o in outs)
+    if answer is not None:
+        names = {p.name for p in folder.iterdir() if p.is_file()}
+        cited = set(CITED_RE.findall(answer))
+        if not cited:
+            problems.append("answer names no query or output file of the pull folder (step 7 source line)")
+        for c in sorted(cited - names):
+            problems.append(f"answer cites {c}, which the pull folder does not hold")
+        for m in sorted(set(THROWN_RE.findall(answer))):
+            problems.append(f"answer points at output that was not saved ({m}): save that query as a numbered file")
+    return problems
+
+
+def main(argv: list[str]) -> int:
+    args = list(argv)
+    answer_file = None
+    if "--answer" in args:
+        i = args.index("--answer")
+        if i + 1 >= len(args):
+            print("--answer needs a file", file=sys.stderr)
+            return 2
+        answer_file = Path(args[i + 1])
+        del args[i:i + 2]
+    if len(args) != 1 or args[0] in ("-h", "--help"):
+        print(__doc__.strip().splitlines()[2].strip(), file=sys.stderr)
+        return 2
+    folder = Path(args[0])
+    if not folder.is_dir():
+        print(f"no such folder: {folder}", file=sys.stderr)
+        return 2
+    answer = answer_file.read_text(encoding="utf-8", errors="replace") if answer_file else None
+    problems = check(folder, answer)
+    for p in problems:
+        print(f"- {p}")
+    if answer is not None:
+        for n in untraced(answer, folder):
+            print(f"note: {n} is in no saved output (as a value, a column total, or a ratio or percent of "
+                  "two values): show how it is worked out from saved output, or save the query it came from")
+    print("pull check: passed" if not problems else f"pull check: failed ({len(problems)})")
+    return 0 if not problems else 1
+
+
+if __name__ == "__main__":
+    sys.exit(main(sys.argv[1:]))
