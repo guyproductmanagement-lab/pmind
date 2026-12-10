@@ -15,7 +15,7 @@ Worked example: [`examples.md`](./examples.md).
 | Ask | Reads |
 | --- | --- |
 | full (default) | All three below |
-| decisions | Decisions since the "Last reviewed" date in `strategy.md`; no date: the last 10 |
+| decisions | Decisions since the `Last reviewed:` line in `strategy.md`; no date: the last 10 |
 | signals | The last 14 days of `source/` and `notes/`, plus `knowledge/users/insights.md` |
 | market | Competitor files changed in the last 30 days (`git log --since`) |
 

@@ -40,7 +40,7 @@ Checks a skill's rules, not its output. Default cadence: when the owner asks, an
    - Skill text that says something other than the owner quote it cites: rewrite it to match
    - The same rule in two files worded differently: the skill is canonical; the other file points to it
    - Stale references to files, tools, channels or sections: fix or remove
-4. A conflict with no later owner word: ask the owner, all together at the end, your pick first
+4. A conflict with no later owner word: ask the owner as an owner call, in the timing and form PERSONAL.md § Replies sets (AGENTS.md § Output style)
 5. A check with no hit in 5 runs: ask the owner once whether to keep it
 6. Log one line in the skill's lessons file: date, findings, fixed or the owner's call
 7. Commit the brain

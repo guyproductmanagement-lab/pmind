@@ -57,5 +57,5 @@ Read by the `data-pull` skill and the `prod-pull` agent before any query. Fill e
 
 - Reuse a pull up to: 7 days
 <!-- A pull of the same definition newer than this answers the question again (the data-pull skill, step 2). -->
-- Sample-ratio check: chi-square p < 0.001
-<!-- Experiment arms whose exposure fails this test against the planned split: the readout may be broken (data-pull readout, analysis check 6). -->
+- Sample-ratio check: 10% off the planned split
+<!-- Experiment arms whose exposure fails this test against the planned split: the readout may be broken (data-pull readout, analysis check 6). 10% off the planned split (default): an arm further than this share from its planned exposure fails. Or a chi-square test, e.g. "chi-square p < 0.001", the standard sample-ratio test: the readout works the p-value out from the exposure counts. -->

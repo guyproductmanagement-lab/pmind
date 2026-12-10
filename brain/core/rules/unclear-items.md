@@ -39,8 +39,7 @@ Unclear covers:
 - Asking someone is a chat write
 - COMPANY.md § Write gates applies
 - Nothing is sent without the owner's yes
-- Batch every gate question at the end of the run, in one block
-- Never ask one per item mid-run
+- Gate questions follow PERSONAL.md § Replies, Owner calls timing (default: batched at the end of the run, in one block)
 - Background agents never ask or send: they park and report the lines
 - The chat tool is COMPANY.md § Work tools, row "Team chat"
 - Team chat is `none`: skip the offer; the item stays parked

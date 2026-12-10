@@ -35,9 +35,9 @@ Never test whether the work is worth building or whether customers want it.
    - Sort every hole: the owner's to decide, or fixable from a source
    - Rate every proposed change: does it make the artifact clearer for the reader, yes or no, and why. Drop the no's before asking or applying
    - Lines the brain wrote: fix from a source. A fix that needs a fact nobody has is a cut, never a guess.
-   - Lines the owner or a teammate wrote: never edit. Flag it as an owner call with your pick.
+   - Lines the owner or a teammate wrote: never edit. Flag it as an owner call, in the form PERSONAL.md § Replies sets.
    - A fix never makes an item longer, unless the reader cannot act without the added words
-   - Do all work that needs no answer first. Then ask every decision together at the end as owner calls, in the form PERSONAL.md § Replies sets (AGENTS.md § Output style), each option shown as the exact line it puts in the artifact.
+   - Do all work that needs no answer first. Ask the decisions as owner calls in the timing and form PERSONAL.md § Replies sets (default all together at the end; AGENTS.md § Output style), each option shown as the exact line it puts in the artifact.
    - Compare the fixed text line by line with the live text; put back any fact, reason or example the rewrite lost
    - Claims check: a fresh `audit` agent that did not write the text. Unbacked new lines go to a "cut, confirm?" list; unbacked lines the owner wrote are flagged, never cut.
    - Run `/deslop` on the fixed text
@@ -92,7 +92,7 @@ Checks:
 Text:
 <paste the artifact>
 
-Output: check | item | what is wrong | evidence (quote and source) | fix. At most 12 lines, worst first.
+Output: check | item | what is wrong | evidence (quote and source) | fix. Every finding, worst first; past 12, list the rest under "More", one line each.
 Then one line: items that passed every check.
 ```
 
@@ -136,7 +136,7 @@ Then one line: items that passed every check.
 
 | Problem | Fix |
 | --- | --- |
-| Listed every hole and asked "which first" | Step 7: work first, ask all decisions together at the end |
+| Listed every hole and asked "which first" | Step 7: work first, then ask in the timing PERSONAL.md § Replies sets (default all together at the end) |
 | Retro checks went straight into Checks; the owner dropped a third of them | Step 9: they wait under Proposed |
 | A push went out on a run of an older draft | Step 8: sha receipt per tested text |
 | "A passing run" had no meaning: the run log held no result | Step 8 and `runs.md` § Line format: a result field, `pass` or `holes open <n>` |

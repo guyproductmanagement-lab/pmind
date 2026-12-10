@@ -1,6 +1,8 @@
 # Review persona panel
 
-When the owner asks to review, pressure-test or "go over with the personas" an artifact (spec, PRD, plan, project, doc), use the panel in COMPANY.md § Review panel (default: Product, Engineering, CTO, Domain expert), each adversarial, each poking holes. The default seats: Not customer personas unless the owner asks.
+When the owner asks to review, pressure-test or "go over with the personas" an artifact (spec, PRD, plan, project, doc), use the panel in COMPANY.md § Review panel (default: Product, Engineering, CTO, Domain expert), each adversarial, each poking holes. Internal personas only; no customer personas unless the owner asks.
+
+What each default seat tests; a seat COMPANY.md § Review panel adds names what it tests there ("Seat: what it tests"):
 
 - Product: value, scope, does it solve the stated problem, success measure, milestone order, roadmap clash
 - Engineering: feasibility, effort, reuse claims against hidden builds, what is net new, migration risk, dependency order

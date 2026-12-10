@@ -12,13 +12,13 @@ House rules, loaded when the workflow they cover runs. They are the brain's defa
 | [metric-definition-lock.md](./metric-definition-lock.md) | Gate a number passes before it goes to leadership |
 | [discovery.md](./discovery.md) | Interviews, transcript reliability, sampling bias |
 | [prioritization.md](./prioritization.md) | Flag, never gate; MVP scope |
-| [review-persona-panel.md](./review-persona-panel.md) | Fixed adversarial review panel |
+| [review-persona-panel.md](./review-persona-panel.md) | Adversarial review panel, seats set in COMPANY.md § Review panel |
 | [self-authored-input-hazard.md](./self-authored-input-hazard.md) | Never read brain output back as the owner's input |
 | [published-artifact-gate.md](./published-artifact-gate.md) | Meta scan before anything rendered leaves the chat |
 | [unclear-items.md](./unclear-items.md) | File, unclear or drop for every input; the ask-someone gate |
 | [open-items.md](./open-items.md) | Open items carry a Closes when line; close only on a quoted source line |
 | [dates-and-ids.md](./dates-and-ids.md) | Ingest: absolute dates from the source's date, "no date stated", IDs copied |
-| [mentions-are-the-signal.md](./mentions-are-the-signal.md) | Chat triage: not tagged means someone else owns it |
+| [mentions-are-the-signal.md](./mentions-are-the-signal.md) | Chat triage: outside the scope PERSONAL.md § Chat triage sets, not tagged means someone else owns it |
 | [linking.md](./linking.md) | Relative link depth table |
 | [memory-promotion.md](./memory-promotion.md) | Audit trail for promoting an insight |
 | [archiving.md](./archiving.md) | Archive tiers; the draft rules are in `.claude/rules/drafts-and-archiving.md` |

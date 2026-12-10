@@ -1,7 +1,7 @@
 ---
 name: notes
 description: >-
-  Note-taking mode. Append the owner's words verbatim to notes/YYYY-MM-DD.md in the brain, reply with a bare dot, and build nothing until they say "build". Also catches a one-line note to self mid-session and asks "note or do it now?" before acting. Use for "taking notes", "note mode", "take notes", "notes from the meeting", "note to self"; exit on "done", "stop notes", "exit note mode". Not for: what waits on the owner right now (use whats-open); recording a decision (use prioritize).
+  Note-taking mode. Append the owner's words verbatim to notes/YYYY-MM-DD.md in the brain, reply with the note-mode reply PERSONAL.md § Replies sets (default a bare dot), and build nothing until they say "build". Also catches a one-line note to self mid-session and asks "note or do it now?" before acting. Use for "taking notes", "note mode", "take notes", "notes from the meeting", "note to self"; exit on "done", "stop notes", "exit note mode". Not for: what waits on the owner right now (use whats-open); recording a decision (use prioritize).
 ---
 
 # Notes
@@ -40,7 +40,7 @@ Stay in the mode across turns until an exit word.
 
 1. A short "go over X" or "get X from Y" line on a topic unrelated to the current thread: ask one line, "note or do it now?", before acting
 2. Anything that touches a customer account waits for that answer, always
-3. "Note": append it verbatim (step 2), reply `·`, go back to the current work
+3. "Note": append it verbatim (step 2), reply with the note-mode reply (§ Steps, step 3), go back to the current work
 4. "Now": do it
 
 ## What went wrong before, and the fix

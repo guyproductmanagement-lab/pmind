@@ -39,11 +39,11 @@ Read the scope from COMPANY.md § Channels, the `Changelog scope:` line. No line
 | Raw list of merged changes | COMPANY.md § Channels, "Raw list of merged changes" |
 | Extra chat channels: rollout per customer, connected integrations, plain-word change summaries, customer-reported bugs | COMPANY.md § Channels, every other row that is set (§ Step 2) |
 | Ticket state, labels, flags in descriptions | ticket tool, COMPANY.md § Work tools |
-| Which ticket states count as shipped | COMPANY.md § Ticket prefixes, the `Shipped states:` line |
+| Which ticket states count as shipped | COMPANY.md § Ticket prefixes, the `Shipped states:` line (default: done only) |
 | Merged code, for flag and gate checks | COMPANY.md § Work tools, row Code repo; read by the code merges agent or the optional `code-read` agent |
 | Names of pages, columns, fields | the product terms file, COMPANY.md § Company |
 | Writing guide for each item | COMPANY.md § Templates, row Product update |
-| Short post title | COMPANY.md § Channels, the `Changelog post title:` line |
+| Short post title | COMPANY.md § Channels, the `Changelog post title:` line (default "Release notes, <release date>") |
 | Major features not yet open to all | the watch file, COMPANY.md § Paths, row Release notes watch file |
 | Launch watches, one per shipped item | `knowledge/product/launches/<slug>.md`, format in `knowledge/product/launches/_SCHEMA.md`; COMPANY.md § Paths, row Launch watches, moves the folder |
 | Output | `knowledge/product/release-notes/<end date>.md`, plus `<end date>-post.md` and `<end date>-review.md`; COMPANY.md § Paths, row Release notes output, moves the folder |
@@ -217,8 +217,8 @@ Runs when the owner asks, or from a due watch that `/review` or `whats-open` lis
 
 | Problem | Fix |
 | --- | --- |
-| Keyword sorting of the merged-change list was wrong on a fifth of items | The main list comes from launch posts; merge-only items go to review |
-| First samples were far too long | About 25 words per item; detail behind the link |
+| Keyword sorting of the merged-change list misfiled items | The main list comes from launch posts; merge-only items go to review |
+| First samples were far too long | Step 4: the Changelog item length setting (default 25 words); detail behind the link |
 | A flag note in the launch post was lost | Rollout state comes from the post and its thread |
 | A run from a fork skipped sources and shipped wrong claims | Step 2: never build from a fork; all reads, whole window |
 | Rollout turned on per customer in side channels was missed | Step 2: one agent per extra Channels row |

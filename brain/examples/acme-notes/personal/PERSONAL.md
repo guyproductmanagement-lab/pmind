@@ -74,8 +74,6 @@ Act and tell.
 - Pull script: none
 - Jobs file, one line per job queued for a machine: none
 - How the brain tells the machines apart: none
-- Code staging root: none
-- Coding agent command: none
 
 ## Titles
 

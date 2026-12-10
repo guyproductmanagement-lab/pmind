@@ -57,7 +57,7 @@ Before step 1 of any section, read this skill's rules folder and lessons file, f
    ```text
    You are a subagent. Do not load the brain AGENTS.md or INDEX.md. Em dashes per PERSONAL.md § Writing taste. Read only; write nothing.
    Competitors: <5 names>. For each: its local copy if it has one, read by this absolute path: <path> (Grep skips gitignored folders, so search by that path), then its changelog, blog, docs and product pages.
-   Report every product feature dated after <baseline date>, with URL and date. Product only: no deals, pricing, funding or customer stories.
+   Report every product feature dated after <baseline date>, with URL and date. Scope: <COMPANY.md § Competitor tiers, Competitor scope>; with product only, no deals, pricing, funding or customer stories.
    Nothing new: say "nothing dated after <date>" and name the newest dated page you saw. Could not open a source: say which and why.
    Output per competitor: name | status | feature, date, URL (one line each).
    ```
@@ -67,7 +67,7 @@ Before step 1 of any section, read this skill's rules folder and lessons file, f
 
 ## C. Gaps pass
 
-1. **Axis.** If the owner names no axis, ask one line: "A: screens and flows, or B: what they ship?"
+1. **Axis.** If the owner names no axis, ask one line, in the form PERSONAL.md § Replies sets: screens and flows, or what they ship?
 2. **Best source first.** Product screens beat docs, docs beat marketing, all beat earlier reads. A local copy, when there is one, comes first (A.2a). Seen in the product means shipped. Not seen: "not seen", never "missing".
 3. **Map to our names.** For each competitor feature, name our feature that does the same job, from the product terms file, before calling a gap:
    - Ships under our name: "have (<our name>)"
@@ -111,7 +111,7 @@ Coverage: <checked> of <listed> from <last gaps file> and the local copies; coul
 | Gaps we ship under another name | C.3: map to our names first |
 | A refresh skipped most of the baseline list as "not re-checked" | B.1: coverage list, one status per name, counts must match |
 | Gaps called from ticket status while the code shipped them | C.4: code beats ticket status |
-| Deal and pricing data mixed into product gaps | Top line: platform only |
+| Deal and pricing data mixed into product gaps | Top line: scope per COMPANY.md § Competitor tiers, Competitor scope (default product only) |
 | Features listed with no link to their evidence | A.3 and Rules: every line links its evidence |
 | Routed gaps to teams | C.9 |
 | A refresh stalled because no local copy existed | Top: public pages and docs are the default source |

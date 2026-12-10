@@ -24,7 +24,7 @@ Rules this skill follows: [`../../rules/metric-definition-lock.md`](../../rules/
 
 ### A. Define and lock a KPI
 
-1. **Load.** Read this skill's rules folder and lessons file, from its Skill rules row ([`../_learn.md`](../_learn.md) § Where a skill's files live; no row: `lessons.md` next to this file), then `knowledge/metrics/INDEX.md`, `knowledge/strategy.md` § The number we steer by, and § Traps in the lock rule.
+1. **Load.** Read this skill's rules folder and lessons file, from its Skill rules row ([`../_learn.md`](../_learn.md) § Where a skill's files live; no row: `lessons.md` next to this file), then `knowledge/metrics/INDEX.md`, `knowledge/strategy.md` § The number we steer by, and § Common traps (examples) in the lock rule.
 2. **Question first.** Write the one question the KPI answers, in the owner's words. Then the nearest question it does not answer.
 3. **Formula.** Numerator, denominator, grain, window, source of record, saved query path. The source of record may be the COMPANY.md § Work tools row "Data warehouse and BI" when connected. Exclusions start from `company/data.md` § Test accounts to exclude.
 4. **Run the traps.** Fill the template's Checks before the first target: falsifier, saturation, concentration, plumbing, blend. Any yes gets a line on the number or a segment split.
@@ -44,7 +44,7 @@ Rules this skill follows: [`../../rules/metric-definition-lock.md`](../../rules/
 12. **Before start.** Copy the experiment template. Fill and freeze the top half: hypothesis, risk tested, success metric (a locked KPI or a one-off metric defined the same way), guardrails, population, comparison, length, stop rule, both decisions.
 13. **No success metric, no start.** Tell the owner what is missing.
 14. **Readout.** At the end date, `data-pull` § Experiment and feature-flag readout runs the numbers, with the frozen top half as its pinned question. Fill the readout from its output. Verdict is against the metric as frozen. Name what else changed in the window.
-15. **Close.** Update the hypothesis file (`discovery` § E). A win that ships gets a post-launch review from [`../../templates/post-launch-review.md`](../../templates/post-launch-review.md) about 30 days later, its first two answers copied from the readout.
+15. **Close.** Update the hypothesis file (`discovery` § E). A win that ships gets a launch watch (`release-notes` § Launch watch, W1), whose check date sets the post-launch review ([`../../templates/post-launch-review.md`](../../templates/post-launch-review.md)); its first two answers copied from the readout.
 
 ### D. Review KPIs
 

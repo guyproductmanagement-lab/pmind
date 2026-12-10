@@ -42,5 +42,5 @@ Default order, until the owner's own examples say otherwise:
 
 ## What fails
 
-- Say what you did before the ask
-- Full sentences, not label: value fragments
+- An ask with no line on what was done first (default voice; a post in voice-examples.md wins)
+- Label: value fragments in place of full sentences

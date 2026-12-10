@@ -22,13 +22,13 @@ Two shapes, two rule sets:
 - A sales rep, an executive or a new hire understands it on first read
 - Plain full sentences, not jargon fragments
 - Product language: "we", "the customer", the product noun. Team names are fine where they are the path a problem travels. People per COMPANY.md § People and roles, "Name the team, never a person".
-- No role after a name
+- Role after a name per COMPANY.md § People and roles, Role after a name (default no)
 - One MVP behavior; leave breadth out
 - Statistics in the description per COMPANY.md § Ticket defaults, Statistics in descriptions (default no: counts and ratios live in the measurement files)
-- Issues: customer cases stay, as short sub-bullets under "Some examples:", figures stripped
+- Issues: customer cases stay, as short sub-bullets under "Some examples:", figures stripped unless COMPANY.md § Ticket defaults, Statistics in descriptions, is yes
 - Mechanism stays: "every 24 hours", "logged". That is not a statistic
 - Say each behavior once. If WHAT, HOW and SUCCESS CRITERIA restate one behavior, keep it where it belongs.
-- A de-slop pass meets PERSONAL.md § Tightening strength, Chat and ticket floor; with a floor above 0, a pass that rewords at the same length did not run.
+- A de-slop pass meets PERSONAL.md § Tightening strength, Chat and ticket floor (default any cut: a pass that rewords at the same length did not run; 0: it may cut nothing).
 - Rewriting a description: redo only the sections asked; leave hand-edited sections verbatim
 
 ## No dates, no people, unless asked

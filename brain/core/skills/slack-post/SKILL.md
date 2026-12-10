@@ -50,11 +50,11 @@ Read COMPANY.md § Work tools, row "Team chat", before step 1. It sets search, f
 | Kind | Shape |
 | --- | --- |
 | Doc, project or proposal | `core/rules/chat-posts.md` § Announcing |
-| Short notice (date, room, session) | First person sentences; no bold headline plus fragments |
-| Post to the owner's manager | Open with the work, no label headers. Each finding 2 to 4 first-person sentences: what was checked, how, the result. No links inside sentences |
+| Short notice (date, room, session) | Full sentences in the owner's voice (core/rules/chat-posts.md § Voice); no bold headline plus fragments |
+| Post to the owner's manager | Open with the work, no label headers. Each finding: what was checked, how, the result, in the voice of personal/voice-examples.md (default: first person, 2 to 4 sentences, no links inside sentences) |
 | Feature post | Lead with the one user gain and stay there. No who built it, how, or effort |
 | Roll-up of many items | Themes, one short line each: where we are good and where we fail. Fits a phone screen |
-| Weekly status update | § Weekly update: Shipped, In progress, Blocked, Asks, one metric if the owner tracks one; one line per item |
+| Weekly status update | § Weekly update: default order Shipped, In progress, Blocked, Asks, one metric if the owner tracks one, until a weekly update in voice-examples.md says otherwise; one line per item |
 | Daily summary for a person | One line per project, plain name plus a few words; no sub-points or ids. Match their ask |
 | Weekly changelog | Use the `release-notes` skill |
 
@@ -62,7 +62,7 @@ Extra kinds come from the rules folder: any file there with a `Kinds` heading (a
 
 ## Weekly update
 
-The owner's week in one post. Built from the brain and the ticket tool, never from memory; a line no source holds is left out.
+The owner's week in one post. Built from the brain and the ticket tool, never from memory; a line no source holds is left out. The sections run in the table's order by default, until a weekly update in voice-examples.md says otherwise (core/rules/chat-posts.md § Weekly update).
 
 | Section | Read from | One line per item |
 | --- | --- | --- |
@@ -100,7 +100,7 @@ Say "send" and I post it; otherwise it stays with you.
 
 | Problem | Fix |
 | --- | --- |
-| A tight 5-line announcement called "garbage for a post" | Steps 1 and 3: style rules and the owner's real post of the same kind |
+| A tight, de-slopped announcement did not sound like the owner | Steps 1 and 3: style rules and the owner's real post of the same kind |
 | Asked which channel | Step 9 |
 | Added a closing invite | Step 7: end on the last point or the owner's sign-off |
 | Drafted a reply to an ask already answered | Step 4 |

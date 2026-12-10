@@ -12,7 +12,7 @@ Brain root: see [`load.md`](./load.md). Python: `python3` on Mac and Linux, `py 
 - The owner's language: words the owner and the team use, or plain everyday ones (PERSONAL.md § Writing taste, Vocabulary). No coined labels, no audit or template terms.
 - Tighten, keep the context: every line still makes sense alone to its reader
 - Clarity beats the floor when they conflict: pass `--floor N --reason "<why>"` and say why in the reply
-- Chat and ticket text has no floor: PERSONAL.md § Tightening strength, the chat and ticket floor row (0 when the row is missing). The fact check still runs
+- Chat and ticket text uses PERSONAL.md § Tightening strength, the chat and ticket floor row (default any cut: fewer words than before; 0: may cut nothing). The fact check still runs
 - Never invent: a fact, number, name or example you do not have from a source is written `[NEED SPECIFIC: what is missing]`. List every one for the owner before the final version; fill or cut each
 
 ## When the file is the owner's own text

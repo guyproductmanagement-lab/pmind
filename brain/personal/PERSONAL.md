@@ -26,6 +26,8 @@ Act and tell.
 
 - New idea mid-session: save and ask
 <!-- save and ask (default): a new idea the owner drops mid-session is not a go; save it to the brain and ask. build: under Act and tell, treat it as a go and design or build it (AGENTS.md § Design before build). -->
+- Done means: owner reviewed
+<!-- owner reviewed (default): no ticket or project is done until the owner says they reviewed it, whatever its status says. status: done when the ticket tool says so. Either way the brain gives the status and says whether the owner reviewed it. -->
 
 ## Writing taste
 
@@ -98,8 +100,8 @@ Act and tell.
 <!-- A tighten pass must cut at least this share of words without losing a fact, or it goes again (deslop_verify.py). 0% turns it off; raise it, e.g. 15% or 25%, for a harder cut. -->
 - Bullet ceiling: 30 words
 <!-- The long-bullet flag and the bullet-words check fire over this. 0 turns them off; 20 is strict. -->
-- Chat and ticket floor: <0 / a share of words>
-<!-- The floor for chat posts and ticket text, which start short. 0 means a pass may cut nothing; the fact check still runs. -->
+- Chat and ticket floor: any cut
+<!-- The floor for chat posts and ticket text, which start short. any cut (default): a pass must leave fewer words; one that rewords at the same length did not run. 0: a pass may cut nothing. Or a share of words, e.g. 10%. The fact check runs either way. -->
 - Fresh review from: <150> words
 <!-- Text shorter than this gets the added-fact check only, with no fresh review agent. -->
 
@@ -203,8 +205,6 @@ Act and tell.
 - Pull script: <path / none>
 - Jobs file, one line per job queued for a machine: <path / none>
 - How the brain tells the machines apart: <rule, e.g. a folder that exists on one machine only / none>
-- Code staging root: <path on each machine / none>
-- Coding agent command: <path on each machine / none>
 
 ## Titles
 

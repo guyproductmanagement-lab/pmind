@@ -26,7 +26,10 @@ Read at the start of every session, after AGENTS.md. Fill every `<...>` field. L
 | <name> | <sales or customer success lead> | <weekly changelog> |
 
 - Teams, in display order: <Team A>, <Team B>, <Team C>
-- Name the team, never a person, in anything shared outside the owner: <yes / no>
+- Name the team, never a person, in anything shared outside the owner: yes
+<!-- yes (default): no people's names as labels or possessives in tickets and published artifacts; use the team or the role. no: names allowed. -->
+- Role after a name: no
+<!-- no (default): where a person is named, no role after the name (core/rules/ticket-writing.md). yes: "<name>, <role>". -->
 
 ## Work tools
 
@@ -63,6 +66,8 @@ Read at the start of every session, after AGENTS.md. Fill every `<...>` field. L
 | Customer-reported bugs | <#channel / none> |
 | Competitor news | <#channel / none> |
 
+- Changelog post title: Release notes, <release date>
+<!-- The short post's title (the release-notes skill); <release date> is filled in. -->
 - Changelog item length: 25 words
 <!-- About this many words per changelog item; detail lives behind the link (the release-notes skill). -->
 - Changelog scope: features-and-integrations
@@ -74,6 +79,8 @@ Read at the start of every session, after AGENTS.md. Fill every `<...>` field. L
 
 - Projects: <PROJ->
 - Issues by team: <TEAM1->, <TEAM2->
+- Shipped states: <state, for team / none>
+<!-- Ticket states that count as shipped besides the tool's done state, and the teams they apply to (the release-notes skill). none (default): done only. -->
 
 ## Ticket defaults
 

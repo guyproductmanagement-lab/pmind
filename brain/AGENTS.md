@@ -34,7 +34,7 @@ Every rule has one line here; longer text sits in `core/rules/` and `.claude/rul
 - Lookups across sources: one agent per source
 - Use the brain's agent types in `.claude/agents/` (Claude Code; elsewhere brief a plain agent the same way), one per goal: `audit`, `fix`, `research` (plus `code-read` and `prod-pull` if configured)
 - Brief each agent self-contained: scope, needed context, explicit constraints ("do not touch X"), exact output shape
-- Every brief for work in a repo listed under COMPANY.md § Repos, Shared says: no stash, checkout, restore or reset
+- Every brief for work in a shared repo (one other agents or people work in at the same time; COMPANY.md § Repos, Shared lists the known ones) says: no stash, checkout, restore or reset
 - On return, reconcile, do not concatenate: check conflicts and spot-check for systematic errors
 - Never trust a subagent's success report; check its diff or output
 - Brain audit and skill audit: [`core/skills/brain-audit/`](./core/skills/brain-audit/SKILL.md), [`core/skills/_learn.md`](./core/skills/_learn.md) § Skill audit
@@ -43,7 +43,7 @@ Every rule has one line here; longer text sits in `core/rules/` and `.claude/rul
 
 - Non-trivial builds only: new dashboard, generator, tool, script, multi-section spec
 - State the goal and the approaches worth weighing in a few lines, then wait for the owner's go
-- A new idea the owner drops mid-session: under Propose and wait, save it and ask; under Act and tell, follow PERSONAL.md § Autonomy setting
+- A new idea the owner drops mid-session: follow PERSONAL.md § Autonomy setting, row New idea mid-session (default save and ask: save it to the brain and ask; build applies only under Act and tell)
 - Exempt, just act: synthesis, ingestion, routing, edits, single-artifact drafts
 - Prototypes: build from the spec with the `prototype` skill; it reads `company/prototype.md` and DESIGN-DECISIONS.md first
 
@@ -152,7 +152,7 @@ Two sources disagree: the one higher on this list carries more weight. This is t
 1. A decision record the owner made, in `decisions/`: the owner already weighed the other sources and signed off
 2. The strategy, `knowledge/strategy.md`: it sets the frame that decisions are made inside, but a decision can knowingly depart from it
 3. What customers said or did, first hand: calls, tickets, their own words. A customer's words a colleague passed on are tagged `[src: relayed, ...]` and weigh as item 5. They say why; usage numbers below show what and how many
-4. Usage numbers from the product: measured behavior beats anyone's opinion of it
+4. Usage numbers from the product: they show what and how many; customer words above show why
 5. What colleagues think: inside knowledge, but second hand about the customer
 6. What the market and competitors do: their customers and their bets, not ours
 7. Guesses made inside the team: no evidence yet
@@ -214,7 +214,7 @@ Every stored claim is one of five kinds: something seen and checkable, a reading
 - State the check, not the conclusion: "query re-run, returns 248", not "the number is right"
 - "The agent said it worked" and "should be fine" are not checks
 - A number going to leadership passes [`core/rules/metric-definition-lock.md`](./core/rules/metric-definition-lock.md) first
-- No ticket or project is done until the owner says they reviewed it, whatever its status says
+- Done per PERSONAL.md § Autonomy setting, Done means (default owner reviewed: no ticket or project is done until the owner says they reviewed it, whatever its status says); either way, give the status and say whether the owner has reviewed it
 - After editing a skill, script or rule: run `bash core/scripts/selftest.sh` and name its result
 - Writes under `knowledge/` and `decisions/` run the provenance hook (`.claude/hooks/validate_brain_file.py`): fix its block in the same turn. Claude Code runs it after each write; any other agent pipes `{"tool_input": {"file_path": "<file>"}}` into it after writing
 
@@ -246,7 +246,7 @@ These live in `.claude/rules/`. Claude Code loads each when a matching file is r
 - Lead with the outcome for the reader, not the mechanism or the steps
 - Build what was asked, nothing around it: no unasked risk section, caveats, scoring or options
 - If more is needed, say so in one line
-- Owner calls: a decision only the owner can make is asked in the timing and form PERSONAL.md § Replies sets (default: all together at the end; option: as each comes up) (a plain question by default; A or B with your pick when it says yes)
+- Owner calls: a decision only the owner can make is asked when PERSONAL.md § Replies, Owner calls timing, says (default: all together at the end) and in the form § Replies sets (default: a plain question; A or B with your pick when that row says yes)
 - No coined labels: the owner's and the team's words, or plain everyday ones. PERSONAL.md § Writing taste, Vocabulary, can make it the owner's words only.
 - Never rename a real internal name. Product names come from the product terms file named in COMPANY.md.
 - Match the format of a source document the owner points at before improving anything

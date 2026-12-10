@@ -47,7 +47,7 @@ Read from `company/prototype.md` § Options. A missing section, a blank value or
    - Any `<...>` field an option that is on needs is still blank: ask for it once, then stop
    - Read the spec live; the live text beats a brain draft
 2. **Gate.** Build only on the owner's go, per AGENTS.md § Design before build.
-   - A new idea mid-session is not a go: save it to the round log and ask
+   - A new idea mid-session follows PERSONAL.md § Autonomy setting, New idea mid-session (default save and ask: not a go; save it to the round log and ask)
 3. **Turn the ask into items.** One item per new prototype, fix or look change.
    - Name the spec, ticket or owner message each item comes from, with the owner's words
    - Named reference ("like the old filter bar"): write the exact file, branch or site folder
@@ -74,8 +74,7 @@ Read from `company/prototype.md` § Options. A missing section, a blank value or
    - Both must match the merge report before the word "live"
    - Until then, say plainly the round is not live
 10. **QA.** Run § QA checklist on the live site, a headless local build of the merged base, or the HTML file.
-11. **Report.** One "ready" line with the link or file path, opening on the changed page, then a short list: what changed per piece, what is not in this round, any owner call.
-    - What changed per piece or flag, what is not in this round, any owner call
+11. **Report.** One "ready" line with the link or file path, opening on the changed page, then a short list: what changed per piece or flag, what is not in this round, any owner call.
     - No plan or progress narration during the round
     - Open a browser per `prototype.md` § Opening, row "Open on ready: no (default) / yes"; when opening, compare the published build with the base first. Same: open the live page with the item's flag on, no local build. Different: say so in one line and build
     - Open the page or tab the item changed, never the landing page
@@ -192,7 +191,7 @@ For a project that changes how a product page looks or works. The spec comes aft
    - Save the findings to `drafts/`
 2. **Build** per § Steps, close to the reference when there is one, with the company's data and names. Check a screenshot pair yourself before telling the owner it is ready.
 3. **Design system** (app copy on). New pieces go on the design system docs page in the same round.
-4. **Publish** (publish on) or hand over the file path. Open nothing until the owner asks.
+4. **Publish** (publish on) or hand over the file path. Open per `prototype.md` § Opening, Open on ready (default no: open nothing until the owner asks).
 5. **Draft the spec** from [`core/templates/prd.md`](../../templates/prd.md), short:
    - First line: the prototype link
    - Outcome: what the customer sees and does

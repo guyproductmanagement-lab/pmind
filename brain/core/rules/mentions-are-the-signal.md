@@ -4,11 +4,11 @@ Chat triage follows PERSONAL.md § Chat triage (default: mentions and direct mes
 
 ## Applies to
 
-- Every channel: customer channels, on-call, deal rooms, product and team channels, company-wide
+- Every channel outside PERSONAL.md § Chat triage: customer channels, on-call, deal rooms, product and team channels, company-wide
 - Status broadcasts that tag nobody
 - Anything an owner already claimed in the thread
 
-## Exceptions, brain-authored until the owner confirms them
+## Exceptions
 
 - A product gap is not a deal. A thread that shows something true across customers is product work, tagged or not. Test: would it still be a problem if the deal closed tomorrow?
 - The owner's own prior rulings stay the owner's: a thread that contradicts one is theirs

@@ -22,7 +22,7 @@ Run by the fact agent on every number, against the pull folder (`knowledge/data/
 3. Test accounts out: every customer number excludes `company/data.md` § Test accounts to exclude, and the filter used is named
 4. No join fan-out: the row count of the grain (accounts, users, events) before and after each join is in the pull; a count that grows without a reason in the text fails
 5. Same denominator across compared periods: the population rule and the definition version are the same in every period or arm compared; a change between them is stated, or the comparison fails
-6. Fair comparison: compared periods are the same length, cover the same weekdays and season, and no partial period stands against a full one; experiment arms sit on the same window and population, and exposure per arm passes a sample-ratio check against the planned split (threshold in company/data.md, default chi-square p < 0.001)
+6. Fair comparison: compared periods are the same length, cover the same weekdays and season, and no partial period stands against a full one; experiment arms sit on the same window and population, and exposure per arm passes a sample-ratio check against the planned split (threshold in company/data.md, default within 10% of the planned split)
 7. No survivorship: the base is fixed at the start of the window and still counts those who churned, left or dropped out by the end; a base of only who is left fails
 
 ## Verdict

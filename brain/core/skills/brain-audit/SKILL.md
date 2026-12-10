@@ -79,7 +79,7 @@ Find, quoting file and line for each:
 a. Contradictions: two files, or two lines, that cannot both be true. Say which has the later dated source.
 b. Stale: dates, counts, owners, statuses or links that newer files contradict
 c. Broken: dead links, scripts or hooks that fail, steps that point at missing files
-d. Done or unread: files with no inbound link and no read in 60 days, closed threads, superseded drafts
+d. Done or unused: files with no inbound link and no commit in 60 days, closed threads, superseded drafts
 e. Duplicates: the same rule or fact in two places, worded differently
 f. Only-home facts: a number, date or owner quote that lives only in a draft or a file you would archive
 
