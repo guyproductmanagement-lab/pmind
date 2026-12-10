@@ -46,7 +46,7 @@ Brain: <brain>. Read <brain>/.claude/commands/load.md § Recurring reads and <br
 First, only when the brain has an origin remote: git fetch -q origin && git merge --ff-only origin/<branch> (never git pull, never upstream). If the row's last run is now today, stop and report "already run today".
 Cover everything since its last run, <date>. Write only the files that row names, then set its last run to today.
 No clear home for an item: park it per <brain>/core/rules/unclear-items.md § Park it. Never ask anyone or send.
-Commit only those files by path: git commit -m "<read> <today>" -- <paths>. Never git commit -a. Never stash, checkout, restore or reset.
+Commit only those files by path: git commit -m "<read> <today>" -- <paths>. Never git commit -a. Never stash, checkout, restore, reset or clean.
 Report: new items for the owner, one line each (who, what they asked, where it was filed). Then the unclear lines you parked.
 ```
 
@@ -63,7 +63,7 @@ You are a subagent. Do not load the brain AGENTS.md or INDEX.md. Em dashes per P
 Brain: <brain>. Read <brain>/.claude/commands/load.md § Silent edits and follow it.
 First, only when the brain has an origin remote: git fetch -q origin && git merge --ff-only origin/<branch> (never git pull, never upstream).
 Your receipts, and only these: <up to 10 shas>. Search for every one before reporting.
-Commit only <brain>/.claude/commands/lessons/deslop.md by path. Never git commit -a. Never stash, checkout, restore or reset.
+Commit only <brain>/.claude/commands/lessons/deslop.md by path. Never git commit -a. Never stash, checkout, restore, reset or clean.
 Report one line: receipts compared, edits logged, skipped and why, and each receipt not found.
 ```
 

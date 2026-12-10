@@ -33,12 +33,14 @@ Read COMPANY.md § Work tools, row "Team chat", before step 1. It sets search, f
    - The owner's own DM or small-group text named as "a good start" is source material, not the text: take its points, rewrite for the real reader
    - A "changes requested" list reads every feedback thread live, one agent per source, then matches against the ticket tool
 4. **Check it is not answered already.** Before drafting a reply, read the thread live and search the owner's posts after the ask. Answered: show their reply and link, draft nothing.
+   - A reply answers the asker's exact message, read first, and that ask only
+   - Several asks in a thread: newest first; an old ask the thread has moved past is skipped unless the owner asks for it
 5. **Name the one point** before drafting: the ask, the finding, or the one user gain
 6. **Draft** in the kind's shape. Format by what each section holds:
    - Story (where we were, what changed, where it stands): a few short sentences
    - Parallel items a reader compares: bullets
    - Tables: aligned columns inside a code block, numbers right-aligned
-7. **Mechanics check** per `core/rules/chat-posts.md` § Mechanics and PERSONAL.md § Chat posts: named links, the owner's greeting, title, summary line, bold, times and sign-off. Write links and bold in the chat tool's own markup (§ Chat tool).
+7. **Mechanics check** per `core/rules/chat-posts.md` § Mechanics and PERSONAL.md § Chat posts: named links, the owner's greeting, title, summary line, bold, times, dates and sign-off. Write links and bold in the chat tool's own markup (§ Chat tool).
 8. **De-slop:** save the draft under `drafts/` and run `/deslop` on it. Show the final only.
    - Text the owner dictates goes in as they wrote it, with no de-slop pass. An edit to a draft that already passed never restarts the full cycle
 9. **No channel.** Never pick or name a channel unless the owner did. Give the text and the attachment list.

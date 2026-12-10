@@ -13,6 +13,7 @@ Input: the PRD that passed `stress`, at `knowledge/product/specs/<slug>.md` ([`_
    - The PRD in full
    - COMPANY.md § Work tools, § Ticket defaults (with its `Jira project key:` and `Issue type:` lines), § Ticket prefixes and § Write gates
    - The kickoff post, when there is one ([`core/templates/kickoff.md`](../../core/templates/kickoff.md)), for its Milestones line. No kickoff yet: offer the pre-kickoff chat post from [`core/templates/kickoff-brief.md`](../../core/templates/kickoff-brief.md), filled from the PRD into `drafts/`
+   - COMPANY.md § Ticket defaults, the `Issues under a project:` row says `engineers write them`: stop here and say the project gets a description and milestones only ([`core/rules/ticket-writing.md`](../../core/rules/ticket-writing.md)). `the brain drafts them` (default, or no row): go on
 2. **Stress first.** `sha256sum` the PRD; the stress run log needs a `prd` line with that sha and result `pass` ([`runs.md`](../../core/skills/stress/runs.md) § Line format).
    - A `holes open` line, no line, or the text changed since: run [`stress`](../../core/skills/stress/SKILL.md) first, unless the owner says skip
    - Ticket-tool project input: save its live text to a file and hash that
@@ -40,7 +41,7 @@ Input: the PRD that passed `stress`, at `knowledge/product/specs/<slug>.md` ([`_
    - An issue line the PRD does not hold is new scope: cut it, or send the PRD back to `stress`
    - Show it to the owner: one block per issue, grouped by epic, project or milestone
    - Issues found in step 3 are marked "exists"
-7. **Write, only on the owner's yes** (COMPANY.md § Write gates). The container first, then each issue linked to it
+7. **Write, only on the owner's yes** (COMPANY.md § Write gates). The container first, then each issue linked to it. Assignee per § Ticket defaults, the `Assignee on tickets the owner asks for:` row (default `none`)
    - Re-read each one live; only the re-read counts
    - After 2 failed saves, stop and tell the owner
    - Write the created IDs back the same turn: the feature file § Related files, on its PRD line, `, issues <IDs>`; and the Linked cell of each open row in `knowledge/gtm/promises.md` whose Linked names this feature file, with the IDs of the issues that do the promised work

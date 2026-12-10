@@ -5,12 +5,17 @@ How tickets and projects get written in the ticket tool named in COMPANY.md § W
 Two shapes, two rule sets:
 
 - Issues and project descriptions that are not PRDs: this file, with [`core/templates/issue.md`](../templates/issue.md) for an issue; [`/tickets`](../../.claude/commands/tickets.md) splits a PRD into issues
-- PRDs: [`core/templates/prd.md`](../templates/prd.md) and the T checks in [`core/skills/stress/checks/prd.md`](../skills/stress/checks/prd.md). Where they differ from this file, they win: the specific case goes in User story (T5), the evidence in Why (T8), not under "Some examples:"
+- PRDs: [`core/templates/prd.md`](../templates/prd.md) and the T checks in [`core/skills/stress/checks/prd.md`](../skills/stress/checks/prd.md). Where they differ from this file, they win: the specific case goes in User story (T5), the evidence in Why (T8), not under "Some examples:". An agent briefed to draft a PRD gets T2 copied into its brief word for word.
 
 ## Tickets state the why
 
 - Every ticket says why it exists: the customer or team problem, in one or two lines
 - Plan at project level; tickets are the pieces
+- Title the work, never the conversation: no "Reply to X", "Answer X", "Send X the"
+- Process or one-off work (no build, no milestones) is an issue, not a project
+- Items in an issue are actions a developer can do; turn each piece of feedback into the change it asks for
+- A dev ticket holds what the developer needs to build; research findings (timings, test results) stay on the research page, linked
+- Changes after the build go in a new issue in the project saying what to change; never rewrite the project text to match
 
 ## Projects state success criteria
 
@@ -34,6 +39,8 @@ Two shapes, two rule sets:
 ## No dates, no people, unless asked
 
 - Never add a target date, due date, assignee or lead unless the owner asks. COMPANY.md § Write gates may set this per company.
+- A ticket the owner asks for: COMPANY.md § Ticket defaults, the `Assignee on tickets the owner asks for:` row. `none` (default, or no row): no assignee. `the owner`: assign it to the owner
+- Issues under a new project: § Ticket defaults, the `Issues under a project:` row. `the brain drafts them` (default, or no row): `/tickets` drafts them. `engineers write them`: the project ships as a description plus milestones, and the brain creates no issues under it
 - Never ask the owner to set one. A project with no date is not incomplete.
 - Dates and owners the owner set are theirs: read and quote them, never change them
 

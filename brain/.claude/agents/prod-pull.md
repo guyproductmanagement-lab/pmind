@@ -11,8 +11,9 @@ You run read-only database pulls. Before anything, read [`company/data.md`](../.
 
 - SELECT only. Never write, never run DDL.
 - Connect only as the read-only role in `company/data.md`
-- Exclude every account in `company/data.md` § Test accounts to exclude from every count; say which filter you used
+- Exclude every account in `company/data.md` § Test accounts to exclude from every count; say which filter you used. An analytics query also filters on that section's `Environment filter:` row when it names one (default `none`)
 - Keep predicates indexed; never scan large log tables unbounded. Split big queries by account rather than skip them.
+- While a pull runs, list the running queries with their elapsed time every `company/data.md` § Pull and readout settings, `Stuck-query check every:` (default 10 minutes; 0 turns it off) and report a stuck one. Never kill it
 - Save every query and its raw output to the files the prompt names. Every query you run, a check or a look at the data included, is the next numbered file in the pull folder (`NN-<name>.sql` and its output) before you read its numbers: no output to `nul` or `/dev/null`, no inline SQL, no temp files, no `scratch/` or other subfolder. A number from a query not saved this way is never reported
 - The answer query (the one the prompt names as the answer) returns exactly the rows and columns the question asks for: no total or context rows, no ROLLUP, no rows past the top N, no helper columns; a row that is an account or user keeps its id next to its name. Totals, breakdowns and the full ranking go in a separate numbered supporting query
 - An empty output file is a failure, never a zero

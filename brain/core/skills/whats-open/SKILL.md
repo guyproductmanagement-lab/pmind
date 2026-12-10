@@ -22,7 +22,7 @@ Each path comes from COMPANY.md § Paths; a missing row means the engine default
 | Waiting list closed lines, monthly | `knowledge/org/logs/waiting-closed-<YYYY-MM>.md` |
 | Promises to customers | `knowledge/gtm/promises.md` |
 | Recommendation log | none: decided items go to the done log |
-| Done log | `knowledge/org/done-log.md` |
+| Done log | `knowledge/org/done-log.md`; written by hand only when PERSONAL.md § Cadence settings, the `Done log:` row, says by hand (the default); built by a script: never written here |
 
 The ticket tool is COMPANY.md § Work tools, row "Tickets and projects". The owner's chat handle is PERSONAL.md § Owner.
 
@@ -31,6 +31,7 @@ The ticket tool is COMPANY.md § Work tools, row "Tickets and projects". The own
 1. **Read the rules, then tickets, then the list.**
    - First this skill's rules folder and lessons file, from its Skill rules row ([`../_learn.md`](../_learn.md) § Where a skill's files live; no row: `lessons.md` next to this file)
    - Then the ticket tool: open tickets assigned to the owner, and projects the owner leads or is a member of. Status comes from the ticket tool, never from a brain line. Tool is none: skip to the list
+   - A number after "open issues" ("open issues 14") names a planning period (COMPANY.md § Quarter dates, Planning period length): filter the tickets by that period
    - Then the waiting list in full: every open line, plus parked and unclear lines. Never rank from a partial read or another agent's short list
    - Then the launch checks due (§ Promises and launch checks due), one item each
    - A list line whose ask has a ticket: the ticket wins. Close the line with the ticket link (step 10); never keep both
@@ -54,14 +55,15 @@ The ticket tool is COMPANY.md § Work tools, row "Tickets and projects". The own
    - Done or answered: drop
    - Unsure: "likely done, confirm", never open
    - Someone else took it in the thread: theirs, one line at most
-   - The owner's own in-progress work is not an ask: in-progress tickets and in-progress notes stay off the list. Mark a list line in progress in the file; do not show it
+   - The owner's own in-progress work is not an ask: in-progress tickets and in-progress notes stay off the list. Mark a list line in progress in the file; do not show it. PERSONAL.md § Replies, the `In-progress items:` row: `hide` (default, or no row) as written; `show`: keep them on the list, each with where it stopped
+   - A line an agent marked "in progress in another tab", "off the waiting list" or the like, in the waiting list or a checkpoint file, is still open: that session is gone. Show it, with its checkpoint
    - Merged is not done: a ticket merged but not yet in production shows as "merged, not in prod yet". Never offer to move it to done until it is in prod
    - List empty: say nothing waits on the owner, and stop
 6. **Say who asked.**
    - A manager asking the owner to chase someone is the manager's ask
    - A line from a meeting the owner did not attend is not an ask to the owner: name it as meeting notes, never "X asked"
 7. **Rank** the whole verified set: customer-visible and time-bound first. Show as many as PERSONAL.md § Replies, row "Items in an open-items list", says: all by default, else the top N with "Also open: <count>" for the rest.
-8. **Pick the mode, then show.** Plain words, who asked, when. Ticket and PR ids per PERSONAL.md § Replies row "Ticket ids in lists: hide (default) / show"; a link is fine.
+8. **Pick the mode, then show.** Plain words, who asked, when. Ticket and PR ids per PERSONAL.md § Replies row "Ticket ids in lists: hide (default) / show / title everywhere" (title everywhere reads as hide here); a link is fine.
    - Default follows PERSONAL.md § Replies, row "Questions to me as A or B with your pick". Yes: the reply template, each shown item as A or B with a pick and a source. No, or no row: the same items as a bare numbered list, ask, who asked, when and source, no A or B
    - Bare list (the owner asks for "a list", "just the list"): a bare numbered list of every open ask, the ask and who asked only; no A or B, source or notes
    - Work today ("what do I work on today"): one bare list of work to do (open tickets in to-do, builds, drafts); replies and asks left out
@@ -72,7 +74,7 @@ The ticket tool is COMPANY.md § Work tools, row "Tickets and projects". The own
     - New items as `N. [short ask, who asked] text` at the lowest free number, each with a `Closes when:` line
     - Close: start the line with `Closed <date>`, the closing words quoted, then move it verbatim, source link included, to the end of this month's closed log the same turn. The live list keeps only open, parked and unclear lines
     - No recheck date or run notes in the live list: the sweep date lives in the `Chat mentions` row (step 3), and the run's result goes in the reply and the commit message
-    - A decided item goes to the recommendation log, else the done log, the same turn
+    - A decided item goes to the recommendation log the same turn. No recommendation log: the done log, only when the `Done log:` row says by hand; built by a script, the closing commit is its record and no row is written
     - Commit by path, only the files this step wrote
 11. **After any close,** restate the whole open list as one numbered list, one line each, never only the change.
 

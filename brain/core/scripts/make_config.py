@@ -43,6 +43,9 @@ Keys from the layers (docs/mods.md § brain.config.json has the first set):
   deniedAgentTypes  PERSONAL § Agents, "Denied agent types"; "untyped" is a call with no type,
                     a trailing * a prefix
   replyExamples     PERSONAL § Replies, "Approved reply examples"
+  replies           PERSONAL § Replies: {callsPerQuestion, freeTextPointer, runCosts}, from "Calls per
+                    question" (all in one ask / one at a time), "Free-text pointer in questions"
+                    (yes/no) and "Run costs in replies" (show / hide); for a check row's whenConfig
   titles            PERSONAL § Titles: {rulesFile, examplesKept}
   private           PERSONAL § Private paths: camelCase(What) -> [paths]
   machines          PERSONAL § Machines: <machine> -> {platform, deniedAgentTypes, deniedCommands,
@@ -126,9 +129,10 @@ DEFAULT_INDEX = {"maxBytes": 15360, "maxLines": 160}
 # PERSONAL.md § Writing taste and § Tightening strength. Neutral defaults: the owner sets their own taste.
 DEFAULT_WRITING = {"emDashes": "allowed", "bareLines": False, "bulletPeriods": "keep", "bulletCeiling": 30,
                    "floorPercent": 10, "emoji": "none", "exclamation": "allowed", "prdHeaders": "template",
-                   "neverWords": []}
+                   "neverWords": [], "deslop": "always"}
 WRITING_CHOICES = {
     "emDashes": ("allowed", "avoid", "zero"),
+    "deslop": ("always", "on ask"),
     "bulletPeriods": ("keep", "drop"),
     "emoji": ("none", "allowed"),
     "exclamation": ("allowed", "none"),
@@ -1050,6 +1054,7 @@ def generate(brain: Path, warn=lambda msg: None, live_tools: list[str] | None = 
             "exclamation": choice(field(taste, "Exclamation marks"), "exclamation"),
             "prdHeaders": choice(field(taste, "PRD headers"), "prdHeaders"),
             "neverWords": never_words(field(taste, "Words I never use")),
+            "deslop": choice(field(taste, "De-slop"), "deslop"),
         },
         "index": index_cap(brain),
         "fanOut": fan_out(personal.get("Agents", "")),
@@ -1057,6 +1062,19 @@ def generate(brain: Path, warn=lambda msg: None, live_tools: list[str] | None = 
         "receiptsDir": "~/.claude/deslop-receipts",
         **layer,
     }
+
+
+REPLY_CHOICES = {"callsPerQuestion": ("all in one ask", "one at a time"), "runCosts": ("show", "hide")}
+
+
+def reply_keys(replies: str) -> dict:
+    """PERSONAL § Replies rows a check row can gate on; the first choice is the default."""
+    def pick(row: str, key: str) -> str:
+        v = (clean(field(replies, row)) or "").lower()
+        return next((c for c in REPLY_CHOICES[key] if v.startswith(c)), REPLY_CHOICES[key][0])
+    return {"callsPerQuestion": pick("Calls per question", "callsPerQuestion"),
+            "freeTextPointer": yes(field(replies, "Free-text pointer in questions"), False),
+            "runCosts": pick("Run costs in replies", "runCosts")}
 
 
 def fan_out(agents: str) -> dict:
@@ -1176,6 +1194,7 @@ def layer_keys(brain: Path, layers: Layers, company: dict, personal: dict, warn,
         "rulesIndex": rules_index(brain, layers),
         "agentLines": clean(field(agents, "Agent lines file")) or "",
         "replyExamples": clean(field(replies, "Approved reply examples")) or "",
+        "replies": reply_keys(replies),
         "titles": {
             "rulesFile": clean(field(titles, "Title rules file")) or "",
             "examplesKept": number(field(titles, "Examples kept"), DEFAULT_EXAMPLES_KEPT),

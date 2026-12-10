@@ -28,6 +28,10 @@ Act and tell.
 <!-- save and ask (default): a new idea the owner drops mid-session is not a go; save it to the brain and ask. build: under Act and tell, treat it as a go and design or build it (AGENTS.md § Design before build). -->
 - Done means: owner reviewed
 <!-- owner reviewed (default): no ticket or project is done until the owner says they reviewed it, whatever its status says. status: done when the ticket tool says so. Either way the brain gives the status and says whether the owner reviewed it. -->
+- Estimate first for work over: 1 hour
+<!-- Work that looks longer than this gets a time estimate, the owner's own steps included, before it starts. 0 turns it off. -->
+- Audit fixes: wait for my answers
+<!-- wait for my answers (default): an audit lists what it found and the owner answers it in one batch (the brain-audit skill). fix as found: every defect found is fixed in the same run, and the reply lists what changed. -->
 
 ## Writing taste
 
@@ -85,6 +89,8 @@ Act and tell.
 <!-- as the reader writes them (default) / 24-hour (14:30) / 12-hour (2:30 pm) -->
 - Reply deadlines in announcements: allowed
 <!-- allowed (default) / never -->
+- Dates: as the reader writes them
+<!-- as the reader writes them (default) / weekday and ordinal ("Monday the 18th") / ISO (2026-05-18) -->
 
 ## Chat triage
 
@@ -96,6 +102,8 @@ Act and tell.
 - Text I wrote stays byte for byte, typos included: yes
 - Text a teammate wrote stays byte for byte; raise only factual errors: yes
 <!-- If your text reads wrong, the brain tells you; it never fixes it. -->
+- Teammate text against my later comment: teammate's text wins
+<!-- teammate's text wins (default): where a teammate's text and the owner's later comment or scope cut disagree, the teammate's text stays and the clash is raised. my latest word wins: the owner's later comment applies. -->
 
 ## Tightening strength
 
@@ -107,6 +115,12 @@ Act and tell.
 <!-- The floor for chat posts and ticket text, which start short. any cut (default): a pass must leave fewer words; one that rewords at the same length did not run. 0: a pass may cut nothing. Or a share of words, e.g. 10%. The fact check runs either way. -->
 - Fresh review from: <150> words
 <!-- Text shorter than this gets the added-fact check only, with no fresh review agent. -->
+- Report the cut: word count before and after
+<!-- word count before and after (default): a tighten pass reports both counts (AGENTS.md § Tightening is measured). final text only: the reply shows the result, with no review rounds, flags, receipts or cut shares; the checks still run. -->
+- Fat pass: show the list first
+<!-- show the list first (default): /deslop stage 2 shows cut or keep for each fat line before cutting. cut and name: it cuts them and names only the lines cut; lines the owner wrote still need a yes. -->
+- Fresh review model: any model other than the writer's
+<!-- The model the fresh review agent of /deslop stage 5 runs on: any model other than the writer's (default), or a model name. -->
 
 ## Cadence settings
 
@@ -116,17 +130,21 @@ Act and tell.
 <!-- Each read is one row of knowledge/org/recurring-reads.md, by the same name; /load runs the rows named here when due. -->
 - Weekly changelog: <none / Monday>
 - Work week: Monday to Friday
-<!-- The days a weekly post covers, such as the weekly status update (slack-post skill). Default Monday to Friday; e.g. Tuesday to Saturday. -->
+<!-- The days a weekly post covers, such as the weekly status update (slack-post skill). Scheduled weekly jobs and digests run on its first day, and a built done log starts its week there. Default Monday to Friday; e.g. Tuesday to Saturday. -->
 - Daily brief: <on / off>
 <!-- on: /load runs /brief once a day (or a scheduled job does, core/scripts/jobs/README.md): what changed, what is due today, what needs a reply, as a draft in drafts/. off (default): run /brief by hand. -->
 - 1:1 prep: <day before / off>
 <!-- day before: /brief lists tomorrow's 1:1s from the calendar and drafts a /prep agenda for each (core/templates/one-on-one.md). Needs a Calendar row in COMPANY.md § Work tools. off (default): /prep only when asked. -->
 - Weekly customer touchpoint, run by the `discovery` skill § D: <none / a weekday>
 - KPI review when a KPI file's next review date passes, run by the `metrics` skill § D: <yes / no>
+- Calls counted from: all
+<!-- all (default): call analyses count every call. Or a date, YYYY-MM-DD: only calls from that day on (the discovery skill). Every count names its unit and filter either way. -->
 - Closed-log lookback: 90 days
 <!-- How far back the open-items list searches closed logs before re-adding an item (core/rules/open-items.md, the whats-open skill). -->
-- Done log: <by hand / built by a script: <script path and arguments>>
-<!-- By hand: /save adds a row for each finished piece of work. By a script: /load runs it weekly and nobody adds rows. -->
+- Done log: <by hand / built by a script: `py -3 core/scripts/build-done-log.py`>
+<!-- By hand (default): /save adds a row for each finished piece of work. By a script: /load runs it weekly and nobody adds rows; core/scripts/build-done-log.py builds the log from git (python3 on Mac and Linux). -->
+- Done log skip word: none
+<!-- A word in a local/folders.md line that keeps that folder's repos out of a built done log, e.g. "private". none (default): every listed repo counts. -->
 
 ## Replies
 
@@ -136,16 +154,26 @@ Act and tell.
 <!-- all together at the end (default): do the work that needs no answer, then ask every call at once. as each comes up: ask each call when it arises. -->
 - Questions to me as A or B with your pick: no
 <!-- no (default): plain questions. yes: each question comes as two named options and the brain's pick. Every skill and command that asks you a call reads this row. -->
+- Calls per question: all in one ask
+<!-- all in one ask (default): one question dialog holds as many calls as fit. one at a time: one call per question, and only the clear-cut ones; the rest wait, with their evidence. -->
+- Free-text pointer in questions: no
+<!-- no (default). yes: every question dialog ends with "Or type your own line in Other." -->
 - Items in an open-items list: all
 <!-- all (default): every open item, ranked. Or a number, e.g. 3: only the top ones, the rest on ask. The whats-open skill reads it. -->
 - Top candidates shown: 3
 <!-- How many ranked candidates the prioritize skill reports, the rest on ask. -->
+- Difference lists: evidence inline
+<!-- evidence inline (default): a competitor gaps list shows each line with its evidence (the competitors skill). short lines: a few words per line; evidence, sources and caveats stay in the saved gaps file. -->
+- In-progress items: hide
+<!-- hide (default): the owner's work in progress stays off an open-items list (the whats-open skill). show: it stays on, with where it stopped. -->
 - Ticket ids in lists: hide
-<!-- hide (default): no ticket or PR numbers in open-items lists; a link is fine. show: the id next to each item. -->
+<!-- hide (default): no ticket or PR numbers in open-items lists; a link is fine. show: the id next to each item. title everywhere: every reply names tickets and projects by title, an id only inside a link. -->
 - Note-mode reply: `·`
 <!-- The only reply in note-taking mode (the notes skill). Default a bare dot; e.g. "noted". -->
 - Paste-ready text also goes to the clipboard: no
 <!-- no (default): text in a fence only. yes: also copied to the clipboard. The reply-check mod, if installed, flags paste-ready text with no clipboard copy either way. -->
+- Run costs in replies: show
+<!-- show (default) / hide: no cost of a run, agent, job, eval or API call in a reply; logs may keep it. -->
 - Approved reply examples: <path / none>
 <!-- Replies the owner accepted as written, verbatim; the context mod shows them as examples. -->
 
@@ -168,13 +196,17 @@ Act and tell.
 ## Agents
 
 - Agent lines file: <path / none>
-<!-- Lines every subagent gets at start, such as "no stash or reset in a shared repo". -->
+<!-- Lines every subagent gets at start, such as "no stash or reset in a shared repo". none (default): no lines. A starter file ships: `core/templates/agent-lines.md`. -->
+- Agent commits: main session
+<!-- main session (default): subagents leave committing to the main session. own files by path: a subagent commits only its own files, `git commit -m "..." -- <paths>`, never -a, and pushes only when its brief says so. -->
 - Denied agent types: <untyped, `general-purpose` / none>
 <!-- Agent types the gate mod refuses. untyped is a call with no type; a trailing * matches a prefix. -->
 - Fan-out threshold: 8
 <!-- Main-thread tool calls with no agent before the context mod nudges to fan out; 0 turns it off. -->
 - Fan-out deny at twice the threshold: <yes / no>
 <!-- yes: the second nudge denies that one call (its retry passes); no: a second nudge only. -->
+- Fan-out limit: none
+<!-- A machine load cap the fan-out note names, e.g. "keep total CPU under 80%". none (default): no cap. -->
 
 <!-- Pane colors for the brain's own agent types; color names the agents pane knows. -->
 
@@ -220,11 +252,24 @@ Act and tell.
 
 - Mac app: <app name, e.g. Google Chrome / none>
 <!-- Mac only: the app a bare `open <page>` goes to; none leaves the command as written. -->
+- Open pages after a build: no
+<!-- no (default): after a build, serve or publish, give the page's path or link; open it only when asked. yes: open it once, then say refresh. -->
+
+## Pages
+
+<!-- Pages the brain builds for the owner to view. -->
+
+- Theme: follows the system
+<!-- follows the system (default) / light / dark. A toggle to the other theme is fine. -->
+- Detail: open
+<!-- open (default): every section shows. folded: detail below the first level folds, open on a click. -->
 
 ## Commits
 
 - Automatic commit subjects: <`^regex`, `^regex` / none>
 <!-- Commits the machine makes on its own, left out of the session-start commit list. Matched on the subject. -->
+- Push after commit: to origin when it exists
+<!-- to origin when it exists (default, /save). only on ask: commit, and push only when the owner asks in that message. -->
 
 ## Check settings
 

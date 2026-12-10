@@ -12,7 +12,7 @@ const BRAIN = '/Users/me/Projects/team-brain'
 const MAC = `${BRAIN}/knowledge/org/done-log.md`
 const WIN = 'E:\\repos\\team-brain\\knowledge\\org\\done-log.md'
 const GITBASH = '/e/repos/team-brain/knowledge/org/done-log.md'
-const MSG = /is written by scripts\/build-done-log\.py\. Rerun it instead of editing the done log by hand\./
+const MSG = /is written by core\/scripts\/build-done-log\.py\. Rerun it instead of editing the done log by hand\./
 
 // eslint-disable-next-line @typescript-eslint/no-explicit-any
 type T = any
@@ -99,8 +99,8 @@ test('shell: >, >>, sed -i, tee, cp onto it are caught; reads and the build scri
   expect(hit('cat knowledge/org/done-log.md')).toEqual([])
   expect(hit('grep -n Left knowledge/org/done-log.md')).toEqual([])
   expect(hit('cat knowledge/org/done-log.md > /tmp/copy.md')).toEqual([])
-  expect(hit('python3 scripts/build-done-log.py --since 7d')).toEqual([])
-  expect(hit('py -3 scripts/build-done-log.py --since 7d && git add knowledge/org/done-log.md')).toEqual([])
+  expect(hit('python3 core/scripts/build-done-log.py --since 7d')).toEqual([])
+  expect(hit('py -3 core/scripts/build-done-log.py --since 7d && git add knowledge/org/done-log.md')).toEqual([])
   expect(hit('echo x > knowledge/org/work-log.md')).toEqual([])
 })
 
@@ -117,5 +117,5 @@ test('shell end to end: a Bash write is denied; cat, grep and the build script p
   await denied($, { tool: 'Bash', command: `sed -i 's/a/b/' ${GITBASH}` })
   await passes($, eng, { tool: 'Bash', command: 'cat knowledge/org/done-log.md' })
   await passes($, eng, { tool: 'Bash', command: 'grep -n Left knowledge/org/done-log.md' })
-  await passes($, eng, { tool: 'Bash', command: 'python3 scripts/build-done-log.py --since 7d' })
+  await passes($, eng, { tool: 'Bash', command: 'python3 core/scripts/build-done-log.py --since 7d' })
 })

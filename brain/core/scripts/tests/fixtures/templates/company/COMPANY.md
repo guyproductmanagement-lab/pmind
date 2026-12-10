@@ -91,6 +91,10 @@ Read at the start of every session, after AGENTS.md. Fill every `<...>` field. L
 - Milestone names: M1: <outcome>
 <!-- The milestone name style (core/rules/ticket-writing.md, PRD check T23). Default "M1: <outcome>", in time order. -->
 <!-- Jira only: the project key and issue type a new ticket gets. Other ticket tools: none. -->
+- Assignee on tickets the owner asks for: none
+<!-- none (default): no assignee, like every other ticket. the owner: a ticket the owner asked for is assigned to the owner. -->
+- Issues under a project: the brain drafts them
+<!-- the brain drafts them (default, /tickets). engineers write them: a new project ships as a description plus milestones, and the brain creates no issues under it. -->
 
 ## Quarter dates
 
@@ -109,13 +113,15 @@ Read at the start of every session, after AGENTS.md. Fill every `<...>` field. L
 
 ## Write gates
 
-<!-- Systems the brain may read freely but must not write to without the owner's explicit yes. One yes covers that piece of work for the session. -->
+<!-- Systems the brain may read freely but must not write to without the owner's explicit yes. How far one yes reaches: the "One yes covers" row. -->
 
 - Needs a yes before any write: <ticket tool>, <team chat>, <shared sheets>, <slides>
 - Never write at all: <e.g. the production database>
 - Never add to a ticket or project without being asked: <dates / assignees / priority / none>
 - Writes without asking: none
 <!-- none (default): every connected tool asks before each write. Or tool names, comma separated, the brain may write to without a yes. -->
+- One yes covers: that piece of work
+<!-- that piece of work (default): a yes covers the write it was given for. that tool for the session: one yes covers later writes to the same tool in this session. -->
 
 ## Test or internal accounts
 
@@ -146,6 +152,8 @@ Read at the start of every session, after AGENTS.md. Fill every `<...>` field. L
 <!-- Which source wins when two disagree. Blank or "default": the order in AGENTS.md § Which source wins. Or list your own order, strongest first. -->
 
 - Order: default
+- Live sources: copy
+<!-- copy (default): chat threads, meeting notes, tickets, shared docs and calendar events are saved word for word to source/ first (.claude/rules/source-preservation.md). pointer: they are fetched live by id or link and never copied; the brain keeps the id or link. -->
 
 ## Skill rules
 
@@ -184,7 +192,7 @@ Read at the start of every session, after AGENTS.md. Fill every `<...>` field. L
 
 | Id | File | Repo | Written by | Hand edit |
 | --- | --- | --- | --- | --- |
-| <done-log> | <`knowledge/org/done-log.md`> | <`brain folder name`> | <`script path`> | <deny / warn> |
+| <done-log> | <`knowledge/org/done-log.md`> | <`brain folder name`> | <`core/scripts/build-done-log.py`> | <deny / warn> |
 
 ## Locks
 

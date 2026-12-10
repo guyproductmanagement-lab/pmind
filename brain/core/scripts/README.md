@@ -34,12 +34,14 @@ The engine's scripts: the de-slop helpers `/deslop` runs, setup, install and upg
 | `pull_check.py <pull folder>` | A data pull before its answer goes out: Checked by filled with a pass, every query numbered with non-empty output and a matching reviewer re-run file, no subfolder, the README's answer query returns only the rows its Answer shape pins (no total or context row); `--answer` checks the cited files and notes numbers no saved output holds |
 | `answer_check.py <answer.md>` | A lookup answer keeps only lines that cite a source that exists; "Not in the sources." when none is left (`--write`, `--brain`) |
 | `fix_shipped.py [<brain>]` | Open themes in `knowledge/users/insights.md` that a shipped feature links (`insights.md#<anchor>` or the `insights.md § <theme>` cite style), for the owner to close, keep or call wrong (`/review` check 10); never closes one itself; `--help` |
+| `mcp_server.py --brain <root>` | The brain as a read-only MCP server over stdio for Claude Desktop or Claude Code: search, read and today's checks; what it does and how to connect it: `docs/mcp.md` |
 | `skill_stubs.py` | Writes `.claude/skills/<name>/SKILL.md` stubs that point at each `core/skills/<name>/`; `--check` writes nothing and exits 1 on a missing, stale or left-over stub |
 | `sync_shared.py` | Copies `core/mods/shared/` files into each mod that lists them in its shared.list; `--check` exits 1 on a stale copy; `--mod <name>` |
 | `new_mod.py <name>` | Makes a new mod from `core/mods/_template/`, syncs its shared files, adds its marketplace row and its line in the mods README |
 | `checks/` | The check library's readers: `export.py` merges the layers' checks.json files, `parity.py` runs one fixture through the Python and TS readers; schema in [`checks/SCHEMA.md`](checks/SCHEMA.md) |
 | `jobs/` | Scheduled jobs with nobody at the keyboard: `run-job.sh` and `run-job.ps1` run a prompt file with `claude -p` ([`jobs/README.md`](jobs/README.md)) |
 | `hook-cost.py` | Characters of context each hook injected per turn, read from Claude Code transcripts (old and new record shapes, `hook_success` included); counts only, never transcript text ([`../../docs/hook-cost.md`](../../docs/hook-cost.md)) |
+| `build-done-log.py` | Builds `knowledge/org/done-log.md` from git when PERSONAL.md § Cadence settings sets "Done log: built by a script": one section per 7-day week starting on the first day of "Work week" (by default the last full one), grouped by repo (the brain plus the git repos the local folders file lists, core/rules/local-folders.md, minus lines holding the "Done log skip word"), one row per commit subject; merges and upkeep subjects dropped, no bodies or emails; rerunning a week replaces its section. `--since`/`--until` (YYYY-MM-DD or Nd), `--dry-run`, `--repo`, `--skip`, `--author`, `--any-author` |
 
 Names at a sentence start are read from `knowledge/org/team.md`.
 

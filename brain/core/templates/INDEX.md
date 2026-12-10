@@ -25,4 +25,5 @@ Starting shapes for recurring artifacts. A filled copy goes where the artifact l
 | [discovery-plan.md](./discovery-plan.md) | Six-block plan for a new objective; `metrics` skill § B |
 | [kpi-definition.md](./kpi-definition.md) | One KPI: question, formula, source, exclusions, owner, lock, review; `metrics` skill § A |
 | [experiment.md](./experiment.md) | Hypothesis, success metric, guardrails and readout; feeds post-launch-review.md |
+| [agent-lines.md](./agent-lines.md) | Starter lines every subagent gets: name it in PERSONAL.md § Agents, Agent lines file (default none) |
 | [kinds/](./kinds/) | One file per outgoing kind (post, ticket, deck, changelog, page) read by `core/scripts/ship.py`: front matter sets dest, floor, review, stress and checks off; a layer's `kinds/<kind>.md` overrides it |

@@ -69,7 +69,7 @@ Open questions
 
 Milestones
 - T21. No milestones unless clearly relevant; never add or rename milestones the owner did not give
-- T22. Research, when there is any, is its own milestone, not bullets inside a build milestone
+- T22. Research, when there is any, is its own milestone, not bullets inside a build milestone. Research is only what has to be found out or proved (vendor behavior, feasibility, a proof of concept); data mapping, dedupe, or reading a field or the code is build work.
 - T23. Milestones trace to a source, ordered by what must exist first, named in the COMPANY.md § Ticket defaults Milestone names style (default "M1: <outcome>")
 - T24. A few lines each, only what is sure; no competitor or customer names
 
@@ -86,7 +86,7 @@ Run by the fact agent on every line. Each names the source that would prove the 
    Source: starter check
 2. Numbers traced: each count, percentage or size traces to a saved pull, a KPI file or a cited source with its date; a number with no source is cut
    Source: starter check
-3. Existing capability true: what the Why section says we have today, and what it misses, matches the product terms file and the code or live product
+3. Existing capability true: what the Why section says we have today, and what it misses, matches the product terms file and the code or live product. A done ticket does not prove a capability ships: when the owner or the account owner says it does not exist, their word wins and it is a new build.
    Source: starter check
 4. Decisions current: each decided line matches the newest decision in `decisions/` or the owner's later word; a superseded decision fails
    Source: starter check

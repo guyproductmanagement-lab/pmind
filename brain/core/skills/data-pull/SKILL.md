@@ -18,6 +18,7 @@ Config: [`company/data.md`](../../../company/data.md). Schema notes: [`knowledge
 - SELECT only. No INSERT, UPDATE, DELETE, DDL, `COPY ... TO`, temp tables or functions that write.
 - Connect only with the read-only role in `company/data.md`. Never write a password, API key or connection secret into any file.
 - Every customer number excludes every account in `company/data.md` § Test accounts to exclude. Say which filter you used.
+- Every analytics query filters on the `Environment filter:` row in that section when it names one (default `none`: no filter); a count without it is suspect.
 - Every query you run for the pull, a check or a look at the data included, is a numbered file in the pull folder with its raw output next to it, before its numbers are read. No output to `nul` or `/dev/null`, no SQL typed inline or kept in a temp file, no `scratch/` or other subfolder. A number from a query that was not saved this way is never quoted.
 - No number leaves the pull folder without its source line (step 7).
 - No PII in saved files: no person names, emails, phone numbers or IP addresses. Customer company names are fine.
@@ -31,7 +32,8 @@ Config: [`company/data.md`](../../../company/data.md). Schema notes: [`knowledge
    - Warehouse or BI tool: COMPANY.md § Work tools row "Data warehouse and BI" names a connected tool and the question is about the company's own numbers. Same steps as § Analytics-tool route, against that tool.
    - Neither: stop. Say no source is configured, and that `/connect` sets up the analytics tool and `company/data.md` § Connection the database.
    If company/COMPANY.md § Company says Name: none, stop: no company set ([`core/rules/no-company.md`](../../rules/no-company.md)).
-2. **Check first.** `ls knowledge/data/` and grep for the question's metric. A pull of the same definition newer than company/data.md row "Reuse a pull up to" (default 7 days) answers it: quote that, with its date. Older or a changed definition: pull again.
+   - Before a pull, check the login and session with one small read: an expired login can make a pull skip silently and still exit 0
+2. **Check first.** `ls knowledge/data/` and grep for the question's metric, then `decisions/` and past session transcripts the agent can read. A numbers question is answered from the brain first, before any query runs. A pull of the same definition newer than company/data.md row "Reuse a pull up to" (default 7 days) answers it: quote that, with its date. Older, a changed definition, or a test-account list changed since the pull: pull again; never quote the old value.
 3. **Pin the question.** One line each, written in the folder README before any SQL:
    - Question, in the owner's words
    - Metric definition: numerator, denominator, what each counts. Take it from the metric definitions file in `company/data.md` when one exists; never invent a second definition.
@@ -79,7 +81,7 @@ Same steps, with these on top.
 - Report per metric: arm A, arm B, difference, N per arm. Small N or a short window is a watch item, not a result.
 - Name what else changed in the window (releases, pricing, an outage, a big account joining).
 - End with one line: keep, roll back, extend, or not enough data. That line is a recommendation; the owner decides.
-- Flag state comes from the flag tool's live state, not from a ticket that says it shipped.
+- Flag state comes from the flag tool's live state, not from a ticket that says it shipped. A flag shown as on may be on for the company's own account only: name the accounts it is on for.
 
 ## Analytics-tool route
 
@@ -92,6 +94,14 @@ Same steps, folder, review and footer as a SQL pull; these replace step 5.
 - **Test accounts.** Exclude them with the tool's own filter (an existing cohort only, or a property on the account id) and name it in the README. The tool cannot filter them: say so under Known errors and label every number with it.
 - **Definitions.** An event-based count follows the metric definition the same way SQL does; a tool's built-in metric with another definition is named as such, never quoted as the KPI.
 - Footer: `41 conflict copies made (01-conflict-copies.request.md, Amplitude, data to 2026-11-24, test accounts out by cohort, checked by audit agent, pulled 2026-11-25)`
+
+## Data handoff
+
+When pulls go to someone else (a new owner, an analyst, a team taking over a metric).
+
+- Send only what a fresh query cannot give: past values the source no longer holds, traps that make a new query wrong, and why numbers moved
+- One history CSV per measure, one row per pull date, same definition only; a changed definition starts a new series
+- Readying the data means listing its errors under Known errors in each README, not pulling again or chasing causes
 
 ## README template
 

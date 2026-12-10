@@ -44,7 +44,7 @@ python3 <brain>/core/scripts/deslop.py --write <file>
 - `vague-quantifier`, `vague-subject`: name the number or the thing, or write `[NEED SPECIFIC:...]`
 - `bold-leadins` over five: a template is doing the thinking. Cut it
 
-Then the fat pass. List every line that repeats another line, belongs to an option already dropped, explains what any company would know, or asks a question with guessed answers in it. Show cut or keep for each before cutting. Lines the owner wrote need their yes.
+Then the fat pass. List every line that repeats another line, belongs to an option already dropped, explains what any company would know, or asks a question with guessed answers in it. Show cut or keep for each before cutting, per PERSONAL.md § Tightening strength, the `Fat pass:` row: `show the list first` (default, or no row) as written; `cut and name`: cut them and name only the lines cut. Lines the owner wrote need their yes either way.
 
 Then cut what no rule sees: two sections on the same ground are one; a table and prose saying the same thing are the table.
 
@@ -56,7 +56,7 @@ Then cut what no rule sees: two sections on the same ground are one; a table and
 python3 <brain>/core/scripts/deslop_facts.py verify /tmp/deslop-before-$(basename <file>) <file>
 ```
 
-- Exit 0: report the `words before -> after` line
+- Exit 0: report the `words before -> after` line, unless PERSONAL.md § Tightening strength, the `Report the cut:` row, says `final text only` (default `word count before and after`): then the reply shows the result alone, with no review rounds, flags, receipts or cut shares; the checks still run and 4b's result lines still go to the caller
 - Exit 1: a fact or quoted line went missing. Restore it and cut elsewhere
 - Exit 2: under the floor (PERSONAL.md § Tightening strength). Go again
 - The owner asked to add content: `--grew "<the ask, in their words>"`
@@ -84,7 +84,7 @@ python3 <brain>/core/scripts/deslop_facts.py verify /tmp/deslop-before-$B <file>
 
 Added-fact check: `python3 <brain>/core/scripts/deslop_facts.py <final file> /tmp/deslop-before-<basename> <each source the text cites>`. Every number, date, name, quote or link no source holds is listed. Fix it, trace it to a source and add that file, or turn it into `[NEED SPECIFIC:...]`. Rerun until exit 0.
 
-Then spawn an `audit` agent on a different model from the writer. Give it three things only: the final text in full, the path to `<brain>/AGENTS.md` § De-slop, the path to `<brain>/personal/voice-examples.md`. No drafting history.
+Then spawn an `audit` agent on the model PERSONAL.md § Tightening strength, the `Fresh review model:` row, names (default, or no row: any model other than the writer's). Give it three things only: the final text in full, the path to `<brain>/AGENTS.md` § De-slop, the path to `<brain>/personal/voice-examples.md`. No drafting history.
 
 ```text
 Read <brain>/AGENTS.md, section "De-slop, the banlist". Then review the text below against it.

@@ -82,6 +82,7 @@ Before step 1 of any section, read this skill's rules folder and lessons file, f
 9. **No routing.** No team owner, staffing or meeting; never end on a which-team question.
 10. **Audit every row** the owner will see before showing, rows marked "none" or carried from an earlier pass included: each has its evidence link, its "have" or "partial" names our feature and its check (C.4), and no row matches a C.6 or C.7 drop.
 11. **Save** under the gaps file name (COMPANY.md § Paths, row Competitor gaps passes; default `knowledge/market/competitor-gaps-YYYY-MM-DD.md`), add the INDEX line, show with the template
+12. **Shown form** by PERSONAL.md § Replies, the `Difference lists:` row. `evidence inline` (default, or no row): the template as is. `short lines`: a few words per line, no evidence, sources or caveats inline; those stay in the saved gaps file
 
 ## Reply template
 

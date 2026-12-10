@@ -6,7 +6,7 @@ import { BLOCK_TIER, blocks, stopBlockText, stopCheck, tierIdOf } from './tiers'
 import { type VocabHit, codeNote, findBareTicket, findMemoryName, findUnknown, rowHits, rowNote, slugRx, twoNames, vocabNoteText } from './vocab'
 import { noteLog, questionsOf, shapeWarns, WARN_FAILED, warnFor, writesLog } from './ask'
 import { MOD, S, configure, rowOf, settingsOf } from './settings'
-import { type CheckRow, checksFor, loadChecks } from './shared/checks'
+import { type CheckRow, checksFor, configAllows, loadChecks } from './shared/checks'
 import { fire } from './shared/fires'
 import { isMachinePrompt, isOwnerPrompt } from './shared/prompt'
 
@@ -137,9 +137,10 @@ async function receiptedBlocks($: EngineInterface, answer: string, dir: string |
 }
 
 /** Whether a code check runs: its checks.json row (the brain's or the owner's layer) has a tier at
- *  this place. The engine imposes no reply habit; a brain turns each one on with its row. */
+ *  this place and its whenConfig and unlessConfig allow the config, as for a pattern row. The engine
+ *  imposes no reply habit; a brain turns each one on with its row. */
 export const codeOn = (id: string, place: 'reply' | 'ask' = 'reply'): boolean =>
-  S.rows.some(r => r.id === id && r.tiers?.[place] !== undefined)
+  S.rows.some(r => r.id === id && r.tiers?.[place] !== undefined && configAllows(r, S.config))
 
 /** Every code check on one reply whose row is on (codeOn). */
 export async function collectHits($: EngineInterface, base: Turn, dir: string | undefined): Promise<Hit[]> {

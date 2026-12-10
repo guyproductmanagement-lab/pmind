@@ -157,7 +157,7 @@ export default {
    },
    "match": "pattern",
    "patterns": [
-    ", (?:and|so|which|because) "
+    "^[^,]*, (?:and|so|which|because) "
    ],
    "scope": "bullets",
    "minWords": 150,

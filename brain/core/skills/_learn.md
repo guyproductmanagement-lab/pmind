@@ -13,7 +13,7 @@ A skill's rules folder, lessons file, checks file and run log may live outside t
 
 ## Before each run
 
-1. Read the lessons file (§ Where a skill's files live) if it exists, and every file in the rules folder. Lessons not marked "in skill" apply on top of the steps. One that contradicts a step goes to the owner as a call; it never overrides the step silently.
+1. Read the skill's SKILL.md from the file on disk, never a copy loaded earlier in the session: it may have changed since. Then read the lessons file (§ Where a skill's files live) if it exists, and every file in the rules folder. Lessons not marked "in skill" apply on top of the steps. One that contradicts a step goes to the owner as a call; it never overrides the step silently.
 2. If the owner edited or sent a version of the last output, compare it with what the skill produced (`git log -p` on the file, or the sent text) and log each change as a lesson
 
 ## After each run, and on every correction
@@ -58,6 +58,7 @@ e. Duplicates: the same rule in two or more files, worded differently
 f. Stale: references to files, tools, channels, sections or steps that do not exist
 g. Checks that never fire: no hit logged in the last 5 runs
 h. Rules with no source: no owner quote, no seen-twice note
+i. Could be a check: a prose rule a pattern row could enforce (company/checks.json, core/scripts/checks/SCHEMA.md); give the pattern
 Output: one line per finding, worst first: letter | file:line | quote | other side or evidence | fix. At most 25 lines.
 ```
 

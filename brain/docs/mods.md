@@ -119,4 +119,5 @@ A receipt is `<receiptsDir>/<sha256>.json`, written by `core/scripts/ship.py` wh
 
 - Fail closed only on the gated action; any internal error passes unrelated calls
 - Every mod has tests, and its version is bumped on every change
+- A fix to a mod that shows brain data is checked by running its parser on today's real file and confirming the expected change shows; a passing fixture test is not enough
 - No company names, paths or people in mod code: everything company-specific comes from `brain.config.json`

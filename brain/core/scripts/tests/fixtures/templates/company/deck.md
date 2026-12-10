@@ -37,14 +37,16 @@ Setup (core/scripts/start.py, more setup) asks three deck questions: the theme, 
 <!-- none: the deck reads the Now and Next columns of the newest roadmap draft, drafts/<date>-roadmap-<slug>.md (the roadmap skill writes it). -->
 - Ticket-tool initiative or project group the deck covers: <name / none>
 - Other sources: <list / none>
+- Roadmap sheet is the whole project list: no
+<!-- no (default): the deck adds every ticket-tool project and the owner's named work. yes: every project list (all-hands, roadmap, period start) comes from the roadmap sheet only; nothing off it gets a slide. -->
 
 ## Owned by others
 
-<!-- Slides or sections another person keeps. The skills skip them: no fixes, no flags. -->
+<!-- Slides or sections another person keeps. The skills skip them: no fixes, no flags. Kinds: the deck kinds where the skip applies, all (default) or kind names from § Kinds; on any other kind the section may take edits. -->
 
-| Section | Owner |
-| --- | --- |
-| <section / none> | <name> |
+| Section | Owner | Kinds |
+| --- | --- | --- |
+| <section / none> | <name> | all |
 
 ## Save
 

@@ -15,6 +15,8 @@ Which system owns each number, what counts as evidence, and the checks a number 
 | Customer interviews | <transcript tool> | see [`discovery.md`](./discovery.md) |
 | Product usage | <analytics tool> | test accounts excluded, `company/data.md` § Test accounts to exclude |
 
+- A data-availability answer checks every source that holds that data, one line per source
+
 ## How strong the evidence is
 
 - Usage numbers, surveys and totals show things moving together, not one causing the other, unless the method proves cause
@@ -24,6 +26,9 @@ Which system owns each number, what counts as evidence, and the checks a number 
   - Truly separate: the same group saying the same thing in two places counts once
 - In doubt, land it as a watch item with its caveats: N, correlation only, what would make it causal
 - Never raise confidence on one correlational signal
+- A pattern across samples names each sample's type; never label them all by the majority
+- A data quirk our sources cannot explain: park the cause in one line, with what would settle it, and use the clean part of the data
+- A number that moved between two dated files is not a discrepancy: report the latest, note the earlier one is superseded, and stop
 
 ## Before a number is quoted
 

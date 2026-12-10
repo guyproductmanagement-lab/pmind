@@ -147,7 +147,7 @@ export const FIXTURE: BrainConfig = {
       "id": "done-log",
       "file": "knowledge/org/done-log.md",
       "repo": "team-brain",
-      "by": "scripts/build-done-log.py",
+      "by": "core/scripts/build-done-log.py",
       "action": "deny"
     }
   ],

@@ -17,30 +17,33 @@ Worked example: [`examples.md`](./examples.md).
 | changelog | customer-facing teams first, then customers | [`checks/changelog.md`](./checks/changelog.md) |
 | analysis | the person deciding on the number | [`checks/analysis.md`](./checks/analysis.md) |
 
-A new type is a new checks file with the same sections (Reader checks, Fact checks, Owner's rulings, Proposed, Not checks) and a row in this table. Run log for every type: the run log in its Skill rules row, else [`runs.md`](./runs.md).
+The table lists the shipped types. Any `checks/<type>.md` is a type: a new type is a new checks file with the same sections (Reader checks, Fact checks, Owner's rulings, Proposed, Not checks) naming its reader at the top, with no edit to this file (`checks/` is the owner's; this file is the engine's). Run log for every type: the run log in its Skill rules row, else [`runs.md`](./runs.md).
 
 Never test whether the work is worth building or whether customers want it.
 
 ## Steps
 
-1. **Load.** Read the Skill rules row for the type ([`../_learn.md`](../_learn.md) § Where a skill's files live): its rules folder, its lessons file, then its checks file in full. No row: `lessons.md` next to this file and the checks file in the table above. Readers come from COMPANY.md § People and roles ("Reader of"). A rules-folder line that refines a step here applies on top of the step; one that contradicts a step goes to the owner as an owner call, in the form PERSONAL.md § Replies sets.
+1. **Load.** Read the Skill rules row for the type ([`../_learn.md`](../_learn.md) § Where a skill's files live): its rules folder, its lessons file, then its checks file in full. No row: `lessons.md` next to this file and `checks/<type>.md`. Readers come from COMPANY.md § People and roles ("Reader of"). A rules-folder line that refines a step here applies on top of the step; one that contradicts a step goes to the owner as an owner call, in the form PERSONAL.md § Replies sets.
 2. **New sources first.** If the checks file names a source of checks (retros, past corrections), read anything new since its "Last read" date and fold it in under `## Proposed` (step 9).
 3. **Get the artifact live.** Ticket tool: the project or epic, its documents, milestones, issues or stories. Slides: the text of every slide. File: read it. The live text beats any brain draft.
 4. **Two agents, one message, both background.** Paste the checks into each.
    - Reader agent (`audit`): the artifact text only. Brief below.
    - Fact agent (`research`): the artifact plus every source it cites. Brief below.
-5. **Filter.** Re-read every quoted line against the live text; drop holes whose quote does not match. Drop holes that break a ruling in the checks file. Drop holes the owner already ruled on for this artifact: `grep -n "<artifact id>" <run log>`. For a prd, drop holes about how the team builds something; that is the team's call. For a deck, drop every hole in a section owned by others (deck.md § Owned by others).
+5. **Filter.** Re-read every quoted line against the live text; drop holes whose quote does not match. Drop holes that break a ruling in the checks file. Drop holes the owner already ruled on for this artifact: `grep -n "<artifact id>" <run log>`. For a prd, drop holes about how the team builds something; that is the team's call. For a deck, drop every hole in a section owned by others (deck.md § Owned by others, the rows whose Kinds cell is `all`, the default, or names this deck's kind).
 6. **Report the gaps first**, one line each in plain words (bullets per PERSONAL.md § Writing taste, Bare lines), ranked by how long each would block the reader. Check numbers and the dropped list come after, short. Two artifacts in one run are two threads: report and ask each on its own, never hold one behind the other.
 7. **Fix**, once the owner says fix, or at once for the brain's own lines when PERSONAL.md § Autonomy setting is act and tell
    - Sort every hole: the owner's to decide, or fixable from a source
+   - Every fix answers a hole by its check number or id; a new format is not a fix
+   - A hole that conflicts with a done ticket gets "match what is built" as an option, marked as needing no code change
    - Rate every proposed change: does it make the artifact clearer for the reader, yes or no, and why. Drop the no's before asking or applying
    - Lines the brain wrote: fix from a source. A fix that needs a fact nobody has is a cut, never a guess.
    - Lines the owner or a teammate wrote: never edit. Flag it as an owner call, in the form PERSONAL.md § Replies sets.
    - A fix never makes an item longer, unless the reader cannot act without the added words
+   - Before proposing a replaced line, read the lines around it, so two sentences in a row do not open the same way
    - Do all work that needs no answer first. Ask the decisions as owner calls in the timing and form PERSONAL.md § Replies sets (default all together at the end; AGENTS.md § Output style), each option shown as the exact line it puts in the artifact.
    - Compare the fixed text line by line with the live text; put back any fact, reason or example the rewrite lost
-   - Claims check: a fresh `audit` agent that did not write the text. Unbacked new lines go to a "cut, confirm?" list; unbacked lines the owner wrote are flagged, never cut.
-   - Run `/deslop` on the fixed text
+   - Claims check: a fresh `audit` agent that did not write the text traces every kept claim to a source, carried lines as well as new ones. Unbacked lines go to a "cut, confirm?" list; unbacked lines the owner wrote are flagged, never cut.
+   - Run `/deslop` on the fixed text. It never undoes a fix made for the reader (a restated line, an added setup step): when a cut and the reader's understanding clash, the reader wins.
    - More than 3 lines changed: re-run the fact agent, then the reader agent, on the changed lines. Stop after 3 rounds; list what is left.
 8. **Receipt and push.** Before any write to a gated system (COMPANY.md § Write gates), the exact final text needs its own run with result `pass`. Every run logs one receipt line in the run log, format in [`runs.md`](./runs.md) § Line format: `<date> | <type> | <id> | sha256 <first 12> | <pass or holes open n> | <outcome>`; get the hash with `sha256sum` (macOS: `shasum -a 256`) on the file. Result `pass` only when no hole is left open on that text; one hole open is `holes open 1`, and the write waits.
    - Issue text cut from a PRD that passed (`/tickets`) needs no run of its own: it carries the PRD's pass, and gets `/deslop` and `core/scripts/ship.py --kind ticket` instead. An issue that adds a line the PRD does not hold goes back here first
@@ -61,11 +64,11 @@ Never test whether the work is worth building or whether customers want it.
 ```text
 You are a subagent. Do not load the brain AGENTS.md or INDEX.md. Em dashes per PERSONAL.md § Writing taste. Read only; write nothing.
 
-You are <reader from the type table>. You got this <type> with no briefing and nobody to ask. Read only the text below.
+You are <reader from the type table, or the reader its checks file names>. You got this <type> with no briefing and nobody to ask. Read only the text below.
 For each check, answer pass, partial or fail, and quote the exact line that shows it (or "missing").
 Then list every question you would have to ask before you could act on it.
 Do not judge whether the work is worth doing. Do not flag anything listed under Owner's rulings.
-Skip these sections, owned by others: <deck.md § Owned by others for a deck, else none>.
+Skip these sections, owned by others: <deck.md § Owned by others rows whose Kinds cell is all or this deck's kind, for a deck, else none>.
 
 Checks:
 <paste the checks file § Reader checks and § Owner's rulings>
@@ -80,11 +83,11 @@ Then: questions, one line each. Every hole, worst first; past 12, list the rest 
 ## Fact brief
 
 ```text
-You are a subagent. Do not load the brain AGENTS.md or INDEX.md. Em dashes per PERSONAL.md § Writing taste. Read only; write and post nothing. In any repo never stash, checkout, restore or reset; read the remote default branch and name the commit.
+You are a subagent. Do not load the brain AGENTS.md or INDEX.md. Em dashes per PERSONAL.md § Writing taste. Read only; write and post nothing. In any repo never stash, checkout, restore, reset or clean; read the remote default branch and name the commit.
 
 Try to prove each line of the text wrong. Sources: <paths, ticket ids, channels, repo from COMPANY.md>.
 Run every fact check below on every item. Do not flag anything listed under Owner's rulings.
-Skip these sections, owned by others: <deck.md § Owned by others for a deck, else none>.
+Skip these sections, owned by others: <deck.md § Owned by others rows whose Kinds cell is all or this deck's kind, for a deck, else none>.
 
 Checks:
 <paste the checks file § Fact checks and § Owner's rulings>
@@ -111,12 +114,13 @@ Then one line: items that passed every check.
 
 - Two forms. A slides-tool deck (Google Slides): read it masked, text fields only (slide ids, element ids, text runs); a full read is too large. A markdown deck (`core/templates/kinds/deck.md` § The markdown deck, for PowerPoint, Keynote or no slides tool): read the file; a slide is its `## ` heading, cited by number and title.
 - Any deck shown to a reader, including the review deck held once per planning period (period length in COMPANY.md § Quarter dates; none means no recurring deck).
-- Skip every section in deck.md § Owned by others: no fixes, no flags, no sync to the ticket tool.
+- Skip every section in deck.md § Owned by others whose Kinds cell is `all` (the default) or names this deck's kind: no fixes, no flags, no sync to the ticket tool.
 - Before rewriting a slide line, read its ticket-tool project and the brain notes on it. Rewrite a flagged line in place; never rename the slide or move the content instead.
 - Slides-tool deck: re-read the slide live right before each replace, and scope every replace to its slide ids. A replace that changes 0 means the owner edited the slide: re-read and report, never force. Markdown deck: edit the line in the file; a file changed since the read is re-read first.
 - Slides-tool deck: after any text growth, render a thumbnail and check for overlap; fix by moving elements, never by cutting facts. Markdown deck: no thumbnail; the layout check is `core/scripts/ship.py` (slide count), and overlap is checked after the owner pastes it.
 - One slide type gets one look: a background or style change on one slide of a type (cover, section divider) goes on every slide of that type in the same pass, copied from the model deck's slide of that type (deck.md § Kinds).
 - A deck line that disagrees with the ticket tool gets one BEFORE and AFTER per item for the owner to approve.
+- A deck change that changes a ticket-tool project changes the project in the same turn, to the same scope, and the other way round; each side's write still waits on the owner's yes (step 8).
 - Recurring review decks only: after the change table, one line per line you are not sure of (slide, line, why: no source, ticket tool against the owner's word, guessed). Other decks get no doubt list.
 
 ### changelog

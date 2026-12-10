@@ -78,7 +78,7 @@ Read from `company/prototype.md` § Options. A missing section, a blank value or
 11. **Report.** One "ready" line with the link or file path, opening on the changed page, then a short list: what changed per piece or flag, what is not in this round, any owner call.
     - No plan or progress narration during the round
     - Open a browser per `prototype.md` § Opening, row "Open on ready: no (default) / yes"; when opening, compare the published build with the base first. Same: open the live page with the item's flag on, no local build. Different: say so in one line and build
-    - Open the page or tab the item changed, never the landing page
+    - Open the page or tab the item changed, never the landing page: find each route from the diff, one tab per changed page, and one report line naming what each tab shows
     - The default end state is published (publish on), not a local server
 12. **Write rulings back.** Every design rule the owner states during the round goes to `DESIGN-DECISIONS.md` the same turn.
     - Copy the words to `source/`, add one row with date, who and source
@@ -123,6 +123,7 @@ Every item passes before the report says ready.
 - [ ] App copy on: cut columns are hidden, not removed
 - [ ] Each touched page renders with no page errors, headless (Playwright if installed; else the owner opens it and the report says so)
 - [ ] Reference copies: a screenshot pair per section, same order
+- [ ] A change to defaults or saved state is checked with the state a returning browser already holds (old values in localStorage or sessionStorage), not only a fresh one
 - [ ] Publish on: the live link opens on the changed page and serves the new bundle
 - [ ] Default mode: the HTML file opens offline, with no outside requests except fonts the design system names
 

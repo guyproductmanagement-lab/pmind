@@ -42,6 +42,7 @@ Stay in the mode across turns until an exit word.
 2. Anything that touches a customer account waits for that answer, always
 3. "Note": append it verbatim (step 2), reply with the note-mode reply (§ Steps, step 3), go back to the current work
 4. "Now": do it
+5. Reading notes back: quote the owner's words only; never guess which project or person a note belongs to. Context matters: ask
 
 ## What went wrong before, and the fix
 

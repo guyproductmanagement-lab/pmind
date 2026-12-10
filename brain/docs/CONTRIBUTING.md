@@ -12,7 +12,7 @@ This repo is generic: it is what every new brain is cloned from. Anything compan
 
 ## Where things go
 
-- A new skill: `core/skills/<name>/` with `SKILL.md`, a "Not for:" clause, and `tests/expect.json` (no `lessons.md`: the first lesson creates it)
+- A new skill: `core/skills/<name>/` with `SKILL.md`, a "Not for:" clause, and `tests/expect.json` (no `lessons.md`: the first lesson creates it). A skill is a playbook: numbered steps built from real commands and files. A summary of principles is not a skill.
 - A new mod: `core/mods/<name>/` with `.claude-plugin/plugin.json` and `.claude-plugin/icon.png` (a 512x512 PNG; every mod has one, though strict validate passes without it), tests, and a row in [`.claude-plugin/marketplace.json`](../.claude-plugin/marketplace.json)
 - A new template: `core/templates/` plus a row in [`core/templates/INDEX.md`](../core/templates/INDEX.md)
 - A rule: one line in `AGENTS.md`, longer text in `core/rules/`

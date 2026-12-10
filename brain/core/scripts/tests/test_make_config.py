@@ -59,6 +59,7 @@ PERSONAL = """# Personal config
 - Bare lines: no
 - Bullet periods: drop
 - Emoji: allowed
+- De-slop: on ask
 - PRD headers: ALL CAPS
 - Words I never use: synergy, "circle back", deep dive
 - Bullet marker in the ticket tool: `-`
@@ -135,7 +136,7 @@ class MakeConfigTest(unittest.TestCase):
         self.assertEqual(c["writeGates"]["deny"], ["mcp__claude_ai_Notion__", "mcp__notion__"], "both Notion routes")
         self.assertEqual(c["writing"], {"emDashes": "zero", "bareLines": False, "bulletPeriods": "drop", "bulletCeiling": 18,
                                         "floorPercent": 25, "emoji": "allowed", "exclamation": "allowed", "prdHeaders": "all caps",
-                                        "neverWords": ["synergy", "circle back", "deep dive"]})
+                                        "neverWords": ["synergy", "circle back", "deep dive"], "deslop": "on ask"})
         self.assertEqual(c["index"], {"maxBytes": 12 * 1024, "maxLines": 120})
         self.assertEqual(c["draftsDir"], "drafts")
         self.assertEqual(c["receiptsDir"], "~/.claude/deslop-receipts")
@@ -366,6 +367,9 @@ class MakeConfigTest(unittest.TestCase):
             self.assertEqual(make_config.choice(raw, "emDashes"), want, raw)
         self.assertEqual(make_config.choice("as in the template", "prdHeaders"), "template")
         self.assertEqual(make_config.choice("Title Case", "prdHeaders"), "title case")
+        self.assertEqual(d["deslop"], "always")
+        self.assertEqual(make_config.choice("on ask", "deslop"), "on ask")
+        self.assertEqual(make_config.choice("<always / on ask>", "deslop"), "always")
 
     def test_parsers(self):
         self.assertTrue(make_config.is_unset("<x>"))
@@ -698,6 +702,9 @@ class LayersTest(unittest.TestCase):
         self.assertEqual(c["agentColors"], {})
         self.assertEqual(c["browser"], {"macApp": ""})
         self.assertEqual(c["commits"], {"skip": []})
+        self.assertEqual(c["replies"], {"callsPerQuestion": "all in one ask", "freeTextPointer": False, "runCosts": "show"})
+        self.assertEqual(make_config.reply_keys("- Calls per question: one at a time\n- Free-text pointer in questions: yes\n- Run costs in replies: hide\n"),
+                         {"callsPerQuestion": "one at a time", "freeTextPointer": True, "runCosts": "hide"})
         self.assertEqual(c["fanOut"], {"threshold": 8, "block": False}, "placeholders take the defaults")
 
 

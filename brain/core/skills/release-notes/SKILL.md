@@ -50,6 +50,9 @@ Read the scope from COMPANY.md § Channels, the `Changelog scope:` line. No line
 
 A shipped state is the ticket tool's done state, plus each state the `Shipped states:` line names for the teams it names. No line: done only. A ticket in a named state counts as shipped from the day it entered that state (state history), since those teams may leave the completed date empty.
 
+- A bot post is never a rollout source: rollout state comes from people's posts and threads, tickets or code
+- The ticket tool's release field is not a release record: use tickets for customers named and flag names, not release state
+
 ## Step 0. Learn from the last runs
 
 1. Read the ask. "Tighten the changelog" means cut the posts already sent, not a new week. For that ask skip to Step 4 and cut. "X launched", "check the launch" or "post-launch review" skips to § Launch watch. If company/COMPANY.md § Company says Name: none, stop: no company set ([`core/rules/no-company.md`](../../rules/no-company.md)).
@@ -60,6 +63,8 @@ A shipped state is the ticket tool's done state, plus each state the `Shipped st
 ## Step 1. Set the window
 
 - One week, both end days included, starting on the end date of the last changelog. An item in the last changelog is removed from this one.
+- A run on another day than the set weekday: the window starts on the last changelog's end date and ends on the run day, labelled with the run day. The next window starts there.
+- Missed weeks: each post still covers one week; older missed items go in their own catch-up post
 
 ## Step 2. Fan out, one background `research` agent per source
 
@@ -83,6 +88,8 @@ Read <merged-changes channel> in the window. One row per item: date, ticket id, 
 Mark rows with flag words (flag, beta, opt-in, behind, staging, demo, region).
 List days with no post; for those days take shipped work from the ticket tool: tickets that
 reached a shipped state (<shipped states>) in the window, by completed date or state history.
+Skip bulk-close dates (many tickets closed in one sweep); on those days trust merge dates and
+merge summaries over the ticket's completed date.
 
 Agent 3, one per extra channel row
 Read <channel> (purpose: <the row's Purpose cell>) in the window, threads in full.
@@ -97,26 +104,33 @@ commit read. Never stash, checkout, restore, reset, pull or write in that repo.
 Walk first-parent merges in the window. Keep changes customers can see: screens, pages, columns,
 records, settings, integration actions, data an integration adds to a page.
 Gate check per kept merge: feature flag files, allowlists, plan or tier limits, per-user switches.
+A merge that removes a flag: read the allowlist behind the screen and check the merge was not reverted.
+Every integration candidate: read its catalog entry (guide, tier, data collection) on the default branch.
 One row per merge: date, commit, ticket id, what customers see, gate found (name) or "none".
 
 Agent 5, tickets
 For every ticket id the other agents found: status, state history, labels, project,
 customers named, bug label, flag names in the description. Mark "shipped" per <shipped states>.
+Skip bulk-close dates, as in Agent 2.
 ```
 
 ## Step 3. Join and sort
 
-1. Start from the launch posts. Match each to its merged changes and tickets by id, then by title. The launch post is the source of record; merge every post and ticket for one feature into one item.
-2. Fill gaps from threads and tickets. A later dated state beats an earlier one.
+1. Start from the launch posts. Match each to its merged changes and tickets by id, then by title. The launch post is the source of record; merge every post and ticket for one feature into one item. Compare each ticket's title with the line: an id whose ticket says something else is dropped from the match.
+2. Fill gaps from threads and tickets. A later dated state beats an earlier one. Ticket and merged-change summary disagree on what the customer sees: the item goes to the review list with the difference as the open question.
 3. Merged changes and code merges with no launch post go to the review list unless they name a screen or data customers see, have no flag or gate in code, and reached a shipped state inside the window
 4. Keep only changes every customer can get, live in production, that fit the scope. With the default preset:
    - In: new or improved screens, pages, settings or behavior for every customer
-   - In: integrations: a new one, a new action in one, or new data from one, open to every customer who connects it
+   - In: integrations: a new one, a new action in one, or new data from one, open to every customer who connects it. Live means a published guide, a tile open to every customer (not locked, hidden or tiered) and data being collected.
    - Out: fixes of any kind (a bug label or fix wording makes it a fix), unless the scope has a Fixes section
    - Out: anything for named customers only, behind a flag, staging, demo or one region only, docs-only
+   - Out: a rollout to the company's own or test accounts (`company/data.md` § Test accounts to exclude); they never count as customers
    - In: a change one customer asked for, once it is open to everyone
+   - A post that says "now" or "new" and names no flag counts as live, still subject to the code gate check
+   - A flag shown as on in the flag tool may be on for the company's own account only: live needs a post, a thread or an account list
+   - No read access to the flag tool: flagged items stay out and go to the review list
 5. Leave out backend and internal changes
-6. Sort into the scope's sections, in order, each ranked by how many customers notice it day to day. No cap. A major feature live for everyone this week goes first. Fewer qualify: write what qualifies and say so; never pad.
+6. Sort into the scope's sections, in order, each ranked by how many customers notice it day to day. No cap. A major feature live for everyone this week goes first. Fewer qualify: write what qualifies and say so; never pad. Before writing that nothing qualified, read every customer-visible shipped ticket in the window by id, plus a code check for flags.
 7. Read the watch file (§ Sources) every run. A major feature is a new page or product area with its own project.
    - Still for named customers only or behind a flag: one line in the watch file with its state, date and source link
    - Enters the changelog this week: remove its line
@@ -137,7 +151,9 @@ You can now <what the customer can do and why it helps>. [To turn on: <exact ste
 - No note on what an existing feature is: the reader uses the product
 - About the word count COMPANY.md § Channels row "Changelog item length" sets (default 25 words) per item; detail lives behind the link
 - Customer action: end with "To turn on:" or, for integrations, "To connect:", then the exact step and place. No action: say nothing about it.
-- A link only where one URL works for every customer; otherwise none
+- A link only where one URL works for every customer; otherwise none. Docs links come from the docs site customers reach today, never a new site that is not live.
+- Name actions, buttons and settings by their exact label in the launch post
+- Say when a fallback or automatic step applies, and what an item reopens or ends after
 - Written to "you", the customer reading what is new in their own account
 - Nothing that shows internals or past gaps
 - One term per thing across title and description; nothing said twice

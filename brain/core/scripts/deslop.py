@@ -337,9 +337,10 @@ def flag_long_bullets(text, style=None):
 
 
 def flag_compound_bullets(text):
-    """One bullet, one idea, one sentence. The banlist names the exact four connectives."""
+    """One bullet, one idea, one sentence. The banlist names the exact four connectives. Only the
+    first comma counts: "A, B, and C" is a list, not two ideas."""
     for n, _marker, body in _bullet_lines(text):
-        m = re.search(r",\s+(and|so|which|because)\b", body)
+        m = re.match(r"[^,]*,\s+(and|so|which|because)\b", body)
         if m:
             yield n, body.strip()[:90], f"joined with '{m.group(1)}', split into two bullets"
 
