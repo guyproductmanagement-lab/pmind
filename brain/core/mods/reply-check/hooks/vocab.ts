@@ -24,7 +24,7 @@ export function stripQuotes(text: string): string {
     .replace(/(^|[\s(])'[^'\n]+'(?=[\s.,;:!?)]|$)/gm, '$1 ')
 }
 
-// The "Parked on permission" block this mod asks for, and the places the word "parked" is a
+// The "Parked on permission" block a permission-block rule asks for, and the places the word "parked" is a
 // status or a block of parked steps, blank the word so a "parked" word row does not fire on them
 // Other words on the line stay.
 const PARK_WORD = /(?<![\w/.`\[#-])park(?:ed|ing)(?![\w/`\]-]|\.\w)/gi

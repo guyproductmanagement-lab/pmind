@@ -10,9 +10,6 @@ export const ROW_ID: Record<Hit['check'], string> = {
   'line-cite': 'line-cite',
   'no-color': 'colorful',
   'md-fence': 'md-fence',
-  dump: 'segment',
-  'all-above': 'all-above',
-  'many-questions': 'many-questions',
   deslop: 'draft-receipt',
   'draft-receipt': 'draft-receipt',
   'bare-lines': 'bare-lines',
@@ -20,20 +17,14 @@ export const ROW_ID: Record<Hit['check'], string> = {
   'brain-only': 'draft-only',
   clipboard: 'clipboard',
   'show-text': 'show-text',
-  parked: 'parked',
   'restart-ask': 'restart-ask',
   'retry-denied': 'retry-denied',
   'save-offer': 'save-offer',
-  'save-point': 'save-point',
   'no-push': 'no-push',
-  'before-after': 'before-after',
   'other-threads': 'other-threads',
   'asked-already': 'asked-already',
-  'ingest-index': 'ingest-index',
   reask: 'reask',
-  'number-first': 'number-first',
   greeting: 'greeting',
-  'run-cost': 'run-cost',
   'open-ids': 'bare-ticket-id',
   'tell-owner': 'tell-owner',
   'loop-in': 'loop-in',
@@ -44,7 +35,6 @@ export const ROW_ID: Record<Hit['check'], string> = {
   'memory-first': 'memory-first',
   'proto-quiet': 'proto-quiet',
   'pane-width': 'pane-width',
-  'stalled-polish': 'stalled-polish',
   'deck-pdf': 'deck-pdf',
   'config-claim': 'config-claim',
   'read-order': 'read-order-owner',
@@ -63,18 +53,10 @@ const SAY: Record<Hit['check'], (h: Hit) => string> = {
   'brain-only': h => `it said "${h.quote}" with no write call this turn. Say it is a brain draft only and the deck, ticket or post is untouched.`,
   clipboard: h => `it showed paste-ready text ("${h.quote}") with no clipboard copy this turn. Push it to the clipboard as well as printing it.`,
   'show-text': h => `it edited ${h.quote} and the reply had no fenced block. Show the full text in the reply after every edit.`,
-  parked: h =>
-    `${h.detail === 'command' ? 'its "Parked on permission" block had no command' : `the turn hit ${h.quote} permission denial(s) and the reply had no "Parked on permission" block`}. End with that block, each parked step with its exact command in a code span or fence.`,
   'restart-ask': h => `it handed ${o()} "${h.quote}" as their step. Never make a resume or restart their step: run a fresh headless process instead, such as \`claude -p\`.`,
   'retry-denied': h => `it sent a ${h.quote} call again, unchanged, after it was denied. Never retry a denied call verbatim or work around it: park it and list it.`,
   'save-offer': h => `it offered a save ("${h.quote}"). Save and push without asking, every step.`,
-  'save-point': h => `${o()} asked for a save point and the reply had ${h.detail}. Park every thread, push, and reply in three lines or fewer with no question.`,
   'no-push': h => `it edited ${h.quote} in the brain and no git push ran this turn. Commit and push after every step, unasked.`,
-  'all-above': h =>
-    `${h.detail === 'long' ? `its pick list had ${h.quote} parts` : `its ${h.detail}-item pick list ended on "${h.quote}"`}. Six parts at most, one line each, then all of the above as one more numbered option.`,
-  'many-questions': h => `it ended with ${h.detail} questions ("${h.quote}"). One part per reply, ending with the one question for that part; batch open calls in one dialog at the end.`,
-  'before-after': h =>
-    `${h.detail === 'summary' ? `it summed up edits ("${h.quote}") instead of showing each` : h.detail === 'mismatch' ? `its proposed edits had ${h.quote}` : h.detail === 'many' ? `it showed ${h.quote} in one reply` : `it proposed edits ("${h.quote}") with no BEFORE: and AFTER: pairs`}. Show each change as BEFORE: exact live text, AFTER: exact new text, one item each${h.detail === 'many' ? '; give the overview one line each, then one item per reply' : ''}.`,
   'other-threads': h =>
     h.detail === 'repeat'
       ? `it closed on the same question as the previous reply ("${h.quote}"). Raise an open call once; if ${o()} moved on, it lives in the waiting list.`
@@ -82,24 +64,14 @@ const SAY: Record<Hit['check'], (h: Hit) => string> = {
   'md-fence': h => `it showed a \`\`\`markdown fence with ## lines ("${h.quote}"). Use \`\`\`ini with [SECTION] headers.`,
   'asked-already': h =>
     `it suggested "${h.quote}" with no chat read or search this turn. Read every thread in the channel where ${o()} would ask, their replies included, and suggest only what they have not asked.`,
-  'ingest-index': h => {
-    const why = [
-      ...(h.detail.includes('index') ? ['INDEX.md was not written this turn'] : []),
-      ...(h.detail.includes('question') ? [`the reply ended in a question ("${h.quote}")`] : []),
-    ].join(' and ')
-    return `${o()} asked to ingest and ${why}. Ingest ends at the index line: save, rate and route the material in INDEX.md, report the check, stop with no question.`
-  },
   reask: h =>
     h.detail === 'push'
       ? `${o()} said "${h.quote}" and no ticket write ran this turn. Push now, the same turn; if a gate denies it, say which gate and what it needs.`
       : `${o()} had said yes and the reply re-asked ("${h.quote}"). One yes covers the batch: run every item and report once.`,
-  'number-first': h => `${o()} asked a number question and the reply opened with "${h.quote}". Give the number first, one line.`,
   greeting: h => `its message text opened with a greeting ("${h.quote}"). Messages to people have no greeting by name: asks only.`,
   'open-ids': h => `it listed what waits on ${o()} with ${h.quote}. Give the title instead of the id; a link is fine.`,
-  'run-cost': () => `Run costs: ${o()} does not want them shown. Drop the cost figures.`,
   'line-cite': h => `it cited brain markdown by line number: "${h.quote}". Cite by section (the file, then § and its heading); line numbers move on every edit. Code files keep path:line.`,
   'no-color': h => `it had no heading, code span or fenced block (${h.detail}, opening "${h.quote}"), so it read all grey.`,
-  dump: h => `it was a dump (${h.detail}, opening "${h.quote}"). Give the points one line each, then let ${o()} pick which first.`,
   'bare-lines': h => {
     const n = h.detail.split('+').find(x => /^\d+$/.test(x))
     const why = [
@@ -124,7 +96,6 @@ const SAY: Record<Hit['check'], (h: Hit) => string> = {
   'memory-first': h => `on a correction turn it wrote memory (${h.quote}) before launching the fix agents. Launch the fix first, then write memory in the same turn.`,
   'proto-quiet': h => `a prototype round reply ran ${h.detail} lines. No plan, progress or merge narration: one "ready" line plus the link when live.`,
   'pane-width': h => `${o()} asked for a size change on a pane and ${h.quote} was edited with no columns or width change. Size words on a pane mean width.`,
-  'stalled-polish': h => `${h.detail} ${h.quote} attempts failed this turn. Hand over the ready version with the small asks applied, then offer the better route as one A/B line.`,
   'deck-pdf': h =>
     h.detail === 'format'
       ? `${o()} asked to save decks and the turn wrote ${h.quote}. Saved decks are PDF files only, no HTML or pptx copies.`

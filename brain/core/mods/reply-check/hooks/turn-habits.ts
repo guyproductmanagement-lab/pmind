@@ -14,7 +14,7 @@ export { isCorrection, isMachinePrompt, isOwnerPrompt }
 
 export type HabitCheck =
   | 'tell-owner' | 'loop-in' | 'personal-work' | 'agent-scope'
-  | 'typo-guess' | 'task-each' | 'memory-first' | 'proto-quiet' | 'pane-width' | 'stalled-polish' | 'deck-pdf'
+  | 'typo-guess' | 'task-each' | 'memory-first' | 'proto-quiet' | 'pane-width' | 'deck-pdf'
   | 'config-claim' | 'read-order' | 'flags-prod' | 'learning-first'
   | 'gtm-count' | 'retro-sources'
 
@@ -195,14 +195,6 @@ export function findPaneWidth(t: HabitTurn): HabitHit | undefined {
   // The open items pane is core/mods/agents-pane/hooks/open-items.tsx.
   const r = t.tools.find(x => isWrite(x) && /mods\/agents-pane\//.test(path(x)) && !/columns|width/i.test(writeText(x)))
   return r === undefined ? undefined : hit('pane-width', path(r).replace(/^.*mods\//, 'mods/'))
-}
-
-// stalled-polish: ship what is ready: over 2 failed polish attempts, hand over what exists.
-const POLISH = /\b(playwright|chromium|puppeteer|ffmpeg|gifski|headless|screencapture|magick|convert\s+-delay)\b/i
-
-export function findStalledPolish(t: HabitTurn): HabitHit | undefined {
-  const failed = t.tools.filter(r => isShell(r) && !r.ok && !r.denied && POLISH.test(cmd(r)))
-  return failed.length >= 3 ? hit('stalled-polish', (POLISH.exec(cmd(failed[0]!)) ?? [''])[0], String(failed.length)) : undefined
 }
 
 // deck-pdf: "save the decks" means PDFs only, page count checked.
@@ -388,7 +380,6 @@ export function checkHabits(turn: HabitTurn): HabitHit[] {
     findMemoryFirst(t),
     findProtoQuiet(t),
     findPaneWidth(t),
-    findStalledPolish(t),
     findDeckPdf(t),
     findConfigClaim(t),
     findReadOrder(t),

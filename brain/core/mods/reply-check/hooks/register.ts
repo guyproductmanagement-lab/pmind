@@ -1,11 +1,10 @@
 import type { EngineInterface, Register } from 'claude-code'
-import type {} from '../types'
 import { hintOnce, loadOrHint, section } from './shared/brain-config'
 import { checkTurn, checkReply, clipboardBlocks, findBareLines, findDeslop, findDeslopAsk, findDraftReceipt, findWordCount, freshHits, hasReceipt, key, lastQuestion, optionLines, restartPhrases, type Hit, type ReceiptFs, type ToolRec, type Turn } from './reply'
 import { noteText, rowIdOf, toastText } from './notes'
 import { BLOCK_TIER, blocks, stopBlockText, stopCheck, tierIdOf } from './tiers'
 import { type VocabHit, codeNote, findBareTicket, findMemoryName, findUnknown, rowHits, rowNote, slugRx, twoNames, vocabNoteText } from './vocab'
-import { noteLog, questionsOf, shapeWarns, WARN_FAILED, warnFor, writesLog, AFK } from './ask'
+import { noteLog, questionsOf, shapeWarns, WARN_FAILED, warnFor, writesLog } from './ask'
 import { MOD, S, configure, rowOf, settingsOf } from './settings'
 import { type CheckRow, checksFor, loadChecks } from './shared/checks'
 import { fire } from './shared/fires'
@@ -42,7 +41,6 @@ let previous = new Set<string>()
 let prevAsk: string | undefined
 let prevOptions: string[] = []
 let tools: ToolRec[] = []
-let permissions = 0
 let turnOpen = false
 let queued: { prompt?: string } | undefined
 // The text the owner wrote this session and the turn's tools read or wrote, for vocab-unknown.
@@ -221,7 +219,7 @@ function split(hits: readonly Hit[], vocab: readonly VocabHit[]): Notes {
   }
 }
 
-const turnOf = (answer: string): Turn => ({ prompt: lastPrompt, answer, tools, permissions, prevAsk, prevOptions, copiedBefore: copiedEarlier })
+const turnOf = (answer: string): Turn => ({ prompt: lastPrompt, answer, tools, prevAsk, prevOptions, copiedBefore: copiedEarlier })
 
 async function evaluate($: EngineInterface, answer: string, dir: string | undefined) {
   const all = await collectHits($, turnOf(answer), dir)
@@ -243,7 +241,6 @@ export const register: Register = on => {
         noteCopies(tools)
         tools = []
         toolText = ''
-        permissions = 0
       }
       stopCheck.ran = false
       stopBlocked = false
@@ -252,7 +249,6 @@ export const register: Register = on => {
     if (own && typeof e.prompt === 'string') {
       ownerText = `${ownerText}\n${e.prompt}`.slice(-SEEN_CAP)
       lastAskCount = undefined
-      await $.state.set({ plugin: 'reply-check', key: 'afk' }, AFK.test(e.prompt)).catch(() => undefined)
     }
     if (e.agent_id !== undefined) return r
     const log = owed && !logged
@@ -276,8 +272,7 @@ export const register: Register = on => {
       try {
         const cfg = await ready($)
         if (cfg !== undefined) {
-          const afk = (await $.state.get({ plugin: 'reply-check', key: 'afk' })).value === true
-          const ws = shapeWarns(call, afk, isMain, lastAskCount).filter(w => codeOn(w.id, 'ask'))
+          const ws = shapeWarns(call, isMain, lastAskCount).filter(w => codeOn(w.id, 'ask'))
           for (const w of ws) await fire($, { mod: MOD, check: w.id, answer: 'warn', rule: ruleOf(w.id) })
           shape = ws.map(w => w.text)
         }
@@ -308,11 +303,6 @@ export const register: Register = on => {
     if (warn) await fire($, { mod: MOD, check: warn.id, answer: 'warn', rule: ruleOf(warn.id) })
     const warns = [...shape, ...(warn === undefined ? [] : [warn.text])]
     return warns.length === 0 ? r : { ...r, context: [...(r.context ?? []), ...warns] }
-  }).catch(($, e, next) => next(e))
-
-  on('classic.PermissionDenied', async ($, e, next) => {
-    if (e.agent_id === undefined) permissions++
-    return next(e)
   }).catch(($, e, next) => next(e))
 
   on('classic.Stop', async ($, e, next) => {
@@ -366,7 +356,6 @@ export const register: Register = on => {
     noteCopies(tools)
     if (e.reason !== 'answer' || answer.trim() === '') {
       tools = []
-      permissions = 0
       endTurn()
       return r
     }
@@ -375,7 +364,6 @@ export const register: Register = on => {
     const cfg = await ready($)
     if (cfg === undefined) {
       tools = []
-      permissions = 0
       lastPrompt = undefined
       endTurn()
       return r
@@ -383,7 +371,6 @@ export const register: Register = on => {
     const hits = await collectHits($, turn, cfg.receiptsDir).catch(() => [] as Hit[])
     const vocab = ran ? [] : await collectVocab($, answer, { prompt: turn.prompt, tools: turn.tools, skipTickets: hits.some(h => h.check === 'open-ids') }).catch(() => [] as VocabHit[])
     tools = []
-    permissions = 0
     lastPrompt = undefined
     endTurn()
     const fresh = freshHits(hits, previous)
@@ -410,7 +397,6 @@ export function resetState(): void {
   prevAsk = undefined
   prevOptions = []
   tools = []
-  permissions = 0
   turnOpen = false
   queued = undefined
   ownerText = ''

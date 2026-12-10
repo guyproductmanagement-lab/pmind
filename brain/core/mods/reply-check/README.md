@@ -14,7 +14,7 @@ The Stop check on each main-thread reply, and the checks on each question dialog
 
 ## Opt-in
 
-- A code check (run costs, colorful replies, segmenting, bare lines, greetings, A or B questions and the other reply habits in `hooks/notes.ts` ROW_ID) runs only when the brain's merged checks.json holds a row with its id at that place (`register.ts` `codeOn`); a question check needs an `ask` tier
+- A code check (colorful replies, bare lines, greetings, A or B questions and the other reply habits in `hooks/notes.ts` ROW_ID) runs only when the brain's merged checks.json holds a row with its id at that place (`register.ts` `codeOn`); a question check needs an `ask` tier
 - The engine's starter rows (`company/checks.json`) turn on only the receipt, word-count and line-cite checks; an owner turns on their own habits with rows in their personal layer
 - The em dash rows follow config `writing.emDashes` (`whenConfig`): zero blocks, avoid warns, allowed runs none
 

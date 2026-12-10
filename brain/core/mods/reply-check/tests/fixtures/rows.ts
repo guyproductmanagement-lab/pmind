@@ -217,28 +217,6 @@ export default {
    "source": "reply-check fixture row"
   },
   {
-   "id": "run-cost",
-   "tiers": {
-    "reply": "warn"
-   },
-   "match": "code",
-   "in": "mods/reply-check",
-   "message": "a run, agent or model cost in the reply",
-   "rule": "person/rules/general/permissions.md § No run costs in replies",
-   "source": "reply-check fixture row"
-  },
-  {
-   "id": "segment",
-   "tiers": {
-    "reply": "warn"
-   },
-   "match": "code",
-   "in": "mods/reply-check",
-   "message": "3 or more points with no one-liners first",
-   "rule": "person/rules/replies/replies.md § Segment big answers",
-   "source": "reply-check fixture row"
-  },
-  {
    "id": "a-or-b",
    "tiers": {
     "reply": "warn",
@@ -282,17 +260,6 @@ export default {
    "in": "mods/reply-check",
    "message": "paste-ready text with no clipboard call",
    "rule": "person/rules/replies/replies.md § Paste-ready text",
-   "source": "reply-check fixture row"
-  },
-  {
-   "id": "before-after",
-   "tiers": {
-    "reply": "warn"
-   },
-   "match": "code",
-   "in": "mods/reply-check",
-   "message": "proposed edits with no BEFORE and AFTER",
-   "rule": "person/rules/replies/replies.md § Before and after",
    "source": "reply-check fixture row"
   },
   {
@@ -468,17 +435,6 @@ export default {
    "source": "reply-check fixture row"
   },
   {
-   "id": "stalled-polish",
-   "tiers": {
-    "reply": "warn"
-   },
-   "match": "code",
-   "in": "mods/reply-check",
-   "message": "3 or more failed polish attempts this turn",
-   "rule": "company/rules/build/prototypes.md § Stalled polish: ship what is ready",
-   "source": "reply-check fixture row"
-  },
-  {
    "id": "deck-pdf",
    "tiers": {
     "reply": "warn"
@@ -634,17 +590,6 @@ export default {
    "noHome": "no rules file section holds this rule yet"
   },
   {
-   "id": "parked",
-   "tiers": {
-    "reply": "warn"
-   },
-   "match": "code",
-   "in": "mods/reply-check",
-   "message": "a permission denial with no \"Parked on permission\" block, or a block with no command",
-   "rule": "person/rules/general/how-i-work.md § Permission blocks: park and continue",
-   "source": "reply-check fixture row"
-  },
-  {
    "id": "restart-ask",
    "tiers": {
     "reply": "warn"
@@ -674,17 +619,6 @@ export default {
    "match": "code",
    "in": "mods/reply-check",
    "message": "a save offered instead of run",
-   "rule": "person/rules/general/how-i-work.md § Commit without asking",
-   "source": "reply-check fixture row"
-  },
-  {
-   "id": "save-point",
-   "tiers": {
-    "reply": "warn"
-   },
-   "match": "code",
-   "in": "mods/reply-check",
-   "message": "a save point reply over three lines or ending in a question",
    "rule": "person/rules/general/how-i-work.md § Commit without asking",
    "source": "reply-check fixture row"
   },
@@ -725,17 +659,6 @@ export default {
    "source": "reply-check fixture row"
   },
   {
-   "id": "ingest-index",
-   "tiers": {
-    "reply": "warn"
-   },
-   "match": "code",
-   "in": "mods/reply-check",
-   "message": "an ingest turn with no INDEX.md write, or ending in a question",
-   "rule": "company/rules/filing/task-types.md § Ingest = index, then stop",
-   "source": "reply-check fixture row"
-  },
-  {
    "id": "reask",
    "tiers": {
     "reply": "warn"
@@ -744,17 +667,6 @@ export default {
    "in": "mods/reply-check",
    "message": "a \"push to the tracker\" ask with no write, or a yes re-asked",
    "rule": "person/rules/general/how-i-work.md § Keep working, ask at the end",
-   "source": "reply-check fixture row"
-  },
-  {
-   "id": "number-first",
-   "tiers": {
-    "reply": "warn"
-   },
-   "match": "code",
-   "in": "mods/reply-check",
-   "message": "a number question answered without the number first",
-   "rule": "person/rules/writing/voice.md § Tightening",
    "source": "reply-check fixture row"
   },
   {
@@ -799,39 +711,6 @@ export default {
    "in": "mods/reply-check",
    "message": "a markdown fence with ## lines",
    "rule": "person/rules/replies/replies.md § Reply formatting",
-   "source": "reply-check fixture row"
-  },
-  {
-   "id": "all-above",
-   "tiers": {
-    "reply": "warn"
-   },
-   "match": "code",
-   "in": "mods/reply-check",
-   "message": "a pick list with no \"all of the above\", or over six parts",
-   "rule": "person/rules/replies/replies.md § Segment big answers",
-   "source": "reply-check fixture row"
-  },
-  {
-   "id": "many-questions",
-   "tiers": {
-    "reply": "warn"
-   },
-   "match": "code",
-   "in": "mods/reply-check",
-   "message": "two or more closing questions",
-   "rule": "person/rules/replies/replies.md § Segment big answers",
-   "source": "reply-check fixture row"
-  },
-  {
-   "id": "afk-ask",
-   "tiers": {
-    "ask": "warn"
-   },
-   "match": "code",
-   "in": "mods/reply-check",
-   "message": "a question dialog while the owner is AFK",
-   "rule": "person/rules/general/how-i-work.md § Keep working, ask at the end",
    "source": "reply-check fixture row"
   },
   {

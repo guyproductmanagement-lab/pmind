@@ -9,7 +9,7 @@ test('two fires: one line each in the month file under the temp home', async () 
   resetConfigCache()
   const w = fake({ env: { COMPUTERNAME: 'BOX-1' }, platform: 'windows' })
   expect(await fire(w.$, { mod: 'gate', check: 'git-history', answer: 'block', rule: 'rules/git.md § History' })).toBe(true)
-  expect(await fire(w.$, { mod: 'reply-check', check: 'segment', answer: 'warn' })).toBe(true)
+  expect(await fire(w.$, { mod: 'reply-check', check: 'colorful', answer: 'warn' })).toBe(true)
   const file = `${TEMP_HOME}/.claude/mod-fires/2026-11.jsonl`
   expect([...w.files.keys()]).toEqual([file])
   const got = lines(w.files.get(file))
@@ -18,7 +18,7 @@ test('two fires: one line each in the month file under the temp home', async () 
     date: '2026-11-29T10:00:00.000Z', machine: 'BOX-1', platform: 'windows',
     mod: 'gate', check: 'git-history', answer: 'block', rule: 'rules/git.md § History', session: 'session-1',
   })
-  expect(got[1].check).toBe('segment')
+  expect(got[1].check).toBe('colorful')
   expect('rule' in got[1]).toBe(false)
 })
 

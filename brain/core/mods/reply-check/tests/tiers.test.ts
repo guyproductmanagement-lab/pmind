@@ -42,7 +42,7 @@ const shipReceipt = async (text: string, file: string) => {
   const sha = await sha256(text)
   return { [`${DIR}/${sha}.json`]: JSON.stringify({ sha, file, kind: 'post', at: '2026-11-29T10:00:00Z', checks: {} }) }
 }
-const T = (answer: string, extra: Partial<Turn> = {}): Turn => ({ answer, tools: [], permissions: 0, ...extra })
+const T = (answer: string, extra: Partial<Turn> = {}): Turn => ({ answer, tools: [], ...extra })
 const read = { tool: 'Read', input: { file_path: DRAFT_FILE }, ok: true }
 
 test('draft-receipt: text quoted from a drafts file with no receipt for its current sha is a hit', async () => {

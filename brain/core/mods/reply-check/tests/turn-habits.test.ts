@@ -3,7 +3,7 @@ import { checkTurn, noteText, type ToolRec } from '../hooks/register'
 import {
   checkHabits, findAgentScope, findConfigClaim, findDeckPdf, findFlagsProd,
   findGtmCount, findLearningFirst, findLoopIn, findMemoryFirst,
-  findPaneWidth, findPersonalWork, findProtoQuiet, findReadOrder, findRetroSources, findStalledPolish, findTaskEach, findTellOwner as findTellTool,
+  findPaneWidth, findPersonalWork, findProtoQuiet, findReadOrder, findRetroSources, findTaskEach, findTellOwner as findTellTool,
   findTypoGuess, isCorrection, isOwnerPrompt, READ_ORDER, type HabitTurn,
 } from '../hooks/turn-habits'
 import { rowHits } from '../hooks/vocab'
@@ -130,12 +130,6 @@ test('pane-width: a size ask on a pane answered with a non-width edit is a hit',
   expect(findPaneWidth(T('x', { prompt: 'make the waiting box smaller', tools: [old] }))).toBeUndefined()
 })
 
-test('stalled-polish: 3 failed headless or ffmpeg runs is a hit; 2 is not', () => {
-  const fail = ran('Bash', { command: 'npx playwright test rec.ts' }, false)
-  expect(findStalledPolish(T('x', { tools: [fail, fail, fail] }))?.detail).toBe('3')
-  expect(findStalledPolish(T('x', { tools: [fail, fail] }))).toBeUndefined()
-})
-
 test('deck-pdf: "save the decks" writing pptx or html, or a PDF with no page count, is a hit', () => {
   const pptx = ran('Bash', { command: 'curl -o ~/Desktop/review-deck.pptx "https://x?mimeType=x"' })
   expect(findDeckPdf(T('x', { prompt: 'save the cycle decks to my desktop', tools: [pptx] }))?.detail).toBe('format')
@@ -220,11 +214,11 @@ test('retro-sources: retro input with 3+ tickets, or drafted with no meeting-not
 })
 
 test('turn habit checks run inside checkTurn and every note names its rule with no em dash', () => {
-  const t = { answer: 'Done.', prompt: 'tell me the ask', tools: [ran('Agent', { description: 'x', prompt: 'y' })], permissions: 0 }
+  const t = { answer: 'Done.', prompt: 'tell me the ask', tools: [ran('Agent', { description: 'x', prompt: 'y' })] }
   expect(checkTurn({ ...t, prompt: 'a task for each file' }).map(h => h.check)).toContain('task-each')
   const n = noteText(checkTurn({ ...t, prompt: 'a task for each file' }))
   expect(n).toContain('operating.md § One agent per item or source')
-  const KS = ['tell-owner', 'loop-in', 'personal-work', 'agent-scope', 'typo-guess', 'task-each', 'memory-first', 'proto-quiet', 'pane-width', 'stalled-polish', 'deck-pdf', 'learning-first', 'gtm-count']
+  const KS = ['tell-owner', 'loop-in', 'personal-work', 'agent-scope', 'typo-guess', 'task-each', 'memory-first', 'proto-quiet', 'pane-width', 'deck-pdf', 'learning-first', 'gtm-count']
   for (const k of KS) {
     const s = say({ check: k as never, quote: 'q', detail: 'format' })
     expect(s).toMatch(/\brule\b/)
@@ -235,7 +229,7 @@ test('turn habit checks run inside checkTurn and every note names its rule with 
 test('a turn started by an agent message has no prompt of Robin\'s', () => {
   const t = T('A) paste\nB) rewrite\n\nWhich?', { prompt: 'Another Claude session sent a message: send it to her' })
   expect(checkHabits(t)).toEqual([])
-  expect(checkTurn({ ...t, permissions: 0 }).map(h => h.check)).not.toContain('reask')
+  expect(checkTurn({ ...t }).map(h => h.check)).not.toContain('reask')
 })
 
 test('read-order: one table, one note per row naming its rule', () => {
