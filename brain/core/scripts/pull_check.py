@@ -12,7 +12,12 @@ Fails when:
     next to it (NN-<name>.tsv, .csv or .json), or the output is empty or a header with no row
   - an output file has no query file
   - the README does not name every query file
-  - with --answer: the answer names no file of the folder, names a query or output file the folder
+  - the README has no "- Answer query:" line naming a query file of the folder, or no "- Answer shape:"
+    line; the answer query's output has a context row (a total, subtotal, "all", overall, difference
+    or info row) or uses ROLLUP, CUBE or GROUPING SETS; or the shape pins a row count ("3 rows",
+    "1 row") and the output holds a different number of rows. Totals, breakdowns and the full
+    ranking go in a separate numbered supporting query
+  - with --answer: the answer does not name the answer query, names no file of the folder, names a query or output file the folder
     does not hold, or points at output that was thrown away (nul, /dev/null, a temp or scratch path)
 
 With --answer it also lists, as "note:" lines, numbers in the answer that no saved output holds as a
@@ -38,6 +43,12 @@ CITED_RE = re.compile(r"\b(\d{2}-[A-Za-z0-9_.-]+?(?:\.request\.md|\.sql|\.tsv|\.
 NUM_RE = re.compile(r"(?<![\w.-])\d{1,3}(?:,\d{3})+(?:\.\d+)?(?![\w])|(?<![\w.-])\d+(?:\.\d+)?(?![\w])")
 SKIP_RE = re.compile(r"`[^`]*`|\b\d{4}-\d{2}(?:-\d{2})?(?:[ T]\d{2}:\d{2}(?::\d{2})?)?\b|\b\d{2}-[A-Za-z0-9_.-]+|"
                      r"\b\d{1,2}:\d{2}\b")
+ANSWER_Q_RE = re.compile(r"(?im)^\s*-\s*Answer query:[ \t]*(.*)$")
+SHAPE_RE = re.compile(r"(?im)^\s*-\s*Answer shape:[ \t]*(.*)$")
+SHAPE_N_RE = re.compile(r"(?i)^`?(\d+|one)\s+rows?\b(?!\s+per\b)")
+CONTEXT_ROW_RE = re.compile(r"(?i)^(?:grand[ _]?total|sub[ _]?total|total|overall|all|difference|diff|delta|info|note)"
+                            r"(?:\s*$|\s*[(:\[]|_)")
+ROLLUP_RE = re.compile(r"(?i)\b(?:rollup|cube|grouping\s+sets)\b")
 THROWN_RE = re.compile(r"(?i)(?<![\w/])(?:nul|/dev/null)(?![\w.])|\bscratch/|/tmp/|\\temp\\|%temp%|\$tmpdir")
 
 
@@ -128,6 +139,53 @@ def check_readme(readme: Path, problems: list[str]) -> str:
     return text
 
 
+def check_answer_query(folder: Path, readme_text: str, queries: dict[str, Path], outputs: dict[str, list[Path]],
+                       problems: list[str]) -> Path | None:
+    """The README names the answer query and its shape; its output holds only the rows asked for."""
+    if not readme_text:
+        return None
+    m = ANSWER_Q_RE.search(readme_text)
+    named = CITED_RE.findall(m.group(1)) if m else []
+    q = next((queries[stem(n)] for n in named if stem(n) in queries and queries[stem(n)].name == n), None)
+    if not m or not m.group(1).strip() or m.group(1).strip().startswith("<"):
+        problems.append('README.md has no filled "- Answer query:" line: name the one query whose output answers '
+                        "the question (step 4)")
+    elif q is None:
+        problems.append(f'"Answer query" names no query file of the folder ({m.group(1).strip()[:80]})')
+    shape = SHAPE_RE.search(readme_text)
+    want = None
+    if not shape or not shape.group(1).strip() or shape.group(1).strip().startswith("<"):
+        problems.append('README.md has no filled "- Answer shape:" line: pin the rows and columns asked for, '
+                        'as "<N> rows" or "one row per <thing>" (step 3)')
+    else:
+        n = SHAPE_N_RE.match(shape.group(1).strip())
+        if n:
+            want = 1 if n.group(1).lower() == "one" else int(n.group(1))
+    if q is None:
+        return None
+    sql = q.read_text(encoding="utf-8", errors="replace")
+    if ROLLUP_RE.search(re.sub(r"--[^\n]*", " ", sql)):
+        problems.append(f"{q.name}: the answer query uses ROLLUP, CUBE or GROUPING SETS; it returns only the rows "
+                        "asked for, totals go in a supporting query (step 5)")
+    import csv
+    for o in outputs.get(stem(q.name), []):
+        if o.suffix not in (".tsv", ".csv"):
+            continue
+        with open(o, encoding="utf-8", errors="replace", newline="") as f:
+            rows = [r for r in csv.reader(f, delimiter="\t" if o.suffix == ".tsv" else ",") if any(c.strip() for c in r)]
+        data = rows[1:]
+        for row in data:
+            label = next((c.strip() for c in row if CONTEXT_ROW_RE.match(c.strip())), None)
+            if label:
+                problems.append(f'{o.name}: row "{label[:40]}" is a total or context row; the answer query returns '
+                                "only the rows asked for, context goes in a separate numbered supporting query (step 5)")
+                break
+        if want is not None and len(data) != want:
+            problems.append(f"{o.name}: {len(data)} rows, but the Answer shape pins {want}; a top N returns N rows, "
+                            "the full ranking or breakdown goes in a supporting query (step 5)")
+    return q
+
+
 def check(folder: Path, answer: str | None = None) -> list[str]:
     problems: list[str] = []
     readme_text = check_readme(folder / "README.md", problems)
@@ -163,9 +221,12 @@ def check(folder: Path, answer: str | None = None) -> list[str]:
     for s, outs in outputs.items():
         if s not in queries:
             problems.extend(f"{o.name}: output with no query file ({s}.sql)" for o in outs)
+    answer_q = check_answer_query(folder, readme_text, queries, outputs, problems)
     if answer is not None:
         names = {p.name for p in folder.iterdir() if p.is_file()}
         cited = set(CITED_RE.findall(answer))
+        if answer_q is not None and answer_q.name not in cited:
+            problems.append(f"answer does not name its answer query {answer_q.name} (step 7 source line)")
         if not cited:
             problems.append("answer names no query or output file of the pull folder (step 7 source line)")
         for c in sorted(cited - names):

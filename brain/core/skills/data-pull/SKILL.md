@@ -37,13 +37,16 @@ Config: [`company/data.md`](../../../company/data.md). Schema notes: [`knowledge
    - Metric definition: numerator, denominator, what each counts. Take it from the metric definitions file in `company/data.md` when one exists; never invent a second definition.
    - Time window and as-of date
    - Grain: per account, per user, per day
+   - Answer shape: the rows and columns the question asks for, no more. Rows as `<N> rows` when the question fixes the count (`3 rows` for a top 3, `1 row` for one number or "which X had the most") or `one row per <thing>` (per plan, per arm); then the columns: the label of each row and each number asked for.
    - Falsifier: the result that would prove the expected answer wrong
 4. **Make the folder.** `knowledge/data/<YYYY-MM-DD>-<slug>/` with:
-   - `README.md` from the template below
+   - `README.md` from the template below; its `- Answer query:` line names the one query file whose output answers the question
    - one `NN-<name>.sql` per query, numbered in run order; on the analytics route one `NN-<name>.request.md` per request instead. Check queries (row counts before and after a filter, duplicates, nulls, a sanity count) are numbered files too, in the same run order.
    - one `NN-<name>.tsv` (or `.csv`, or `.json` as the tool returned it) per query, the raw output, header row included
    - nothing else but `answer.md` (step 8): no subfolders, no unnumbered files. The README's Files it uses table names every query file.
 5. **Write and run the SQL** through the `prod-pull` agent. Brief it with the folder path, the file names, the test-account filter and the limits above, and say: every query it runs, checks included, is saved as the next numbered file with its output.
+   - The answer query returns exactly the Answer shape from step 3. No total, subtotal, "all", overall, difference or info row; no ROLLUP, CUBE or GROUPING SETS; no rows past the top N; no split the question did not ask for (per plan under a total, a window split, other countries); no helper columns (rank, sort key, check counts). A top N is `ORDER BY` with a tie-break and `LIMIT N`; a tie at the cut-off is shown by a supporting query and said in the answer.
+   - Context the readout uses (totals, shares of a total, the full ranking, a breakdown, a before-and-after-filter count) is its own numbered supporting query, never extra rows or columns in the answer query.
    - Keep predicates on indexed columns. Never scan a large log or event table without a time bound.
    - A big query is split (per account, per week), never skipped and never given a timeout that drops it
    - An empty output file is a failure, not a zero. A zero is a header row plus a row that says 0.
@@ -55,7 +58,7 @@ Config: [`company/data.md`](../../../company/data.md). Schema notes: [`knowledge
    - The main session writes the `- Checked by:` line in the README, all on that one line: `<agent>, <date>, <pass or fail>: <the verdict's reason in one line>`. The full verdict, word for word, goes in a quote block under it. A second review replaces the line; the first one's fail moves to Known errors.
    - The writer never signs off its own number. A fail goes back to step 5.
 7. **Source every number.** Each quoted number carries: query or request file, newest date in the data, filters, reviewer, pulled date. Example: `412 active accounts (01-active.sql, data to 2026-05-03, test accounts out, checked by audit agent, pulled 2026-05-04)`.
-8. **Check, then report.** Write the answer to `<pull folder>/answer.md` and run `py -3 core/scripts/pull_check.py <pull folder> --answer <pull folder>/answer.md` (`python3` on Mac and Linux). The answer goes out only when the last line is `pull check: passed`: a filled `Checked by` line with a pass, every query numbered with non-empty output, no subfolder, every cited file present. Each `note:` line names a number no saved output holds: show how it is worked out from saved output, or save the query it came from (step 5) and run the check again, or cut it. Then report. Lead with what we learn. Counts are the appendix.
+8. **Check, then report.** Write the answer to `<pull folder>/answer.md` and run `py -3 core/scripts/pull_check.py <pull folder> --answer <pull folder>/answer.md` (`python3` on Mac and Linux). The answer goes out only when the last line is `pull check: passed`: a filled `Checked by` line with a pass, every query numbered with non-empty output, no subfolder, every cited file present, the answer query named and cited, and its output only the rows the Answer shape pins (no total or context row, the pinned row count). Each `note:` line names a number no saved output holds: show how it is worked out from saved output, or save the query it came from (step 5) and run the check again, or cut it. Then report. Lead with what we learn. Counts are the appendix.
    - One learning per line, the number that backs it after it
    - A learning from one account or one session is a lead, not a pattern; say so
    - Then the evidence checks from `core/rules/data.md` § How strong the evidence is: N, confounders, correlation only unless the method shows cause
@@ -98,6 +101,8 @@ Same steps, folder, review and footer as a SQL pull; these replace step 5.
 - Definition: <numerator / denominator, or link to the metric definition>
 - Window: <start> to <end>; newest date in the data: <date>
 - Filters: test accounts out (<filter used>); <other filters>
+- Answer shape: <N rows, or one row per thing>: <the columns asked for>
+- Answer query: <NN-name.sql, the one query whose output answers the question>
 - Checked by: <reviewer agent or person>, <date>, <pass or fail>: <why, one line>
 
   > <the reviewer's verdict, word for word>
@@ -138,6 +143,7 @@ Same steps, folder, review and footer as a SQL pull; these replace step 5.
 | An answer quoted numbers from a check query whose output went to `nul` and was never saved | Hard limit and step 4: every query, checks included, is a numbered file with its output; step 8's `pull_check.py` notes a number no saved output holds |
 | Numbers came from check queries in a `scratch/` subfolder outside the numbered list | Step 4: no subfolders, checks are numbered files; `pull_check.py` fails a subfolder |
 | The audit agent was called, but Checked by was left empty with the verdict in sub-bullets | Step 6: one `Checked by` line with the verdict on it; step 8: `pull_check.py` must pass before the answer goes out |
+| The query named as the answer returned more than was asked: a total row, a per-plan or window split, every country for a top-3 question, ten rows for a top 5 | Step 3 pins the Answer shape; step 5: the answer query returns exactly that, context goes in a separate numbered supporting query; `pull_check.py` fails a total or context row, ROLLUP, or a row count off the pinned one |
 | The reviewer signed off by reading only, since the client writes its output to a file and the reviewer changes nothing | Step 6: the reviewer re-runs every query with output in a temp folder outside the brain; could not re-run is a fail |
 
 ## Learn and improve

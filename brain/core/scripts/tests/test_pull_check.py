@@ -13,6 +13,8 @@ import pull_check as P  # noqa: E402
 README = """# How many active accounts?
 
 - Date pulled: 2026-05-04
+- Answer shape: 1 row: the count
+- Answer query: 01-active.sql
 - Checked by: {checked}
 
 ## Files it uses
@@ -121,6 +123,59 @@ class PullCheckTest(unittest.TestCase):
         notes = [ln for ln in out.splitlines() if ln.startswith("note:")]
         self.assertEqual(len(notes), 1, out)
         self.assertIn("664", notes[0])
+
+    def answer_query(self, sql, tsv, shape="one row per plan"):
+        self.write("01-active.sql", sql)
+        self.write("01-active.tsv", tsv)
+        self.write("README.md", README.format(checked="audit agent, 2026-05-04, pass: fine")
+                   .replace("1 row: the count", shape))
+        return self.run_main()
+
+    def test_answer_query_and_shape_lines_required(self):
+        for line in ("- Answer query: 01-active.sql\n", "- Answer shape: 1 row: the count\n"):
+            self.write("README.md", README.format(checked="audit agent, 2026-05-04, pass: fine").replace(line, ""))
+            code, out = self.run_main()
+            self.assertEqual(code, 1, line)
+            self.assertIn(line.split(":")[0][2:], out)
+        self.write("README.md", README.format(checked="audit agent, 2026-05-04, pass: fine")
+                   .replace("01-active.sql\n- Checked", "02-gone.sql\n- Checked"))
+        code, out = self.run_main()
+        self.assertEqual(code, 1)
+        self.assertIn("names no query file", out)
+
+    def test_answer_query_total_or_context_row_fails(self):
+        for label in ("TOTAL", "Total (paying)", "all", "INFO: free, not paying", "difference_pp (b - a)"):
+            code, out = self.answer_query("SELECT plan, n FROM x\n", f"plan\tn\npro\t300\n{label}\t412\n")
+            self.assertEqual(code, 1, label)
+            self.assertIn("total or context row", out)
+        code, out = self.answer_query("SELECT plan, n FROM x\n", "plan\tn\npro\t300\nAll Hands Co\t112\n")
+        self.assertEqual(code, 0, out)
+
+    def test_answer_query_rollup_fails(self):
+        code, out = self.answer_query("SELECT plan, sum(n) FROM x GROUP BY ROLLUP (plan)\n", "plan\tn\npro\t300\n")
+        self.assertEqual(code, 1)
+        self.assertIn("ROLLUP", out)
+
+    def test_answer_query_row_count_matches_shape(self):
+        tsv = "country\tn\nUS\t91\nUK\t39\nFR\t23\nDE\t20\n"
+        code, out = self.answer_query("SELECT country, n FROM x\n", tsv, shape="3 rows: top 3 countries, count each")
+        self.assertEqual(code, 1)
+        self.assertIn("4 rows, but the Answer shape pins 3", out)
+        code, out = self.answer_query("SELECT country, n FROM x LIMIT 3\n", tsv.rsplit("DE", 1)[0],
+                                      shape="3 rows: top 3 countries, count each")
+        self.assertEqual(code, 0, out)
+        code, out = self.answer_query("SELECT country, n FROM x\n", tsv, shape="one row per country")
+        self.assertEqual(code, 0, out)
+
+    def test_answer_must_name_answer_query(self):
+        self.write("02-split.sql", "SELECT plan, n FROM x\n")
+        self.write("02-split.tsv", "plan\tn\npro\t300\n")
+        self.write("README.md", README.format(checked="audit agent, 2026-05-04, pass: fine")
+                   .replace("| 01-active.tsv", "| 02-split.sql | split |\n| 01-active.tsv"))
+        ans = self.write("../answer.md", "300 pro (02-split.sql)\n")
+        code, out = self.run_main("--answer", str(ans))
+        self.assertEqual(code, 1)
+        self.assertIn("does not name its answer query 01-active.sql", out)
 
     def test_usage(self):
         with contextlib.redirect_stderr(io.StringIO()):
