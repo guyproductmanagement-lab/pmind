@@ -14,7 +14,7 @@ What it does for you:
 
 ## See how data moves through it
 
-[![pmind data flow map: inputs, intake, stores, transforms, checks and outputs, with one path lit](https://guyproductmanagement-lab.github.io/pmind/flow.png)](https://guyproductmanagement-lab.github.io/pmind/)
+[![pmind data flow map: inputs, intake, stores, transforms, checks and outputs, with one path lit](https://guyproductmanagement-lab.github.io/pmind/flow-dark.png)](https://guyproductmanagement-lab.github.io/pmind/)
 
 [Open the interactive map](https://guyproductmanagement-lab.github.io/pmind/). Click any box to light its path, from the inputs that feed it to the outputs it reaches.
 
