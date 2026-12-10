@@ -11,6 +11,11 @@ Fails when:
   - a query file (NN-<name>.sql, or NN-<name>.request.md on the analytics route) has no raw output
     next to it (NN-<name>.tsv, .csv or .json), or the output is empty or a header with no row
   - an output file has no query file
+  - an output has no re-run file next to it (NN-<name>.rerun.tsv next to NN-<name>.tsv: step 6, the
+    reviewer's re-run of the saved query), or the re-run differs from the saved output. TSV and CSV
+    compare the header and the rows in any order (a query without ORDER BY may return rows in another
+    order); JSON compares the parsed value. A re-run file is a review file only: never a source of an
+    answer number, and a re-run file with no saved output fails
   - the README does not name every query file
   - the README has no "- Answer query:" line naming a query file of the folder, or no "- Answer shape:"
     line; the answer query's output has a context row (a total, subtotal, "all", overall, difference
@@ -18,7 +23,8 @@ Fails when:
     "1 row") and the output holds a different number of rows. Totals, breakdowns and the full
     ranking go in a separate numbered supporting query
   - with --answer: the answer does not name the answer query, names no file of the folder, names a query or output file the folder
-    does not hold, or points at output that was thrown away (nul, /dev/null, a temp or scratch path)
+    does not hold, cites a re-run file, or points at output that was thrown away (nul, /dev/null, a temp
+    or scratch path)
 
 With --answer it also lists, as "note:" lines, numbers in the answer that no saved output holds as a
 value, a column total, or a percent or ratio of two values, and that the README fields above
@@ -37,6 +43,7 @@ from pathlib import Path
 
 QUERY_EXT = (".sql", ".request.md")
 OUTPUT_EXT = (".tsv", ".csv", ".json")
+RERUN = ".rerun"  # NN-<name>.rerun.<ext>: the reviewer's re-run of NN-<name>.sql, next to NN-<name>.<ext>
 NAME_RE = re.compile(r"^\d{2}-[A-Za-z0-9][A-Za-z0-9_.-]*$")
 CHECKED_RE = re.compile(r"(?im)^\s*-\s*Checked by:[ \t]*(.*)$")
 CITED_RE = re.compile(r"\b(\d{2}-[A-Za-z0-9_.-]+?(?:\.request\.md|\.sql|\.tsv|\.csv|\.json))\b")
@@ -59,6 +66,39 @@ def stem(name: str) -> str:
     return name
 
 
+def rerun_of(name: str) -> str | None:
+    """NN-<name>.rerun.tsv -> NN-<name>.tsv; None for a file that is not a re-run file."""
+    for ext in OUTPUT_EXT:
+        if name.endswith(RERUN + ext):
+            return name[: -len(RERUN + ext)] + ext
+    return None
+
+
+def read_rows(path: Path) -> list[list[str]]:
+    import csv
+    with open(path, encoding="utf-8", errors="replace", newline="") as f:
+        return [r for r in csv.reader(f, delimiter="\t" if path.suffix == ".tsv" else ",") if any(c.strip() for c in r)]
+
+
+def same_output(saved: Path, rerun: Path) -> str | None:
+    """None when the re-run matches the saved output, else why not. Rows compare in any order."""
+    if saved.suffix == ".json":
+        import json
+        try:
+            a, b = (json.loads(x.read_text(encoding="utf-8", errors="replace")) for x in (saved, rerun))
+        except ValueError as e:
+            return f"not valid JSON ({e})"
+        return None if a == b else "a different result"
+    a, b = read_rows(saved), read_rows(rerun)
+    if not b:
+        return "the re-run is empty"
+    if a[:1] != b[:1]:
+        return "a different header"
+    if len(a) != len(b):
+        return f"{len(b) - 1} rows, the saved output {len(a) - 1}"
+    return None if sorted(a[1:]) == sorted(b[1:]) else "different rows"
+
+
 def output_rows(path: Path) -> int:
     """Data rows in an output file: lines after the header for TSV and CSV, 1 for non-empty JSON."""
     text = path.read_text(encoding="utf-8", errors="replace").strip()
@@ -74,8 +114,8 @@ def output_values(folder: Path) -> tuple[set[float], list[list[float]]]:
     import csv
     values, columns = set(), []
     for o in sorted(folder.glob("*")):
-        if o.suffix not in (".tsv", ".csv") or not o.is_file():
-            continue
+        if o.suffix not in (".tsv", ".csv") or not o.is_file() or rerun_of(o.name):
+            continue  # a re-run file is the review's copy, never a source of a number
         with open(o, encoding="utf-8", errors="replace", newline="") as f:
             rows = list(csv.reader(f, delimiter="\t" if o.suffix == ".tsv" else ","))
         cols: dict[int, list[float]] = {}
@@ -189,13 +229,16 @@ def check_answer_query(folder: Path, readme_text: str, queries: dict[str, Path],
 def check(folder: Path, answer: str | None = None) -> list[str]:
     problems: list[str] = []
     readme_text = check_readme(folder / "README.md", problems)
-    queries, outputs = {}, {}
+    queries, outputs, reruns = {}, {}, {}
     for p in sorted(folder.iterdir()):
         if p.is_dir():
             problems.append(f"{p.name}/: no subfolders; every query that feeds a number is a numbered file "
                             "in the pull folder (step 4)")
             continue
         if p.name in ("README.md", "answer.md"):
+            continue
+        if rerun_of(p.name) and NAME_RE.match(stem(rerun_of(p.name))):
+            reruns[rerun_of(p.name)] = p
             continue
         s = stem(p.name)
         if s == p.name or not NAME_RE.match(s):
@@ -221,6 +264,18 @@ def check(folder: Path, answer: str | None = None) -> list[str]:
     for s, outs in outputs.items():
         if s not in queries:
             problems.extend(f"{o.name}: output with no query file ({s}.sql)" for o in outs)
+            continue
+        for o in outs:
+            r = reruns.get(o.name)
+            if r is None:
+                problems.append(f"{o.name}: no re-run file next to it ({s}{RERUN}{o.suffix}): step 6, the reviewer "
+                                "re-runs every saved query into the pull folder and compares")
+            elif output_rows(o) and (why := same_output(o, r)):
+                problems.append(f"{r.name}: the re-run does not match {o.name} ({why}): a fail, back to step 5")
+    saved = {o.name for outs in outputs.values() for o in outs}
+    for name, r in reruns.items():
+        if name not in saved:
+            problems.append(f"{r.name}: re-run file with no saved output ({name})")
     answer_q = check_answer_query(folder, readme_text, queries, outputs, problems)
     if answer is not None:
         names = {p.name for p in folder.iterdir() if p.is_file()}
@@ -231,6 +286,8 @@ def check(folder: Path, answer: str | None = None) -> list[str]:
             problems.append("answer names no query or output file of the pull folder (step 7 source line)")
         for c in sorted(cited - names):
             problems.append(f"answer cites {c}, which the pull folder does not hold")
+        for c in sorted(c for c in cited if rerun_of(c)):
+            problems.append(f"answer cites {c}, the reviewer's re-run: cite the saved query and its output")
         for m in sorted(set(THROWN_RE.findall(answer))):
             problems.append(f"answer points at output that was not saved ({m}): save that query as a numbered file")
     return problems

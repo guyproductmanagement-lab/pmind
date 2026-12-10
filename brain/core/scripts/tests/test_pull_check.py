@@ -37,10 +37,13 @@ class PullCheckTest(unittest.TestCase):
     def tearDown(self):
         shutil.rmtree(self.dir.parent, ignore_errors=True)
 
-    def write(self, name, text):
+    def write(self, name, text, rerun=True):
+        """Writes the file; an output also gets the reviewer's matching re-run file unless rerun=False."""
         p = self.dir / name
         p.parent.mkdir(parents=True, exist_ok=True)
         p.write_text(text, encoding="utf-8")
+        if rerun and p.parent == self.dir and p.suffix in P.OUTPUT_EXT and not P.rerun_of(p.name):
+            p.with_name(p.stem + P.RERUN + p.suffix).write_text(text, encoding="utf-8")
         return p
 
     def run_main(self, *args):
@@ -176,6 +179,54 @@ class PullCheckTest(unittest.TestCase):
         code, out = self.run_main("--answer", str(ans))
         self.assertEqual(code, 1)
         self.assertIn("does not name its answer query 01-active.sql", out)
+
+    def test_output_without_rerun_fails(self):
+        (self.dir / "01-active.rerun.tsv").unlink()
+        code, out = self.run_main()
+        self.assertEqual(code, 1)
+        self.assertIn("01-active.tsv: no re-run file", out)
+
+    def test_rerun_must_match_saved_output(self):
+        self.write("01-active.rerun.tsv", "n\n413\n")
+        code, out = self.run_main()
+        self.assertEqual(code, 1)
+        self.assertIn("01-active.rerun.tsv: the re-run does not match 01-active.tsv (different rows)", out)
+        self.write("01-active.rerun.tsv", "count\n412\n")
+        self.assertIn("different header", self.run_main()[1])
+        self.write("01-active.rerun.tsv", "n\n412\n412\n")
+        self.assertIn("2 rows, the saved output 1", self.run_main()[1])
+
+    def test_rerun_rows_in_any_order_pass(self):
+        self.write("01-active.tsv", "plan\tn\npro\t300\nfree\t112\n", rerun=False)
+        self.write("01-active.rerun.tsv", "plan\tn\nfree\t112\npro\t300\n")
+        self.assertNotIn("re-run", self.run_main()[1])
+
+    def test_rerun_json_compares_parsed(self):
+        self.write("01-active.json", '{"n": 412, "plan": "pro"}', rerun=False)
+        (self.dir / "01-active.tsv").unlink()
+        (self.dir / "01-active.rerun.tsv").unlink()
+        self.write("01-active.rerun.json", '{"plan":"pro","n":412}')
+        self.assertEqual(self.run_main()[0], 0)
+        self.write("01-active.rerun.json", '{"plan":"pro","n":411}')
+        self.assertIn("a different result", self.run_main()[1])
+
+    def test_rerun_without_saved_output_fails_and_is_no_stray_file(self):
+        self.write("02-gone.rerun.tsv", "n\n1\n")
+        code, out = self.run_main()
+        self.assertEqual(code, 1)
+        self.assertIn("02-gone.rerun.tsv: re-run file with no saved output", out)
+        self.assertNotIn("not a numbered", out)
+
+    def test_rerun_is_no_source_of_answer_numbers(self):
+        self.write("02-extra.rerun.tsv", "n\n999\n")  # a re-run file only: 999 must still be a note
+        ans = self.write("../answer.md", "412 active accounts, 999 before filters (01-active.sql)\n")
+        _, out = self.run_main("--answer", str(ans))
+        self.assertTrue(any("999" in ln for ln in out.splitlines() if ln.startswith("note:")), out)
+        (self.dir / "02-extra.rerun.tsv").unlink()
+        ans.write_text("412 active accounts (01-active.sql, 01-active.rerun.tsv)\n", encoding="utf-8")
+        code, out = self.run_main("--answer", str(ans))
+        self.assertEqual(code, 1)
+        self.assertIn("the reviewer's re-run", out)
 
     def test_usage(self):
         with contextlib.redirect_stderr(io.StringIO()):

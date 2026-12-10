@@ -27,7 +27,7 @@ Which system owns each number, what counts as evidence, and the checks a number 
 
 ## Before a number is quoted
 
-- A separate agent that did not write the query reviews it: joins, date window, grain, test accounts excluded. It re-runs the saved query read-only, output outside the repo, and compares it to the saved output
+- A separate agent that did not write the query reviews it: joins, date window, grain, test accounts excluded. It re-runs the saved query read-only, output to `NN-<name>.rerun.<ext>` next to the saved output in the pull folder (the only files it writes), and compares the two
 - Every query whose numbers reach the answer, checks included, is saved as a file with its output; a number from an unsaved query is never quoted
 - The writer never signs off its own number
 - Every reported number carries a footer: query or tool call (file path), newest date in the data, filters, reviewer, pulled date
