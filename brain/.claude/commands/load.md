@@ -69,7 +69,7 @@ Report one line: receipts compared, edits logged, skipped and why, and each rece
 
 ## Notes
 
-- `/load` commits only what the reads, silent edits and done-log write, each by path, never `-a`; it pushes only to `origin`, never to `upstream`
+- `/load` commits only what the reads, silent edits and done-log write, each by path, never `-a`; it pushes only to `origin`, never to `upstream`, and only when PERSONAL.md § Commits, the `Push after commit:` row, is `to origin when it exists` (default)
 - Background by default: work that takes more than a moment runs in the background and control comes back to the owner; work that needs a login or a decision runs in the foreground, said in one line
 
 ## Learn and improve

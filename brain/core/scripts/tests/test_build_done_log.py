@@ -65,7 +65,8 @@ class DoneLogTest(unittest.TestCase):
         (self.brain / "personal").mkdir()
         (self.brain / "personal" / "PERSONAL.md").write_text(
             "# Personal config\n\n## Cadence settings\n\n- Work week: Sunday to Thursday\n"
-            "<!-- comment -->\n- Done log skip word: keep out of the log\n", encoding="utf-8")
+            "<!-- comment -->\n- Done log skip word: keep out of the log\n"
+            "\n## Commits\n\n- Automatic commit subjects: `^Archive`, `^Brain audit`\n", encoding="utf-8")
         self.log = self.brain / "knowledge" / "org" / "done-log.md"
         self.log.parent.mkdir(parents=True)
         self.log.write_text("# Done log\n\nIntro line.\n\n| Date | Outcome | Type | State | Evidence |\n"
@@ -91,6 +92,14 @@ class DoneLogTest(unittest.TestCase):
         # Monday start, the default.
         self.assertEqual(B.last_full_week(dt.date(2026, 12, 7)), (dt.date(2026, 11, 30), dt.date(2026, 12, 6)))
         self.assertEqual(B.last_full_week(dt.date(2026, 12, 6)), (dt.date(2026, 11, 23), dt.date(2026, 11, 29)))
+
+    def test_personal_noise_reads_the_row_and_skips_a_placeholder(self):
+        self.assertEqual(B.personal_noise(self.brain), ["^Archive", "^Brain audit"])
+        (self.brain / "personal" / "PERSONAL.md").write_text(
+            "- Automatic commit subjects: <`^regex`, `^regex` / none>\n", encoding="utf-8")
+        self.assertEqual(B.personal_noise(self.brain), [], "the template placeholder filters nothing")
+        (self.brain / "personal" / "PERSONAL.md").write_text("- Automatic commit subjects: none\n", encoding="utf-8")
+        self.assertEqual(B.personal_noise(self.brain), [])
 
     def test_week_start_reads_personal_work_week(self):
         self.assertEqual(B.week_start(self.brain), 6)

@@ -61,15 +61,15 @@ test('a draft move nothing links to adds nothing', async ($, on) => {
   expect((await bash($, 'mv drafts/x.md drafts-archive/x.md')).additionalContext).toEqual(['from beneath'])
 })
 
-test('a recent commit that archives with no work-log line warns', async ($, on) => {
+test('a recent commit that archives with no archive log line warns', async ($, on) => {
   world(on, { show: 'R100\tdrafts/x.md\tdrafts-archive/x.md\nM\tINDEX.md' })
   const r = await bash($, 'git commit -m "archive x"')
-  expect(r.additionalContext[1]).toContain('archive-check: the last commit archived 1 draft path with no line in knowledge/org/work-log.md')
+  expect(r.additionalContext[1]).toContain('archive-check: the last commit archived 1 draft path with no line in archive/README.md § Log')
   expect(r.additionalContext[1]).toContain('  - drafts-archive/x.md')
 })
 
 const QUIET: [string, Opts][] = [
-  ['with the work-log line', { show: 'R100\tdrafts/x.md\tdrafts-archive/x.md\nM\tknowledge/org/work-log.md' }],
+  ['with the archive log line', { show: 'R100\tdrafts/x.md\tdrafts-archive/x.md\nM\tarchive/README.md' }],
   ['an hour old', { show: 'R100\tdrafts/x.md\tdrafts-archive/x.md', commitAt: NOW - 3_600_000 }],
   ['with no archive', { show: 'M\tINDEX.md' }],
   ['in another repo', { show: 'R100\tdrafts/x.md\tdrafts-archive/x.md', top: '/Users/user/Projects/acme-site' }],

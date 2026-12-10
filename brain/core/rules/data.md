@@ -28,7 +28,7 @@ Which system owns each number, what counts as evidence, and the checks a number 
 - Never raise confidence on one correlational signal
 - A pattern across samples names each sample's type; never label them all by the majority
 - A data quirk our sources cannot explain: park the cause in one line, with what would settle it, and use the clean part of the data
-- A number that moved between two dated files is not a discrepancy: report the latest, note the earlier one is superseded, and stop
+- A number that moved between two dated files is not a discrepancy: report the latest, note the earlier one is superseded, and stop. On the same fact, the most recent data pull beats older engineering comments, sales sheets, ticket-tool text and brain prose.
 
 ## Before a number is quoted
 

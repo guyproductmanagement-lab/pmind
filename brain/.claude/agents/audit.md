@@ -2,7 +2,7 @@
 name: audit
 description: Diagnose why something fails or drifts, review a draft against a rule set, and say whether it can be fixed. No edits.
 color: purple
-model: opus
+model: inherit
 effort: high
 ---
 

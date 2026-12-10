@@ -22,9 +22,7 @@ What an artifact must look like. The banlist and tightening tests are in AGENTS.
 
 ## Diagrams
 
-- Top to bottom bands, full width, large text
-- No wide left-to-right graphs: they scale down to fit and become unreadable
-- No free force layouts
+- Diagrams stay readable at the width they render: large text; a graph too wide to read at that width becomes top-to-bottom bands
 
 ## PRD layout
 

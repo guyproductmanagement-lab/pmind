@@ -28,8 +28,8 @@ Act and tell.
 <!-- save and ask (default): a new idea the owner drops mid-session is not a go; save it to the brain and ask. build: under Act and tell, treat it as a go and design or build it (AGENTS.md § Design before build). -->
 - Done means: owner reviewed
 <!-- owner reviewed (default): no ticket or project is done until the owner says they reviewed it, whatever its status says. status: done when the ticket tool says so. Either way the brain gives the status and says whether the owner reviewed it. -->
-- Estimate first for work over: 1 hour
-<!-- Work that looks longer than this gets a time estimate, the owner's own steps included, before it starts. 0 turns it off. -->
+- Estimate first for work over: 0
+<!-- 0 (default): off. Or a length, e.g. 1 hour: work that looks longer than this gets a time estimate, the owner's own steps included, before it starts. -->
 - Audit fixes: wait for my answers
 <!-- wait for my answers (default): an audit lists what it found and the owner answers it in one batch (the brain-audit skill). fix as found: every defect found is fixed in the same run, and the reply lists what changed. -->
 
@@ -58,6 +58,8 @@ Act and tell.
 - Vocabulary: plain words
 <!-- plain words (default): your words and the team's, or plain everyday ones; never a label the brain coined.
   my words only: never give you a word you have not used yourself; a coined label is replaced by your own word. -->
+- People metrics: never
+<!-- never (default): never propose man-hours, per-person time or per-person productivity; measure the work and its outcomes. allowed: this line is off. -->
 - Notes and short fields: plain sentences
 <!-- plain sentences (default): short fields read as short sentences.
   telegraphic: notes and short fields drop articles and lead-ins, and "X = Y" pairs are fine. -->
@@ -69,7 +71,7 @@ Act and tell.
 - Voice examples: [`voice-examples.md`](./voice-examples.md)
 <!-- Real text you sent, verbatim. The slack-post skill and /deslop match their register and sentence shape. -->
 - Words I never use: <list>
-<!-- Your own banlist, comma separated: words you dislike beyond the AI-tell list in AGENTS.md § De-slop. The vocab-ruled-out check (company/checks.json) warns on each one in a reply, a ship and a send. -->
+<!-- Your own banlist, comma separated: words you dislike beyond the AI-tell list in AGENTS.md § De-slop. The never-words check (company/checks.json) warns on each one in a reply, a ship and a send. -->
 - Words I always use: <list, e.g. "connected" not "wired">
 <!-- The bullet marker for tickets is a ticket-tool setting: COMPANY.md § Ticket defaults. -->
 
@@ -171,7 +173,7 @@ Act and tell.
 - Note-mode reply: `·`
 <!-- The only reply in note-taking mode (the notes skill). Default a bare dot; e.g. "noted". -->
 - Paste-ready text also goes to the clipboard: no
-<!-- no (default): text in a fence only. yes: also copied to the clipboard. The reply-check mod, if installed, flags paste-ready text with no clipboard copy either way. -->
+<!-- no (default): text in a fence only. yes: also copied to the clipboard. The reply-check clipboard check runs only when a checks.json row with id clipboard is present; with no, leave that row out. -->
 - Run costs in replies: show
 <!-- show (default) / hide: no cost of a run, agent, job, eval or API call in a reply; logs may keep it. -->
 - Approved reply examples: <path / none>

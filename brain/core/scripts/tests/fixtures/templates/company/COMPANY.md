@@ -92,7 +92,7 @@ Read at the start of every session, after AGENTS.md. Fill every `<...>` field. L
 <!-- The milestone name style (core/rules/ticket-writing.md, PRD check T23). Default "M1: <outcome>", in time order. -->
 <!-- Jira only: the project key and issue type a new ticket gets. Other ticket tools: none. -->
 - Assignee on tickets the owner asks for: none
-<!-- none (default): no assignee, like every other ticket. the owner: a ticket the owner asked for is assigned to the owner. -->
+<!-- none (default): no assignee, like every other ticket. the owner: a ticket the owner asked for is assigned to the owner; this also needs assignees left out of § Write gates, "Never add to a ticket or project without being asked", or the gate flags the assignee. -->
 - Issues under a project: the brain drafts them
 <!-- the brain drafts them (default, /tickets). engineers write them: a new project ships as a description plus milestones, and the brain creates no issues under it. -->
 

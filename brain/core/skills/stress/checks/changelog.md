@@ -29,7 +29,7 @@ Read by the `stress` skill, type changelog; the only place these checks live. Re
 4. In scope: the item fits a section of the changelog scope (release-notes § Scope); with the default preset, no bug label and no fix wording in the source
 5. In the window: live date inside the changelog window, and not in the last sent post; every UI element a line names is new in the window
 6. Nothing missed: a change live for every customer in the window that the post leaves out
-7. Names the screen: each item names the screen where a customer sees it; a graph-only, allowlisted, tests-only or merged-after-window item fails
+7. Names the screen: each item names the screen where a customer sees it; a tests-only item, or one with no screen, fails
 
 ## Owner's rulings
 

@@ -26,7 +26,7 @@ Default order, until the owner's own examples say otherwise:
 
 - Voice comes from personal/voice-examples.md. With no examples there, the default is: first person ("I checked"), "we" for the company, say how the work was done, admit gaps
 - In the owner's voice, claim only what the owner did: before any first-person verb (read, checked, reviewed, went through), check the owner did it. The brain's work is "we". Owning a file is not having written it.
-- Never say where a fact is recorded ("marked Lost in the tracker", "per the sales post"); state the fact
+- Never cite where a fact is recorded ("marked Lost in the tracker", "per the sales post"); state the fact. Saying what you checked and how (announcement step 5) stays.
 - Numbers carry the problem; no adjectives doing the work
 - Posts stay plain, not chatty
 - Emoji and exclamation marks per PERSONAL.md § Writing taste

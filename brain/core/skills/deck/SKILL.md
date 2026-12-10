@@ -39,7 +39,7 @@ Worked example: [`examples.md`](./examples.md).
    - deck.md § Sources, the `Roadmap sheet is the whole project list:` row says `yes`: every project list (all-hands, roadmap, period start) comes from the roadmap sheet only, and nothing off it gets a slide; skip the next line and the owner-named line below. `no` (default, or no row): go on
    - Add ticket-tool projects with work in the next period, every team; never only the last deck's list
    - Items the last deck listed as starting, with no real work this period: list them as planned and not started, by team. Paused or unstaffed items get no line
-   - Real work, and the period an item "started", is the first start on a real engineering ticket; placeholders, design docs, research-only and never-started tickets do not count
+   - Real work, and the period an item "started", follow deck.md § Sources, the `Counts as started:` row. `engineering ticket` (default, or no row): the first start on a real engineering ticket; placeholders, design docs, research-only and never-started tickets do not count. `ticket or developer research`: a developer's research or spike work counts as the start too
    - Who works on what comes from the team's plan of record first; the ticket tool and chat only fill a blank cell, and the slide says so
    - An item that finished one milestone shows its next milestone as its own starting slide
    - Work the owner names gets a slide even with no ticket; source it from tickets and team chat
@@ -56,7 +56,7 @@ Worked example: [`examples.md`](./examples.md).
    - Slides row of COMPANY.md § Work tools is none, PowerPoint, Keynote or any tool with no write connector: this file is the deck. Show it and stop; the owner pastes it
 7. **Write to Google Slides, only on the owner's yes** (COMPANY.md § Write gates). Needs the Slides connector the Slides row names, tested by `/connect`.
    - Show the slide titles and the target first: a copy of the model deck, or a new deck on the theme in § Deck look
-   - Model deck in Slides: copy it through the Drive or Slides connector, named `<kind> <period>`, where period is the deck's own number, never the number of the period it reports on; never edit the model itself
+   - Model deck in Slides: copy it through the Drive or Slides connector, named `<kind> <period>`, the period named as the last deck of the kind names it; never edit the model itself
    - No model deck in Slides: create a blank deck on the theme in § Deck look, one slide per `## ` heading
    - Fill each slide's text boxes from its `## ` section; layouts, colours, fonts and logo come from the theme, no hand-set styling
    - Speaker notes from each `Notes:` line

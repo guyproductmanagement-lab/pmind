@@ -26,8 +26,8 @@ Demo data per prototype.md § Demo data: fictional company, app enums, every id 
 Checks: <type check>; <demo build>; headless browser only, never a visible one.
   Screenshot pairs in <scratchpad>/<item>-compare/: flag off vs on, reference vs result.
 Serve checks on a free port in <range>; stop it when done.
-Commit on proto-<item>, push the branch. Do not merge or publish.
-Never edit the base folder. Never stash, reset, restore or checkout there. The product repo is read only.
+Commit on proto-<item> by path (`git commit -m "..." -- <paths>`), never -a; push the branch. Do not merge or publish.
+Never edit the base folder. Never stash, reset, restore, checkout or clean there. The product repo is read only.
 No writes to chat, ticket tool or sheets.
 Report in under 8 lines: what you built, files, branch sha, checks, screenshot folder, gaps, design system spots you could not keep.
 ```
@@ -45,7 +45,7 @@ Conflicts in flag declarations, the flag panel, design system docs, navigation o
 git push origin <base branch>. Publish per company/prototype.md § Publish.
 Deploy check and bundle check per § Publish; both must pass.
 Remove each merged worktree with no changes; stop servers in <range> that serve them.
-Never open a visible browser. Never stash, reset, restore or checkout work you did not make.
+Never open a visible browser. Never stash, reset, restore, checkout or clean work you did not make.
 Report: conflicts, base sha, publish sha, deploy status, flags listed, worktrees removed.
 ```
 

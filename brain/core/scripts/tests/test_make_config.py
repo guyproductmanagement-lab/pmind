@@ -369,6 +369,12 @@ class MakeConfigTest(unittest.TestCase):
         self.assertEqual(make_config.choice("Title Case", "prdHeaders"), "title case")
         self.assertEqual(d["deslop"], "always")
         self.assertEqual(make_config.choice("on ask", "deslop"), "on ask")
+        self.assertEqual(make_config.choice("on ask. Run /deslop only when I ask", "deslop"), "on ask",
+                         "a full stop after the choice still reads as the choice")
+        self.assertEqual(make_config.choice("zero (Pat, 2026-01-02: \"none\"); never", "emDashes"), "zero")
+        self.assertEqual(make_config.choice("always-ish", "deslop"), "always")
+        self.assertEqual(make_config.choice("dropped", "bulletPeriods"), "keep", "a longer word is not the choice")
+        self.assertEqual(make_config.choice("drop.", "bulletPeriods"), "drop")
         self.assertEqual(make_config.choice("<always / on ask>", "deslop"), "always")
 
     def test_parsers(self):
@@ -702,9 +708,18 @@ class LayersTest(unittest.TestCase):
         self.assertEqual(c["agentColors"], {})
         self.assertEqual(c["browser"], {"macApp": ""})
         self.assertEqual(c["commits"], {"skip": []})
-        self.assertEqual(c["replies"], {"callsPerQuestion": "all in one ask", "freeTextPointer": False, "runCosts": "show"})
+        self.assertEqual(c["replies"], {"callsPerQuestion": "all in one ask", "freeTextPointer": False})
         self.assertEqual(make_config.reply_keys("- Calls per question: one at a time\n- Free-text pointer in questions: yes\n- Run costs in replies: hide\n"),
-                         {"callsPerQuestion": "one at a time", "freeTextPointer": True, "runCosts": "hide"})
+                         {"callsPerQuestion": "one at a time", "freeTextPointer": True})
+        self.assertEqual(c["autonomy"], {"newIdea": "save and ask"})
+        self.assertEqual(c["deck"], {"slides": ""}, "the deck.md placeholder sets no slide count")
+        deck = self.tmp / "deck.md"
+        for value, want in (("4 to 5 (Pat, 2026-01-02)", "4-5"), ("4-5", "4-5"), ("6", "6"), ("none", "")):
+            deck.write_text(f"## Deck look\n\n- Slide count for a meeting deck: {value}\n", encoding="utf-8")
+            self.assertEqual(make_config.deck_keys(deck), {"slides": want}, value)
+        self.assertEqual(make_config.autonomy_keys("Act and tell.\n\n- New idea mid-session: build\n"), {"newIdea": "build"})
+        self.assertEqual(make_config.autonomy_keys("Propose and wait.\n\n- New idea mid-session: build\n"), {"newIdea": "save and ask"},
+                         "build applies only under Act and tell")
         self.assertEqual(c["fanOut"], {"threshold": 8, "block": False}, "placeholders take the defaults")
 
 

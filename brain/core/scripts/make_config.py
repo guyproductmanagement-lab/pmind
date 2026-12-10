@@ -43,9 +43,15 @@ Keys from the layers (docs/mods.md § brain.config.json has the first set):
   deniedAgentTypes  PERSONAL § Agents, "Denied agent types"; "untyped" is a call with no type,
                     a trailing * a prefix
   replyExamples     PERSONAL § Replies, "Approved reply examples"
-  replies           PERSONAL § Replies: {callsPerQuestion, freeTextPointer, runCosts}, from "Calls per
-                    question" (all in one ask / one at a time), "Free-text pointer in questions"
-                    (yes/no) and "Run costs in replies" (show / hide); for a check row's whenConfig
+  replies           PERSONAL § Replies: {callsPerQuestion, freeTextPointer}, from "Calls per
+                    question" (all in one ask / one at a time) and "Free-text pointer in questions"
+                    (yes/no); for a check row's whenConfig
+  deck              company/deck.md § Deck look: {slides}, "Slide count for a meeting deck" as "lo-hi"
+                    ("4 to 5" gives "4-5"); unset gives "", no check. ship.py reads it for a kind
+                    whose front matter says slides: config
+  autonomy          PERSONAL § Autonomy setting: {newIdea}, "New idea mid-session" (save and ask /
+                    build); build reads as save and ask under Propose and wait. The context mod's
+                    mid-task note reads it
   titles            PERSONAL § Titles: {rulesFile, examplesKept}
   private           PERSONAL § Private paths: camelCase(What) -> [paths]
   machines          PERSONAL § Machines: <machine> -> {platform, deniedAgentTypes, deniedCommands,
@@ -142,10 +148,11 @@ WRITING_CHOICES = {
 
 def choice(value: str | None, key: str) -> str:
     """A Writing taste value read as one of WRITING_CHOICES[key] (its first words), else the default.
-    "as in the template" reads as template."""
+    "as in the template" reads as template. Any non-letter may follow the choice, so "on ask. Run
+    /deslop only when ..." reads as on ask."""
     v = (clean(value) or "").lower().strip('"').strip()
     for c in WRITING_CHOICES[key]:
-        if v == c or v.startswith(c + " ") or v.startswith(c + ",") or (c == "template" and "template" in v):
+        if re.match(rf"{re.escape(c)}(?![a-z])", v) or (c == "template" and "template" in v):
             return c
     return DEFAULT_WRITING[key]
 
@@ -1064,7 +1071,7 @@ def generate(brain: Path, warn=lambda msg: None, live_tools: list[str] | None = 
     }
 
 
-REPLY_CHOICES = {"callsPerQuestion": ("all in one ask", "one at a time"), "runCosts": ("show", "hide")}
+REPLY_CHOICES = {"callsPerQuestion": ("all in one ask", "one at a time")}
 
 
 def reply_keys(replies: str) -> dict:
@@ -1073,8 +1080,26 @@ def reply_keys(replies: str) -> dict:
         v = (clean(field(replies, row)) or "").lower()
         return next((c for c in REPLY_CHOICES[key] if v.startswith(c)), REPLY_CHOICES[key][0])
     return {"callsPerQuestion": pick("Calls per question", "callsPerQuestion"),
-            "freeTextPointer": yes(field(replies, "Free-text pointer in questions"), False),
-            "runCosts": pick("Run costs in replies", "runCosts")}
+            "freeTextPointer": yes(field(replies, "Free-text pointer in questions"), False)}
+
+
+def deck_keys(path: Path) -> dict:
+    """company/deck.md § Deck look, "Slide count for a meeting deck": {slides: "lo-hi"}, "" when unset."""
+    v = clean(field(sections(read(path)).get("Deck look", ""), "Slide count for a meeting deck")) or ""
+    m = re.match(r"(\d+)(?:\s*(?:-|to)\s*(\d+))?\b", v.lower())
+    if not m:
+        return {"slides": ""}
+    lo, hi = int(m.group(1)), int(m.group(2) or m.group(1))
+    return {"slides": f"{lo}-{hi}" if hi != lo else str(lo)}
+
+
+def autonomy_keys(body: str) -> dict:
+    """PERSONAL § Autonomy setting: {newIdea}. "build" holds only under Act and tell (AGENTS.md
+    § Design before build); anything else, and Propose and wait, read as "save and ask"."""
+    v = (clean(field(body, "New idea mid-session")) or "").lower()
+    mode = next((l.strip().lower() for l in body.split("\n") if l.strip() and not l.strip().startswith(("-", "*"))), "")
+    build = re.match(r"build(?![a-z])", v) is not None and not mode.startswith("propose and wait")
+    return {"newIdea": "build" if build else "save and ask"}
 
 
 def fan_out(agents: str) -> dict:
@@ -1195,6 +1220,8 @@ def layer_keys(brain: Path, layers: Layers, company: dict, personal: dict, warn,
         "agentLines": clean(field(agents, "Agent lines file")) or "",
         "replyExamples": clean(field(replies, "Approved reply examples")) or "",
         "replies": reply_keys(replies),
+        "autonomy": autonomy_keys(personal.get("Autonomy setting", "")),
+        "deck": deck_keys(layers.company_file.parent / "deck.md"),
         "titles": {
             "rulesFile": clean(field(titles, "Title rules file")) or "",
             "examplesKept": number(field(titles, "Examples kept"), DEFAULT_EXAMPLES_KEPT),

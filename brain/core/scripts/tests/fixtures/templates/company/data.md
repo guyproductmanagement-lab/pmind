@@ -61,5 +61,5 @@ Read by the `data-pull` skill and the `prod-pull` agent before any query. Fill e
 <!-- A pull of the same definition newer than this answers the question again (the data-pull skill, step 2). -->
 - Sample-ratio check: 10% off the planned split
 <!-- Experiment arms whose exposure fails this test against the planned split: the readout may be broken (data-pull readout, analysis check 6). 10% off the planned split (default): an arm further than this share from its planned exposure fails. Or a chi-square test, e.g. "chi-square p < 0.001", the standard sample-ratio test: the readout works the p-value out from the exposure counts. -->
-- Stuck-query check every: 10 minutes
-<!-- While a pull runs, list the running queries with their elapsed time this often and report a stuck one; never kill it (the prod-pull agent). 0 turns it off. -->
+- Stuck-query check every: 0
+<!-- 0 (default): off. Or a span, e.g. 10 minutes: while a pull runs, list the running queries with their elapsed time this often and report a stuck one; never kill it (the prod-pull agent). -->

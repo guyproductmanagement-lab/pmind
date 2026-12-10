@@ -56,7 +56,7 @@ Then cut what no rule sees: two sections on the same ground are one; a table and
 python3 <brain>/core/scripts/deslop_facts.py verify /tmp/deslop-before-$(basename <file>) <file>
 ```
 
-- Exit 0: report the `words before -> after` line, unless PERSONAL.md § Tightening strength, the `Report the cut:` row, says `final text only` (default `word count before and after`): then the reply shows the result alone, with no review rounds, flags, receipts or cut shares; the checks still run and 4b's result lines still go to the caller
+- Exit 0: report per the `Report the cut:` row (AGENTS.md § Tightening is measured); 4b's result lines still go to the caller
 - Exit 1: a fact or quoted line went missing. Restore it and cut elsewhere
 - Exit 2: under the floor (PERSONAL.md § Tightening strength). Go again
 - The owner asked to add content: `--grew "<the ask, in their words>"`

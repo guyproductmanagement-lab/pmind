@@ -2,7 +2,7 @@
 name: code-read
 description: Optional. Read-only answer from the company codebase, cited as path:line at a commit. Needs COMPANY.md § Work tools "Code host" or "Code repo".
 color: cyan
-model: opus
+model: inherit
 effort: medium
 ---
 

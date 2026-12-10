@@ -1,5 +1,5 @@
 // The texts the context mod adds, as the model reads them. Nothing reaches the prompt the person
-// sees. Owner name and rule homes come from brain.config.json (owner.name, checks.<id>.rule),
+// sees. Rule homes and settings come from brain.config.json (checks.<id>.rule, autonomy, fanOut),
 // never from this file.
 
 export const MOD = 'context'
@@ -22,8 +22,8 @@ const ruleTail = (rule: string | undefined) => (rule ? ` Rules: ${rule}.` : '')
 
 /** On a multi-part work ask of the owner's (not on plain questions). `limit` is config fanOut.limit,
  *  one sentence on how many agents may run at once (a CPU cap, say); none set adds nothing. */
-export const fanOutGate = (owner: string | undefined, rule: string | undefined, limit?: string): string =>
-  `FAN-OUT (${owner ? `${owner}'s` : "the owner's"} standing order): fan work that splits into independent pieces out to parallel background agents, one per piece, without asking. ` +
+export const fanOutGate = (rule: string | undefined, limit?: string): string =>
+  `FAN-OUT: fan work that splits into independent pieces out to parallel background agents, one per piece, without asking. ` +
   (limit && limit.trim() !== '' ? `${limit.trim().replace(/\.?$/, '.')} ` : '') +
   `Stay solo only for a sequential chain, shared state or trivial work. Give the verdict in one line: N agents, or solo because X.${ruleTail(rule)}`
 
@@ -34,9 +34,14 @@ export const correctionCheck = (index: string | undefined): string =>
   `Write or harden a rule (its rules file plus its line in ${index ?? 'the rules index'}, or edit the existing one) only for judgment no mod or skill can carry, ` +
   "and add the current date to its Recurred: line if the rule already existed."
 
-/** On a prompt of the owner's while a background agent runs. */
+/** On a prompt of the owner's while a background agent runs. `newIdea` is config autonomy.newIdea,
+ *  PERSONAL.md § Autonomy setting, New idea mid-session: "build" treats a new idea as a go, anything
+ *  else (the default, "save and ask") saves it and asks. */
 export const MID_TASK_ASK =
   'this ask came mid-session: if it is a new idea, save it to the brain and ask before building it; if it is a direct instruction, do it'
+export const MID_TASK_BUILD =
+  'this ask came mid-session: if it is a new idea, treat it as a go and design or build it (AGENTS.md § Design before build); if it is a direct instruction, do it'
+export const midTaskAsk = (newIdea: unknown): string => (newIdea === 'build' ? MID_TASK_BUILD : MID_TASK_ASK)
 
 export const REPLY_EXAMPLES_FRAME = 'Write like these approved replies:'
 

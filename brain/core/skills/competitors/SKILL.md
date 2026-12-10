@@ -52,14 +52,14 @@ Before step 1 of any section, read this skill's rules folder and lessons file, f
 ## B. Refresh
 
 1. **Coverage list first.** Every competitor the last gaps file covered (newest file by the gaps name in COMPANY.md § Paths, read its `## Coverage`), plus every Tier 1 and Tier 2 file, plus every competitor with a local copy (A.2a). Write the list at the top of the new file under `## Coverage`, one status per name: new evidence (link), nothing new after <date> (newest page checked), or could not check (why). "Not re-checked" is never a status.
-2. **Fan out.** More than about 8 names: one background `research` agent per 5 competitors, all in one message:
+2. **Fan out.** One background `research` agent per competitor, all in one message (AGENTS.md § Fan out); leftovers go to the first agent free:
 
    ```text
    You are a subagent. Do not load the brain AGENTS.md or INDEX.md. Em dashes per PERSONAL.md § Writing taste. Read only; write nothing.
-   Competitors: <5 names>. For each: its local copy if it has one, read by this absolute path: <path> (Grep skips gitignored folders, so search by that path), then its changelog, blog, docs and product pages.
+   Competitor: <name>. Its local copy if it has one, read by this absolute path: <path> (Grep skips gitignored folders, so search by that path), then its changelog, blog, docs and product pages.
    Report every product feature dated after <baseline date>, with URL and date. Scope: <COMPANY.md § Competitor tiers, Competitor scope>; with product only, no deals, pricing, funding or customer stories.
    Nothing new: say "nothing dated after <date>" and name the newest dated page you saw. Could not open a source: say which and why.
-   Output per competitor: name | status | feature, date, URL (one line each).
+   Output: name | status | feature, date, URL (one line each).
    ```
 
 3. **Capture.** The main session saves each new page into `source/competitors/<name>/` (A.2), then update the canonical file: a dated section on top, newest first. A newer source that contradicts an older read wins; keep the older line with its date.

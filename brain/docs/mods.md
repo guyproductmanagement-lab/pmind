@@ -25,9 +25,12 @@ claude plugin install <name>@pmind                          # once per mod
   "ticketTool": { "connectorPrefix": "<mcp__...__>", "bulletMarker": "*", "noDates": true, "noAssignees": true },
   "chat": { "connectorPrefix": "<mcp__...__>", "sendTools": ["<send tool names>"] },
   "writing": { "emDashes": "allowed", "bareLines": false, "bulletPeriods": "keep", "bulletCeiling": 30, "floorPercent": 10,
-               "emoji": "none", "exclamation": "allowed", "prdHeaders": "template", "neverWords": [] },
+               "emoji": "none", "exclamation": "allowed", "prdHeaders": "template", "neverWords": [], "deslop": "always" },
+  "replies": { "callsPerQuestion": "all in one ask", "freeTextPointer": false },
+  "autonomy": { "newIdea": "save and ask" },
+  "deck": { "slides": "" },
   "index": { "maxBytes": 15360, "maxLines": 160 },
-  "fanOut": { "threshold": 8, "block": true },
+  "fanOut": { "threshold": 8, "block": false },
   "draftsDir": "drafts",
   "receiptsDir": "~/.claude/deslop-receipts"
 }
@@ -37,6 +40,8 @@ claude plugin install <name>@pmind                          # once per mod
 - `fanOut.block`: `true` denies one call at twice the threshold; `false` or unset sends a second note instead
 - `fanOut.limit`: one sentence the fan-out note adds on how many agents may run at once, for example "Keep total machine CPU under 90%."
 - `checks.<id>.off`: `true` turns the context mod's fan-out, correction or mid-task note off
+- `autonomy.newIdea`: `build` makes the context mod's mid-task note treat a new idea as a go; `save and ask` (default) saves it and asks
+- `deck.slides`: the slide range ship.py checks a deck against (`4-5`); empty (default) checks nothing
 - `writing`: PERSONAL.md § Writing taste and § Tightening strength; deslop.py, ship.py, deslop_facts.py and the checks.json rows (`whenConfig`, `unlessConfig`, `configWords`) read it, so taste is set there and nowhere in the engine
 - The file is generated per brain and git ignores it
 
@@ -58,7 +63,11 @@ claude plugin install <name>@pmind                          # once per mod
 | `chat` | COMPANY.md § Work tools, "Team chat" |
 | `writing` | PERSONAL.md § Writing taste and § Tightening strength; the gate and reply-check mods read it through the checks.json rows, the gate PRD check reads `prdHeaders`. `ticketTool.bulletMarker` is read by `core/scripts/ship.py` for the ticket kind |
 | `index` | `.claude/rules/index-cap.md` |
-| `fanOut`, `draftsDir`, `receiptsDir` | defaults |
+| `replies` | PERSONAL.md § Replies: Calls per question, Free-text pointer in questions; for a check row's `whenConfig` |
+| `autonomy` | PERSONAL.md § Autonomy setting, New idea mid-session (`build` only under Act and tell) |
+| `deck` | company/deck.md § Deck look, Slide count for a meeting deck, as `lo-hi` |
+| `fanOut` | PERSONAL.md § Agents: Fan-out threshold, Fan-out limit, Fan-out deny at twice the threshold |
+| `draftsDir`, `receiptsDir` | defaults |
 
 - A `<...>` placeholder or `none` counts as unset and takes the default
 - Chat tools: Slack, Teams, Google Chat, Discord and Mattermost map to a connector prefix

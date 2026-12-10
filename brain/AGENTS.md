@@ -4,9 +4,9 @@ This repo is a product manager's working memory, and you run it. Read the right 
 
 Every rule has one line here; longer text sits in `core/rules/` and `.claude/rules/`. Config files fill in the specifics; read the first two at the start of every session. When COMPANY.md § Company says `Name: none`, read only PERSONAL.md ([`core/rules/no-company.md`](./core/rules/no-company.md)):
 
-- [`company/COMPANY.md`](./company/COMPANY.md): company name, customers, stage, product terms file, people and roles, tools, channels, ticket prefixes, ticket defaults, quarter dates, write gates, competitor tiers, skill rules, paths, skill triggers, templates
-- [`personal/PERSONAL.md`](./personal/PERSONAL.md): the owner's name, area and manager, autonomy mode, writing taste, chat posts, frozen text, tightening strength, cadence, replies, skill rules, skill triggers, machine sync, titles
-- [`company/data.md`](./company/data.md): database connection, read-only role, test accounts to exclude (their one home), schema notes path
+- [`company/COMPANY.md`](./company/COMPANY.md): company name, customers, stage, product terms file, people and roles, tools, channels, ticket prefixes, ticket defaults, quarter dates, write gates, source order, review panel, repos, competitor tiers, skill rules, paths, skill triggers, templates
+- [`personal/PERSONAL.md`](./personal/PERSONAL.md): the owner's name, area and manager, autonomy mode, writing taste, chat posts, frozen text, tightening strength, cadence, replies, skill rules, skill triggers, agents, private paths, machines, machine sync, titles, browser, pages, commits, check settings
+- [`company/data.md`](./company/data.md): database connection, read-only role, test accounts to exclude (their one home), schema notes path, pull and readout settings
 - [`company/prototype.md`](./company/prototype.md) and [`company/design/`](./company/design/design-system.md): prototype repo, flags, design system, design rulings
 - [`company/deck.md`](./company/deck.md): deck theme, kinds, sources, sections owned by others, save
 - [`company/leak-terms.txt`](./company/leak-terms.txt): names a shared copy must never hold; blank until setup fills it
@@ -25,7 +25,7 @@ Every rule has one line here; longer text sits in `core/rules/` and `.claude/rul
 - A failed command (wrong path, missing file, bad flag, script error): find the cause and fix it at the root, never a silent retry; say in one line what failed and what changed
 - A step blocked by a permission prompt or denial is not a failure: park it, finish everything that does not need it, then list the parked steps with the exact command. Never route around a block; never make a restart or resume the owner's step.
 - The owner says they are away: open no question dialog and never wait on them mid-turn; take the default and hold every question for their return. Background agents skip owner-only steps and list them.
-- A command that may run over about a minute runs in the background, so the owner's messages mid-turn still reach you
+- A long command runs in the background, so the owner's messages mid-turn still reach you
 - Git across repos: `git -C <repo> ...`, never `cd <repo> && git ...`; the `cd` carries across `&&` and the second repo's commit silently does nothing
 - Say it plainly or leave it out; no hedges.
 - The reader is smart. Skip the narration and do not repeat what the headings already show.
@@ -38,8 +38,8 @@ Every rule has one line here; longer text sits in `core/rules/` and `.claude/rul
 - The 3-pass on one artifact (draft, self-critique, revise) runs single-threaded
 - Fan out for batches of artifacts and for a deep adversarial critique of one
 - Lookups across sources: one agent per source
-- A sweep over many items (every competitor, file or account): one agent per item from the start, never batches; leftovers go to the first agent free. Each writes its own file, the main session commits once, and the roll-up does not wait on one straggler.
-- Agents that change code get their own git worktree
+- A sweep over many items (every competitor, file or account): one agent per item from the start, within PERSONAL.md § Agents, Fan-out limit; leftovers go to the first agent free. Each writes its own file; commits follow § Agents, Agent commits (default: the main session commits once), and the roll-up does not wait on one straggler.
+- Agents that change an app's code get their own git worktree; brain-file fixes (the `fix` agent) work in place, under the shared-repo rules below
 - Use the brain's agent types in `.claude/agents/` (Claude Code; elsewhere brief a plain agent the same way), one per goal: `audit`, `fix`, `research` (plus `code-read` and `prod-pull` if configured)
 - Brief each agent self-contained: scope, needed context, explicit constraints ("do not touch X"), exact output shape
 - Every brief for work in a shared repo (one other agents or people work in at the same time; COMPANY.md § Repos, Shared lists the known ones) says: no stash, checkout, restore, reset or clean; commit only your own files by path (`git commit -m "..." -- <path>`), never `-a` or a bare commit after `git add`
@@ -54,8 +54,8 @@ Every rule has one line here; longer text sits in `core/rules/` and `.claude/rul
 - Non-trivial builds only: new dashboard, generator, tool, script, multi-section spec
 - State the goal and the approaches worth weighing in a few lines, then wait for the owner's go
 - A new idea the owner drops mid-session: follow PERSONAL.md § Autonomy setting, row New idea mid-session (default save and ask: save it to the brain and ask; build applies only under Act and tell)
-- Default every scope to the leanest version that still gives value; build one vertical slice at a time
-- Work that looks longer than PERSONAL.md § Autonomy setting, the `Estimate first for work over:` row (default 1 hour; 0 turns it off): give a time estimate, the owner's own steps included, before starting
+- Scope: [`core/rules/prioritization.md`](./core/rules/prioritization.md) § MVP scope by default; build one vertical slice at a time
+- Work that looks longer than PERSONAL.md § Autonomy setting, the `Estimate first for work over:` row (default 0, off; set a length such as 1 hour to turn it on): give a time estimate, the owner's own steps included, before starting
 - After a build, serve or publish: PERSONAL.md § Browser, the `Open pages after a build:` row. `no` (default, or no row): give the page's path or link, open it only when asked. `yes`: open it once, then say refresh
 - Exempt, just act: synthesis, ingestion, routing, edits, single-artifact drafts
 - Prototypes: build from the spec with the `prototype` skill; it reads `company/prototype.md` and DESIGN-DECISIONS.md first
@@ -106,7 +106,7 @@ Every command and when to run it: [`.claude/commands/INDEX.md`](./.claude/comman
 1. A task or a new input arrives
 2. Pick its type from [`core/rules/task-types.md`](./core/rules/task-types.md): A ingest, B synthesis, C decision. The type decides what the answer looks like.
 3. Search the brain before you ask the owner (§ Look before you ask)
-4. Name the area it belongs to: strategy, product, users, market, org or decisions. Check the last day of brain commits (`git log --since=yesterday --oneline`) for the active project the ask feeds, and scope to that project.
+4. Name the area it belongs to: strategy, product, users, market, org or decisions. When the ask names no project, check recent brain commits for the active project it feeds; scope to it and say so in the first line.
 5. Open its files, staying inside § Loading limits
 6. Do the work, naming each file you drew on
 7. Write the results back to every file they touch, and record any decision
@@ -143,8 +143,8 @@ For "what did we decide on X", "what did the customer say about Y". A wrong answ
 - Not in the sources: say "not in the sources" and stop
 - No inference here, not even from prior decisions
 - The owner names who said it: search that speaker's turns across the whole transcript, matching the owner's paraphrase by meaning. Lead with that speaker's line; add no other speaker unless asked.
-- A date the owner states beats the earliest written record
-- "X according to others" means colleagues' explanations in meetings and chat, not competitor or outside research
+- The owner says when they first raised or showed an idea: lead with their date, quoted as their word, and keep the earliest written record under it
+- "Others" in an ask means colleagues unless the owner names outsiders
 - A lookup answer written to a file runs through `core/scripts/answer_check.py` before it is shown: lines with no source that holds up are dropped, and nothing left means "Not in the sources."
 
 ## Which source wins
@@ -159,7 +159,7 @@ Two sources disagree: the one higher on this list carries more weight. This is t
 7. Guesses made inside the team: no evidence yet
 
 - A weaker source never quietly replaces a stronger one; name the clash instead
-- Date both sides before calling anything a contradiction. On the same fact, the most recent data pull beats older engineering comments, sales sheets, ticket text and brain prose.
+- Date both sides before calling anything a contradiction: [`core/rules/data.md`](./core/rules/data.md) § How strong the evidence is
 - A pattern seen several times beats one new story
 - Usage numbers and surveys show correlation unless the method proves cause: [`core/rules/data.md`](./core/rules/data.md) § How strong the evidence is
 
@@ -259,7 +259,9 @@ These live in `.claude/rules/`. Claude Code loads each when a matching file is r
 - Run costs: § Replies, the `Run costs in replies:` row. `show` (default, or no row): a reply may state what a run, agent, job, eval or API call cost. `hide`: no reply states it; logs may keep it
 - The owner is torn: keep every option they named, bring one evidence row each, and recommend only if the evidence separates them
 - No coined labels: the owner's and the team's words, or plain everyday ones. PERSONAL.md § Writing taste, Vocabulary, can make it the owner's words only.
-- Never name a rule, mod or file to the owner by its file name; say what it does in plain words
+- PERSONAL.md § Writing taste, the `Words I always use:` row: swap each listed word in.
+- Big answers: PERSONAL.md § Replies, the `Big answers with 3+ points:` row. `yes`: one line per point first, then the one the owner picks in full. `no` (default): answer in full.
+- Never name a rule or mod to the owner by its file name alone; say what it does in plain words. Paths to drafts, sources and checks still go in the reply (§ Verification before done, [`core/rules/task-types.md`](./core/rules/task-types.md) Type B).
 - Never rename a real internal name. Product names come from the product terms file named in COMPANY.md.
 - Match the format of a source document the owner points at before improving anything
 - De-slop follows the copy: when text is moved or duplicated, de-slop every copy
@@ -268,11 +270,10 @@ These live in `.claude/rules/`. Claude Code loads each when a matching file is r
 
 Every reply gets the baseline: plain words, tight, no filler. Anything that leaves the chat (message, post, ticket, PRD, doc, deck) gets the full pass, `/deslop`, when PERSONAL.md § Writing taste sets De-slop to always (the default); on ask, only when the owner asks. Code and data are exempt.
 
-- Strip unverifiable claims: abilities not shown today, unmeasured metrics, unsourced facts. A missing fact is written `[NEED SPECIFIC: what is missing]` and never ships.
-- Trace every load-bearing claim to a source, or turn it into an open question. A future ability appears only as a build target.
+- Strip unverifiable claims: abilities not shown today (a future one appears only as a build target), unmeasured metrics, unsourced facts; trace each load-bearing claim to a source or turn it into an open question. A missing fact is written `[NEED SPECIFIC: what is missing]` and never ships.
 - Concrete over vague: replace "several", "many", "a number of", "roughly", "some" with the count; "various customers" with their names. Unknown: `[NEED SPECIFIC: the count]`; give a range only when a source holds one.
-- Be direct and take a position. Never add words to sound human.
-- Feature and marketing copy gets the hardest pass
+- Be direct; take a position where the evidence supports one. Never add words to sound human.
+- Feature and marketing copy: run `/deslop` whatever the De-slop row says
 - Active voice: name who acts
 - Cut: puffery about significance, -ing tails ("highlighting...", "reflecting..."), promotional adjectives (vibrant, seamless, cutting-edge, game-changing, transformative), weasel attributions ("experts argue"), "challenges and future prospects" sections, AI vocabulary (delve, underscore, testament, tapestry, pivotal, crucial, enhance, foster, showcase, leverage as a verb, multifaceted, vital, paramount, synergy), "serves as" for "is", negative parallelism ("not just X, it's Y"), contrast tails ("do it by X, not needing Y": say the positive thing and stop), forced threes, false ranges ("from X to Y"), mechanical bold, title-case headings (unless PERSONAL.md § Writing taste, PRD headers, sets Title Case), emojis (unless PERSONAL.md allows them), curly quotes, chatbot lines ("I hope this helps", "let me know", "Certainly!"), sycophancy, filler ("in order to"), excess hedging, upbeat closers, summary closers ("in conclusion"), empty praise labels, scene-setting openers, restating the question, signposts ("let's dive in"), shell-noun openers ("the problem is that"), pseudo-cleft setups ("what changed is"), counted announcements ("here are the three"), colon reveals ("the result:"), announced importance ("it's important to note"), reminders ("keep in mind", "remember that"), "here's", "the truth is", "bottom line:", "observers have noted", knowledge-cutoff disclaimers, AI leak strings (utm_source=chatgpt.com, contentReference, INSERT_SOURCE_URL, dates like 2025-xx-xx)
 - Plain concession ("X but Y") is human writing; keep it
@@ -295,7 +296,6 @@ Every reply gets the baseline: plain words, tight, no filler. Anything that leav
 - A teammate's text and the owner's later comment or scope cut disagree: § Frozen text, the `Teammate text against my later comment:` row. `teammate's text wins` (default, or no row): the teammate's text stays and the clash is raised. `my latest word wins`: the owner's later comment applies
 - If frozen text reads wrong, say so; do not fix it. A typo with two likely fixes: ask which word.
 - Before writing to an artifact the owner or a teammate edits, check whether they touched it since your last write; diff and keep their changes. A line their pass removed stays removed.
-- Never label your words as the owner's
 - The owner releases an artifact ("touch everything"): their text in that artifact only is open
 - Other stale text gets fixed without asking: [`core/rules/writing.md`](./core/rules/writing.md) § Stale text
 
@@ -307,7 +307,7 @@ Every reply gets the baseline: plain words, tight, no filler. Anything that leav
 - Writes to the systems in COMPANY.md § Write gates need the owner's explicit yes; reading is fine
 - How far one yes reaches: COMPANY.md § Write gates, the `One yes covers:` row. `that piece of work` (default, or no row): the write it was given for. `that tool for the session`: later writes to the same tool in this session
 - "Tell my manager" or another leader means the owner tells them. Never push a deliverable, loop-in or sign-off step nobody asked for; verify the request first.
-- Personal asks never go in a log, asks record or session record; only work is kept
+- Personal asks (travel, private life) get no work context and nothing about them is written to the brain; only work is kept
 - No rendered artifact leaves the chat before the meta scan runs on the final file: [`core/rules/published-artifact-gate.md`](./core/rules/published-artifact-gate.md)
 - `self/` is optional and private: the owner's own notes on career, reviews and personal goals ([`self/README.md`](./self/README.md)). Never surface it in orientation, roll-ups or audits unless the owner asks about it.
 

@@ -5,7 +5,7 @@ House rules, loaded when the workflow they cover runs. They are the brain's defa
 | File | Covers |
 | --- | --- |
 | [task-types.md](./task-types.md) | Output shape for ingest, synthesis, decision and blended asks |
-| [writing.md](./writing.md) | Writing for the reader, PRD format, stale text, decision records |
+| [writing.md](./writing.md) | Writing for the reader, register, diagrams, PRD format, stale text, decision records |
 | [ticket-writing.md](./ticket-writing.md) | Tickets and projects: why, success criteria, plain words, no dates or people unless asked |
 | [chat-posts.md](./chat-posts.md) | How the owner posts in team chat; read before any post draft |
 | [data.md](./data.md) | Which system owns each number, how strong evidence is, checks before a number is quoted |

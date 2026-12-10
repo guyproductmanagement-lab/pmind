@@ -273,11 +273,20 @@ class Kinds(unittest.TestCase):
                 self.assertIn("em-dash", ids(out, "worklist"), "avoid: flagged, not rewritten")
 
     def test_deck(self):
+        cfg = json.loads(self.b.config.read_text("utf-8"))
+        cfg["deck"] = {"slides": "4-5"}
+        self.b.config.write_text(json.dumps(cfg), encoding="utf-8")
         f = self.b.draft("deck.md")
         code, out = self.b.shipj(f)
         self.assertEqual(code, 0, out)
-        self.assertIn("deck-slides", ids(out), "2 slides, the kind takes 4-5")
         self.assertNotIn("deck-layout", ids(out), "no word cap on slide lines")
+        self.assertIn("deck-slides", ids(out), "2 slides, company/deck.md sets 4 to 5")
+
+    def test_deck_with_no_slide_count_checks_nothing(self):
+        f = self.b.draft("deck.md")
+        code, out = self.b.shipj(f)
+        self.assertEqual(code, 0, out)
+        self.assertNotIn("deck-slides", ids(out), "company/deck.md sets no slide count: no check")
 
     def test_changelog(self):
         f = self.b.draft("changelog.md")

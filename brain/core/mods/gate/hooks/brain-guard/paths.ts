@@ -229,9 +229,9 @@ export const PATH_RULES: readonly PathRule[] = [
     },
   },
   {
-    rule: 'archive-links, archive-work-log',
+    rule: 'archive-links, archive-log',
     module: 'archive-check',
-    does: 'after a move of drafts/ into archive/drafts/ (or drafts-archive/), lists brain files that still name it; after an archiving commit, asks for the work-log line',
+    does: 'after a move of drafts/ into archive/drafts/ (or drafts-archive/), lists brain files that still name it; after an archiving commit, asks for the dated line in archive/README.md § Log',
     paths: 'a mv, git mv or Move-Item from <brain>/drafts/ into <brain>/archive/',
     covers: p => isArchivePath(p),
     sample: 'archive/drafts/2026-11/2026-11-01-x/README.md',

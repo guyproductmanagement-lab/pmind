@@ -498,6 +498,8 @@ def deck_checks(text, kind_cfg, config, rows):
     slides = [n for n, l in enumerate(lines, 1) if re.match(r"^##[ \t]+\S", l)]
     out = []
     span = str(kind_cfg.get("slides") or "")
+    if span == "config":
+        span = str((config.get("deck") or {}).get("slides") or "")
     m = re.fullmatch(r"(\d+)(?:-(\d+))?", span)
     if m:
         lo, hi = int(m.group(1)), int(m.group(2) or m.group(1))

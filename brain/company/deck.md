@@ -9,6 +9,7 @@ Setup (core/scripts/start.py, more setup) asks three deck questions: the theme, 
 - Slides theme or master deck: <name or deck id / none>
 - Background: <colour / theme default>
 - Slide count for a meeting deck: <e.g. 4 to 5 / none>
+<!-- none (default): no slide count check. A range, e.g. 4 to 5: core/scripts/ship.py warns on a deck outside it. -->
 
 ## Kinds
 
@@ -39,6 +40,8 @@ Setup (core/scripts/start.py, more setup) asks three deck questions: the theme, 
 - Other sources: <list / none>
 - Roadmap sheet is the whole project list: no
 <!-- no (default): the deck adds every ticket-tool project and the owner's named work. yes: every project list (all-hands, roadmap, period start) comes from the roadmap sheet only; nothing off it gets a slide. -->
+- Counts as started: engineering ticket
+<!-- What makes a project count as started on a deck (the deck skill, step 4). engineering ticket (default): the first start on a real engineering ticket. ticket or developer research: a developer's research or spike work counts too. -->
 
 ## Owned by others
 

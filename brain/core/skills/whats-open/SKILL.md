@@ -31,7 +31,7 @@ The ticket tool is COMPANY.md § Work tools, row "Tickets and projects". The own
 1. **Read the rules, then tickets, then the list.**
    - First this skill's rules folder and lessons file, from its Skill rules row ([`../_learn.md`](../_learn.md) § Where a skill's files live; no row: `lessons.md` next to this file)
    - Then the ticket tool: open tickets assigned to the owner, and projects the owner leads or is a member of. Status comes from the ticket tool, never from a brain line. Tool is none: skip to the list
-   - A number after "open issues" ("open issues 14") names a planning period (COMPANY.md § Quarter dates, Planning period length): filter the tickets by that period
+   - A planning period named in the ask (its number or name in the ticket tool, e.g. a cycle or sprint): filter the tickets by that period
    - Then the waiting list in full: every open line, plus parked and unclear lines. Never rank from a partial read or another agent's short list
    - Then the launch checks due (§ Promises and launch checks due), one item each
    - A list line whose ask has a ticket: the ticket wins. Close the line with the ticket link (step 10); never keep both
@@ -72,7 +72,7 @@ The ticket tool is COMPANY.md § Work tools, row "Tickets and projects". The own
     - Only asks with no ticket. Work with a ticket gets no line; update the ticket instead, with the owner's yes
     - Closed-log check before each new item: search the closed logs of the last <PERSONAL.md § Cadence settings, Closed-log lookback, default 90> days for the item's source link. Found: re-add only on a source line newer than the close
     - New items as `N. [short ask, who asked] text` at the lowest free number, each with a `Closes when:` line
-    - Close: start the line with `Closed <date>`, the closing words quoted, then move it verbatim, source link included, to the end of this month's closed log the same turn. The live list keeps only open, parked and unclear lines
+    - Close: write the close line in the format of [`../../rules/open-items.md`](../../rules/open-items.md) § Close an item, then move it verbatim, source link included, to the end of this month's closed log the same turn. The live list keeps only open, parked and unclear lines
     - No recheck date or run notes in the live list: the sweep date lives in the `Chat mentions` row (step 3), and the run's result goes in the reply and the commit message
     - A decided item goes to the recommendation log the same turn. No recommendation log: the done log, only when the `Done log:` row says by hand; built by a script, the closing commit is its record and no row is written
     - Commit by path, only the files this step wrote

@@ -39,12 +39,7 @@ LOG_REL = Path("knowledge/org/done-log.md")
 # Commit subjects that are upkeep, not work. PERSONAL.md "Automatic commit subjects" adds to these.
 NOISE = [
     r"^Merge\b",
-    r"^preferences: (mirror|back up)",
     r"^Done log:",
-    r"^Archive",
-    r"^Recommendation log",
-    r"^Brain audit",
-    r"^Save point",
     r"^(wip|WIP)\b",
 ]
 
@@ -126,13 +121,15 @@ def repos_from_folders(folders: Path, skip: str | None = None) -> list[Path]:
 
 
 def personal_noise(brain: Path) -> list[str]:
-    """Patterns from PERSONAL.md's "Automatic commit subjects" line, when it has one."""
+    """The backticked patterns of PERSONAL.md's "Automatic commit subjects" row; none for an unset
+    row (a <...> placeholder or none), like make_config's commits.skip."""
     f = brain / "personal" / "PERSONAL.md"
-    if not f.is_file():
+    if not f.is_file() or personal_row(brain, "Automatic commit subjects") is None:
         return []
     for line in f.read_text(encoding="utf-8").splitlines():
-        if "automatic commit subjects" in line.lower():
-            return re.findall(r"`([^`]+)`", line)
+        m = re.match(r"^- Automatic commit subjects:\s*(.*)$", line.strip(), re.I)
+        if m:
+            return re.findall(r"`([^`]+)`", m.group(1))
     return []
 
 

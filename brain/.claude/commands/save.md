@@ -41,6 +41,7 @@ Brain root: see [`load.md`](./load.md). Optional input: what to save and where (
 
    ```bash
    git commit -q -m "<specific message>" -- <each file this save wrote> && git log --oneline -1
+   # only when the `Push after commit:` row is `to origin when it exists` (default), or the owner asked to push in this message
    git remote get-url origin >/dev/null 2>&1 && git push -q origin HEAD
    ```
 

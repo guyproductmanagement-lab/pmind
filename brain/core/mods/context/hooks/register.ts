@@ -11,7 +11,7 @@ import { gatePickerContext } from './gates'
 import {
   AGENT_LINES_FRAME,
   CHECK,
-  MID_TASK_ASK,
+  midTaskAsk,
   MOD,
   changedUnderMe,
   correctionCheck,
@@ -198,7 +198,7 @@ export async function promptSubmit($: Any$, e: any, next: any) {
   const add: string[] = []
   if (!checkOff(c, CHECK.fanOut) && isMultiPartWork(e.prompt ?? '')) {
     const limit = section(c, 'fanOut').limit
-    add.push(fanOutGate((section(c, 'owner').name as string | undefined) || undefined, checkRule(c, CHECK.fanOut), typeof limit === 'string' ? limit : undefined))
+    add.push(fanOutGate(checkRule(c, CHECK.fanOut), typeof limit === 'string' ? limit : undefined))
     await log($, l, CHECK.fanOut, 'warn')
   }
   if (!checkOff(c, CHECK.correction) && isCorrection(e.prompt)) {
@@ -206,7 +206,7 @@ export async function promptSubmit($: Any$, e: any, next: any) {
     await log($, l, CHECK.correction, 'warn')
   }
   if (!checkOff(c, CHECK.midTask) && (await agentsRunning($))) {
-    add.push(MID_TASK_ASK)
+    add.push(midTaskAsk(section(c, 'autonomy').newIdea))
     await log($, l, CHECK.midTask, 'warn')
   }
   await addGate($, l, add)
