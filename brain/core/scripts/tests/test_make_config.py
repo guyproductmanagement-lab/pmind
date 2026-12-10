@@ -222,8 +222,8 @@ class MakeConfigTest(unittest.TestCase):
 
     def test_fan_out_defaults(self):
         c = make_config.build(brain(self.tmp / "b"))
-        self.assertEqual(c["fanOut"], {"threshold": 8, "block": True})
-        self.assertEqual(make_config.build(template_brain(self.tmp / "t"))["fanOut"], {"threshold": 8, "block": True})
+        self.assertEqual(c["fanOut"], {"threshold": 8, "block": False})
+        self.assertEqual(make_config.build(template_brain(self.tmp / "t"))["fanOut"], {"threshold": 8, "block": False})
 
     def test_ticket_defaults_marker_wins_over_personal(self):
         company = COMPANY + "\n## Ticket defaults\n\n- Bullet marker: *\n- Priority on new tickets: none\n"
@@ -687,7 +687,7 @@ class LayersTest(unittest.TestCase):
         self.assertEqual(c["agentColors"], {})
         self.assertEqual(c["browser"], {"macApp": ""})
         self.assertEqual(c["commits"], {"skip": []})
-        self.assertEqual(c["fanOut"], {"threshold": 8, "block": True}, "placeholders take the defaults")
+        self.assertEqual(c["fanOut"], {"threshold": 8, "block": False}, "placeholders take the defaults")
 
 
 LAYERED_COMPANY_SETTINGS = LAYERED_COMPANY + """
@@ -702,7 +702,8 @@ LAYERED_PERSONAL_SETTINGS = LAYERED_PERSONAL.replace(
     "- Denied agent types: untyped, `general-purpose`, `claude`, `worker-*` (from agent-types.ts)\n",
     "- Denied agent types: untyped, `general-purpose`, `claude`, `worker-*` (from agent-types.ts)\n"
     "- Fan-out threshold: 6 (from solo.ts)\n"
-    "- Fan-out deny at twice the threshold: no (from solo.ts)\n\n"
+    "- Fan-out deny at twice the threshold: no (from solo.ts)\n"
+    "- Fan-out limit: Keep total machine CPU under 90% (from machine.md)\n\n"
     "| Agent type | Color |\n| --- | --- |\n| audit | purple |\n| plugin:watch | brown |\n| <type> | <color / none> |\n",
 ) + r"""
 ## Browser
@@ -718,6 +719,7 @@ LAYERED_PERSONAL_SETTINGS = LAYERED_PERSONAL.replace(
 | Check | Setting | Value |
 | --- | --- | --- |
 | bullet-words | Patterns | `\bgrid (?:cell\|row)s?\b`, `\bledger\b` |
+| correction | Off | `yes` |
 """
 
 
@@ -742,7 +744,7 @@ class NewKeysTest(unittest.TestCase):
     def test_agent_colors_fan_out_browser_commits(self):
         c, problems = self.build(self.brain())
         self.assertEqual(c["agentColors"], {"audit": "purple", "plugin:watch": "brown"}, "type names kept as written")
-        self.assertEqual(c["fanOut"], {"threshold": 6, "block": False})
+        self.assertEqual(c["fanOut"], {"threshold": 6, "block": False, "limit": "Keep total machine CPU under 90%"})
         self.assertEqual(c["browser"], {"macApp": "Google Chrome"})
         self.assertEqual(c["commits"], {"skip": ["^autosave: snapshot", "^Weekly digest:"]})
         self.assertEqual(problems, [])
@@ -754,6 +756,7 @@ class NewKeysTest(unittest.TestCase):
             "patterns": [r"\bgrid (?:cell|row)s?\b", r"\bledger\b"]})
         self.assertTrue(re.search(c["checks"]["bullet-words"]["patterns"][0], "a grid cell"))
         self.assertEqual(c["checks"]["em-dash-home"], {"rule": "layers/company/CLAUDE.md § Writing"})
+        self.assertEqual(c["checks"]["correction"], {"off": True}, "Off needs no rule")
         self.assertEqual(problems, [])
 
     def test_check_settings_problems(self):

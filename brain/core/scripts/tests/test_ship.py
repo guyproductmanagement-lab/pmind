@@ -372,6 +372,16 @@ class EditOf(unittest.TestCase):
         code, out = self.b.shipj(self.d, "--edit-of", self.src, "--section", "Plan")
         self.assertEqual([h["match"] for h in out["hits"] if h["id"] == "edit-of"], ["Alpha line edited."])
 
+    def test_no_edit_of_row_warns(self):
+        # With no edit-of row in the library the code default is a warn, not a block.
+        f = self.b.brain / "company" / "checks.json"
+        f.write_text(json.dumps({"version": 1, "checks": [r for r in ROWS if r["id"] != "edit-of"]}), encoding="utf-8")
+        self.write("# Doc\n\n## Intro\n\nAlpha line edited.\n\n## Plan\n\nBeta line.\nGamma line.\n")
+        code, out = self.b.shipj(self.d, "--edit-of", self.src, "--section", "Plan")
+        edits = [h for h in out["hits"] if h["id"] == "edit-of"]
+        self.assertEqual(len(edits), 1)
+        self.assertNotEqual(edits[0].get("answer", edits[0].get("tier")), "block")
+
     def test_inside_only_passes(self):
         self.write("# Doc\n\n## Intro\n\nAlpha line.\n\n## Plan\n\nBeta line rewritten.\nGamma line.\nDelta line.\n")
         code, out = self.b.shipj(self.d, "--edit-of", self.src, "--section", "Plan")

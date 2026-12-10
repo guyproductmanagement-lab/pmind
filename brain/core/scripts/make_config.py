@@ -63,14 +63,15 @@ Keys from the layers (docs/mods.md § brain.config.json has the first set):
                     --no-home, never a problem here.
                     COMPANY and PERSONAL § Check settings (Check | Setting | Value) add more:
                     checks.<id>.<camelCase(Setting)> = the backticked values of Value, a list
-                    (person over company). Setting `Rule` is the one plain value: the home of a
+                    (person over company). Setting `Off` (`yes`) turns a context mod note off, no rule
+                    needed. Setting `Rule` is the one plain value: the home of a
                     check whose rule sits in an always-on file (AGENTS.md, CLAUDE.md, home-CLAUDE.md, the
                     rules index), where front matter would cost bytes in every session
                     or in an engine file; its § section is a heading, a markdown table
                     row's first cell, or text in a code file (section_anchor)
   agentColors       PERSONAL § Agents, the Agent type | Color table: {type: color}
-  fanOut            PERSONAL § Agents, "Fan-out threshold" and "Fan-out deny at twice the
-                    threshold" (yes/no); defaults 8 and yes
+  fanOut            PERSONAL § Agents, "Fan-out threshold", "Fan-out limit" (a sentence) and "Fan-out deny at twice the
+                    threshold" (yes/no); defaults 8, no limit and no
   browser           PERSONAL § Browser: {macApp}, "Mac app"
   commits           PERSONAL § Commits: {skip}, the backticked regexes of "Automatic commit
                     subjects", matched on a commit subject (the hash cut)
@@ -145,7 +146,7 @@ def choice(value: str | None, key: str) -> str:
 def never_words(value: str | None) -> list[str]:
     """The owner's own banlist, PERSONAL.md § Writing taste "Words I never use", quotes stripped."""
     return [w.strip('"').strip("'").strip() for w in split_list(value) if w.strip('"').strip("'").strip()]
-DEFAULT_FAN_OUT = {"threshold": 8, "block": True}
+DEFAULT_FAN_OUT = {"threshold": 8, "block": False}
 
 # A connector tool name prefix: mcp__claude_ai_<Name>__ or a self-hosted mcp__<server>__.
 PREFIX_RE = re.compile(r"mcp__(?:[A-Za-z0-9-]|_(?!_))+__")
@@ -1085,10 +1086,14 @@ def generate(brain: Path, warn=lambda msg: None, live_tools: list[str] | None = 
 
 
 def fan_out(agents: str) -> dict:
-    return {
+    out = {
         "threshold": number(field(agents, "Fan-out threshold"), DEFAULT_FAN_OUT["threshold"]),
         "block": yes(field(agents, "Fan-out deny at twice the threshold"), DEFAULT_FAN_OUT["block"]),
     }
+    limit = clean(field(agents, "Fan-out limit"))
+    if limit:
+        out["limit"] = limit
+    return out
 
 
 def agent_colors(agents: str) -> dict:
@@ -1129,9 +1134,9 @@ def check_settings(brain: Path, bodies: list[tuple[str, str]], checks: dict, pro
                     problem(f"check {cid}: {rel} has no heading '{section}'")
                 out.setdefault(cid, {})["rule"] = rule
             else:
-                out.setdefault(cid, {})[key] = vals
+                out.setdefault(cid, {})[key] = yes(vals[0], False) if key == "off" else vals
     for cid, v in out.items():
-        if "rule" not in v:
+        if "rule" not in v and set(v) != {"off"}:
             problem(f"check {cid} has settings in § Check settings but no rule: list it in a rules file's checks: front matter")
     return dict(sorted(out.items()))
 
