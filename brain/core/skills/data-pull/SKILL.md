@@ -37,7 +37,7 @@ Config: [`company/data.md`](../../../company/data.md). Schema notes: [`knowledge
    - Metric definition: numerator, denominator, what each counts. Take it from the metric definitions file in `company/data.md` when one exists; never invent a second definition.
    - Time window and as-of date
    - Grain: per account, per user, per day
-   - Answer shape: the rows and columns the question asks for, no more. Rows as `<N> rows` when the question fixes the count (`3 rows` for a top 3, `1 row` for one number or "which X had the most") or `one row per <thing>` (per plan, per arm); then the columns: the label of each row and each number asked for.
+   - Answer shape: the rows and columns the question asks for, no more. Rows as `<N> rows` when the question fixes the count (`3 rows` for a top 3, `1 row` for one number or "which X had the most") or `one row per <thing>` (per plan, per arm); then the columns: the key of each row and each number asked for. A row that is an account, user or other record carries its id (`account_id`) as well as its name: names repeat, ids do not.
    - Falsifier: the result that would prove the expected answer wrong
 4. **Make the folder.** `knowledge/data/<YYYY-MM-DD>-<slug>/` with:
    - `README.md` from the template below; its `- Answer query:` line names the one query file whose output answers the question
@@ -45,7 +45,7 @@ Config: [`company/data.md`](../../../company/data.md). Schema notes: [`knowledge
    - one `NN-<name>.tsv` (or `.csv`, or `.json` as the tool returned it) per query, the raw output, header row included
    - nothing else but `answer.md` (step 8): no subfolders, no unnumbered files. The README's Files it uses table names every query file.
 5. **Write and run the SQL** through the `prod-pull` agent. Brief it with the folder path, the file names, the test-account filter and the limits above, and say: every query it runs, checks included, is saved as the next numbered file with its output.
-   - The answer query returns exactly the Answer shape from step 3. No total, subtotal, "all", overall, difference or info row; no ROLLUP, CUBE or GROUPING SETS; no rows past the top N; no split the question did not ask for (per plan under a total, a window split, other countries); no helper columns (rank, sort key, check counts). A top N is `ORDER BY` with a tie-break and `LIMIT N`; a tie at the cut-off is shown by a supporting query and said in the answer.
+   - The answer query returns exactly the Answer shape from step 3. No total, subtotal, "all", overall, difference or info row; no ROLLUP, CUBE or GROUPING SETS; no rows past the top N; no split the question did not ask for (per plan under a total, a window split, other countries); no helper columns (rank, sort key, check counts); the row's id is not a helper column. A top N is `ORDER BY` with a tie-break and `LIMIT N`; a tie at the cut-off is shown by a supporting query and said in the answer.
    - Context the readout uses (totals, shares of a total, the full ranking, a breakdown, a before-and-after-filter count) is its own numbered supporting query, never extra rows or columns in the answer query.
    - Keep predicates on indexed columns. Never scan a large log or event table without a time bound.
    - A big query is split (per account, per week), never skipped and never given a timeout that drops it
