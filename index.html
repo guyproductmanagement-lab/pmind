@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" class="dark">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -13,6 +13,9 @@ body{margin:0;background:var(--bg);color:var(--ink);font:18px/1.45 "Segoe UI",In
 header{display:flex;flex-wrap:wrap;gap:12px 24px;align-items:center;justify-content:space-between;padding:18px max(3vw,16px)}
 h1{font-size:clamp(26px,3vw,36px);line-height:1.1;margin:0;font-weight:650;letter-spacing:-.01em}
 .bar{display:flex;flex-wrap:wrap;gap:8px}
+.gh{font-size:15px;font-weight:650;display:inline-flex;align-items:center;min-height:40px;padding:0 14px;border-radius:8px;background:var(--hot);color:#fff;text-decoration:none}
+.gh:hover{filter:brightness(1.1)}
+.gh:focus-visible{outline:3px solid var(--ink);outline-offset:2px}
 .bar button{font:15px inherit;font-family:inherit;min-height:40px;padding:0 14px;border-radius:8px;border:1px solid color-mix(in srgb,var(--ink) 25%,transparent);background:var(--bg);color:var(--ink);cursor:pointer}
 .bar button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
 .wrap{display:grid;grid-template-columns:minmax(0,1fr);gap:0}
@@ -57,9 +60,10 @@ th,td{text-align:left;padding:6px 8px;border-bottom:1px solid color-mix(in srgb,
 <header>
  <h1>How pmind moves data</h1>
  <div class="bar">
+  <a class="gh" href="https://github.com/guyproductmanagement-lab/pmind">pmind on GitHub</a>
   <button id="all" aria-pressed="true">Show every thread</button>
   <button id="clr">Clear</button>
-  <button id="dk" aria-pressed="false">Dark</button>
+  <button id="dk" aria-pressed="true">Dark</button>
  </div>
 </header>
 <div class="wrap">
