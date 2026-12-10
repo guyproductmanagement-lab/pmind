@@ -23,21 +23,21 @@ Never test whether the work is worth building or whether customers want it.
 
 ## Steps
 
-1. **Load.** Read the Skill rules row for the type ([`../_learn.md`](../_learn.md) § Where a skill's files live): its rules folder, its lessons file, then its checks file in full. No row: `lessons.md` next to this file and the checks file in the table above. Readers come from COMPANY.md § People and roles ("Reader of"). A rules-folder line that refines a step here applies on top of the step; one that contradicts a step goes to the owner as A or B.
+1. **Load.** Read the Skill rules row for the type ([`../_learn.md`](../_learn.md) § Where a skill's files live): its rules folder, its lessons file, then its checks file in full. No row: `lessons.md` next to this file and the checks file in the table above. Readers come from COMPANY.md § People and roles ("Reader of"). A rules-folder line that refines a step here applies on top of the step; one that contradicts a step goes to the owner as an owner call, in the form PERSONAL.md § Replies sets.
 2. **New sources first.** If the checks file names a source of checks (retros, past corrections), read anything new since its "Last read" date and fold it in under `## Proposed` (step 9).
 3. **Get the artifact live.** Ticket tool: the project or epic, its documents, milestones, issues or stories. Slides: the text of every slide. File: read it. The live text beats any brain draft.
 4. **Two agents, one message, both background.** Paste the checks into each.
    - Reader agent (`audit`): the artifact text only. Brief below.
    - Fact agent (`research`): the artifact plus every source it cites. Brief below.
 5. **Filter.** Re-read every quoted line against the live text; drop holes whose quote does not match. Drop holes that break a ruling in the checks file. Drop holes the owner already ruled on for this artifact: `grep -n "<artifact id>" <run log>`. For a prd, drop holes about how the team builds something; that is the team's call. For a deck, drop every hole in a section owned by others (deck.md § Owned by others).
-6. **Report the gaps first**, one bare line each in plain words, ranked by how long each would block the reader. Check numbers and the dropped list come after, short. Two artifacts in one run are two threads: report and ask each on its own, never hold one behind the other.
+6. **Report the gaps first**, one line each in plain words (bullets per PERSONAL.md § Writing taste, Bare lines), ranked by how long each would block the reader. Check numbers and the dropped list come after, short. Two artifacts in one run are two threads: report and ask each on its own, never hold one behind the other.
 7. **Fix**, once the owner says fix, or at once for the brain's own lines when PERSONAL.md § Autonomy setting is act and tell
    - Sort every hole: the owner's to decide, or fixable from a source
    - Rate every proposed change: does it make the artifact clearer for the reader, yes or no, and why. Drop the no's before asking or applying
    - Lines the brain wrote: fix from a source. A fix that needs a fact nobody has is a cut, never a guess.
    - Lines the owner or a teammate wrote: never edit. Flag it as an owner call with your pick.
    - A fix never makes an item longer, unless the reader cannot act without the added words
-   - Do all work that needs no answer first. Then ask every decision together at the end as owner calls (AGENTS.md § Output style), your pick first, each option shown as the exact line it puts in the artifact.
+   - Do all work that needs no answer first. Then ask every decision together at the end as owner calls, in the form PERSONAL.md § Replies sets (AGENTS.md § Output style), each option shown as the exact line it puts in the artifact.
    - Compare the fixed text line by line with the live text; put back any fact, reason or example the rewrite lost
    - Claims check: a fresh `audit` agent that did not write the text. Unbacked new lines go to a "cut, confirm?" list; unbacked lines the owner wrote are flagged, never cut.
    - Run `/deslop` on the fixed text
@@ -74,7 +74,7 @@ Text:
 <paste the artifact>
 
 Output: check | pass/partial/fail | quote or "missing" | what you need instead (max 20 words)
-Then: questions, one bare line each. At most 12 holes, worst first.
+Then: questions, one line each. Every hole, worst first; past 12, list the rest under "More", one line each.
 ```
 
 ## Fact brief
@@ -105,7 +105,7 @@ Then one line: items that passed every check.
 - Batch or subagent runs write holes to the brain, not to chat: one findings file per artifact at `drafts/<date>-<topic>-stress/<id>-<slug>.md`, plus a `README.md` table (artifact, reader, hole count). Run `/deslop` on each file before the run reports done; the report names any file that did not pass.
 - Before drafting any fix: search the ticket tool across every team, never one, for the project name and its short forms, plus every issue inside the project. Build on what is there, in its text and format; never start a parallel draft. Saying "no ticket" names every place searched.
 - Open engineering or product questions go in an Open questions section at the end. A task moved there says which step it blocks. When the owner answers one, remove it in the same edit. Propose issues only when the owner asks; use [`/tickets`](../../../.claude/commands/tickets.md).
-- Log every owner call the same turn in the recommendation log (COMPANY.md § Paths, row Recommendation log; no row, the run log): date, question, your pick, the owner's pick, match yes or no, the owner's words. Mark the hole decided in the run log.
+- Mark the hole decided in the run log. When COMPANY.md § Paths has a Recommendation log row, also log the call there: date, question, the brain's pick, the owner's pick, match yes or no, the owner's words.
 
 ### deck
 

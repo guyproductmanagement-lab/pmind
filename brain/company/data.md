@@ -52,3 +52,10 @@ Read by the `data-pull` skill and the `prod-pull` agent before any query. Fill e
 | --- | --- | --- |
 | <product analytics tool> | <sessions, page use> | <only from its metric API, never from AI summaries> |
 | <feature-flag tool> | <flag state, rollout share> | <live state only> |
+
+## Pull and readout settings
+
+- Reuse a pull up to: 7 days
+<!-- A pull of the same definition newer than this answers the question again (the data-pull skill, step 2). -->
+- Sample-ratio check: chi-square p < 0.001
+<!-- Experiment arms whose exposure fails this test against the planned split: the readout may be broken (data-pull readout, analysis check 6). -->

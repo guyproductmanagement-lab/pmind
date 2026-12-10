@@ -21,7 +21,7 @@ The owner's own KPI and measurement work, kept as a record of what they did and 
 ## Upkeep
 
 - A number from past work is history, not a current value; quote it only with its date
-- A method lesson seen twice moves into `core/rules/metric-definition-lock.md` § Traps seen before
+- A method lesson seen twice moves into `core/rules/metric-definition-lock.md` § Common traps (examples)
 - Contribution lists and reviews read this file for the owner's measurement work
 - Nothing here needs a live source; the archive folder is the source
 

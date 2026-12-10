@@ -29,7 +29,7 @@ Stay in the mode across turns until an exit word.
    EOF
    ```
 
-3. **Reply `·`** and nothing else. No questions, analysis, de-slop, tightening, correcting, summarizing or acting.
+3. **Reply with the note-mode reply** from PERSONAL.md § Replies, row "Note-mode reply" (default `·`), and nothing else. No questions, analysis, de-slop, tightening, correcting, summarizing or acting.
 4. **Live meeting.** While the owner dictates calls from a meeting, keep writing notes. Do not edit the artifact per call. Keep one running section per person and one for what still needs folding in.
 5. **On "build"**, apply the whole set of notes in one pass, build, and name the check run. A note with no clear home: [`../../rules/unclear-items.md`](../../rules/unclear-items.md)
 6. **On exit,** return to normal work. Notes stay raw until the owner asks for something.

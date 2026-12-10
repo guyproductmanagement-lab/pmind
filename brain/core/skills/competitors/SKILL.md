@@ -6,7 +6,7 @@ description: >-
 
 # Competitors
 
-Platform capabilities only: what they ship, what we ship, what we lack. No deals, pricing, funding or customer stories unless the owner asks.
+Scope per COMPANY.md § Competitor tiers row "Competitor scope: product only (default) / product and pricing / all": what they ship, what we ship, what we lack, plus pricing, deals or funding when the scope names them.
 
 Default sources are public: the competitor's site, docs, changelog and public demos or screenshots. A local copy (a clone, a site mirror, a folder of screenshots) is read in place when the owner has one (A.2a); it outranks public pages.
 

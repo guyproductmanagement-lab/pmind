@@ -12,7 +12,7 @@ Read by the `stress` skill, type changelog; the only place these checks live. Re
 6. No overlap: two items that sound alike say how they differ, or merge
 7. Nothing unshipped: no feature named as an example unless it shipped
 8. Repeatable: a customer-facing person could say the item to a customer without asking anyone
-9. Formal register: no casual asks, chat lines or exclamation marks
+9. Formal register: no casual asks or chat lines; exclamation marks only when PERSONAL.md § Writing taste, Exclamation marks, allows them
 10. Final release: reads as released, ready to forward; no draft markers, placeholders or open questions
 11. Restate test: the reader says the item back in plain words with no product term; a line they can only repeat word for word fails
 12. Looks good: no line shows a past gap, internal tiers, locked features or anything customers do not know

@@ -1,6 +1,6 @@
 # Rule files
 
-House rules, loaded when the workflow they cover runs. Edit deliberately: these are agreements the owner made with the brain. Company specifics live in `company/COMPANY.md`, personal taste in `personal/PERSONAL.md`.
+House rules, loaded when the workflow they cover runs. They are the brain's defaults; change any to fit how you work. Company specifics live in `company/COMPANY.md`, personal taste in `personal/PERSONAL.md`.
 
 | File | Covers |
 | --- | --- |

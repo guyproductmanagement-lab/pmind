@@ -102,7 +102,10 @@ Check these before fan-out so build agents never stop on a prompt.
 
 ## Opening
 
-Read when the owner asks to see a prototype.
+Read when the owner asks to see a prototype, or on ready when Open on ready is yes.
+
+- Open on ready: no
+<!-- no (default): open a browser only when the owner asks. yes: open the changed page when a build is ready. -->
 
 - Compare first: <command that shows the published commit>; <command that shows the base commit and local changes>
 - Same: open <live URL> with the item's flag on (<how>); no local build

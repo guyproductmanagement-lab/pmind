@@ -74,10 +74,10 @@ Read from `company/prototype.md` § Options. A missing section, a blank value or
    - Both must match the merge report before the word "live"
    - Until then, say plainly the round is not live
 10. **QA.** Run § QA checklist on the live site, a headless local build of the merged base, or the HTML file.
-11. **Report.** One "ready" line with the link or file path, opening on the changed page, then at most 5 lines.
+11. **Report.** One "ready" line with the link or file path, opening on the changed page, then a short list: what changed per piece, what is not in this round, any owner call.
     - What changed per piece or flag, what is not in this round, any owner call
     - No plan or progress narration during the round
-    - Open a browser only when the owner asks; then follow `prototype.md` § Opening: compare the published build with the base first. Same: open the live page with the item's flag on, no local build. Different: say so in one line and build
+    - Open a browser per `prototype.md` § Opening, row "Open on ready: no (default) / yes"; when opening, compare the published build with the base first. Same: open the live page with the item's flag on, no local build. Different: say so in one line and build
     - Open the page or tab the item changed, never the landing page
     - The default end state is published (publish on), not a local server
 12. **Write rulings back.** Every design rule the owner states during the round goes to `DESIGN-DECISIONS.md` the same turn.
@@ -188,7 +188,7 @@ For a project that changes how a product page looks or works. The spec comes aft
 
 1. **Research.**
    - The owner names a competitor: read that competitor's page (what it shows, layout, flow), mapped to the company's names, each part marked have or lack
-   - The owner's own idea, no competitor named: never search for new competitors. Check only the ones already in `knowledge/market/competitors/`, one background agent each, each reporting whether it has the page or pattern and how it shows it
+   - The owner's own idea, no competitor named: search for new competitors only when the owner asks. Check only the ones already in `knowledge/market/competitors/`, one background agent each, each reporting whether it has the page or pattern and how it shows it
    - Save the findings to `drafts/`
 2. **Build** per § Steps, close to the reference when there is one, with the company's data and names. Check a screenshot pair yourself before telling the owner it is ready.
 3. **Design system** (app copy on). New pieces go on the design system docs page in the same round.

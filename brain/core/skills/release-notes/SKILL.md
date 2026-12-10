@@ -135,7 +135,7 @@ You can now <what the customer can do and why it helps>. [To turn on: <exact ste
 - The value is plain in every item, from the launch post or docs; never invented
 - Never assume the reader knows a new feature: say the outcome and why it matters
 - No note on what an existing feature is: the reader uses the product
-- About 25 words per item; detail lives behind the link
+- About the word count COMPANY.md § Channels row "Changelog item length" sets (default 25 words) per item; detail lives behind the link
 - Customer action: end with "To turn on:" or, for integrations, "To connect:", then the exact step and place. No action: say nothing about it.
 - A link only where one URL works for every customer; otherwise none
 - Written to "you", the customer reading what is new in their own account

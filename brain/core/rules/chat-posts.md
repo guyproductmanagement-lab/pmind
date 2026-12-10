@@ -17,16 +17,14 @@ Default order, until the owner's own examples say otherwise:
 
 ## Weekly update
 
-- Fixed order: Shipped, In progress, Blocked, Asks, then one metric when the owner tracks one
+- Default order, until a weekly update in voice-examples.md says otherwise: Shipped, In progress, Blocked, Asks, then one metric when the owner tracks one
 - Section names are plain lines; bold per PERSONAL.md § Writing taste, Bold
 - One line per item; a section with nothing in it is left out
 - Sources and the shape: `core/skills/slack-post/SKILL.md` § Weekly update
 
 ## Voice
 
-- First person: "I checked", "My suggestion"; "we" for the company
-- Say how the work was done, honestly
-- Admit gaps
+- Voice comes from personal/voice-examples.md. With no examples there, the default is: first person ("I checked"), "we" for the company, say how the work was done, admit gaps
 - Numbers carry the problem; no adjectives doing the work
 - Posts stay plain, not chatty
 - Emoji and exclamation marks per PERSONAL.md § Writing taste
@@ -44,5 +42,5 @@ Default order, until the owner's own examples say otherwise:
 
 ## What fails
 
-- A short stack of claims with no "what I did" and a bare "comment there"
-- Assistant cadence: "First pass, X: Y" fragments
+- Say what you did before the ask
+- Full sentences, not label: value fragments

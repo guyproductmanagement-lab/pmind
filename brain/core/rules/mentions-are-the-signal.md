@@ -1,6 +1,6 @@
 # Mentions are the signal
 
-If the owner is not tagged in a chat thread, someone else owns it and it needs nothing from the owner. Do not file it, surface it, or build a to-do from it.
+Chat triage follows PERSONAL.md § Chat triage (default: mentions and direct messages only; option: also these channels: <list>). Outside that scope, an untagged thread needs nothing from the owner.
 
 ## Applies to
 
@@ -15,7 +15,7 @@ If the owner is not tagged in a chat thread, someone else owns it and it needs n
 
 ## How to sweep
 
-1. Search the owner's mentions and direct messages, not channels
+1. Search the owner's mentions and direct messages, plus any channels PERSONAL.md § Chat triage names
 2. Tagged: it stands until answered
 3. Tagged, but a teammate answered in the thread with a fix, plan or owner: answered
 4. Untagged with a cross-customer product gap: file the gap as product work, never the deal

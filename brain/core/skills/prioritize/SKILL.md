@@ -49,7 +49,7 @@ For the owner's own tasks, not the product backlog. Each task gets one label:
 3. **Find evidence.** Per candidate: linked insights with their Weight line, hypotheses, KPI, past decisions. No evidence found: confidence 0.5, say so.
 4. **Score.** Fill the table: candidate, impact, confidence, effort, account value, score, evidence link, flag. Apply the account value lift. Sort by score.
 5. **LNO pass** if the list is the owner's own work: add the label column, sort L first.
-6. **Report.** Top 3 with your pick first and one line why. Then the full table, then the one account value line. Then flags: non-goal conflicts, candidates scored on intuition only.
+6. **Report.** The top candidates, as many as PERSONAL.md § Replies row "Top candidates shown" sets (default 3), with the brain's pick and one line why, in the form § Replies sets. Then the full table, then the one account value line. Then flags: non-goal conflicts, candidates scored on intuition only.
 
 ### B. Record the pick
 

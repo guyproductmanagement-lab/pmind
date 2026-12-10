@@ -24,6 +24,9 @@ Act and tell.
   Propose and wait: show the plan or the edit, wait for a yes before writing anything.
   Either way, AGENTS.md § Ask vs act and COMPANY.md § Write gates still need a yes. -->
 
+- New idea mid-session: save and ask
+<!-- save and ask (default): a new idea the owner drops mid-session is not a go; save it to the brain and ask. build: under Act and tell, treat it as a go and design or build it (AGENTS.md § Design before build). -->
+
 ## Writing taste
 
 <!-- Your taste, not a rule of the brain. Every default below is neutral; set what you like. core/scripts/make_config.py copies the settings to brain.config.json `writing`, where deslop.py, ship.py and the mods read them. -->
@@ -52,6 +55,8 @@ Act and tell.
 - PRD headers: as in the template
 <!-- as in the template (default): headers exactly as core/templates/prd.md writes them (Sentence case).
   ALL CAPS / Title Case: every PRD header in that case; the stress checks and the PRD header check match any case. -->
+- User story: steps
+<!-- steps (default): steps from the trigger to the result, one line per step, each tracing to a source; no "As a ..." persona. as a: the "As a <user>, I want ..., so that ..." form. The PRD stress check T7 reads it. -->
 - Voice examples: [`voice-examples.md`](./voice-examples.md)
 <!-- Real text you sent, verbatim. The slack-post skill and /deslop match their register and sentence shape. -->
 - Words I never use: <list>
@@ -75,6 +80,11 @@ Act and tell.
 <!-- as the reader writes them (default) / 24-hour (14:30) / 12-hour (2:30 pm) -->
 - Reply deadlines in announcements: allowed
 <!-- allowed (default) / never -->
+
+## Chat triage
+
+- Scope: mentions and direct messages only
+<!-- mentions and direct messages only (default): an untagged thread needs nothing from the owner (core/rules/mentions-are-the-signal.md). also these channels: <#channel, #channel>: those channels are swept in full as well. -->
 
 ## Frozen text
 
@@ -108,6 +118,8 @@ Act and tell.
 <!-- day before: /brief lists tomorrow's 1:1s from the calendar and drafts a /prep agenda for each (core/templates/one-on-one.md). Needs a Calendar row in COMPANY.md § Work tools. off (default): /prep only when asked. -->
 - Weekly customer touchpoint, run by the `discovery` skill § D: <none / a weekday>
 - KPI review when a KPI file's next review date passes, run by the `metrics` skill § D: <yes / no>
+- Closed-log lookback: 90 days
+<!-- How far back the open-items list searches closed logs before re-adding an item (core/rules/open-items.md, the whats-open skill). -->
 - Done log: <by hand / built by a script: <script path and arguments>>
 <!-- By hand: /save adds a row for each finished piece of work. By a script: /load runs it weekly and nobody adds rows. -->
 
@@ -115,10 +127,18 @@ Act and tell.
 
 - Big answers with 3+ points: one-liners first, then I pick: no
 <!-- no (default): the full answer at once. yes: one line per point first, then the one you pick in full. -->
+- Owner calls timing: all together at the end
+<!-- all together at the end (default): do the work that needs no answer, then ask every call at once. as each comes up: ask each call when it arises. -->
 - Questions to me as A or B with your pick: no
 <!-- no (default): plain questions. yes: each question comes as two named options and the brain's pick. Every skill and command that asks you a call reads this row. -->
 - Items in an open-items list: all
 <!-- all (default): every open item, ranked. Or a number, e.g. 3: only the top ones, the rest on ask. The whats-open skill reads it. -->
+- Top candidates shown: 3
+<!-- How many ranked candidates the prioritize skill reports, the rest on ask. -->
+- Ticket ids in lists: hide
+<!-- hide (default): no ticket or PR numbers in open-items lists; a link is fine. show: the id next to each item. -->
+- Note-mode reply: `·`
+<!-- The only reply in note-taking mode (the notes skill). Default a bare dot; e.g. "noted". -->
 - Paste-ready text also goes to the clipboard: no
 <!-- no (default): text in a fence only. yes: also copied to the clipboard. The reply-check mod, if installed, flags paste-ready text with no clipboard copy either way. -->
 - Approved reply examples: <path / none>

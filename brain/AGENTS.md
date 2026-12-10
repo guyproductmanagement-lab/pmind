@@ -16,7 +16,7 @@ Every rule has one line here; longer text sits in `core/rules/` and `.claude/rul
 ## How to work
 
 - PERSONAL.md § Autonomy setting comes first; read it before anything else. What follows is the fallback and never overrides it.
-- When the next step is plain, take it. Asking costs the owner two lines; going the wrong way costs a lot more.
+- When the next step is plain, take it; ask only when the answer would change what you do next.
 - Always read before and write after: open the files for the area before you start, and update them when you finish
 - Before a strategy review, a synthesis or a sweep, check you could quote the files you are relying on; if you could not, open them again
 - Anything remembered from before a compaction is unverified until reread
@@ -34,7 +34,7 @@ Every rule has one line here; longer text sits in `core/rules/` and `.claude/rul
 - Lookups across sources: one agent per source
 - Use the brain's agent types in `.claude/agents/` (Claude Code; elsewhere brief a plain agent the same way), one per goal: `audit`, `fix`, `research` (plus `code-read` and `prod-pull` if configured)
 - Brief each agent self-contained: scope, needed context, explicit constraints ("do not touch X"), exact output shape
-- Every brief for work in a shared repo says: no stash, checkout, restore or reset
+- Every brief for work in a repo listed under COMPANY.md § Repos, Shared says: no stash, checkout, restore or reset
 - On return, reconcile, do not concatenate: check conflicts and spot-check for systematic errors
 - Never trust a subagent's success report; check its diff or output
 - Brain audit and skill audit: [`core/skills/brain-audit/`](./core/skills/brain-audit/SKILL.md), [`core/skills/_learn.md`](./core/skills/_learn.md) § Skill audit
@@ -42,8 +42,8 @@ Every rule has one line here; longer text sits in `core/rules/` and `.claude/rul
 ### Design before build
 
 - Non-trivial builds only: new dashboard, generator, tool, script, multi-section spec
-- State the goal and 2 to 3 approaches in a few lines, then wait for the owner's go
-- A new idea the owner drops mid-session is not a go: save it to the brain and ask
+- State the goal and the approaches worth weighing in a few lines, then wait for the owner's go
+- A new idea the owner drops mid-session: under Propose and wait, save it and ask; under Act and tell, follow PERSONAL.md § Autonomy setting
 - Exempt, just act: synthesis, ingestion, routing, edits, single-artifact drafts
 - Prototypes: build from the spec with the `prototype` skill; it reads `company/prototype.md` and DESIGN-DECISIONS.md first
 
@@ -128,7 +128,7 @@ Claude Code runs all of this on its own. In Codex, Cursor, Copilot, Gemini CLI o
 ## Loading limits
 
 - Open single files, not whole folders, unless the owner asks for a folder
-- A usual task needs `INDEX.md`, the one feature or decision file it is about, and no more than 3 files around it
+- A usual task needs `INDEX.md`, the one feature or decision file it is about, and only the files that file links to for the task
 - Short on room: keep the feature in hand first, the strategy second
 
 ## Look before you ask
@@ -148,14 +148,14 @@ For "what did we decide on X", "what did the customer say about Y". A wrong answ
 
 ## Which source wins
 
-Two sources disagree: the one higher on this list carries more weight.
-1. A decision record the owner made, in `decisions/`
-2. The strategy, `knowledge/strategy.md`
-3. What customers said or did, first hand: calls, tickets, their own words. A customer's words a colleague passed on are tagged `[src: relayed, ...]` and weigh as item 5
-4. Usage numbers from the product
-5. What colleagues think
-6. What the market and competitors do
-7. Guesses made inside the team
+Two sources disagree: the one higher on this list carries more weight. This is the default order; COMPANY.md § Source order overrides it.
+1. A decision record the owner made, in `decisions/`: the owner already weighed the other sources and signed off
+2. The strategy, `knowledge/strategy.md`: it sets the frame that decisions are made inside, but a decision can knowingly depart from it
+3. What customers said or did, first hand: calls, tickets, their own words. A customer's words a colleague passed on are tagged `[src: relayed, ...]` and weigh as item 5. They say why; usage numbers below show what and how many
+4. Usage numbers from the product: measured behavior beats anyone's opinion of it
+5. What colleagues think: inside knowledge, but second hand about the customer
+6. What the market and competitors do: their customers and their bets, not ours
+7. Guesses made inside the team: no evidence yet
 
 - A weaker source never quietly replaces a stronger one; name the clash instead
 - A pattern seen several times beats one new story
@@ -246,7 +246,7 @@ These live in `.claude/rules/`. Claude Code loads each when a matching file is r
 - Lead with the outcome for the reader, not the mechanism or the steps
 - Build what was asked, nothing around it: no unasked risk section, caveats, scoring or options
 - If more is needed, say so in one line
-- Owner calls: a decision only the owner can make is asked once, all together at the end, in the form PERSONAL.md § Replies sets (a plain question by default; A or B with your pick when it says yes)
+- Owner calls: a decision only the owner can make is asked in the timing and form PERSONAL.md § Replies sets (default: all together at the end; option: as each comes up) (a plain question by default; A or B with your pick when it says yes)
 - No coined labels: the owner's and the team's words, or plain everyday ones. PERSONAL.md § Writing taste, Vocabulary, can make it the owner's words only.
 - Never rename a real internal name. Product names come from the product terms file named in COMPANY.md.
 - Match the format of a source document the owner points at before improving anything
@@ -259,7 +259,7 @@ Every reply gets the baseline: plain words, tight, no filler. Anything that leav
 - Strip unverifiable claims: abilities not shown today, unmeasured metrics, unsourced facts. A missing fact is written `[NEED SPECIFIC: what is missing]` and never ships.
 - Concrete over vague: replace "several", "many", "a number of", "roughly", "some" with the count; "various customers" with their names. Unknown: say so and give the range.
 - Active voice: name who acts
-- Cut: puffery about significance, -ing tails ("highlighting...", "reflecting..."), promotional adjectives (vibrant, seamless, cutting-edge, game-changing, transformative), weasel attributions ("experts argue"), "challenges and future prospects" sections, AI vocabulary (delve, underscore, testament, tapestry, pivotal, crucial, enhance, foster, showcase, leverage as a verb, multifaceted, vital, paramount, synergy), "serves as" for "is", negative parallelism ("not just X, it's Y"), forced threes, false ranges ("from X to Y"), mechanical bold, title-case headings, emojis (unless PERSONAL.md allows them), curly quotes, chatbot lines ("I hope this helps", "let me know", "Certainly!"), sycophancy, filler ("in order to"), excess hedging, upbeat closers, summary closers ("in conclusion"), empty praise labels, scene-setting openers, restating the question, signposts ("let's dive in"), shell-noun openers ("the problem is that"), pseudo-cleft setups ("what changed is"), counted announcements ("here are the three"), colon reveals ("the result:"), announced importance ("it's important to note"), AI leak strings (utm_source=chatgpt.com, contentReference)
+- Cut: puffery about significance, -ing tails ("highlighting...", "reflecting..."), promotional adjectives (vibrant, seamless, cutting-edge, game-changing, transformative), weasel attributions ("experts argue"), "challenges and future prospects" sections, AI vocabulary (delve, underscore, testament, tapestry, pivotal, crucial, enhance, foster, showcase, leverage as a verb, multifaceted, vital, paramount, synergy), "serves as" for "is", negative parallelism ("not just X, it's Y"), forced threes, false ranges ("from X to Y"), mechanical bold, title-case headings (unless PERSONAL.md § Writing taste, PRD headers, sets Title Case), emojis (unless PERSONAL.md allows them), curly quotes, chatbot lines ("I hope this helps", "let me know", "Certainly!"), sycophancy, filler ("in order to"), excess hedging, upbeat closers, summary closers ("in conclusion"), empty praise labels, scene-setting openers, restating the question, signposts ("let's dive in"), shell-noun openers ("the problem is that"), pseudo-cleft setups ("what changed is"), counted announcements ("here are the three"), colon reveals ("the result:"), announced importance ("it's important to note"), AI leak strings (utm_source=chatgpt.com, contentReference)
 - Plain concession ("X but Y") is human writing; keep it
 - Final check: read it aloud. A sentence that sounds like a press release gets rewritten.
 - This banlist is the one canonical copy of the common AI tells. Machine pattern files the scripts read are not copies.

@@ -57,7 +57,7 @@ Rules this skill follows: [`../../rules/metric-definition-lock.md`](../../rules/
 
 20. **Copy verbatim.** Past KPI work goes to `archive/metrics/<YYYY>-<topic>/` (or `source/metrics/` if it came from outside the brain). Never rewrite it.
 21. **One register row** in `archive-of-past-work.md`: topic, dates, what the owner did (from the files only), method lesson, status, link.
-22. **Lift the lesson.** A method lesson seen twice moves into § Traps seen before in the lock rule.
+22. **Lift the lesson.** A method lesson seen twice moves into § Common traps (examples) in the lock rule.
 
 ## What went wrong before, and the fix
 

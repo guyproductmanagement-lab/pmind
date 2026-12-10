@@ -59,7 +59,7 @@ Each theme shows what the accounts behind it are worth, not only how many source
 11. **Promote at the bar.** 2+ independent sources: add or update the theme in `knowledge/users/insights.md` with one Evidence row per source and every dissent under Contradictions. Name the population (users, prospects, a segment). Each Evidence row names its account. Write or refresh the theme's Weight line, dated, per § Account weight; the accounts file wins on any mismatch. One source: leave it in the digest as a watch item.
 12. **Update the tree.** In `knowledge/users/opportunities.md`, put each promoted theme under the outcome it moves, as an opportunity (a need, pain or desire, in the user's words). Never put a solution at the opportunity level.
 13. **Compare, then test.** For the opportunity the owner picks, list at least 3 solutions. For the lead one, list its riskiest assumptions and the smallest test for each. A test that needs a metric goes to the `metrics` skill § Experiments.
-14. **Report.** New themes, changed themes, opportunities with no evidence left. Bare lines, worst gap first. Each theme line ends in its Weight; themes sort by known value, then accounts, then sources.
+14. **Report.** New themes, changed themes, opportunities with no evidence left. One line each, bullets per PERSONAL.md § Writing taste, Bare lines; worst gap first. Each theme line ends in its Weight; themes sort by known value, then accounts, then sources.
 
 ### D. Weekly touchpoint (optional)
 

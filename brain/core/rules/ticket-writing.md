@@ -15,20 +15,20 @@ Two shapes, two rule sets:
 ## Projects state success criteria
 
 - Every project has plain success criteria: what is true for the customer when it is done
-- Criteria are not metrics. One or two metrics per project at most, in their own section.
+- Criteria are not metrics. Metrics go in their own section.
 
 ## Projects read plain
 
 - A sales rep, an executive or a new hire understands it on first read
 - Plain full sentences, not jargon fragments
-- Product language: "we", "the customer", the product noun. Team names are fine where they are the path a problem travels. Never a person.
+- Product language: "we", "the customer", the product noun. Team names are fine where they are the path a problem travels. People per COMPANY.md § People and roles, "Name the team, never a person".
 - No role after a name
 - One MVP behavior; leave breadth out
-- No statistics in the description: counts and ratios live in the measurement files
+- Statistics in the description per COMPANY.md § Ticket defaults, Statistics in descriptions (default no: counts and ratios live in the measurement files)
 - Issues: customer cases stay, as short sub-bullets under "Some examples:", figures stripped
 - Mechanism stays: "every 24 hours", "logged". That is not a statistic
 - Say each behavior once. If WHAT, HOW and SUCCESS CRITERIA restate one behavior, keep it where it belongs.
-- De-slop means fewer words. A pass that rewords at the same length did not run.
+- A de-slop pass meets PERSONAL.md § Tightening strength, Chat and ticket floor; with a floor above 0, a pass that rewords at the same length did not run.
 - Rewriting a description: redo only the sections asked; leave hand-edited sections verbatim
 
 ## No dates, no people, unless asked
@@ -41,7 +41,7 @@ Two shapes, two rule sets:
 
 - One line: what the work is and what it is for. No screens, components, states or acceptance lists.
 - No milestones unless clearly relevant. Never add or rename milestones the owner did not give.
-- Named "M1: <outcome>" in time order
+- Named in the COMPANY.md § Ticket defaults Milestone names style (default "M1: <outcome>"), in time order
 
 ## Bullet marker
 

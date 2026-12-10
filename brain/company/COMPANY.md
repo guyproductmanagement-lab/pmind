@@ -63,6 +63,8 @@ Read at the start of every session, after AGENTS.md. Fill every `<...>` field. L
 | Customer-reported bugs | <#channel / none> |
 | Competitor news | <#channel / none> |
 
+- Changelog item length: 25 words
+<!-- About this many words per changelog item; detail lives behind the link (the release-notes skill). -->
 - Changelog scope: features-and-integrations
 <!-- The release-notes skill reads this line. Presets: features-and-integrations, features, all-customer-visible, custom (core/skills/release-notes/SKILL.md § Scope). -->
 
@@ -83,6 +85,10 @@ Read at the start of every session, after AGENTS.md. Fill every `<...>` field. L
 - Labels: <label, label / none>
 - Jira project key: <KEY / none>
 - Issue type: <Story / Task / none>
+- Statistics in descriptions: no
+<!-- no (default): counts and ratios live in the measurement files, not in the ticket description. yes: a description may carry them. -->
+- Milestone names: M1: <outcome>
+<!-- The milestone name style (core/rules/ticket-writing.md, PRD check T23). Default "M1: <outcome>", in time order. -->
 <!-- Jira only: the project key and issue type a new ticket gets. Other ticket tools: none. -->
 
 ## Quarter dates
@@ -125,6 +131,20 @@ Read at the start of every session, after AGENTS.md. Fill every `<...>` field. L
 - A Tier 3 signal alone never drives a product idea
 - Tier 1 names: <competitor, competitor / none>
 - Tier 2 names: <competitor, competitor / none>
+- Competitor scope: product only
+<!-- product only (default): what they ship, what we ship, what we lack; no deals, pricing, funding or customer stories unless the owner asks. product and pricing / all: the competitors skill adds them. -->
+
+## Review panel
+
+<!-- The adversarial personas core/rules/review-persona-panel.md runs. Default: Product, Engineering, CTO, Domain expert. Add, drop or rename seats to fit the org. -->
+
+- Seats: Product, Engineering, CTO, Domain expert
+
+## Source order
+
+<!-- Which source wins when two disagree. Blank or "default": the order in AGENTS.md § Which source wins. Or list your own order, strongest first. -->
+
+- Order: default
 
 ## Skill rules
 

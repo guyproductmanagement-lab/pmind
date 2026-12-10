@@ -61,14 +61,14 @@ The ticket tool is COMPANY.md § Work tools, row "Tickets and projects". The own
    - A manager asking the owner to chase someone is the manager's ask
    - A line from a meeting the owner did not attend is not an ask to the owner: name it as meeting notes, never "X asked"
 7. **Rank** the whole verified set: customer-visible and time-bound first. Show as many as PERSONAL.md § Replies, row "Items in an open-items list", says: all by default, else the top N with "Also open: <count>" for the rest.
-8. **Pick the mode, then show.** Plain words, who asked, when. No ticket or PR numbers; a link is fine.
+8. **Pick the mode, then show.** Plain words, who asked, when. Ticket and PR ids per PERSONAL.md § Replies row "Ticket ids in lists: hide (default) / show"; a link is fine.
    - Default follows PERSONAL.md § Replies, row "Questions to me as A or B with your pick". Yes: the reply template, each shown item as A or B with a pick and a source. No, or no row: the same items as a bare numbered list, ask, who asked, when and source, no A or B
    - Bare list (the owner asks for "a list", "just the list"): a bare numbered list of every open ask, the ask and who asked only; no A or B, source or notes
    - Work today ("what do I work on today"): one bare list of work to do (open tickets in to-do, builds, drafts); replies and asks left out
 9. **Unclear items:** an ask with no clear owner or meaning goes to § Unclear, per [`../../rules/unclear-items.md`](../../rules/unclear-items.md). Show the count, then the batched gate questions.
 10. **Write back** to the waiting list:
     - Only asks with no ticket. Work with a ticket gets no line; update the ticket instead, with the owner's yes
-    - Closed-log check before each new item: search the closed logs of the last 90 days for the item's source link. Found: re-add only on a source line newer than the close
+    - Closed-log check before each new item: search the closed logs of the last <PERSONAL.md § Cadence settings, Closed-log lookback, default 90> days for the item's source link. Found: re-add only on a source line newer than the close
     - New items as `N. [short ask, who asked] text` at the lowest free number, each with a `Closes when:` line
     - Close: start the line with `Closed <date>`, the closing words quoted, then move it verbatim, source link included, to the end of this month's closed log the same turn. The live list keeps only open, parked and unclear lines
     - No recheck date or run notes in the live list: the sweep date lives in the `Chat mentions` row (step 3), and the run's result goes in the reply and the commit message

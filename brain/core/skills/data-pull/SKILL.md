@@ -31,7 +31,7 @@ Config: [`company/data.md`](../../../company/data.md). Schema notes: [`knowledge
    - Warehouse or BI tool: COMPANY.md § Work tools row "Data warehouse and BI" names a connected tool and the question is about the company's own numbers. Same steps as § Analytics-tool route, against that tool.
    - Neither: stop. Say no source is configured, and that `/connect` sets up the analytics tool and `company/data.md` § Connection the database.
    If company/COMPANY.md § Company says Name: none, stop: no company set ([`core/rules/no-company.md`](../../rules/no-company.md)).
-2. **Check first.** `ls knowledge/data/` and grep for the question's metric. A pull of the same definition from the last 7 days answers it: quote that, with its date. Older or a changed definition: pull again.
+2. **Check first.** `ls knowledge/data/` and grep for the question's metric. A pull of the same definition newer than company/data.md row "Reuse a pull up to" (default 7 days) answers it: quote that, with its date. Older or a changed definition: pull again.
 3. **Pin the question.** One line each, written in the folder README before any SQL:
    - Question, in the owner's words
    - Metric definition: numerator, denominator, what each counts. Take it from the metric definitions file in `company/data.md` when one exists; never invent a second definition.
@@ -73,7 +73,7 @@ Config: [`company/data.md`](../../../company/data.md). Schema notes: [`knowledge
 Same steps, with these on top.
 
 - Step 3 also pins: the flag or experiment name, the exposure rule (who counts as in each arm), start date, the primary metric, and the guardrail metrics. Write them before looking at results.
-- One query counts exposure per arm. Arms more than 10% apart from the planned split: say so first; the readout may be broken.
+- One query counts exposure per arm. Arms that fail the sample-ratio check in company/data.md (default chi-square p < 0.001 against the planned split): say so first; the readout may be broken.
 - Compare arms on the same window and the same population. A before and after on one group is correlation, never cause; label it.
 - Report per metric: arm A, arm B, difference, N per arm. Small N or a short window is a watch item, not a result.
 - Name what else changed in the window (releases, pricing, an outage, a big account joining).

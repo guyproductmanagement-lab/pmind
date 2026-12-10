@@ -38,7 +38,7 @@ Skip `self/` and anything PERSONAL.md marks private. A brain with a big folder o
    - Drop findings that break an owner ruling already logged in the last audit
 5. **Write the roll-up** `drafts/<date>-brain-audit/README.md` (shape below). Counts per slice, then the ranked lists
 6. **One batch of calls.** First settle, unasked, everything the owner's words or a canonical file settle.
-   - Then send every open call together, each as an owner call with your pick first (AGENTS.md § Output style):
+   - Then send every open call together, each as an owner call in the form PERSONAL.md § Replies sets (AGENTS.md § Output style):
      - Archive lists by size, one call per group, not per file
      - Contradictions with no later owner word: which side wins
      - Anything touching `knowledge/strategy.md`, `team.md`, deletions or archiving a feature (AGENTS.md § Ask vs act)
