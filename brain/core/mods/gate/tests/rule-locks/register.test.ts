@@ -184,6 +184,17 @@ test('a ticket comment asks; a ticket read passes', async ($, on) => {
 test('an Artifact publish asks', async ($, on) => {
   await asked($, engine(on), { tool: 'Artifact', file_path: '/work/page.html' }, 'CLAUDE § Never store or send')
 })
+test('a first publish of a new page asks', async ($, on) => {
+  const eng = engine(on)
+  await asked($, eng, { tool: 'mcp__claude-artifacts__publish_version', title: 'Plan', content: '<!DOCTYPE html>' }, 'CLAUDE § Never store or send')
+  expect(eng.asked[0]).toContain('first publish: publish_version with no slug makes a new page')
+})
+test('a republish to a page that exists passes', async ($, on) => {
+  await passes($, engine(on), { tool: 'mcp__claude-artifacts__publish_version', slug: 'abc', base_version: 'v1', content: '<!DOCTYPE html>' })
+})
+test('create_from_type asks: it makes a new page', async ($, on) => {
+  await asked($, engine(on), { tool: 'mcp__claude-artifacts__create_from_type', slug: 'type-1' }, 'CLAUDE § Never store or send')
+})
 test('an Artifact read passes', async ($, on) => {
   await passes($, engine(on), { tool: 'Artifact', action: 'read', url: 'https://claude.ai/artifact/x' })
 })

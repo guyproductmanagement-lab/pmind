@@ -1086,7 +1086,7 @@ def reply_keys(replies: str) -> dict:
 def deck_keys(path: Path) -> dict:
     """company/deck.md § Deck look, "Slide count for a meeting deck": {slides: "lo-hi"}, "" when unset."""
     v = clean(field(sections(read(path)).get("Deck look", ""), "Slide count for a meeting deck")) or ""
-    m = re.match(r"(\d+)(?:\s*(?:-|to)\s*(\d+))?\b", v.lower())
+    m = re.match(r"(\d+)(?:\s*(?:-|\u2013|\u2014|to)\s*(\d+))?\b", v.lower())
     if not m:
         return {"slides": ""}
     lo, hi = int(m.group(1)), int(m.group(2) or m.group(1))

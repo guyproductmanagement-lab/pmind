@@ -18,4 +18,5 @@ The hook files more than one mod uses, one copy each. Not a mod and never instal
 | `python.ts` | finds a real python, skips Store stubs, reports a missing one | reply-check |
 | `shell.ts` | quote-aware Bash reading, paths | gate |
 | `fires.ts` | `fire()`: one line per check fired to `<fires dir>/<YYYY-MM>.jsonl`, the dir `core/scripts/ship.py` uses (config `fires.dir`, else `<brain>/.pm-brain/mod-fires`; no config, no log); never throws; imports `brain-config.ts` | every mod with checks |
-| `checks.ts` | `runChecks()` and the checks.json reader, the TS twin of `core/scripts/checks/lib.py` (schema: `core/scripts/checks/SCHEMA.md`) | gate, reply-check |
+| `checks.ts` | `runChecks()` and the checks.json reader, the TS twin of `core/scripts/checks/lib.py` (schema: `core/scripts/checks/SCHEMA.md`) | gate, reply-check, context |
+| `artifacts.ts` | `publishKind()`: whether an artifact call is a first publish or a sharing change (a republish passes) | context, gate |

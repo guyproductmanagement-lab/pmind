@@ -6,6 +6,7 @@ import {
 } from '../data'
 import { strings } from '../shared/brain-config'
 import { escapeRx as esc } from '../shared/checks'
+import { publishKind } from '../shared/artifacts'
 
 // The lock table. The rows come from config `locks` (COMPANY § Locks, built by
 // make_config.py): which tool calls each covers (`tool`, a name pattern; `bash`, a pattern on a
@@ -54,7 +55,8 @@ const FABLE_IN_SCRIPT = /model\s*:\s*['"`][^'"`]*fable/i
 
 /** The checks behind the config rows marked `code`, by row id. */
 export const WHEN: Record<string, When> = {
-  'artifact-publish': c => c.action === undefined || c.action === 'publish',
+  // A first publish or a sharing change; a republish to a page that exists passes (../shared/artifacts.ts).
+  'artifact-publish': c => publishKind(c),
   'artifact-comment-reply': c => c.action === 'reply',
   'artifact-delete': c => c.action === 'delete',
   // Catch-all after the specific rows: a tool another row already names gets only that row's reason.

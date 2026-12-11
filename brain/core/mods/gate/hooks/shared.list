@@ -5,3 +5,4 @@ fires.ts
 prompt.ts
 shell.ts
 checks.ts
+artifacts.ts

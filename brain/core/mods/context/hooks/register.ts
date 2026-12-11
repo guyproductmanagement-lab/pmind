@@ -8,6 +8,7 @@ import { bodyOf, folderNote, forget, globBase, loadRules, loopOf, matches, note,
 import { DEFAULT_TYPE, enqueue, dequeue, foldersNamed, rulesIn, take, type Queued } from './agents'
 import { FAN_OUT_TOOLS, countCall, hasPending, launched, resetSolo, settings, takePending } from './solo'
 import { gatePickerContext } from './gates'
+import { publishPreToolUse } from './publish'
 import {
   AGENT_LINES_FRAME,
   CHECK,
@@ -25,9 +26,11 @@ import {
 //   classic.SubagentStart  agent lines and the named folders
 //   classic.UserPromptSubmit  fan-out gate on a multi-part ask, correction check, mid-task note,
 //                        the gate picker, reply examples
+//   classic.PreToolUse   the publish check (publish.ts): asks on a first publish or a sharing change
 //   classic.SessionStart the gate picker (gates.ts). The brain pull, top recurring rules and the
 //                        brain's commits are core/scripts/startup.py's, the brain's SessionStart hook
-// Never blocks, except solo-watch's one deny at twice the threshold when fanOut.block is on.
+// Never blocks, except solo-watch's one deny at twice the threshold when fanOut.block is on, and
+// the publish check's ask (or deny, when its checks.json row says block).
 // Every value comes from brain.config.json; every note logs one fire naming checks.<id>.rule.
 
 export { CHECK, MOD }
@@ -296,6 +299,10 @@ export const register: Register = on => {
   ).catch(($, e, next) => next(e))
 
   on('classic.SessionStart', ($, e, next) => sessionStart($, e, next)).catch(($, e, next) => next(e))
+
+  // The publish check (publish.ts): a first publish or a sharing change asks, per the
+  // checks.json row artifact-publish. A failed check leaves the call to the permission settings.
+  on('classic.PreToolUse', ($, e, next) => publishPreToolUse($, e, next)).catch(($, e, next) => next(e))
 
   on('classic.SubagentStart', ($, e, next) => subagentStart($, e, next)).catch(($, e, next) => next(e))
 }

@@ -1,6 +1,6 @@
 # context mod
 
-What the model reads, never what it may do. It loads rules, primes subagents and nudges toward fan-out; denying calls is the gate's job. The brain pull, the top recurring rules and the brain's commits at session start are `core/scripts/startup.py`'s.
+What the model reads, never what it may do. It loads rules, primes subagents and nudges toward fan-out; denying calls is the gate's job. One exception: the publish check below asks before a page goes to new people, so it runs where the context mod is on and the gate is not. The brain pull, the top recurring rules and the brain's commits at session start are `core/scripts/startup.py`'s.
 
 ## What it does
 
@@ -15,8 +15,9 @@ What the model reads, never what it may do. It loads rules, primes subagents and
 - Session start: no pull and no lists. `core/scripts/startup.py`, the brain's SessionStart hook, pulls origin (fast-forward only) and prints the top 5 rules by their `Recurred:` dates and `git log --since=yesterday --oneline` (40 lines, `commits.skip` left out); it runs in a session at the brain root
 - Gate picker, first turn-on: at session start and on each owner prompt, when `core/scripts/gates.py next --json` names an unanswered gate, a note to ask that one gate's question (`gates.py ask-text <id>`) before other work, wait for on, off or later, and run `gates.py set <id> <answer>`; one gate per prompt, nothing once all are answered, never to a subagent. gates.py comes from `PM_BRAIN_ENGINE`, then `brainRoot`, then the engine in `.pm-brain/install.json`; missing or failing, it adds nothing
 - An Edit or Write refused because the file changed since the read: one note to read it again and merge
+- Publish check (`hooks/publish.ts`): the checks.json row `artifact-publish` whose `in` is `core/mods/context` asks before a first publish (an artifacts tool's `publish_version` or `publish_files` with no `slug`, `create_from_type`) or a sharing change (a share, unshare or visibility tool, or a call that sets `read`, `visibility`, `access` or `public`). A republish or edit to a page that exists passes; the row's `params.republish: true` asks on it too. The row's `send` tier is the answer: `ask` (the starter row's), `block` or `warn`. No row, or `checks.artifact-publish.off: true`, and it runs nothing. Acts in every session that finds a brain config. Which calls count: `core/mods/shared/artifacts.ts`, which the gate's rule-locks row of the same id uses too
 
-Prompt, solo and session-start notes act in a session inside the brain or started in the home folder (or anywhere with `"scope": "global"`). Every note logs one fire to the fire log (config `fires.dir`, else `<brain>/.pm-brain/mod-fires/`) naming `checks.<id>.rule`; ids: loader, agent-lines, agent-folder, fan-out, solo-watch, correction, mid-task, reply-examples, changed-under-me, gate-picker.
+Prompt, solo and session-start notes act in a session inside the brain or started in the home folder (or anywhere with `"scope": "global"`). Every note logs one fire to the fire log (config `fires.dir`, else `<brain>/.pm-brain/mod-fires/`) naming `checks.<id>.rule`; ids: loader, agent-lines, agent-folder, fan-out, solo-watch, correction, mid-task, reply-examples, changed-under-me, gate-picker, artifact-publish.
 
 ## Setup
 
@@ -26,7 +27,7 @@ claude plugin install context@pmind
 
 ## Config
 
-`brainRoot`, `rulesRoots`, `rulesIndex`, `agentLines`, `replyExamples`, `fanOut`, `agentTypes`, `autonomy`, `checks`, `scope` from `brain.config.json` (see [`docs/mods.md`](../../../docs/mods.md)).
+`brainRoot`, `rulesRoots`, `rulesIndex`, `agentLines`, `replyExamples`, `fanOut`, `agentTypes`, `autonomy`, `checks`, `scope` from `brain.config.json`, and the `artifact-publish` row of the `checks.json` next to it (see [`docs/mods.md`](../../../docs/mods.md)).
 
 ## Running the tests
 

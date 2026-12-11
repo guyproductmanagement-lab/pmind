@@ -169,7 +169,7 @@ export const FIXTURE: BrainConfig = {
     {
       "id": "artifact-publish",
       "code": true,
-      "tool": "^Artifact$",
+      "tool": "^(Artifact|mcp__.+artifacts__(publish_version|publish_files|create_from_type))$",
       "answer": "ask",
       "rule": "CLAUDE § Never store or send",
       "quote": "Ask the PM before (in every mode): ... making externally visible commitments"

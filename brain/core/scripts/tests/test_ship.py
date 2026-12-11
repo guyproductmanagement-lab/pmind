@@ -288,6 +288,29 @@ class Kinds(unittest.TestCase):
         self.assertEqual(code, 0, out)
         self.assertNotIn("deck-slides", ids(out), "company/deck.md sets no slide count: no check")
 
+    def test_deck_slide_count_end_to_end(self):
+        """company/deck.md row -> make_config.deck_keys -> config deck.slides -> ship.py deck-slides."""
+        sys.path.insert(0, str(ENGINE / "core" / "scripts"))
+        import make_config
+        deck_md = self.b.brain / "company" / "deck.md"
+        deck_md.write_text("## Deck look\n\n- Slide count for a meeting deck: 4 to 5 (Pat, 2026-11-05: \"4-5 slides at most\")\n",
+                           encoding="utf-8")
+        cfg = json.loads(self.b.config.read_text("utf-8"))
+        cfg["deck"] = make_config.deck_keys(deck_md)
+        self.assertEqual(cfg["deck"], {"slides": "4-5"})
+        self.b.config.write_text(json.dumps(cfg), encoding="utf-8")
+        d = self.b.brain / "drafts" / "2026-11-29-views"
+        for n, fires in ((7, True), (4, False), (5, False), (3, True)):
+            f = d / f"deck-{n}.md"
+            f.write_text("---\nkind: deck\n---\n\n# Review\n\n" + "".join(f"## Slide {i}\n\n- Point {i}\n\n" for i in range(1, n + 1)),
+                         encoding="utf-8")
+            code, out = self.b.shipj(f)
+            self.assertEqual(code, 0, out)
+            hits = [h for h in out["hits"] if h["id"] == "deck-slides"]
+            self.assertEqual(bool(hits), fires, f"{n} slides")
+            if fires:
+                self.assertIn(f"{n} slides; this kind takes 4-5", hits[0]["message"])
+
     def test_changelog(self):
         f = self.b.draft("changelog.md")
         code, out = self.b.shipj(f)

@@ -714,7 +714,8 @@ class LayersTest(unittest.TestCase):
         self.assertEqual(c["autonomy"], {"newIdea": "save and ask"})
         self.assertEqual(c["deck"], {"slides": ""}, "the deck.md placeholder sets no slide count")
         deck = self.tmp / "deck.md"
-        for value, want in (("4 to 5 (Pat, 2026-01-02)", "4-5"), ("4-5", "4-5"), ("6", "6"), ("none", "")):
+        for value, want in (("4 to 5 (Pat, 2026-01-02)", "4-5"), ("4-5", "4-5"), ("6", "6"), ("none", ""),
+                           ("4 to 5.", "4-5"), ("5.", "5"), ("4\u20135", "4-5"), ("none.", ""), ("<e.g. 4 to 5 / none>", "")):
             deck.write_text(f"## Deck look\n\n- Slide count for a meeting deck: {value}\n", encoding="utf-8")
             self.assertEqual(make_config.deck_keys(deck), {"slides": want}, value)
         self.assertEqual(make_config.autonomy_keys("Act and tell.\n\n- New idea mid-session: build\n"), {"newIdea": "build"})

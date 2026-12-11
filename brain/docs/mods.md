@@ -39,7 +39,7 @@ claude plugin install <name>@pmind                          # once per mod
 - `fanOut.threshold`: solo main-thread tool calls before the context mod's fan-out nudge; `0` turns it off
 - `fanOut.block`: `true` denies one call at twice the threshold; `false` or unset sends a second note instead
 - `fanOut.limit`: one sentence the fan-out note adds on how many agents may run at once, for example "Keep total machine CPU under 90%."
-- `checks.<id>.off`: `true` turns the context mod's fan-out, correction or mid-task note off
+- `checks.<id>.off`: `true` turns the context mod's fan-out, correction or mid-task note off, or its publish check (`artifact-publish`)
 - `autonomy.newIdea`: `build` makes the context mod's mid-task note treat a new idea as a go; `save and ask` (default) saves it and asks
 - `deck.slides`: the slide range ship.py checks a deck against (`4-5`); empty (default) checks nothing
 - `writing`: PERSONAL.md § Writing taste and § Tightening strength; deslop.py, ship.py, deslop_facts.py and the checks.json rows (`whenConfig`, `unlessConfig`, `configWords`) read it, so taste is set there and nowhere in the engine
@@ -111,7 +111,7 @@ Every mod finds the file the same way, first hit wins:
 | --- | --- |
 | [gate](../core/mods/gate/README.md) | One door before every tool call, every value from `brain.config.json`: the lock table (sends, deletes, history rewrites, private files), denied agent types, write gates, and the send door (ticket guard, PRD checks, a ship receipt on any send of draft text) |
 | [reply-check](../core/mods/reply-check/README.md) | Checks each main-thread reply at turn end and each question dialog against the check rows; a short list of hard rules blocks once, the rest warn on the next prompt |
-| [context](../core/mods/context/README.md) | What the model reads, never what it may do: rules whose `loads_on` glob matches a touched file, agent lines on each subagent start, the fan-out nudge and the gate picker; the brain pull at session start is `core/scripts/startup.py`'s |
+| [context](../core/mods/context/README.md) | What the model reads, never what it may do: rules whose `loads_on` glob matches a touched file, agent lines on each subagent start, the fan-out nudge, the gate picker and the publish check (an ask before a first publish or a sharing change); the brain pull at session start is `core/scripts/startup.py`'s |
 | [command-fixes](../core/mods/command-fixes/README.md) | Rewrites known-bad shell commands before they run, such as BSD `sed -i` on the Mac or `clip.exe` in Git Bash |
 | [auto-title](../core/mods/auto-title/README.md) | Names an untitled session from its first prompt, then renames it when the work moves on; a title you set stays |
 | [next-steps](../core/mods/next-steps/README.md) | Suggests up to three next prompts after each turn; press 1, 2 or 3 to put one in the prompt box |
