@@ -63,7 +63,7 @@ Worked example: [`examples.md`](./examples.md).
 9. **Self-check.** Run the health check (template § 7) on the draft; show the score only when under 18 or asked
 10. **Claims check.** Every vision line, objective, metric, need and date points at a brain or `source/` file.
     - Unbacked lines go to a "cut, confirm?" list
-11. **De-slop** the draft with `/deslop`, then show it
+11. **De-slop** the draft with `/deslop` when PERSONAL.md § Writing taste sets De-slop to always (the default); on ask: only when the owner asks. Then show it
     - Nothing leaves the chat or reaches a gated system (COMPANY.md § Write gates) without the owner's yes
 
 ## Review pass

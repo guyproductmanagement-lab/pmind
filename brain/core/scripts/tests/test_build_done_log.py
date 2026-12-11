@@ -108,6 +108,16 @@ class DoneLogTest(unittest.TestCase):
         (self.brain / "personal" / "PERSONAL.md").unlink()
         self.assertEqual(B.week_start(self.brain), 0)
 
+    def test_person_layer_wins_over_personal(self):
+        (self.brain / "person").mkdir()
+        (self.brain / "person" / "PERSONAL.md").write_text("- Work week: Tuesday to Saturday\n", encoding="utf-8")
+        self.assertEqual(B.week_start(self.brain), 1, "person/ is the layer when it exists, as in make_config")
+        B.PERSON = "personal"
+        try:
+            self.assertEqual(B.week_start(self.brain), 6, "--person names the layer")
+        finally:
+            B.PERSON = None
+
     def test_relative_since(self):
         self.assertEqual(B.parse_day("7d", dt.date(2026, 12, 6)), dt.date(2026, 11, 29))
 

@@ -1,5 +1,5 @@
 ---
-description: "Weekly brain sweep: nine checks for stale knowledge, stale evidence, hypothesis and decision hygiene, stakeholder cadence, patterns ready to promote, archive candidates, customer promises due or done, launch watches due, and old drafts. Writes a dated report to drafts/ and fixes what is safe. Use for /review, \"weekly review\", \"weekly sweep\", \"what's gone stale\", \"anything I should know before deciding X\"."
+description: "Weekly brain sweep: ten checks for stale knowledge, stale evidence, hypothesis and decision hygiene, stakeholder cadence, patterns ready to promote, archive candidates, customer promises due or done, launch watches due, old drafts, and insight themes a shipped feature may close. Writes a dated report to drafts/ and fixes what is safe. Use for /review, \"weekly review\", \"weekly sweep\", \"what's gone stale\", \"anything I should know before deciding X\"."
 ---
 # /review: the periodic sweep
 
@@ -10,7 +10,8 @@ Input: none, one check (`/review hypotheses`), or a decision in flight (`/review
 ## Steps
 
 1. **Load.** Read `<brain>/.claude/commands/lessons/review.md` if it exists, [the drift guide](../../docs/system-evolution.md) § Failure modes, `INDEX.md`, and the last report: `ls drafts/*-review.md | tail -1`.
-2. **Run the checks.** Per check: the count, then the top item with its file.
+   - Read PERSONAL.md § Cadence settings, the `Maintenance reviews (/review):` row. `weekly` (default, or no row): the report and the chat reply end with the next due date, the last report's date plus 7 days. `on demand only`: no due date. No runner starts /review: it runs when the owner asks.
+2. **Run the checks.** Per check: the count, then the top item with its file. Every age below (6 weeks, 60, 90, 30 and 14 days, 3 weeks) is a default, not a rule: an age the owner names for the run (`/review stale 8 weeks`) replaces it, and the report states the ages used.
    1. **Stale knowledge:** files linked from INDEX untouched 6+ weeks (`git log -1 --format=%cs -- <file>`)
    2. **Stale evidence:** a competitor file older than 60 days, an interview older than 90, a strategy assumption nobody rechecked this quarter
    3. **Hypotheses and decisions:** open hypotheses with no new evidence in 30+ days; promoted ones with no decision; pending decisions; any decision whose Reopen if condition has now happened

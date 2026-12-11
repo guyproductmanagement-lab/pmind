@@ -4,7 +4,7 @@
 Usage: py -3 core/mods/reply-check/tests/tier_rows.py <checks.json>
 
 A reply row that blocks must be one of: em-dash (group emdash, a brain's group reply, or
-spaced-hyphen), vocab-ruled-out rows (the words ruled out with blocks: true), bare-ticket-id and
+spaced-hyphen), never-words or its alias vocab-ruled-out (the words ruled out with blocks: true), bare-ticket-id and
 draft-receipt. Those are BLOCK_TIER (em dash, spaced hyphen, banned word, bare ticket id with
 open-ids, the de-slop receipt before a yes) plus draft-receipt; hooks/tiers.ts holds the same
 list and tests/tiers.test.ts tests it. A brain turns on only the rows it wants, so fewer is fine
@@ -14,7 +14,7 @@ tier. Exit 0 clean, 1 otherwise. Python 3, standard library only.
 import json
 import sys
 
-BLOCK_IDS = {'em-dash', 'vocab-ruled-out', 'bare-ticket-id', 'draft-receipt'}
+BLOCK_IDS = {'em-dash', 'never-words', 'vocab-ruled-out', 'bare-ticket-id', 'draft-receipt'}
 EM_DASH_GROUPS = {'emdash', 'reply', 'spaced-hyphen'}
 
 

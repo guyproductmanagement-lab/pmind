@@ -226,3 +226,19 @@ Read at the start of every session, after AGENTS.md. Fill every `<...>` field. L
 | Check | Setting | Value |
 | --- | --- | --- |
 | <check id> | <Rule / setting name> | <`file.md § Section` / `value`, `value`> |
+
+## Gate
+
+<!-- Optional. The gate mod's own values (core/mods/gate/hooks/data.ts GateKeys): one row per key, Key a dotted path under gate, such as `engRepos`, `prodWords`, `teams`, `prd.optional` or `mods.marketplace`; Value its backticked items. PERSONAL.md § Gate rows win over these. No row: that check keeps its default or stays off. -->
+
+| Key | Value |
+| --- | --- |
+| <key> | <`value`, `value`> |
+
+### Ticket wording
+
+<!-- Optional. Words a PRD must not use for one ticket (gate.prd.wording). Pattern: a regex in backticks; Flags: i or blank; Unless: none, `strip: <regex>` (cut from the line before the match) or `skip: <regex>` (the line is skipped); Note: what to say instead. -->
+
+| Ticket | Pattern | Flags | Unless | Note |
+| --- | --- | --- | --- | --- |
+| <ticket> | <`regex`> | <i / blank> | <none / strip: `regex` / skip: `regex`> | <say X> |

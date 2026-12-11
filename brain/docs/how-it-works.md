@@ -36,7 +36,7 @@ No employer right now? Answer `none` to the company name. COMPANY.md then says `
 | `.claude/hooks/` | The provenance hook on writes under `knowledge/` and `decisions/` |
 | `drafts/`, `notes/`, `archive/` | Working drafts, raw notes, done work |
 | `self/` | Optional, private notes on career and goals |
-| `core/scripts/` | Start, config, connect, uninstall, selftest, de-slop and ship scripts |
+| `core/scripts/` | Start, config, connect, uninstall, selftest, de-slop and ship scripts, and the MCP server ([`mcp.md`](./mcp.md)) |
 | `core/evals/` | Skill regression evals |
 | `docs/` | This guide, install, workflows |
 | `core/installer/` | `questions.json` (the setup questions), `gates.json` (the gates), `manifest.json` (which files you own) |
@@ -207,7 +207,7 @@ More on what to say and what runs: [`workflows.md`](./workflows.md).
 - **Banlist**: the words and patterns de-slop removes, in [`AGENTS.md`](../AGENTS.md) § De-slop, the banlist
 - **Floor**: the share of words a tightening pass must still cut, from PERSONAL.md § Tightening strength. Also the facts a pass may never cut: numbers, names, tickets, meaning-changing caveats
 - **Frozen text**: words you or a teammate wrote; they stay byte for byte, and the brain tells you when one reads wrong instead of fixing it
-- **Bare lines**: a PERSONAL.md writing option. Yes means answers and copy-ready cells have no leading dash and no trailing period
+- **Bare lines**: a PERSONAL.md writing option. Yes means answers and copy-ready cells have no leading dash; trailing periods are the Bullet periods row
 - **Meta scan**: a check of a file for lines about itself (draft notes, TODOs, process lines, AI voice) before it is sent or published. See [`core/rules/published-artifact-gate.md`](../core/rules/published-artifact-gate.md)
 - **ship.py**: `core/scripts/ship.py`, the one command every outgoing draft goes through: de-slop fixes, the check rows, a fact check against the named sources, and a name check
 - **Receipts, ship receipts**: the file `ship.py` writes, named by the draft's hash, when a draft passes. The gate lets a send of draft text through only with a receipt for that exact text; any edit voids it

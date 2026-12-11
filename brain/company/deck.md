@@ -13,7 +13,7 @@ Setup (core/scripts/start.py, more setup) asks three deck questions: the theme, 
 
 ## Kinds
 
-<!-- One row per kind of deck the owner makes. Model: the last deck of that kind, which a new one copies. -->
+<!-- One row per kind of deck the owner makes. Model: the last deck of that kind, which a new one copies. Structure: the slide order, which a first deck with no model follows (or a rules section that holds it); blank or <...>: the kind's row in § Default structure sets the order. -->
 
 | Kind | Model deck | Structure | Reader | Sources |
 | --- | --- | --- | --- | --- |

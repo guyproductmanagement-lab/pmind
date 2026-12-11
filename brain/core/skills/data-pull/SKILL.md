@@ -32,7 +32,6 @@ Config: [`company/data.md`](../../../company/data.md). Schema notes: [`knowledge
    - Warehouse or BI tool: COMPANY.md § Work tools row "Data warehouse and BI" names a connected tool and the question is about the company's own numbers. Same steps as § Analytics-tool route, against that tool.
    - Neither: stop. Say no source is configured, and that `/connect` sets up the analytics tool and `company/data.md` § Connection the database.
    If company/COMPANY.md § Company says Name: none, stop: no company set ([`core/rules/no-company.md`](../../rules/no-company.md)).
-   - Before a pull, check the login and session with one small read: an expired login can make a pull skip silently and still exit 0
 2. **Check first.** `ls knowledge/data/` and grep for the question's metric, then `decisions/` and past session transcripts the agent can read. A numbers question is answered from the brain first, before any query runs. A pull of the same definition newer than company/data.md row "Reuse a pull up to" (default 7 days) answers it: quote that, with its date. Older, a changed definition, or a test-account list changed since the pull: pull again; never quote the old value.
 3. **Pin the question.** One line each, written in the folder README before any SQL:
    - Question, in the owner's words
@@ -47,6 +46,7 @@ Config: [`company/data.md`](../../../company/data.md). Schema notes: [`knowledge
    - one `NN-<name>.tsv` (or `.csv`, or `.json` as the tool returned it) per query, the raw output, header row included
    - nothing else but `answer.md` (step 8) and the reviewer's `NN-<name>.rerun.<ext>` files (step 6): no subfolders, no unnumbered files. The README's Files it uses table names every query file.
 5. **Write and run the SQL** through the `prod-pull` agent. Brief it with the folder path, the file names, the test-account filter and the limits above, and say: every query it runs, checks included, is saved as the next numbered file with its output.
+   - Before the first query, check the login and session with one small read: an expired login can make a pull skip silently and still exit 0
    - The answer query returns exactly the Answer shape from step 3. No total, subtotal, "all", overall, difference or info row; no ROLLUP, CUBE or GROUPING SETS; no rows past the top N; no split the question did not ask for (per plan under a total, a window split, other countries); no helper columns (rank, sort key, check counts); the row's id is not a helper column. A top N is `ORDER BY` with a tie-break and `LIMIT N`; a tie at the cut-off is shown by a supporting query and said in the answer.
    - Context the readout uses (totals, shares of a total, the full ranking, a breakdown, a before-and-after-filter count) is its own numbered supporting query, never extra rows or columns in the answer query.
    - Keep predicates on indexed columns. Never scan a large log or event table without a time bound.

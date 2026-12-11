@@ -74,7 +74,7 @@ The ticket tool is COMPANY.md § Work tools, row "Tickets and projects". The own
     - New items as `N. [short ask, who asked] text` at the lowest free number, each with a `Closes when:` line
     - Close: write the close line in the format of [`../../rules/open-items.md`](../../rules/open-items.md) § Close an item, then move it verbatim, source link included, to the end of this month's closed log the same turn. The live list keeps only open, parked and unclear lines
     - No recheck date or run notes in the live list: the sweep date lives in the `Chat mentions` row (step 3), and the run's result goes in the reply and the commit message
-    - A decided item goes to the recommendation log the same turn. No recommendation log: the done log, only when the `Done log:` row says by hand; built by a script, the closing commit is its record and no row is written
+    - A decided item goes to the recommendation log (COMPANY.md § Paths, the `Recommendation log` row) the same turn, one line in the `stress` skill's format: date, question, the brain's pick, the owner's pick, match yes or no, the owner's words. No recommendation log: the done log, only when the `Done log:` row says by hand; built by a script, the closing commit is its record and no row is written
     - Commit by path, only the files this step wrote
 11. **After any close,** restate the whole open list as one numbered list, one line each, never only the change.
 

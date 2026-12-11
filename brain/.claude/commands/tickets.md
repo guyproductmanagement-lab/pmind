@@ -37,7 +37,7 @@ Input: the PRD that passed `stress`, at `knowledge/product/specs/<slug>.md` ([`_
    - GitHub: issues with one label named after the project; milestones as GitHub milestones
    - Fields come from COMPANY.md § Ticket defaults; a field set nowhere stays unset
    - Fields on the write gate's "Never add to a ticket or project without being asked" line are left out
-6. **Draft list.** Save it to `drafts/<YYYY-MM-DD>-<slug>-tickets.md` with front matter `kind: ticket`, run `/deslop` on it, then `core/scripts/ship.py <draft list> --kind ticket`. Fix what blocks; exit 0 is the receipt
+6. **Draft list.** Save it to `drafts/<YYYY-MM-DD>-<slug>-tickets.md` with front matter `kind: ticket`, run `/deslop` on it when PERSONAL.md § Writing taste sets De-slop to always (the default; on ask: only when the owner asks), then `core/scripts/ship.py <draft list> --kind ticket`. Fix what blocks; exit 0 is the receipt
    - An issue line the PRD does not hold is new scope: cut it, or send the PRD back to `stress`
    - Show it to the owner: one block per issue, grouped by epic, project or milestone
    - Issues found in step 3 are marked "exists"

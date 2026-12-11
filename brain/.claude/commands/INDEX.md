@@ -10,7 +10,7 @@
 | [`/ingest`](./ingest.md) | Any new input: call, meeting, doc, chat thread or note. Copies it to `source/`, digests it, routes each point |
 | [`/prep`](./prep.md) | Ahead of a 1:1, a leadership review or any talk with a colleague: points to raise, questions, what to watch. Reads only |
 | [`/brief`](./brief.md) | Each morning, or from /load when PERSONAL.md § Cadence settings says Daily brief: on: what changed, what is due today, what needs a reply, one line each with its link; a draft only, nothing sent |
-| [`/review`](./review.md) | Sweep, weekly or as PERSONAL.md § Cadence settings say: stale files and evidence, hypothesis and decision hygiene, cadence, promote and archive candidates |
+| [`/review`](./review.md) | Sweep, when the owner asks (PERSONAL.md § Cadence settings sets the due date it reports): stale files and evidence, hypothesis and decision hygiene, cadence, promote and archive candidates, shipped fixes |
 | [`/ideate`](./ideate.md) | You have a problem and want ways to solve it, each tied to evidence and held against the strategy |
 | [`/hypothesize`](./hypothesize.md) | Open or refresh a feature's hypothesis file, before launch or from post-launch data; or a five-area risk scan that stubs each risk no hypothesis covers (`discovery` § E) |
 | [`/gates`](./gates.md) | Show each gate's state (on, off, later); turn one on, off or later |

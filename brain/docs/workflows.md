@@ -13,7 +13,7 @@ What to say, and what runs. Terms such as task type: [the overview](./how-it-wor
 | "gates", `/gates` | Each gate's state; turn one on, off or later |
 | "here's a call transcript", "ingest this", `/ingest` | Copy to `source/`, digest, route each point (task type A) |
 | "prep my 1:1 with X", `/prep` | What to raise, ask and watch for; read-only |
-| "weekly review", `/review` | Nine-check sweep (stale files and evidence, hypothesis and decision hygiene, cadence, promote and archive candidates, promises due or done, launch watches due, old drafts), dated report in `drafts/`, safe fixes |
+| "weekly review", `/review` | Ten-check sweep (stale files and evidence, hypothesis and decision hygiene, cadence, promote and archive candidates, promises due or done, launch watches due, old drafts, fixes already shipped), dated report in `drafts/`, safe fixes |
 | "ideas for X", `/ideate` | Solution directions traced to evidence, checked against strategy |
 | "risk scan", "what could kill this" | Five-area scan, stubs for uncovered risks (`/hypothesize`, risk scan mode) |
 | "hypothesize", "why did X drop", `/hypothesize` | Open or refresh the hypothesis file (`discovery` skill § E) |

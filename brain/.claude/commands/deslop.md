@@ -1,5 +1,5 @@
 ---
-description: "Cut a file hard and strip the AI voice without losing a fact. Use for de-slop, deslop, tighten, \"make it shorter\", \"was this deslopped?\", and on every drafts/ file a skill or subagent writes."
+description: "Cut a file hard and strip the AI voice without losing a fact. Use for de-slop, deslop, tighten, \"make it shorter\", \"was this deslopped?\", and on drafts/ files a skill or subagent writes when PERSONAL.md § Writing taste sets De-slop to always."
 ---
 # /deslop
 
@@ -78,7 +78,7 @@ python3 <brain>/core/scripts/deslop_facts.py verify /tmp/deslop-before-$B <file>
 - Several sections may change: one section call each
 - Never `--floor 0` without a passing section call, except chat or ticket text
 
-**4b. Run by a subagent, or by a skill on its own output:** stages 1 to 5 on every `drafts/` file the run wrote. The report ends with one result line per file: the path, the sha256 of its final bytes, the verifier's `words before -> after` line, and `CLEAN`, the rejects left, or "review skipped: under the short-text limit". No result line means the run is not done. A subagent that cannot spawn the stage 5 reviewer says so in that line, and the main session runs stage 5 before it shows or commits the file.
+**4b. Run by a subagent, or by a skill on its own output:** when the De-slop row (PERSONAL.md § Writing taste) is always, or the text is feature or marketing copy: stages 1 to 5 on every `drafts/` file the run wrote. The report ends with one result line per file: the path, the sha256 of its final bytes, the verifier's `words before -> after` line, and `CLEAN`, the rejects left, or "review skipped: under the short-text limit". No result line means the run is not done. A subagent that cannot spawn the stage 5 reviewer says so in that line, and the main session runs stage 5 before it shows or commits the file.
 
 **5. Fresh review, on the final version.** Placeholders filled first. Under the short-text limit (PERSONAL.md § Tightening strength, the fresh-review row; 150 words when the row is missing), run the added-fact check below and skip the review agent.
 

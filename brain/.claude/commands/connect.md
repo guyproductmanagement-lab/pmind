@@ -39,4 +39,6 @@ The talking version of `core/scripts/connect.py`. Same catalog, same writes: the
 - No credential, token or key goes in any brain file or in the answers file
 - The catalog and the extra file are the one list of tools and commands; never give a command or server URL that is not in them
 
+## Learn and improve
+
 Lessons: `<brain>/.claude/commands/lessons/connect.md`. Loop: [`core/skills/_learn.md`](../../core/skills/_learn.md).

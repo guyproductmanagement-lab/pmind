@@ -72,8 +72,8 @@ Act and tell.
 <!-- Real text you sent, verbatim. The slack-post skill and /deslop match their register and sentence shape. -->
 - Words I never use: <list>
 <!-- Your own banlist, comma separated: words you dislike beyond the AI-tell list in AGENTS.md § De-slop. The never-words check (company/checks.json) warns on each one in a reply, a ship and a send. -->
-- Words I always use: <list, e.g. "connected" not "wired">
-<!-- The bullet marker for tickets is a ticket-tool setting: COMPANY.md § Ticket defaults. -->
+- Words I always use: <none / pairs, e.g. "connected" not "wired">
+<!-- none (default, also when left as the placeholder). Or pairs, comma separated, e.g. "connected" not "wired": the brain swaps each listed word in (AGENTS.md § Output style). The bullet marker for tickets is a ticket-tool setting: COMPANY.md § Ticket defaults. -->
 
 ## Chat posts
 
@@ -127,10 +127,11 @@ Act and tell.
 ## Cadence settings
 
 - Maintenance reviews (`/review`): weekly
-<!-- weekly (default) / on demand only -->
+<!-- weekly (default): /review ends its report with the next due date, 7 days after the last report. on demand only: no due date. No runner starts /review: it runs when you ask. -->
 - Recurring reads at session start: <none / daily chat mentions / daily meeting ingest / weekly open-items check / weekly release notes / monthly competitor refresh>
 <!-- Each read is one row of knowledge/org/recurring-reads.md, by the same name; /load runs the rows named here when due. -->
 - Weekly changelog: <none / Monday>
+<!-- The weekday that labels the release-notes window (release-notes skill, Step 1); it starts no run. Runs come from Recurring reads at session start (`weekly release notes`) or your ask. -->
 - Work week: Monday to Friday
 <!-- The days a weekly post covers, such as the weekly status update (slack-post skill). Scheduled weekly jobs and digests run on its first day, and a built done log starts its week there. Default Monday to Friday; e.g. Tuesday to Saturday. -->
 - Daily brief: <on / off>
@@ -138,7 +139,9 @@ Act and tell.
 - 1:1 prep: <day before / off>
 <!-- day before: /brief lists tomorrow's 1:1s from the calendar and drafts a /prep agenda for each (core/templates/one-on-one.md). Needs a Calendar row in COMPANY.md § Work tools. off (default): /prep only when asked. -->
 - Weekly customer touchpoint, run by the `discovery` skill § D: <none / a weekday>
+<!-- A weekday: when you ask for the weekly touchpoint, the discovery skill § D lists that week's interviews, digests not yet written and the outcome with the fewest touchpoints. none (default): skipped. No runner starts it. -->
 - KPI review when a KPI file's next review date passes, run by the `metrics` skill § D: <yes / no>
+<!-- yes: whenever the metrics skill runs, § D lists every KPI file past its next review date and offers to review each. no (default): only the KPI you name. No runner starts it. -->
 - Calls counted from: all
 <!-- all (default): call analyses count every call. Or a date, YYYY-MM-DD: only calls from that day on (the discovery skill). Every count names its unit and filter either way. -->
 - Closed-log lookback: 90 days
@@ -150,10 +153,12 @@ Act and tell.
 
 ## Replies
 
-- Big answers with 3+ points: one-liners first, then I pick: no
-<!-- no (default): the full answer at once. yes: one line per point first, then the one you pick in full. -->
+- Big answers with 3+ points: no
+<!-- no (default): the full answer at once. yes: one-liners first: one line per point, then the one you pick in full. -->
 - Owner calls timing: all together at the end
 <!-- all together at the end (default): do the work that needs no answer, then ask every call at once. as each comes up: ask each call when it arises. -->
+- Applied edits: full list
+<!-- full list (default): after edits made on your go, the reply lists each one. a count and the open calls: the reply gives how many edits were applied and only the calls still open. -->
 - Questions to me as A or B with your pick: no
 <!-- no (default): plain questions. yes: each question comes as two named options and the brain's pick. Every skill and command that asks you a call reads this row. -->
 - Calls per question: all in one ask

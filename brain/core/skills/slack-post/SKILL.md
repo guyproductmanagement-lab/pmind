@@ -41,7 +41,7 @@ Read COMPANY.md § Work tools, row "Team chat", before step 1. It sets search, f
    - Parallel items a reader compares: bullets
    - Tables: aligned columns inside a code block, numbers right-aligned
 7. **Mechanics check** per `core/rules/chat-posts.md` § Mechanics and PERSONAL.md § Chat posts: named links, the owner's greeting, title, summary line, bold, times, dates and sign-off. Write links and bold in the chat tool's own markup (§ Chat tool).
-8. **De-slop:** save the draft under `drafts/` and run `/deslop` on it. Show the final only.
+8. **De-slop:** save the draft under `drafts/` and run `/deslop` on it when PERSONAL.md § Writing taste sets De-slop to always (the default); on ask: only when the owner asks. A feature post is feature copy: `/deslop` runs whatever the row says ([`AGENTS.md`](../../../AGENTS.md) § De-slop). Show the final only.
    - Text the owner dictates goes in as they wrote it, with no de-slop pass. An edit to a draft that already passed never restarts the full cycle
 9. **No channel.** Never pick or name a channel unless the owner did. Give the text and the attachment list.
 10. **Hand over** with the template below: post in a fence. Also on the clipboard (`pbcopy` on Mac, `Set-Clipboard` on Windows, `xclip` on Linux) only when PERSONAL.md § Replies says `Paste-ready text also goes to the clipboard: yes`
@@ -53,7 +53,7 @@ Read COMPANY.md § Work tools, row "Team chat", before step 1. It sets search, f
 | --- | --- |
 | Doc, project or proposal | `core/rules/chat-posts.md` § Announcing |
 | Short notice (date, room, session) | Full sentences in the owner's voice (core/rules/chat-posts.md § Voice); no bold headline plus fragments |
-| Post to the owner's manager | Open with the work, no label headers. Each finding: what was checked, how, the result, in the voice of personal/voice-examples.md (default: first person, 2 to 4 sentences, no links inside sentences) |
+| Post to the owner's manager | Open with the work, no label headers. Each finding: what was checked, how, the result, in the voice of personal/voice-examples.md (no voice example of this kind: ask the owner for one, once) |
 | Feature post | Lead with the one user gain and stay there. No who built it, how, or effort |
 | Roll-up of many items | Themes, one short line each: where we are good and where we fail. Fits a phone screen |
 | Weekly status update | § Weekly update: default order Shipped, In progress, Blocked, Asks, one metric if the owner tracks one, until a weekly update in voice-examples.md says otherwise; one line per item |

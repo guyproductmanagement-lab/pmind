@@ -1,6 +1,6 @@
 # Mods
 
-Mods are Claude Code plugins with hooks: they turn rules the model can forget into checks that run on every tool call. There are 10, one plugin per folder in the brain's `core/mods/` folder (`core/mods/_template/` and `core/mods/shared/` are the starting point and the shared code, not mods). Each reads one shared config, `brain.config.json` at the brain root, generated from the config files.
+Mods are Claude Code plugins with hooks: they turn rules the model can forget into checks that run on every tool call. There are 8, one plugin per folder in the brain's `core/mods/` folder (`core/mods/_template/` and `core/mods/shared/` are the starting point and the shared code, not mods). Each reads one shared config, `brain.config.json` at the brain root, generated from the config files.
 
 ## Installing a mod
 
@@ -59,7 +59,7 @@ claude plugin install <name>@pmind                          # once per mod
 | `testAccounts` | company/data.md § Test accounts to exclude (the table COMPANY.md's "Test accounts to exclude from metrics" line points at); the gate denies a shared data file row naming one. None listed: that check is off |
 | `gate.data.sourceBreaks` | company/data.md § Data source breaks, one ``- <YYYY-MM-DD>: `<files word>` <what changed>`` line per break; the gate warns when a shared data CSV whose path holds the word spans the date. None listed: that check is off |
 | `paths.productTerms` | COMPANY.md § Company "Product terms file" (default `company/product-terms.md`), read by the names check |
-| `ticketTool` | COMPANY.md § Work tools, "Tickets and projects"; the bullet marker from COMPANY.md § Ticket defaults (a brain set up before that line existed falls back to a "Bullet marker" line in PERSONAL.md § Writing taste); `noDates` and `noAssignees` from § Write gates |
+| `ticketTool` | COMPANY.md § Work tools, "Tickets and projects"; the bullet marker from COMPANY.md § Ticket defaults (a brain set up before that line existed falls back to a "Bullet marker in the ticket tool" line in PERSONAL.md § Writing taste); `noDates` and `noAssignees` from § Write gates |
 | `chat` | COMPANY.md § Work tools, "Team chat" |
 | `writing` | PERSONAL.md § Writing taste and § Tightening strength; the gate and reply-check mods read it through the checks.json rows, the gate PRD check reads `prdHeaders`. `ticketTool.bulletMarker` is read by `core/scripts/ship.py` for the ticket kind |
 | `index` | `.claude/rules/index-cap.md` |
@@ -67,7 +67,10 @@ claude plugin install <name>@pmind                          # once per mod
 | `autonomy` | PERSONAL.md § Autonomy setting, New idea mid-session (`build` only under Act and tell) |
 | `deck` | company/deck.md § Deck look, Slide count for a meeting deck, as `lo-hi` |
 | `fanOut` | PERSONAL.md § Agents: Fan-out threshold, Fan-out limit, Fan-out deny at twice the threshold |
+| `gate` | COMPANY.md § Gate (a Key and Value table of dotted keys, plus its `### Ticket wording` table), then PERSONAL.md § Gate over it: the gate mod's own values |
 | `draftsDir`, `receiptsDir` | defaults |
+
+The other keys (`layers`, `rulesRoots`, `agentLines`, `deniedAgentTypes`, `replyExamples`, `titles`, `private`, `machines`, `paths`, `repos`, `generatedFiles`, `locks`, `ticketPrefixes`, `templates`, `checks`, `agentColors`, `browser`, `commits`, `fires`) and the setting each comes from are listed in the header of `core/scripts/make_config.py`.
 
 - A `<...>` placeholder or `none` counts as unset and takes the default
 - Chat tools: Slack, Teams, Google Chat, Discord and Mattermost map to a connector prefix

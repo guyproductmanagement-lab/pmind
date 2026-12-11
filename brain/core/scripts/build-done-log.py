@@ -60,9 +60,19 @@ def last_full_week(today: dt.date, start: int = 0) -> tuple[dt.date, dt.date]:
     return end - dt.timedelta(days=6), end
 
 
+# The person layer, as make_config.py Layers finds it: --person, else person/ when it exists, else personal/.
+PERSON: str | None = None
+
+
+def personal_file(brain: Path) -> Path:
+    """PERSONAL.md of the person layer (make_config.py Layers)."""
+    person = PERSON or ("person" if (brain / "person").is_dir() else "personal")
+    return brain / person / "PERSONAL.md"
+
+
 def personal_row(brain: Path, label: str) -> str | None:
-    """The value of a "- <label>: <value>" row in personal/PERSONAL.md; None when unset."""
-    f = brain / "personal" / "PERSONAL.md"
+    """The value of a "- <label>: <value>" row in the person layer's PERSONAL.md; None when unset."""
+    f = personal_file(brain)
     if not f.is_file():
         return None
     for line in f.read_text(encoding="utf-8").splitlines():
@@ -123,7 +133,7 @@ def repos_from_folders(folders: Path, skip: str | None = None) -> list[Path]:
 def personal_noise(brain: Path) -> list[str]:
     """The backticked patterns of PERSONAL.md's "Automatic commit subjects" row; none for an unset
     row (a <...> placeholder or none), like make_config's commits.skip."""
-    f = brain / "personal" / "PERSONAL.md"
+    f = personal_file(brain)
     if not f.is_file() or personal_row(brain, "Automatic commit subjects") is None:
         return []
     for line in f.read_text(encoding="utf-8").splitlines():
@@ -231,6 +241,7 @@ def main(argv: list[str] | None = None) -> int:
     ap.add_argument("--since", help="first day, YYYY-MM-DD or Nd (default: the last full work week)")
     ap.add_argument("--until", help="last day, YYYY-MM-DD or Nd (default: that week's last day, or today with --since)")
     ap.add_argument("--skip", help="skip folders.md lines holding this word (default: PERSONAL.md \"Done log skip word\")")
+    ap.add_argument("--person", help="person layer folder, relative to the brain (default: person/, else personal/)")
     ap.add_argument("--today", help=argparse.SUPPRESS)
     ap.add_argument("--folders", help="folders file (default: <brain>/local/folders.md)")
     ap.add_argument("--repo", action="append", default=[], help="extra repo path; repeatable")
@@ -240,6 +251,8 @@ def main(argv: list[str] | None = None) -> int:
     ap.add_argument("--out", help="log file (default: <brain>/knowledge/org/done-log.md)")
     ap.add_argument("--dry-run", action="store_true", help="print the section, write nothing")
     a = ap.parse_args(argv)
+    global PERSON
+    PERSON = a.person
 
     brain = Path(a.brain).resolve()
     today = dt.date.fromisoformat(a.today) if a.today else dt.date.today()

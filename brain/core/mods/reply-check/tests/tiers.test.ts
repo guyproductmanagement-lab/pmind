@@ -14,7 +14,7 @@ import { BRAIN, HOME, ROWS, mountBrain } from './fixture'
 
 test('the block tier is exactly those five checks plus draft-receipt', () => {
   expect([...BLOCK_TIER].sort()).toEqual(['banned-word', 'bare ticket id', 'deslop', 'draft-receipt', 'em-dash', 'open-ids', 'spaced-hyphen'])
-  expect([...BLOCK_ROWS].sort()).toEqual(['bare-ticket-id', 'draft-receipt', 'em-dash', 'vocab-ruled-out'])
+  expect([...BLOCK_ROWS].sort()).toEqual(['bare-ticket-id', 'draft-receipt', 'em-dash', 'never-words', 'vocab-ruled-out'])
 })
 
 test('every code check outside the tier warns, and the rows that block map into the tier', () => {
@@ -27,6 +27,12 @@ test('every code check outside the tier warns, and the rows that block map into 
   }
   // A warn row of a block id stays a warn (vocab rows with blocks: false).
   expect(ROWS.some(r => r.id === 'vocab-ruled-out' && r.tiers.reply === 'warn')).toBe(true)
+})
+
+test("the template's never-words row blocks as a banned word, like its alias vocab-ruled-out", () => {
+  expect(tierIdOf('never-words', '')).toBe('banned-word')
+  expect(tierIdOf('vocab-ruled-out', '')).toBe('banned-word')
+  expect(BLOCK_ROWS.has('never-words')).toBe(true)
 })
 
 // draft-receipt, keyed on ship.py receipts (<receiptsDir>/<sha>.json, scripts/checks/SCHEMA.md).

@@ -26,7 +26,7 @@ Rules this skill follows: [`../../rules/metric-definition-lock.md`](../../rules/
 
 1. **Load.** Read this skill's rules folder and lessons file, from its Skill rules row ([`../_learn.md`](../_learn.md) § Where a skill's files live; no row: `lessons.md` next to this file), then `knowledge/metrics/INDEX.md`, `knowledge/strategy.md` § The number we steer by, and § Common traps (examples) in the lock rule.
 2. **Question first.** Write the one question the KPI answers, in the owner's words. Then the nearest question it does not answer.
-   - PERSONAL.md, the `People metrics:` row. `never` (default, or no row): measure the work and its product or customer outcomes; never propose man-hours, one person's time or per-person productivity as a KPI. `allowed`: this check is off
+   - PERSONAL.md § Writing taste, the `People metrics:` row. `never` (default, or no row): measure the work and its product or customer outcomes; never propose man-hours, one person's time or per-person productivity as a KPI. `allowed`: this check is off
 3. **Formula.** Numerator, denominator, grain, window, source of record, saved query path. The source of record may be the COMPANY.md § Work tools row "Data warehouse and BI" when connected. Exclusions start from `company/data.md` § Test accounts to exclude.
 4. **Run the traps.** Fill the template's Checks before the first target: falsifier, saturation, concentration, plumbing, blend. Any yes gets a line on the number or a segment split.
 5. **First reading.** Run the saved query through the `data-pull` skill. A separate `audit` agent that did not write the query reviews joins, window, grain and exclusions; it changes nothing and returns its verdict. The main session writes that verdict under Checked by in the pull README (`data-pull` step 6), then records numerator, denominator and date in Readings.
@@ -52,6 +52,7 @@ Rules this skill follows: [`../../rules/metric-definition-lock.md`](../../rules/
 ### D. Review KPIs
 
 16. **On the cadence** in each KPI file, or when the owner asks: re-run the saved query, add a Readings row, compare with the last one.
+   - Read PERSONAL.md § Cadence settings, the `KPI review when a KPI file's next review date passes` row. `yes`: whenever this skill runs, list every KPI file whose next review date has passed and offer to review each. `no`, or no row: only the KPI the owner names. No runner starts it: it acts only when the skill runs
    - Quarter (COMPANY.md § Quarter dates): at planning, draft the outcome rows from [`quarter-outcomes.md`](../../templates/quarter-outcomes.md); at quarter end, fill [`quarter-retro.md`](../../templates/quarter-retro.md) from the same rows' readings. Both go to `drafts/` for the leads
 17. **Explain any move** from the data: segment, top accounts, tracking changes. Unexplained moves are reported as unexplained, never guessed.
 18. **Before it leaves the brain:** the lock rule's gate, then the footer from `core/rules/data.md`.

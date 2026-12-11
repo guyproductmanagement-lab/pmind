@@ -27,7 +27,7 @@ The Stop check on each main-thread reply, and the checks on each question dialog
 | --- | --- |
 | em dash, when PERSONAL.md sets zero | `em-dash` (group emdash, or a brain's group reply) |
 | spaced hyphen as a dash | `em-dash` (group spaced-hyphen) |
-| a word ruled out with blocks | `vocab-ruled-out` rows with `reply: block` |
+| a word ruled out with blocks | `never-words` rows (company/checks.json; `vocab-ruled-out` is an alias) with `reply: block` |
 | bare ticket id, and ids on a what's-open reply | `bare-ticket-id` |
 | a yes asked on outbound text with no receipt | `draft-receipt` |
 | draft text shown, or text offered for a pick, with no ship.py receipt for its current sha | `draft-receipt` |

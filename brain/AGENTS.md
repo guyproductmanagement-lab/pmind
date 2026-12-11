@@ -4,11 +4,11 @@ This repo is a product manager's working memory, and you run it. Read the right 
 
 Every rule has one line here; longer text sits in `core/rules/` and `.claude/rules/`. Config files fill in the specifics; read the first two at the start of every session. When COMPANY.md § Company says `Name: none`, read only PERSONAL.md ([`core/rules/no-company.md`](./core/rules/no-company.md)):
 
-- [`company/COMPANY.md`](./company/COMPANY.md): company name, customers, stage, product terms file, people and roles, tools, channels, ticket prefixes, ticket defaults, quarter dates, write gates, source order, review panel, repos, competitor tiers, skill rules, paths, skill triggers, templates
-- [`personal/PERSONAL.md`](./personal/PERSONAL.md): the owner's name, area and manager, autonomy mode, writing taste, chat posts, frozen text, tightening strength, cadence, replies, skill rules, skill triggers, agents, private paths, machines, machine sync, titles, browser, pages, commits, check settings
+- [`company/COMPANY.md`](./company/COMPANY.md): company name, customers, stage, product terms file, people and roles, tools, channels, ticket prefixes, ticket defaults, quarter dates, write gates, source order, review panel, repos, test or internal accounts, competitor tiers, skill rules, paths, generated files, locks, skill triggers, templates, check settings
+- [`personal/PERSONAL.md`](./personal/PERSONAL.md): the owner's name, area and manager, autonomy mode, writing taste, chat posts, chat triage, frozen text, tightening strength, cadence, replies, skill rules, skill triggers, agents, private paths, machines, machine sync, titles, browser, pages, commits, check settings
 - [`company/data.md`](./company/data.md): database connection, read-only role, test accounts to exclude (their one home), schema notes path, pull and readout settings
 - [`company/prototype.md`](./company/prototype.md) and [`company/design/`](./company/design/design-system.md): prototype repo, flags, design system, design rulings
-- [`company/deck.md`](./company/deck.md): deck theme, kinds, sources, sections owned by others, save
+- [`company/deck.md`](./company/deck.md): deck theme, kinds, default structure, sources, sections owned by others, save
 - [`company/leak-terms.txt`](./company/leak-terms.txt): names a shared copy must never hold; blank until setup fills it
 
 "The owner" below means the PM named in PERSONAL.md. Where this file and a config file disagree, the config file wins for its own fields.
@@ -125,7 +125,7 @@ Every command and when to run it: [`.claude/commands/INDEX.md`](./.claude/comman
 
 ## Look before you ask
 
-Work through these before putting a question to the owner: search the repo, open the files those results link to, read the closest `source/` copies, and see what earlier decision records imply. Ask only when the answer would change what you do next. Open as few files as the task allows.
+Work through these before putting a question to the owner: search the repo, open the files those results link to, read the closest `source/` copies, and see what earlier decision records imply. Open as few files as the task allows.
 
 - "We" or "our" in a team or project ask means the owner's own team (PERSONAL.md § Owner, Role and Product area): answer for it and say so in the first line
 - An odd word in the ask is a name until shown otherwise: search the brain's names (competitors, customers, channels, people) and the folders in `local/folders.md` before calling it a typo or asking
@@ -252,8 +252,8 @@ These live in `.claude/rules/`. Claude Code loads each when a matching file is r
 - The owner names a method: it is the draft, built with their side notes; check the facts behind it. An alternative they float goes in one line. "X and Y" with a go builds both.
 - Several questions in one message: answer the most plainly asked one first, in one line, at the top
 - A progress update on long work opens with what the owner must do, or that nothing is needed, in one plain line; no status table of internal names
-- Proposed edits to existing text: one item per changed section, the exact BEFORE read live, then the exact AFTER. Edits already applied on the owner's go get a count and the open calls only.
-- Owner calls: a decision only the owner can make is asked when PERSONAL.md § Replies, Owner calls timing, says (default: all together at the end) and in the form § Replies sets (default: a plain question; A or B with your pick when that row says yes)
+- Proposed edits to existing text: one item per changed section, the exact BEFORE read live, then the exact AFTER. Edits already applied on the owner's go: PERSONAL.md § Replies, the `Applied edits:` row. `full list` (default, or no row): list each one. `a count and the open calls`: the count and what still needs the owner.
+- Owner calls: a decision only the owner can make is asked when PERSONAL.md § Replies, the `Owner calls timing:` row, says (default `all together at the end`) and in the form § Replies, the `Questions to me as A or B with your pick:` row, sets (default `no`: a plain question; `yes`: A or B with your pick)
 - How many calls per question dialog: § Replies, the `Calls per question:` row. `all in one ask` (default, or no row): as many as fit. `one at a time`: one call per question, clear-cut ones only; the rest wait with their evidence. The `Free-text pointer in questions:` row set to `yes` ends every question dialog with "Or type your own line in Other." (default `no`: no pointer)
 - Tickets and projects in replies: § Replies, the `Ticket ids in lists:` row. `title everywhere`: every reply names them by title, an id only inside a link; `hide` (default) and `show` apply to open-items lists only (the `whats-open` skill)
 - Run costs: § Replies, the `Run costs in replies:` row. `show` (default, or no row): a reply may state what a run, agent, job, eval or API call cost. `hide`: no reply states it; logs may keep it
@@ -275,7 +275,7 @@ Every reply gets the baseline: plain words, tight, no filler. Anything that leav
 - Be direct; take a position where the evidence supports one. Never add words to sound human.
 - Feature and marketing copy: run `/deslop` whatever the De-slop row says
 - Active voice: name who acts
-- Cut: puffery about significance, -ing tails ("highlighting...", "reflecting..."), promotional adjectives (vibrant, seamless, cutting-edge, game-changing, transformative), weasel attributions ("experts argue"), "challenges and future prospects" sections, AI vocabulary (delve, underscore, testament, tapestry, pivotal, crucial, enhance, foster, showcase, leverage as a verb, multifaceted, vital, paramount, synergy), "serves as" for "is", negative parallelism ("not just X, it's Y"), contrast tails ("do it by X, not needing Y": say the positive thing and stop), forced threes, false ranges ("from X to Y"), mechanical bold, title-case headings (unless PERSONAL.md § Writing taste, PRD headers, sets Title Case), emojis (unless PERSONAL.md allows them), curly quotes, chatbot lines ("I hope this helps", "let me know", "Certainly!"), sycophancy, filler ("in order to"), excess hedging, upbeat closers, summary closers ("in conclusion"), empty praise labels, scene-setting openers, restating the question, signposts ("let's dive in"), shell-noun openers ("the problem is that"), pseudo-cleft setups ("what changed is"), counted announcements ("here are the three"), colon reveals ("the result:"), announced importance ("it's important to note"), reminders ("keep in mind", "remember that"), "here's", "the truth is", "bottom line:", "observers have noted", knowledge-cutoff disclaimers, AI leak strings (utm_source=chatgpt.com, contentReference, INSERT_SOURCE_URL, dates like 2025-xx-xx)
+- Cut: puffery about significance, -ing tails ("highlighting...", "reflecting..."), promotional adjectives (vibrant, seamless, cutting-edge, game-changing, transformative), weasel attributions ("experts argue"), "challenges and future prospects" sections, AI vocabulary (delve, underscore, testament, tapestry, pivotal, crucial, enhance, foster, showcase, leverage as a verb, multifaceted, vital, paramount, synergy), "serves as" for "is", negative parallelism ("not just X, it's Y"), contrast tails ("do it by X, not needing Y": say the positive thing and stop), forced threes, false ranges ("from X to Y"), mechanical bold, title-case headings (unless PERSONAL.md § Writing taste, PRD headers, sets Title Case), emojis (unless PERSONAL.md allows them), exclamation marks (when PERSONAL.md § Writing taste sets Exclamation marks to none), curly quotes, chatbot lines ("I hope this helps", "let me know", "Certainly!"), sycophancy, filler ("in order to"), excess hedging, upbeat closers, summary closers ("in conclusion"), empty praise labels, scene-setting openers, restating the question, signposts ("let's dive in"), shell-noun openers ("the problem is that"), pseudo-cleft setups ("what changed is"), counted announcements ("here are the three"), colon reveals ("the result:"), announced importance ("it's important to note"), reminders ("keep in mind", "remember that"), "here's", "the truth is", "bottom line:", "observers have noted", knowledge-cutoff disclaimers, AI leak strings (utm_source=chatgpt.com, contentReference, INSERT_SOURCE_URL, dates like 2025-xx-xx)
 - Plain concession ("X but Y") is human writing; keep it
 - Final check: read it aloud. A sentence that sounds like a press release gets rewritten.
 - This banlist is the one canonical copy of the common AI tells. Machine pattern files the scripts read are not copies.
@@ -297,7 +297,7 @@ Every reply gets the baseline: plain words, tight, no filler. Anything that leav
 - If frozen text reads wrong, say so; do not fix it. A typo with two likely fixes: ask which word.
 - Before writing to an artifact the owner or a teammate edits, check whether they touched it since your last write; diff and keep their changes. A line their pass removed stays removed.
 - The owner releases an artifact ("touch everything"): their text in that artifact only is open
-- Other stale text gets fixed without asking: [`core/rules/writing.md`](./core/rules/writing.md) § Stale text
+- Other stale text gets fixed without asking: [`core/rules/writing.md`](./core/rules/writing.md) § Stale text gets fixed
 
 ## Never store or send
 

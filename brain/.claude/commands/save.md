@@ -33,7 +33,7 @@ Brain root: see [`load.md`](./load.md). Optional input: what to save and where (
    git add -p <file>   # a file another window also edits: stage only your hunks
    ```
 
-6. **INDEX cap**, if INDEX.md changed: `wc -c INDEX.md` (ceiling 15360 bytes, which is 15KB, or 160 lines). One line per thread, title plus link. Fix it in the same save.
+6. **INDEX cap**, if INDEX.md changed: `wc -c INDEX.md` against the cap in [`.claude/rules/index-cap.md`](../rules/index-cap.md) (brain.config.json `index`). Fix it in the same save.
 7. **Commit by path**, with a real, specific message. Then push only when a remote named `origin` exists: the owner's optional **private** copy on GitHub (or any git host). Never push to `upstream`, the public repo the brain was cloned from: the brain holds company data.
    - PERSONAL.md § Commits, the `Push after commit:` row. `to origin when it exists` (default, or no row): as above. `only on ask`: commit, and push only when the owner asks for it in that message
    - No `origin`: commit only. Once per session, one line in the report: "This brain lives on this computer only. For a private copy on GitHub: create a private repo, then `git remote add origin <url>` and `git push -u origin main`."

@@ -43,7 +43,7 @@ Worked example: [`examples.md`](./examples.md).
    - Changes a decision
 6. **Close the loop.** Check each existing tension's evidence in `strategy.md`.
    - Resolved or stale: list it as a candidate to close; never close it
-7. **Write the report** `drafts/<date>-strategy-check.md` in the shape below. Run `/deslop` on it.
+7. **Write the report** `drafts/<date>-strategy-check.md` in the shape below. Run `/deslop` on it when PERSONAL.md § Writing taste sets De-slop to always (the default); on ask: only when the owner asks.
 8. **Reply** with the clauses under pressure, worst first, one line each
    - Close with: "Should I make any of these edits to the strategy? Say which, or none."
 9. **Learn.** Log the owner's answers per [`../_learn.md`](../_learn.md).

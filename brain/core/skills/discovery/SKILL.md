@@ -60,12 +60,12 @@ Each theme shows what the accounts behind it are worth, not only how many source
     - Which calls count: PERSONAL.md § Cadence settings, the `Calls counted from:` row. `all` (default, or no row): every call. A date: only calls from that day on. Every count names its unit and filter either way
 11. **Promote at the bar.** 2+ independent sources: add or update the theme in `knowledge/users/insights.md` with one Evidence row per source and every dissent under Contradictions. Name the population (users, prospects, a segment). Each Evidence row names its account. Write or refresh the theme's Weight line, dated, per § Account weight; the accounts file wins on any mismatch. One source: leave it in the digest as a watch item.
 12. **Update the tree.** In `knowledge/users/opportunities.md`, put each promoted theme under the outcome it moves, as an opportunity (a need, pain or desire, in the user's words). Never put a solution at the opportunity level.
-13. **Compare, then test.** For the opportunity the owner picks, list at least 3 solutions. For the lead one, list its riskiest assumptions and the smallest test for each. A test that needs a metric goes to the `metrics` skill § Experiments.
+13. **Compare, then test.** For the opportunity the owner picks, list at least 3 solutions. For the lead one, list its riskiest assumptions and the smallest test for each. A test that needs a metric goes to the `metrics` skill § C (Run an experiment).
 14. **Report.** New themes, changed themes, opportunities with no evidence left. One line each, bullets per PERSONAL.md § Writing taste, Bare lines; worst gap first. Each theme line ends in its Weight; themes sort by known value, then accounts, then sources.
 
 ### D. Weekly touchpoint (optional)
 
-15. If PERSONAL.md § Cadence settings say a weekly touchpoint, `/load` on that day lists: interviews held this week, digests not yet written, and the outcome with the fewest touchpoints in the last 4 weeks.
+15. Read PERSONAL.md § Cadence settings, the `Weekly customer touchpoint` row. A weekday: when the owner asks for the weekly touchpoint, list interviews held in the week ending on that weekday, digests not yet written, and the outcome with the fewest touchpoints in the last 4 weeks. `none`, or no row: skip § D unless the owner asks. No runner starts it: it runs only when the owner asks.
 
 ### E. Hypotheses and the risk scan
 

@@ -77,7 +77,7 @@ Read from `company/prototype.md` § Options. A missing section, a blank value or
 10. **QA.** Run § QA checklist on the live site, a headless local build of the merged base, or the HTML file.
 11. **Report.** One "ready" line with the link or file path, opening on the changed page, then a short list: what changed per piece or flag, what is not in this round, any owner call.
     - No plan or progress narration during the round
-    - Open a browser per `prototype.md` § Opening, row "Open on ready: no (default) / yes"; when opening, compare the published build with the base first. Same: open the live page with the item's flag on, no local build. Different: say so in one line and build
+    - Open a browser per PERSONAL.md § Browser, the `Open pages after a build:` row ([`AGENTS.md`](../../../AGENTS.md)); when opening, compare the published build with the base first. Same: open the live page with the item's flag on, no local build. Different: say so in one line and build
     - Open the page or tab the item changed, never the landing page: find each route from the diff, one tab per changed page, and one report line naming what each tab shows
     - The default end state is published (publish on), not a local server
 12. **Write rulings back.** Every design rule the owner states during the round goes to `DESIGN-DECISIONS.md` the same turn.
@@ -146,7 +146,7 @@ For a project that changes how a product page looks or works. The spec comes aft
    - Save the findings to `drafts/`
 2. **Build** per § Steps, close to the reference when there is one, with the company's data and names. Check a screenshot pair yourself before telling the owner it is ready.
 3. **Design system** (app copy on). New pieces go on the design system docs page in the same round.
-4. **Publish** (publish on) or hand over the file path. Open per `prototype.md` § Opening, Open on ready (default no: open nothing until the owner asks).
+4. **Publish** (publish on) or hand over the file path. Open per PERSONAL.md § Browser, the `Open pages after a build:` row (default no: open nothing until the owner asks); `prototype.md` § Opening sets the compare-first and changed-page rows.
 5. **Draft the spec** from [`core/templates/prd.md`](../../templates/prd.md), short:
    - First line: the prototype link
    - Outcome: what the customer sees and does

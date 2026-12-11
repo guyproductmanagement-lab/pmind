@@ -27,9 +27,9 @@ Read the scope from COMPANY.md § Channels, the `Changelog scope:` line. No line
 
 ## When it runs
 
-- Read PERSONAL.md § Cadence settings, the `Weekly changelog:` line
-- A weekday: the recurring read runs it on that day
-- `none`, or no line: the skill is idle. It runs only when the owner asks, never at session start and never on a schedule.
+- At session start when PERSONAL.md § Cadence settings, the `Recurring reads at session start:` row, names release notes: `/load` starts it weekly, 7 days after the `Release notes` row's last run in `knowledge/org/recurring-reads.md`
+- Not named there: it runs only when the owner asks, never at session start and never on a schedule
+- The `Weekly changelog:` weekday (PERSONAL.md § Cadence settings) only labels the window (Step 1); it starts no run
 
 ## Sources
 
@@ -169,7 +169,7 @@ All three go in `knowledge/product/release-notes/`.
 
 1. Every item has a post link and a live date in the review file; missing either moves it to the review list. Compare every item with the last sent post: an item already sent stays out.
 2. Meta scan: [`../../rules/published-artifact-gate.md`](../../rules/published-artifact-gate.md) on the changelog. Grep each customer name from the review file.
-3. Run `/deslop` on the changelog
+3. Run `/deslop` on the changelog: it is feature copy, so it runs whatever the De-slop row says ([`AGENTS.md`](../../../AGENTS.md) § De-slop)
 4. Run the `stress` skill, type changelog, on the post
 5. Save the three files and the watch file. Test runs write to `drafts/` only and are not committed.
 6. Open a launch watch for every item in the changelog: § Launch watch, step W1. List each watch opened, and each item with no watch and why, at the end of the review list.
@@ -177,7 +177,7 @@ All three go in `knowledge/product/release-notes/`.
    - The launch post meets the Closes when (it says the thing the row waits for, on the platforms and for the accounts the row names): State `shipped`, Closes when becomes `Closed <live date>: "<quote from the launch post>" <post link>`, and the row moves verbatim to § Closed
    - It does not (the row waits on an email, a call, a date sent, or a platform or account the post leaves out): State `shipped, still owed`, keep the Closes when text and add `; shipped <live date> <post link>` after it. The row stays in § Open until its own evidence comes in, quoted
    - Never close a row on the launch quote alone
-   - A tell note per account with a shipped or still-owed row: `drafts/YYYY-MM-DD-tell-<account slug>.md` with what shipped (the changelog item), each promise quoted with who made it and when, and the post link. Run `/deslop` on it. Never sent: it goes out through the `slack-post` skill or email only on the owner's yes, as COMPANY.md § Write gates says
+   - A tell note per account with a shipped or still-owed row: `drafts/YYYY-MM-DD-tell-<account slug>.md` with what shipped (the changelog item), each promise quoted with who made it and when, and the post link. Run `/deslop` on it when PERSONAL.md § Writing taste sets De-slop to always (the default); on ask: only when the owner asks. Never sent: it goes out through the `slack-post` skill or email only on the owner's yes, as COMPANY.md § Write gates says
    - List every row touched, its new state and its tell note at the end of the review list
 8. Reply with the short post in a fence; one line on the review list. The post is formal and final: no process lines, no closing ask. Post nowhere.
 

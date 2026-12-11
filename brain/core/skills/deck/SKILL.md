@@ -23,11 +23,11 @@ Worked example: [`examples.md`](./examples.md).
 1. **Load.** Read `deck.md` and every file in the rules folder from the Skill rules row. A rules line that refines a step applies on top of it. If company/COMPANY.md § Company says Name: none, stop: no company set ([`core/rules/no-company.md`](../../rules/no-company.md)).
 2. **Pick the kind.** Match the ask to a row in deck.md § Kinds, else to a row in deck.md § Default structure.
    - No row in either fits: ask the owner to pick between the two closest kinds; never invent a structure
-   - The row's Structure cell names the rules section for this kind; read it before step 3. A blank or `<...>` Structure cell: the kind's row in deck.md § Default structure sets the slide order
+   - The row's Structure cell holds the slide order for this kind (or names a rules section that does); a first deck with no model takes its slide order from it. A blank or `<...>` Structure cell: the kind's row in deck.md § Default structure sets the slide order
 3. **Find the model.** The first of these that exists is the model:
    - The newest deck of the kind: in the slides tool, else in `drafts/`
    - The kind's Model deck cell in deck.md § Kinds, only when it holds a link, a file path or a deck id. Words such as "the deck from the last review", `none`, a blank or a `<...>` cell count as no model: go on down this list, never search for the deck it describes
-   - A first deck, with neither: the kind's row in deck.md § Default structure, one slide per item in its order
+   - A first deck, with neither: the kind's filled Structure cell in deck.md § Kinds, else its row in deck.md § Default structure, one slide per item in its order
    - deck.md has no § Default structure (set up before it existed): read that section from the blank template, `core/scripts/tests/fixtures/templates/company/deck.md`
    - A model deck: keep its agenda, section order, dividers and slide types; never re-derive them
    - A meeting deck keeps to the slide count in § Deck look: one slide per agenda point, merge sections to fit
@@ -66,10 +66,10 @@ Worked example: [`examples.md`](./examples.md).
    - After 2 failed writes, stop and tell the owner; the markdown deck stays the fallback
    - Report the deck link and record it in the working folder's README
    - Run stress, kind deck, on the live deck. Report what changed and stop
-8. **PDF only on a save ask** (deck.md § Save). Never render to PDF while building.
+8. **PDF** per deck.md § Save, the `PDF copy:` row: `only when asked` (default, or no row): on a save ask only; `every deck`: once the deck is final. Never render to PDF mid-build.
    - Slides decks export to PDF; an HTML deck renders one slide per page; leave no other copies beside it
    - A markdown deck has no PDF here: the owner exports it from the tool it was pasted into
-   - Check the PDF's page count matches the slide count before reporting done
+   - deck.md § Save, the `After a PDF save, check its page count matches the deck:` row. `yes` (default, or no row): check the PDF's page count matches the slide count before reporting done. `no`: skip
 
 ## Limits
 
