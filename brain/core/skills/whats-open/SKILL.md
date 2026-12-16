@@ -38,6 +38,7 @@ The ticket tool is COMPANY.md § Work tools, row "Tickets and projects". The own
 2. **Read the notes** for today and the last 3 days: `ls notes/2*.md | sort | tail -4` (dated files only, so `notes/README.md` never counts), then each file. Every line not done is an item, ideas saved for later included.
    - Then the promises due (§ Promises and launch checks due), one item each
 3. **New asks come from the one chat sweep.** This skill never searches chat itself. [`/brief`](../../../.claude/commands/brief.md) § Chat sweep files new asks into the waiting list and keeps the one sweep date, the `Chat mentions` row's last run in [`../../../knowledge/org/recurring-reads.md`](../../../knowledge/org/recurring-reads.md).
+   - COMPANY.md § Work tools has Team chat `none` (no chat tool): skip the sweep and the line after this one, say "no chat tool, no sweep" in one line; still run the git log line, from the last sweep date or the last 3 days
    - That date is before today, or still a placeholder: run § Chat sweep first, then reread the waiting list. It sets that same date, so the next sweep, by `/brief` or `/load`, starts from there
    - Then `git log --since="<that date>" -p -- <waiting list>`: other sessions close and add items between runs
 4. **Verify each item live, this turn:**

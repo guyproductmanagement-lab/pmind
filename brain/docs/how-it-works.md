@@ -136,10 +136,12 @@ Each thing has one home. Other files link to it, so nothing forks. [`INDEX.md`](
 
 Skills are playbooks for recurring work. Each one learns: when you correct it, the correction goes into its `lessons.md`, and a lesson seen twice becomes a step. Every command and skill, and what you get from each: [`commands.md`](./commands.md). Templates for one-off pieces: [`core/templates/INDEX.md`](../core/templates/INDEX.md). Drafts land in `drafts/`.
 
+Your own skills: keep them in `personal/skills/<name>/SKILL.md`, which is yours and never touched by an upgrade, and add a hand-written stub at `.claude/skills/<name>/SKILL.md` with the skill's name and description and one line that says to read `personal/skills/<name>/SKILL.md`. `core/scripts/skill_stubs.py` writes and removes only the stubs it generated for `core/skills/`, so `--check` and the selftest leave yours alone.
+
 ## The daily and weekly loop
 
 Every day:
-- `/load` at the start: reads the rules and your config, syncs the repo, runs the reads you asked for. The first time, it asks before copying its commands and skills into `~/.claude`
+- `/load` at the start: reads the rules and your config, syncs the repo, runs the reads you asked for. It never asks about or copies anything into `~/.claude`: in the brain folder its commands and `.claude/skills/` stubs already work ([`install.md`](./install.md))
 - Hand it what came in: a call, a thread, a doc. It copies, routes and tells you what changed
 - Ask for what you need: a PRD, a post, "what's open"
 - `/save` at the end: everything goes to its home and is committed
@@ -153,7 +155,7 @@ Every week, if you turn them on in `personal/PERSONAL.md` § Cadence settings:
 
 The reads `/load` runs, and when each last ran: [`knowledge/org/recurring-reads.md`](../knowledge/org/recurring-reads.md).
 
-Before something leaves the chat: `stress` for PRDs, decks, release notes and data readouts, then `/deslop` and the leak and name scan.
+Before something leaves the chat: `stress` for PRDs, decks, release notes and data readouts, then `/deslop` (when PERSONAL.md § Writing taste sets De-slop to always, or the owner asks) and the leak and name scan.
 
 Before quarter planning: `strategy-check`, then a `roadmap` build.
 

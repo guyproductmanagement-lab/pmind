@@ -123,6 +123,9 @@ Every item passes before the report says ready.
 - [ ] App copy on: cut columns are hidden, not removed
 - [ ] Each touched page renders with no page errors, headless (Playwright if installed; else the owner opens it and the report says so)
 - [ ] Reference copies: a screenshot pair per section, same order
+- [ ] A mode or before/after toggle sits in one place, under the page title, in every mode
+- [ ] Tables keep the same columns, order and widths in every mode; only cell contents change, and per-item detail opens in a drawer so nothing above the list shifts
+- [ ] The click-through check toggles every mode and asserts the toggle and each column header stay at equal positions
 - [ ] A change to defaults or saved state is checked with the state a returning browser already holds (old values in localStorage or sessionStorage), not only a fresh one
 - [ ] Publish on: the live link opens on the changed page and serves the new bundle
 - [ ] Default mode: the HTML file opens offline, with no outside requests except fonts the design system names
