@@ -62,10 +62,10 @@ Every rule has one line here; longer text sits in `core/rules/` and `.claude/rul
 
 ### Skills learn
 
-- Every skill links [`core/skills/_learn.md`](./core/skills/_learn.md); its `lessons.md` sits next to its SKILL.md, made at its first lesson
+- Every skill links [`core/skills/_learn.md`](./core/skills/_learn.md); its `lessons.md` sits next to its SKILL.md, made at its first lesson, unless its Skill rules row names another lessons file
 - Before a run it reads its lessons, if any
 - After every run or correction it logs one
-- A lesson seen twice, or one the owner states, moves into the skill step it belongs to
+- A lesson seen twice, or one the owner states, moves into the skill step it belongs to; an owner's own ruling goes to the rules file in the skill's Skill rules row instead, so the engine's SKILL.md stays as shipped ([`core/skills/_learn.md`](./core/skills/_learn.md) § After each run)
 
 ## Where to start
 
@@ -188,7 +188,7 @@ Each thing the brain tracks is written in exactly one file. Everywhere else link
 | What a launch should change, its evidence in the window, the verdict | `knowledge/product/launches/<slug>.md` |
 | Post-launch reviews, linked from the launch watch § Verdict | `knowledge/product/launches/<slug>-review.md` |
 | PRDs that passed the stress test, byte for byte as tested | `knowledge/product/specs/<slug>.md` |
-| Stress run receipts: sha256 and result per tested text | `core/skills/stress/runs.md`, or the Run log in COMPANY.md § Skill rules |
+| Stress run receipts: sha256 and result per tested text | `core/skills/stress/runs.md`, or the Run log in COMPANY.md or PERSONAL.md § Skill rules |
 
 - On drift, the canonical file is current truth; surface the conflict. The canonical file may itself be stale.
 - INDEX.md is routing, not a register: one line per thread, title plus canonical link
@@ -264,7 +264,7 @@ These live in `.claude/rules/`. Claude Code loads each when a matching file is r
 - Never name a rule or mod to the owner by its file name alone; say what it does in plain words. Paths to drafts, sources and checks still go in the reply (§ Verification before done, [`core/rules/task-types.md`](./core/rules/task-types.md) Type B).
 - Never rename a real internal name. Product names come from the product terms file named in COMPANY.md.
 - Match the format of a source document the owner points at before improving anything
-- De-slop follows the copy: when text is moved or duplicated, de-slop every copy
+- De-slop follows the copy: when de-slopped text is moved or duplicated, de-slop every copy too (the De-slop row in PERSONAL.md § Writing taste still decides whether a pass runs at all)
 
 ### De-slop, the banlist
 
@@ -273,7 +273,7 @@ Every reply gets the baseline: plain words, tight, no filler. Anything that leav
 - Strip unverifiable claims: abilities not shown today (a future one appears only as a build target), unmeasured metrics, unsourced facts; trace each load-bearing claim to a source or turn it into an open question. A missing fact is written `[NEED SPECIFIC: what is missing]` and never ships.
 - Concrete over vague: replace "several", "many", "a number of", "roughly", "some" with the count; "various customers" with their names. Unknown: `[NEED SPECIFIC: the count]`; give a range only when a source holds one.
 - Be direct; take a position where the evidence supports one. Never add words to sound human.
-- Feature and marketing copy: run `/deslop` whatever the De-slop row says
+- Feature and marketing copy: gets the full `/deslop` pass whenever the De-slop row lets one run (always, or on ask once the owner asks)
 - Active voice: name who acts
 - Cut: puffery about significance, -ing tails ("highlighting...", "reflecting..."), promotional adjectives (vibrant, seamless, cutting-edge, game-changing, transformative), weasel attributions ("experts argue"), "challenges and future prospects" sections, AI vocabulary (delve, underscore, testament, tapestry, pivotal, crucial, enhance, foster, showcase, leverage as a verb, multifaceted, vital, paramount, synergy), "serves as" for "is", negative parallelism ("not just X, it's Y"), contrast tails ("do it by X, not needing Y": say the positive thing and stop), forced threes, false ranges ("from X to Y"), mechanical bold, title-case headings (unless PERSONAL.md § Writing taste, PRD headers, sets Title Case), emojis (unless PERSONAL.md allows them), exclamation marks (when PERSONAL.md § Writing taste sets Exclamation marks to none), curly quotes, chatbot lines ("I hope this helps", "let me know", "Certainly!"), sycophancy, filler ("in order to"), excess hedging, upbeat closers, summary closers ("in conclusion"), empty praise labels, scene-setting openers, restating the question, signposts ("let's dive in"), shell-noun openers ("the problem is that"), pseudo-cleft setups ("what changed is"), counted announcements ("here are the three"), colon reveals ("the result:"), announced importance ("it's important to note"), reminders ("keep in mind", "remember that"), "here's", "the truth is", "bottom line:", "observers have noted", knowledge-cutoff disclaimers, AI leak strings (utm_source=chatgpt.com, contentReference, INSERT_SOURCE_URL, dates like 2025-xx-xx)
 - Plain concession ("X but Y") is human writing; keep it

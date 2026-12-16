@@ -17,7 +17,7 @@ Worked example: [`examples.md`](./examples.md).
 | changelog | customer-facing teams first, then customers | [`checks/changelog.md`](./checks/changelog.md) |
 | analysis | the person deciding on the number | [`checks/analysis.md`](./checks/analysis.md) |
 
-The table lists the shipped types. Any `checks/<type>.md` is a type: a new type is a new checks file with the same sections (Reader checks, Fact checks, Owner's rulings, Proposed, Not checks) naming its reader at the top, with no edit to this file (`checks/` is the owner's; this file is the engine's). Run log for every type: the run log in its Skill rules row, else [`runs.md`](./runs.md).
+The table lists the shipped types. Any `checks/<type>.md` is a type, and so is a Skill rules row for this skill whose Kind names the type and whose Checks file cell gives its checks file (an owner type kept outside `checks/`): a new type is a new checks file with the same sections (Reader checks, Fact checks, Owner's rulings, Proposed, Not checks) naming its reader at the top, with no edit to this file (`checks/` is the owner's; this file is the engine's). Run log for every type: the run log in its Skill rules row, else [`runs.md`](./runs.md).
 
 Never test whether the work is worth building or whether customers want it.
 

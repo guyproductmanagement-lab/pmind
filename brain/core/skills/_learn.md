@@ -21,7 +21,7 @@ A skill's rules folder, lessons file, checks file and run log may live outside t
 1. Append one line to the lessons file; no file yet: create it with § Lesson file header first:
    `<date> | <step> | <what happened, the owner's words verbatim> | <rule it implies> | count 1`
 2. Same rule seen again: raise its count instead of adding a line
-3. Count 2 or more, or the owner states it as a rule: edit the step it belongs to, add a row to the skill's "What went wrong before" table if it has one, and mark the lesson "in skill"
+3. Count 2 or more, or the owner states it as a rule: edit the step it belongs to, add a row to the skill's "What went wrong before" table if it has one, and mark the lesson "in skill". SKILL.md is engine-owned (an upgrade shows a learned step as a conflict), so a rule that holds only for this owner (their taste, a dated ruling with their words) goes instead into the rules file of the skill's Skill rules row, made if missing and named in the row; mark it "in skill" with that path
 4. A lesson that contradicts a rule already in the skill: ask the owner once. Never keep both.
 5. Commit the brain
 

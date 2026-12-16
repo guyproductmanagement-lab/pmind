@@ -52,7 +52,7 @@ Report: new items for the owner, one line each (who, what they asked, where it w
 
 ## Silent edits
 
-When the owner changes a de-slopped text before sending it, each change is a writing rule they never said. Pending: receipts from the last 14 days (one file per draft `core/scripts/ship.py` passed) whose `reader` is not the owner, a deck or a README, and whose sha is not under `## Compared receipts` in `<brain>/.claude/commands/lessons/deslop.md`. One background `research` agent per 10 receipts.
+When the owner changes a de-slopped text before sending it, each change is a writing rule they never said. Pending: receipts from the last 14 days (one file per draft `core/scripts/ship.py` passed) whose `reader` is not the owner, a deck or a README, and whose sha is not under `## Compared receipts` in the deslop lessons file (the `deslop` Skill rules row, else `<brain>/.claude/commands/lessons/deslop.md`). One background `research` agent per 10 receipts.
 
 - Find the sent version read-only: the owner's chat post after the receipt date, by a run of 4 to 6 distinctive words (fold curly quotes, ignore lost bold); a ticket by its title, compared only with its text from the day it was posted
 - Diff word by word. Each cut or swap is one lessons line with source "silent edit", both versions quoted. Numbers, names, ids and cuts over 6 words are content: leave them out. Then add the sha under `## Compared receipts`; not found stays pending
@@ -63,7 +63,7 @@ You are a subagent. Do not load the brain AGENTS.md or INDEX.md. Em dashes per P
 Brain: <brain>. Read <brain>/.claude/commands/load.md § Silent edits and follow it.
 First, only when the brain has an origin remote: git fetch -q origin && git merge --ff-only origin/<branch> (never git pull, never upstream).
 Your receipts, and only these: <up to 10 shas>. Search for every one before reporting.
-Commit only <brain>/.claude/commands/lessons/deslop.md by path. Never git commit -a. Never stash, checkout, restore, reset or clean.
+Commit only the deslop lessons file by path. Never git commit -a. Never stash, checkout, restore, reset or clean.
 Report one line: receipts compared, edits logged, skipped and why, and each receipt not found.
 ```
 
@@ -74,4 +74,4 @@ Report one line: receipts compared, edits logged, skipped and why, and each rece
 
 ## Learn and improve
 
-Lessons: `<brain>/.claude/commands/lessons/load.md`. Loop: [`core/skills/_learn.md`](../../core/skills/_learn.md).
+Lessons: the lessons file in this command's Skill rules row (COMPANY.md or PERSONAL.md § Skill rules), else `<brain>/.claude/commands/lessons/load.md`. Loop: [`core/skills/_learn.md`](../../core/skills/_learn.md).

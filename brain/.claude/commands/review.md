@@ -9,7 +9,7 @@ Input: none, one check (`/review hypotheses`), or a decision in flight (`/review
 
 ## Steps
 
-1. **Load.** Read `<brain>/.claude/commands/lessons/review.md` if it exists, [the drift guide](../../docs/system-evolution.md) § Failure modes, `INDEX.md`, and the last report: `ls drafts/*-review.md | tail -1`.
+1. **Load.** Read this command's lessons file if it exists (its Skill rules row, else `<brain>/.claude/commands/lessons/review.md`), [the drift guide](../../docs/system-evolution.md) § Failure modes, `INDEX.md`, and the last report: `ls drafts/*-review.md | tail -1`.
    - Read PERSONAL.md § Cadence settings, the `Maintenance reviews (/review):` row. `weekly` (default, or no row): the report and the chat reply end with the next due date, the last report's date plus 7 days. `on demand only`: no due date. No runner starts /review: it runs when the owner asks.
 2. **Run the checks.** Per check: the count, then the top item with its file. Every age below (6 weeks, 60, 90, 30 and 14 days, 3 weeks) is a default, not a rule: an age the owner names for the run (`/review stale 8 weeks`) replaces it, and the report states the ages used.
    1. **Stale knowledge:** files linked from INDEX untouched 6+ weeks (`git log -1 --format=%cs -- <file>`)
@@ -37,4 +37,4 @@ Input: none, one check (`/review hypotheses`), or a decision in flight (`/review
 
 ## Learn and improve
 
-Lessons: `<brain>/.claude/commands/lessons/review.md`. Loop: [`core/skills/_learn.md`](../../core/skills/_learn.md).
+Lessons: the lessons file in this command's Skill rules row (COMPANY.md or PERSONAL.md § Skill rules), else `<brain>/.claude/commands/lessons/review.md`. Loop: [`core/skills/_learn.md`](../../core/skills/_learn.md).

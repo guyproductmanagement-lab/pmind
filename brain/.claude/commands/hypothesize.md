@@ -9,7 +9,7 @@ Input: a feature slug (`/hypothesize <slug>`, "risk scan <slug>"), a plan, a pas
 
 ## Steps
 
-1. **Load.** Read `<brain>/.claude/commands/lessons/hypothesize.md` if it exists, then [`core/skills/discovery/SKILL.md`](../../core/skills/discovery/SKILL.md) § E and [`knowledge/users/hypotheses/_TEMPLATE.md`](../../knowledge/users/hypotheses/_TEMPLATE.md).
+1. **Load.** Read this command's lessons file if it exists (its Skill rules row, else `<brain>/.claude/commands/lessons/hypothesize.md`), then [`core/skills/discovery/SKILL.md`](../../core/skills/discovery/SKILL.md) § E and [`knowledge/users/hypotheses/_TEMPLATE.md`](../../knowledge/users/hypotheses/_TEMPLATE.md).
 2. **Pick the mode.**
    - Pre-ship (no launch yet): all five areas, `discovery` § E step 17
    - Post-ship (a number or a call pattern moved): beliefs that would explain it, Came from names the data, step 18
@@ -30,4 +30,4 @@ Input: a feature slug (`/hypothesize <slug>`, "risk scan <slug>"), a plan, a pas
 
 ## Learn and improve
 
-Lessons: `<brain>/.claude/commands/lessons/hypothesize.md`. Loop: [`core/skills/_learn.md`](../../core/skills/_learn.md).
+Lessons: the lessons file in this command's Skill rules row (COMPANY.md or PERSONAL.md § Skill rules), else `<brain>/.claude/commands/lessons/hypothesize.md`. Loop: [`core/skills/_learn.md`](../../core/skills/_learn.md).

@@ -9,7 +9,7 @@ Input: a pasted transcript or notes, a file path, a link, a screenshot, or a fre
 
 ## Steps
 
-1. **Load.** Read `<brain>/.claude/commands/lessons/ingest.md` if it exists, `knowledge/strategy.md` and `INDEX.md`.
+1. **Load.** Read this command's lessons file if it exists (its Skill rules row, else `<brain>/.claude/commands/lessons/ingest.md`), `knowledge/strategy.md` and `INDEX.md`.
 2. **Name the kind.** One of the source kinds in [`source/README.md`](../../source/README.md):
 
    | Input | Kind | Digest |
@@ -60,4 +60,4 @@ Input: a pasted transcript or notes, a file path, a link, a screenshot, or a fre
 
 ## Learn and improve
 
-Lessons: `<brain>/.claude/commands/lessons/ingest.md`. Loop: [`core/skills/_learn.md`](../../core/skills/_learn.md).
+Lessons: the lessons file in this command's Skill rules row (COMPANY.md or PERSONAL.md § Skill rules), else `<brain>/.claude/commands/lessons/ingest.md`. Loop: [`core/skills/_learn.md`](../../core/skills/_learn.md).

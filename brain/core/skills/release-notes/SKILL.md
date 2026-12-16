@@ -169,7 +169,7 @@ All three go in `knowledge/product/release-notes/`.
 
 1. Every item has a post link and a live date in the review file; missing either moves it to the review list. Compare every item with the last sent post: an item already sent stays out.
 2. Meta scan: [`../../rules/published-artifact-gate.md`](../../rules/published-artifact-gate.md) on the changelog. Grep each customer name from the review file.
-3. Run `/deslop` on the changelog: it is feature copy, so it runs whatever the De-slop row says ([`AGENTS.md`](../../../AGENTS.md) § De-slop)
+3. Run `/deslop` on the changelog when PERSONAL.md § Writing taste sets De-slop to always (the default); on ask: only when the owner asks. It is feature copy, so a pass that runs is the full one ([`AGENTS.md`](../../../AGENTS.md) § De-slop)
 4. Run the `stress` skill, type changelog, on the post
 5. Save the three files and the watch file. Test runs write to `drafts/` only and are not committed.
 6. Open a launch watch for every item in the changelog: § Launch watch, step W1. List each watch opened, and each item with no watch and why, at the end of the review list.
