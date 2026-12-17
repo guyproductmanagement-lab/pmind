@@ -129,7 +129,10 @@ CONFIG_NAME = "brain.config.json"
 VERDICTS = ("keeps breaking", "harmful", "stale", "unused", "promote", "healthy", "not measured")
 # Where each check-library tier runs (core/scripts/checks/SCHEMA.md): None is a script, run on call.
 TIER_MODS = {"ship": None, "send": "gate", "reply": "reply-check", "ask": "reply-check"}
-CHECK_MODS = {"ship", "artifact-gate", "gate", "reply-check"}
+CHECK_MODS = {"ship", "artifact-gate", "gate", "reply-check", "context"}
+# A code row whose `in` names core/mods/<mod> runs in that mod, whatever its tier (the context mod's
+# open-unasked and reply-length rows, say): its fires and its on or off state are that mod's.
+IN_MOD = re.compile(r"^core/mods/([a-z0-9-]+)/?$")
 LOADER = ("context", "loader")
 ENDING = "Nothing moved. The owner picks; archiving follows .claude/rules/drafts-and-archiving.md."
 
@@ -320,7 +323,8 @@ def read_fires(b: Brain) -> tuple[list[dict], dict]:
                 stats["lines"] += 1
                 detail = str(raw.get("detail") or "").replace("\\", "/")
                 out.append({"date": when, "mod": raw["mod"], "check": raw["check"],
-                            "answer": str(raw.get("answer") or raw.get("result") or ""), "detail": detail})
+                            "answer": str(raw.get("answer") or raw.get("result") or ""), "detail": detail,
+                            "rule": str(raw.get("rule") or "").strip()})
     return out, stats
 
 
@@ -394,9 +398,13 @@ def check_rows(b: Brain) -> list[dict]:
 def score_checks(b: Brain, fires, ep) -> list[dict]:
     runs_of_ship = sum(1 for f in fires if f["mod"] == "ship" and f["check"] == SHIP_RUN)
     tiers: dict[str, set] = {}
+    in_mod: dict[str, str] = {}
     for r in check_rows(b):
         if isinstance(r, dict) and isinstance(r.get("id"), str):
             tiers.setdefault(r["id"], set()).update((r.get("tiers") or {}).keys())
+            m = IN_MOD.match(str(r.get("in") or "").replace("\\", "/")) if r.get("match") == "code" else None
+            if m:
+                in_mod[r["id"]] = m.group(1)
     out = []
     for cid in sorted(tiers):
         hits = [f for f in fires if f["check"] == cid and f["mod"] in CHECK_MODS]
@@ -406,7 +414,7 @@ def score_checks(b: Brain, fires, ep) -> list[dict]:
         last = max((h["date"] for h in hits), default=None)
         states, starts = [], []
         for t in sorted(tiers[cid]):
-            mod = TIER_MODS.get(t)
+            mod = in_mod.get(cid, TIER_MODS.get(t))
             states.append(True if mod is None else mod_on(ep, mod))
             if mod is None:
                 starts.append(first_line(fires, "ship"))
@@ -415,7 +423,7 @@ def score_checks(b: Brain, fires, ep) -> list[dict]:
         on = True if True in states else (None if None in states else False)
         starts = [s for s in starts if s]
         verdict = use_verdict(b, len(hits), last, min(starts) if starts else None, on, "fire")
-        live_mods = [m for t in tiers[cid] for m in [TIER_MODS.get(t)] if m is not None and mod_on(ep, m)]
+        live_mods = [m for t in tiers[cid] for m in [in_mod.get(cid, TIER_MODS.get(t))] if m is not None and mod_on(ep, m)]
         if not hits and "ship" in tiers[cid] and not live_mods and on is not None:
             ran = runs_of_ship
             if ran >= SHIP_UNUSED_RUNS:
@@ -480,7 +488,13 @@ def score_rule_files(b: Brain, fires, ep) -> list[dict]:
     return out
 
 
-def score_rule_items(b: Brain) -> list[dict]:
+def score_rule_items(b: Brain, fires=()) -> list[dict]:
+    """Rule items by their Recurred dates; the fire lines whose rule names the item (a check's
+    checks.<id>.rule, log mode included) are counted beside them."""
+    by_rule: dict[str, int] = {}
+    for f in fires:
+        if f.get("rule"):
+            by_rule[f["rule"]] = by_rule.get(f["rule"], 0) + 1
     out = []
     for f in rules_files(b):
         r = rel(f, b.root)
@@ -506,7 +520,10 @@ def score_rule_items(b: Brain) -> list[dict]:
                 why = f"Recurred {len(recent)} times in the last {BREAK_DAYS} days: {', '.join(recent)}"
             else:
                 v, act, why = "not measured (corrections, not uses)", "", f"recurred {len(ds)} times, last {ds[-1]}"
-            out.append(item("Rule items", f"{r} § {heading}", f"{len(ds)} {word}", last=ds[-1],
+            n = by_rule.get(f"{r} § {heading}", 0)
+            if n:
+                why += f"; {n} check {'fire' if n == 1 else 'fires'} name it"
+            out.append(item("Rule items", f"{r} § {heading}", f"{len(ds)} {word}" + (f", {n} fires" if n else ""), last=ds[-1],
                             verdict=v, where=f"{r}:{hline}", why=why, action=act))
     return out
 
@@ -696,7 +713,7 @@ def score(b: Brain) -> dict:
     ep = plugins(b)
     if ep is None:
         b.notes.append(f"no readable {b.claude_dir.as_posix()}/settings.json: mod tiers not measured")
-    items = (score_checks(b, fires, ep) + score_rule_files(b, fires, ep) + score_rule_items(b)
+    items = (score_checks(b, fires, ep) + score_rule_files(b, fires, ep) + score_rule_items(b, fires)
              + score_lessons(b) + score_stress(b))
     by = {s: sorted([i for i in items if i["section"] == s], key=rank) for s in SECTIONS}
     counts = {v: sum(1 for i in items if base(i["verdict"]) == v) for v in VERDICTS}

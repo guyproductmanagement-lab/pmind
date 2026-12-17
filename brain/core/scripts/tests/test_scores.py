@@ -339,6 +339,26 @@ class ScoresTest(unittest.TestCase):
                     "--out", str(self.tmp / "elsewhere.md")])
         self.assertEqual(len(self.history_rows()), 2)
 
+    def test_context_code_rows_count_their_fires_and_rule_items_count_fires_naming_them(self):
+        rule = "personal/rules/k.md § M/often"
+        code = {"id": "reply-length", "tiers": {"reply": "warn"}, "match": "code", "in": "core/mods/context",
+                "message": "m", "source": "test", "rule": rule}
+        rows = json.loads((self.root / "checks.json").read_text("utf-8"))["checks"] + [code]
+        self.put("checks.json", json.dumps({"checks": rows}))
+        self.put("personal/rules/k.md", "# K\n\n## M/often\n\nRecurred: 2026-12-01, 2026-12-10, 2026-12-16\n")
+        lines = [json.loads(fire(f"2026-12-{d:02d}", "reply-length", mod="context", answer="allow")) | {"rule": rule}
+                 for d in (11, 12)]
+        self.put(".pm-brain/mod-fires/2026-12.jsonl", "\n".join(json.dumps(x) for x in lines)
+                 + "\n" + fire("2026-10-01", "loader", mod="context", answer="allow") + "\n")
+        res = self.score()
+        check = self.find(res, "Pattern checks", "reply-length")
+        self.assertEqual(check["uses"], "2 (allow 2)")                    # context fires count; reply-check is off
+        self.assertNotEqual(check["verdict"], "not measured (tier not running)")
+        often = self.find(res, "Rule items", rule)
+        self.assertEqual(often["uses"], "3 corrections, 2 fires")
+        self.assertIn("2 check fires name it", often["why"])
+        self.assertEqual(often["verdict"], "keeps breaking")
+
     def test_rule_item_with_three_recent_dates_keeps_breaking_and_leads_the_prune_list(self):
         self.put("personal/lessons/save.md", LESSONS)
         self.put("personal/rules/k.md", "# K\n\n## M/often\n\nRecurred: 2026-10-01, 2026-12-01, 2026-12-10 "

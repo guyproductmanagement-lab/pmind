@@ -92,7 +92,8 @@ class JobPromptTest(unittest.TestCase):
         allowed = [t.strip() for t in fm["allowed-tools"].split(",")]
         for tool in allowed:
             if tool.startswith("Bash"):
-                self.assertIn("core/scripts/scores.py", tool)
+                self.assertRegex(tool, r"core/scripts/(scores\.py (score|prune)|progress\.py build)\)$")
+        self.assertIn("Bash(py -3 core/scripts/progress.py build)", allowed)  # the monthly local progress page
         self.assertNotIn("Write", allowed)
         self.assertNotIn("Edit", allowed)
         self.assertIn("drafts/@TODAY@-prune.md", body)

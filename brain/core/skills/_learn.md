@@ -83,6 +83,7 @@ Due monthly through the `Brain prune` row of `knowledge/org/recurring-reads.md`.
 
 1. `core/scripts/scores.py prune` writes `drafts/<date>-prune.md`: ranked candidates (keeps breaking, stale past PERSONAL.md § Cadence settings `Prune stale after:`, default 60 days, unused, near-duplicates, lesson merges with the surviving line and summed count, dead cites including files a lesson names that no longer exist, ready to promote). The script moves and deletes nothing.
    - Keeps breaking: a rule item with 3 or more `Recurred:` dates in the last 30 days is written and still broken; it leads the list with its dates, and the fix is a check or a sharper rule, never a fourth date
+   - Then `core/scripts/progress.py build` rebuilds the local progress page (is the brain getting better: scores history, corrections and Recurred dates by week, stress runs, check fires) where PERSONAL.md § Cadence settings, `Progress page:`, says; it is never committed
 2. Show the owner the list; they pick
 3. Archive each pick verbatim per [`.claude/rules/drafts-and-archiving.md`](../../.claude/rules/drafts-and-archiving.md); promote each promote pick per § After each run, rule 3
 4. Commit the brain

@@ -133,7 +133,8 @@ test('the correction check skips task notifications, hand-backs and plain asks',
   expect((await $.classic.UserPromptSubmit({ prompt: '[Subagent hand-back] that is wrong', source: 'user' })).additionalContext).toEqual(['from beneath'])
 })
 
-// Reply examples: config replyExamples on every prompt of the owner's, front matter cut, last.
+// Reply examples: config replyExamples on every prompt of the owner's (or once a session with
+// checks.reply-examples.every session), front matter cut, last.
 test('every prompt of the owner gets the reply examples, after the gate and the correction check', async ($, on) => {
   const w = engine(on, { config: CONFIG, files: examples })
   expect((await $.classic.UserPromptSubmit({ prompt: 'what is open', source: 'user' })).additionalContext).toEqual(['from beneath', WITH_FRAME])
@@ -152,6 +153,29 @@ test('subagent briefs, hand-backs and task notifications get no reply examples',
   ]) {
     expect((await $.classic.UserPromptSubmit(e as never)).additionalContext).toEqual(['from beneath'])
   }
+})
+
+test('checks.reply-examples.every session: the first prompt only, again after /clear and a main-thread compaction', async ($, on) => {
+  const w = engine(on, { config: { ...CONFIG, checks: { ...CONFIG.checks, 'reply-examples': { every: ['session'] } } }, files: examples })
+  on('session.end', (_, e) => ({ sessionId: e.sessionId }))
+  on('session.compact', () => ({ messages: [{ role: 'user' as const, text: 'summary', toolUses: [] }] }))
+  const ask = async () => (await $.classic.UserPromptSubmit({ prompt: 'what is open', source: 'user' })).additionalContext
+  expect(await ask()).toEqual(['from beneath', WITH_FRAME])
+  expect(await ask()).toEqual(['from beneath'])
+  expect(await ask()).toEqual(['from beneath'])
+  await $.session.compact({ trigger: 'auto', agentId: 'a1', messages: [{ role: 'user', text: 'summary', toolUses: [] }] } as never)
+  expect(await ask()).toEqual(['from beneath'])
+  await $.session.compact({ trigger: 'auto', messages: [{ role: 'user', text: 'summary', toolUses: [] }] } as never)
+  expect(await ask()).toEqual(['from beneath', WITH_FRAME])
+  expect(await ask()).toEqual(['from beneath'])
+  await $.session.end({ reason: 'clear', sessionId: 's1', resume: {} } as never)
+  expect(await ask()).toEqual(['from beneath', WITH_FRAME])
+  expect(w.fires().filter(f => f.check === 'reply-examples').length).toBe(3)
+})
+
+test('checks.reply-examples.every prompt, or any other value: every prompt, as with none', async ($, on) => {
+  engine(on, { config: { ...CONFIG, checks: { ...CONFIG.checks, 'reply-examples': { every: 'prompt' } } }, files: examples })
+  for (let i = 0; i < 3; i++) expect((await $.classic.UserPromptSubmit({ prompt: 'what is open' })).additionalContext).toEqual(['from beneath', WITH_FRAME])
 })
 
 test('no examples file, an empty one, or no replyExamples key: nothing added and no toast', async ($, on) => {
