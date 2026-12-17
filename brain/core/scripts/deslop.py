@@ -434,7 +434,7 @@ def flag_spaced_hyphen(text, style=None):
             yield n, line.strip()[:90], "spaced hyphen, check it is not a swapped em dash"
 
 
-# The words AGENTS.md § De-slop, the banlist names outright: promotional adjectives, AI vocabulary
+# The words core/rules/writing.md § De-slop, the banlist names outright: promotional adjectives, AI vocabulary
 # (leverage only as a verb; its noun is plain prioritisation talk), announced importance,
 # signposts and summary closers. Flagged, not rewritten: "crucial" or "enhance" has no swap that
 # is right in every sentence. Before this flag, deslop.py knew only the words with an exact

@@ -34,7 +34,7 @@ Input: a pasted transcript or notes, a file path, a link, a screenshot, or a fre
    - Internal meeting: write `knowledge/org/meetings/YYYY-MM-DD-<slug>.md` in the shape [`knowledge/org/meetings/README.md`](../../knowledge/org/meetings/README.md) § Digest shape sets, and add its row there. The `- Source:` link points at the `source/meetings/` copy, never at `notes/`: the provenance hook blocks a digest without a `source/` link. Not the chat post, which is [`core/templates/meeting-post.md`](../../core/templates/meeting-post.md)
    - Each attendee with a file in `knowledge/org/stakeholders/`: add a `## Contact log` row, `- YYYY-MM-DD | <one line> | <link to the source/ copy>`, and set `## Last contact` to the meeting date. `/prep` and `/review` read both. No file: nothing
    - Label each line Observation or Interpretation (AGENTS.md § Label what you store)
-5. **Route each point** to its home per AGENTS.md § One home per fact:
+5. **Route each point** to its home per core/rules/sources-and-homes.md § One home per fact:
    - Feature ask or problem: `knowledge/product/features/<slug>.md` § Evidence
    - Evidence for or against a belief: `knowledge/users/hypotheses/<slug>.md`
    - Competitor mention: `knowledge/market/competitors/<name>.md`
@@ -47,7 +47,7 @@ Input: a pasted transcript or notes, a file path, a link, a screenshot, or a fre
 6. **Tag every row.** Each evidence row links the `source/` copy from step 3 or carries a tag from `decisions/_SCHEMA.md` § Source tags. The provenance hook blocks untagged rows and digests with no `source/` link.
 7. **Dates and open items.** Absolute dates and copied IDs per [`core/rules/dates-and-ids.md`](../../core/rules/dates-and-ids.md). Check still-open items against the input per [`core/rules/open-items.md`](../../core/rules/open-items.md), open promise rows included.
 8. **Promote at the bar.** A pattern now in 2+ independent sources goes to `knowledge/users/insights.md` per [`core/rules/memory-promotion.md`](../../core/rules/memory-promotion.md). One source stays in its digest.
-9. **Keep contradictions.** Input that disagrees with a file goes in as an Evidence against it or Contradictions row. Never overwrite a higher source (AGENTS.md § Which source wins).
+9. **Keep contradictions.** Input that disagrees with a file goes in as an Evidence against it or Contradictions row. Never overwrite a higher source (core/rules/sources-and-homes.md § Which source wins).
 10. **Report** in 2 to 4 bullets: where it landed, themes promoted or "none this round", contradictions found, one call that needs the owner. Then the gate questions for anything parked.
 
 ## Limits

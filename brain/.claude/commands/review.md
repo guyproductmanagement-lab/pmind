@@ -26,7 +26,7 @@ Input: none, one check (`/review hypotheses`), or a decision in flight (`/review
 4. **Drift on a promoted hypothesis or a decided decision:** name each contradicting signal, with its date and source link. Say both: the record was right on its evidence then, and the claim no longer matches now. Add an Evidence against row; never change the status or write a new decision this turn.
 5. **Fix what is safe** per AGENTS.md § Ask vs act: links, last-touched dates, merging duplicate rows. Archiving a feature, deleting history and strategy edits wait for the owner's yes.
 6. **Write the report** to `drafts/YYYY-MM-DD-review.md`: one section per check, counts, the top items, what was fixed, what changed since the last report.
-7. **Report** in the chat: one line per check with its count and top item, then the owner's calls (AGENTS.md § Output style, owner calls).
+7. **Report** in the chat: one line per check with its count and top item, then the owner's calls (core/rules/writing.md § Output style, owner calls).
 
 ## Limits
 

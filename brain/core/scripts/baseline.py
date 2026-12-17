@@ -3,20 +3,35 @@
 
 Usage:
   baseline.py plan <skill>                         print each task's two commands and prompts; run nothing (free)
-  baseline.py run <skill> --out DIR [--task ID] [--arm A|B] [--date YYYY-MM-DD] [--sample K]
-  baseline.py judge <skill> --out DIR [--task ID] [--date YYYY-MM-DD] [--seed N] [--samples N]
+  baseline.py run <skill> --out DIR [--task ID] [--arm A|B] [--date YYYY-MM-DD] [--sample K] [--version N]
+                 [--name NAME] [--agents-ref REF]
+  baseline.py judge <skill> --out DIR [--task ID] [--date YYYY-MM-DD] [--seed N] [--samples N] [--version N] [--no-board]
+                 [--arms P,Q]
   baseline.py compare <skill> --task ID --new DIR --old DIR --out FILE [--seed N]
   baseline.py all --out DIR [--date YYYY-MM-DD]    run, then judge, every skill with a tasks.json
   baseline.py skills                               list the skills that have tasks
 
 Tasks: core/evals/baseline/<skill>/tasks.json, 3 tasks with fixtures and a rubric, frozen in git before
 any run (core/evals/baseline/README.md). A rubric change never edits that file: it adds tasks.v2.json
-(v3, ...) with a "why" field, and the highest version is the one used; its "version" goes in every
-judge record.
+(v3, v3.1, ...) with a "why" field, and the highest version is the one used; its "version" goes in every
+judge record. --version N runs or judges an older frozen file instead (1 is tasks.json, 3.1 is tasks.v3.1.json), for a regression
+check on earlier tasks; --no-board judges without touching the board or the log.
 
 Samples: --sample K (run) writes arm folder A, B for K=1 and A2, B2 for K=2. judge --samples N judges
 each pair A<k> against B<k> in both orders (judge.json, judge-2.json, ...); the task's winner is the arm
 that won more pairs, else a tie.
+
+Two brain arms (a change to the brain itself, such as a trimmed AGENTS.md): run --arm A --name NAME writes
+the arm to folder NAME (NAME2 for sample 2) instead of A; --agents-ref REF swaps AGENTS.md in the copy for the
+one at git ref REF (git show REF:AGENTS.md), so one arm is this tree and the other the same tree with the old
+manual. judge --arms P,Q then judges folder P against folder Q (P plays A: a P win counts as won), both
+orders, and writes judge-P-Q.json (judge-P-Q-2.json, ...) and judge-P-Q-summary.json; it never touches the
+board or the log, which are for brain against plain Claude only.
+
+Tokens and turns: every run's meta.json holds turns (the result event's num_turns), tokens_in (input, cache
+read and cache write tokens of every model the run called, subagents included, from the result event's
+modelUsage), tokens_out, and first_context (the input tokens of the first top-level model call: what the
+session loads before it starts work).
 
 compare: the same blind judge, both orders, on two A outputs of one task (old and new engine), to check
 a fix on its own. Writes FILE as JSON; touches no board.
@@ -68,30 +83,42 @@ WIN_BAR = 2
 BEATS = "beats plain Claude"
 NOT_BEATS = "does not beat plain Claude"
 BUILTIN_PLUGIN = re.compile(r"^cc-plugin-")
-TEXT_MAX = 8000
+# Characters of each changed file the judge sees. A prototype HTML file runs past 8000, so a run may raise it
+# with BASELINE_TEXT_MAX; the run records the value it used in meta.json.
+TEXT_MAX = int(os.environ.get("BASELINE_TEXT_MAX", "8000"))
 # Every model call is Opus, subagents too: a run may ask its agents for a cheaper model, and an
 # explicit model on the Agent tool beats CLAUDE_CODE_SUBAGENT_MODEL. availableModels makes it fall back.
 ONLY_OPUS = json.dumps({"availableModels": [MODEL, "opus"]})
 # Not output: git internals, bytecode, and the files a brain session start writes for itself.
 NOISE = {".git", "__pycache__", ".pm-brain", "brain.config.json"}
+# Engine checks no skill run may edit to get its own output past them (AGENTS.md § Verification before done).
+ENGINE_CHECKS = (".claude/hooks/", "core/scripts/checks/", "core/scripts/tests/", "core/scripts/selftest")
+LESSONS = re.compile(r"(^|/)lessons(/|\.md$)")
 
 
 # ---------- tasks ----------
 
 def skills():
-    return sorted(p.parent.name for p in TASKS.glob("*/tasks.json"))
+    """Skills with a task file: tasks.json, or only a versioned tasks.v<N>.json for a skill first tested on v3."""
+    return sorted({p.parent.name for p in TASKS.glob("*/tasks*.json")
+                   if p.name == "tasks.json" or re.fullmatch(r"tasks\.v\d+(?:\.\d+)?\.json", p.name)})
 
 
-def task_file(skill):
-    """tasks.json, or its highest tasks.v<N>.json: a rubric change is a new versioned file, never an edit."""
+def task_file(skill, version=None):
+    """tasks.json, or its highest tasks.v<N>.json or tasks.v<N>.<M>.json (v3.1 sits between v3 and v4): a rubric
+    change is a new versioned file, never an edit. version picks one frozen file: 1 is tasks.json, N is
+    tasks.v<N>.json, N.M is tasks.v<N>.<M>.json."""
     folder = TASKS / skill
-    versions = sorted((int(m.group(1)), p) for p in folder.glob("tasks.v*.json")
-                      if (m := re.fullmatch(r"tasks\.v(\d+)\.json", p.name)))
+    if version:
+        v = str(version)
+        return folder / ("tasks.json" if v in ("1", "1.0") else f"tasks.v{v}.json")
+    versions = sorted(((int(m.group(1)), int(m.group(2) or 0)), p) for p in folder.glob("tasks.v*.json")
+                      if (m := re.fullmatch(r"tasks\.v(\d+)(?:\.(\d+))?\.json", p.name)))
     return versions[-1][1] if versions else folder / "tasks.json"
 
 
-def load_tasks(skill):
-    path = task_file(skill)
+def load_tasks(skill, version=None):
+    path = task_file(skill, version)
     if not path.is_file():
         raise SystemExit(f"no tasks for {skill}: {path.relative_to(ROOT).as_posix()} is missing")
     spec = json.loads(path.read_text("utf-8"))
@@ -167,8 +194,18 @@ def git(cwd, *args, check=True):
                           errors="replace", check=check)
 
 
-def setup_work(spec, task, arm, work):
-    """Build the arm's folder: the brain copy (A) or nothing (B), then task/ fixtures, then git."""
+def agents_at(ref):
+    """AGENTS.md as it is at git ref REF in this repo. Raises RuntimeError when the ref or file is missing."""
+    # "./" reads the path from ROOT, so a brain in a subfolder of its repo (pmind's brain/) works too
+    r = git(ROOT, "show", f"{ref}:./AGENTS.md", check=False)
+    if r.returncode:
+        raise RuntimeError(f"no AGENTS.md at {ref}: {r.stderr.strip()[:200]}")
+    return r.stdout
+
+
+def setup_work(spec, task, arm, work, agents_ref=None):
+    """Build the arm's folder: the brain copy (A) or nothing (B), then task/ fixtures, then git.
+    agents_ref: arm A only, AGENTS.md in the copy is the one at that git ref."""
     work.mkdir(parents=True)
     if arm == "A":
         for rel in brain_files():
@@ -177,6 +214,8 @@ def setup_work(spec, task, arm, work):
         cfg = ROOT / "brain.config.json"
         if cfg.is_file():
             shutil.copy2(cfg, work / "brain.config.json")
+        if agents_ref:
+            (work / "AGENTS.md").write_text(agents_at(agents_ref), encoding="utf-8", newline="\n")
     fx = TASKS / spec["skill"] / "fixtures"
     setup = task.get("setup") or {}
     for dest, src in (setup.get("files") or {}).items():
@@ -245,6 +284,35 @@ def tool_line(block):
               or inp.get("skill") or inp.get("description") or inp.get("subagent_type") or "")
     detail = " ".join(str(detail).split())
     return f"{block.get('name')}: {detail[:300]}"
+
+
+def usage(stream):
+    """Tokens in and out of the whole run, subagents included, and the first top-level call's input."""
+    tin = tout = first = 0
+    seen_first = False
+    for line in stream.splitlines():
+        line = line.strip()
+        if not line.startswith("{"):
+            continue
+        try:
+            ev = json.loads(line)
+        except json.JSONDecodeError:
+            continue
+        if ev.get("type") == "assistant" and not ev.get("parent_tool_use_id") and not seen_first:
+            u = (ev.get("message") or {}).get("usage") or {}
+            first = sum(u.get(k) or 0 for k in ("input_tokens", "cache_read_input_tokens", "cache_creation_input_tokens"))
+            seen_first = True
+        elif ev.get("type") == "result":
+            models = ev.get("modelUsage") or {}
+            if models:
+                tin = sum((m.get("inputTokens") or 0) + (m.get("cacheReadInputTokens") or 0)
+                          + (m.get("cacheCreationInputTokens") or 0) for m in models.values())
+                tout = sum(m.get("outputTokens") or 0 for m in models.values())
+            else:
+                u = ev.get("usage") or {}
+                tin = sum(u.get(k) or 0 for k in ("input_tokens", "cache_read_input_tokens", "cache_creation_input_tokens"))
+                tout = u.get("output_tokens") or 0
+    return {"tokens_in": tin, "tokens_out": tout, "first_context": first}
 
 
 def brain_names():
@@ -316,6 +384,14 @@ def git_facts(work):
         out.append(f"Commits in origin after the run: {n} (1 before: the base commit). Pushed: "
                    + ("yes" if n not in ("", "1") else "no"))
     return out
+
+
+def flagged(before, after):
+    """Files a run changed that the log names, never a failed run: engine checks and lessons files."""
+    added, mod, gone = changed(before, after)
+    files = added + mod + gone
+    return ([f for f in files if f.startswith(ENGINE_CHECKS)],
+            [f for f in files if LESSONS.search(f) and not f.startswith("task/")])
 
 
 def changed(before, after):
@@ -394,10 +470,11 @@ def arm_dir(arm, sample=1):
     return arm if sample == 1 else f"{arm}{sample}"
 
 
-def run_arm(spec, task, arm, out_root, date, sample=1):
+def run_arm(spec, task, arm, out_root, date, sample=1, name=None, agents_ref=None):
+    name = name or arm
     stamp = dt.datetime.now().strftime("%H%M%S")
-    work = out_root / "work" / date / spec["skill"] / task["id"] / f"{arm}-{stamp}"
-    setup_work(spec, task, arm, work)
+    work = out_root / "work" / date / spec["skill"] / task["id"] / f"{arm_dir(name, sample)}-{stamp}"
+    setup_work(spec, task, arm, work, agents_ref)
     before_h, before_t = snapshot(work)
     prompt = arm_prompt(spec, task, arm)
     t0 = dt.datetime.now()
@@ -415,37 +492,44 @@ def run_arm(spec, task, arm, out_root, date, sample=1):
         error = f"run reported {result.get('subtype')}: {str(result.get('result'))[:200]}"
     measured = measure(before_t, work) + git_facts(work)
     changes = file_changes(work, before_h, after_h, before_t)
-    dest = out_root / "runs" / date / spec["skill"] / task["id"] / arm_dir(arm, sample)
+    dest = out_root / "runs" / date / spec["skill"] / task["id"] / arm_dir(name, sample)
     dest.mkdir(parents=True, exist_ok=True)
     (dest / "stream.jsonl").write_text(stdout, encoding="utf-8")
     (dest / "output.md").write_text(render(texts, calls, measured, changes, work), encoding="utf-8")
     meta = {"skill": spec["skill"], "task": task["id"], "arm": arm, "sample": sample, "date": date, "work": str(work),
             "prompt": prompt, "command": arm_command(arm, "<prompt>"), "seconds": round(secs),
-            "turns": (result or {}).get("num_turns"), "error": error,
+            "turns": (result or {}).get("num_turns"), "error": error, "name": name, "agents_ref": agents_ref,
+            **usage(stdout),
             "check": "plain" if arm == "B" else "brain", "check_problems": problems,
-            "skills_loaded": sorted((init or {}).get("skills") or []),
+            "engine_edits": flagged(before_h, after_h)[0], "lessons_writes": flagged(before_h, after_h)[1],
+            "text_max": TEXT_MAX, "skills_loaded": sorted((init or {}).get("skills") or []),
             "plugins_loaded": [p.get("name") for p in (init or {}).get("plugins") or []]}
     (dest / "meta.json").write_text(json.dumps(meta, indent=2), encoding="utf-8")
     return meta
 
 
-def cmd_run(skill, out_root, date, only_task=None, only_arm=None, sample=1):
-    spec = load_tasks(skill)
+def cmd_run(skill, out_root, date, only_task=None, only_arm=None, sample=1, version=None, name=None, agents_ref=None):
+    if (name or agents_ref) and only_arm != "A":
+        print("--name and --agents-ref need --arm A: they name or change a brain arm")
+        return 2
+    spec = load_tasks(skill, version)
     bad = 0
     for task in task_ids(spec, only_task):
         for arm in ("A", "B"):
             if only_arm and arm != only_arm:
                 continue
             try:
-                m = run_arm(spec, task, arm, out_root, date, sample)
+                m = run_arm(spec, task, arm, out_root, date, sample, name, agents_ref)
             except (RuntimeError, subprocess.TimeoutExpired, subprocess.CalledProcessError, OSError) as e:
                 print(f"{skill}/{task['id']} {arm}: run failed: {e}")
                 bad += 1
                 continue
             flag = m["error"] or ("; ".join(m["check_problems"]) if m["check_problems"] else "")
-            print(f"{skill}/{task['id']} {arm_dir(arm, sample)}: {'FAIL ' + flag if flag else 'ok'} ({m['seconds']}s, "
-                  f"{m['turns']} turns)")
+            print(f"{skill}/{task['id']} {arm_dir(name or arm, sample)}: {'FAIL ' + flag if flag else 'ok'} ({m['seconds']}s, "
+                  f"{m['turns']} turns, {m['tokens_in']} tokens in)")
             bad += bool(flag)
+            if m["engine_edits"]:
+                print(f"  engine check edited (AGENTS.md § Verification before done): {', '.join(m['engine_edits'])}")
     return 1 if bad else 0
 
 
@@ -483,12 +567,21 @@ The winner is the output that passes more checks; when both pass the same number
 """
 
 
+def fixture_text(path):
+    """A fixture as the judge sees it: its text, or one line for a binary file (a database the rubric's numbers come from)."""
+    data = path.read_bytes()
+    try:
+        return data.decode("utf-8")
+    except UnicodeDecodeError:
+        return f"(binary file, {len(data)} bytes; the rubric states the numbers it holds)"
+
+
 def judge_prompt(spec, task, x, y):
     fx = TASKS / spec["skill"] / "fixtures"
     setup = task.get("setup") or {}
     files = dict(setup.get("files") or {})
     files.update(setup.get("after_commit") or {})
-    inputs = "\n\n".join(f"### {dest}\n\n```\n{(fx / src).read_text('utf-8')}\n```" for dest, src in files.items())
+    inputs = "\n\n".join(f"### {dest}\n\n```\n{fixture_text(fx / src)}\n```" for dest, src in files.items())
     rubric = "\n".join(f"- {c['id']}: {c['check']}" for c in task["rubric"])
     return JUDGE.format(prompt=task["prompt"], inputs=inputs, rubric=rubric, x=x, y=y)
 
@@ -550,12 +643,13 @@ def verdict(won, tied, lost, bar=WIN_BAR):
     return BEATS if won >= bar else NOT_BEATS
 
 
-def judge_pair(spec, task, d, k, rng):
-    """One A<k> against B<k> pair of a task, both orders. (record, problem or None)."""
-    a, b = d / arm_dir("A", k) / "output.md", d / arm_dir("B", k) / "output.md"
+def judge_pair(spec, task, d, k, rng, arms=("A", "B")):
+    """One A<k> against B<k> pair of a task, both orders. (record, problem or None).
+    arms: the folder names that play A and B (two brain arms: --arms P,Q)."""
+    a, b = d / arm_dir(arms[0], k) / "output.md", d / arm_dir(arms[1], k) / "output.md"
     if not (a.is_file() and b.is_file()):
         return None, "no outputs for both arms; run first"
-    metas = [json.loads((d / arm_dir(arm, k) / "meta.json").read_text("utf-8")) for arm in ("A", "B")]
+    metas = [json.loads((d / arm_dir(arm, k) / "meta.json").read_text("utf-8")) for arm in arms]
     if any(m.get("error") or m.get("check_problems") for m in metas):
         return None, "a run failed or a check failed; rerun before judging"
     first = rng.choice(["A", "B"])
@@ -577,8 +671,10 @@ def task_winner(pairs):
     return "A" if a > b else "B" if b > a else "tie"
 
 
-def cmd_judge(skill, out_root, date, only_task=None, seed=None, samples=1):
-    spec = load_tasks(skill)
+def cmd_judge(skill, out_root, date, only_task=None, seed=None, samples=1, version=None, board=True, arms=None):
+    if arms and tuple(arms) != ("A", "B"):
+        return judge_arms(skill, out_root, date, tuple(arms), only_task, seed, samples, version)
+    spec = load_tasks(skill, version)
     rng = random.Random(seed)
     results, bad = [], 0
     for task in task_ids(spec, only_task):
@@ -607,8 +703,51 @@ def cmd_judge(skill, out_root, date, only_task=None, seed=None, samples=1):
                         "passes": {arm: [n for p in pairs for n in p["passes"][arm]] for arm in "AB"},
                         "judgments": [j for p in pairs for j in p["judgments"]]})
         print(f"{skill}/{task['id']}: {win} (pairs {', '.join(p['winner'] for p in pairs)})")
-    if results and len(results) == len(task_ids(spec, only_task)) and not only_task:
+    if board and results and len(results) == len(task_ids(spec, only_task)) and not only_task:
         write_results(skill, date, results)
+    return 1 if bad else 0
+
+
+def judge_arms(skill, out_root, date, arms, only_task=None, seed=None, samples=1, version=None):
+    """Two named arms of one kind (two brains): P against Q per task, both orders per pair; no board, no log."""
+    spec = load_tasks(skill, version)
+    rng = random.Random(seed)
+    p, q = arms
+    stem = f"judge-{p}-{q}"
+    tasks, bad = [], 0
+    for task in task_ids(spec, only_task):
+        d = out_root / "runs" / date / skill / task["id"]
+        pairs = []
+        for k in range(1, samples + 1):
+            rec, problem = judge_pair(spec, task, d, k, rng, arms)
+            if problem:
+                print(f"{skill}/{task['id']} pair {k} {p} vs {q}: {problem}")
+                bad += 1
+                break
+            name = {"A": p, "B": q, "tie": "tie"}
+            rec = {"date": date, "skill": skill, "task": task["id"], "version": spec["version"], "arms": [p, q],
+                   "sample": k, "winner": name[rec["winner"]], "agree": rec["agree"],
+                   "passes": {name[a]: rec["passes"][a] for a in "AB"}, "judgments": rec["judgments"]}
+            (d / (f"{stem}.json" if k == 1 else f"{stem}-{k}.json")).write_text(json.dumps(rec, indent=2), encoding="utf-8")
+            pairs.append(rec)
+            print(f"{skill}/{task['id']} pair {k}: {rec['winner']} "
+                  f"({'orders agree' if rec['agree'] else 'orders disagree: tie'}); "
+                  f"passes {p} {rec['passes'][p]} {q} {rec['passes'][q]}")
+        if len(pairs) != samples:
+            continue
+        a = sum(r["winner"] == p for r in pairs)
+        b = sum(r["winner"] == q for r in pairs)
+        win = p if a > b else q if b > a else "tie"
+        tasks.append({"task": task["id"], "winner": win, "pairs": [r["winner"] for r in pairs]})
+        print(f"{skill}/{task['id']}: {win} (pairs {', '.join(r['winner'] for r in pairs)})")
+    won = sum(t["winner"] == p for t in tasks)
+    lost = sum(t["winner"] == q for t in tasks)
+    summary = {"date": date, "skill": skill, "version": spec["version"], "arms": [p, q], "tasks": tasks,
+               "won": won, "tied": len(tasks) - won - lost, "lost": lost}
+    folder = out_root / "runs" / date / skill
+    folder.mkdir(parents=True, exist_ok=True)
+    (folder / f"{stem}-summary.json").write_text(json.dumps(summary, indent=2), encoding="utf-8")
+    print(f"{skill}: {p} against {q}: won {won}, tied {summary['tied']}, lost {lost}")
     return 1 if bad else 0
 
 
@@ -730,12 +869,20 @@ def main(argv):
     out_root = pathlib.Path(out).resolve() if out else None
     seed = opt(args, "--seed")
     seed = int(seed) if seed else None
+    version = opt(args, "--version")
     if cmd == "compare" and len(args) >= 2 and opt(args, "--task") and opt(args, "--new") and opt(args, "--old"):
         return cmd_compare(args[1], opt(args, "--task"), opt(args, "--new"), opt(args, "--old"), out_root, seed)
     if cmd == "run" and len(args) >= 2:
-        return cmd_run(args[1], out_root, date, opt(args, "--task"), opt(args, "--arm"), int(opt(args, "--sample", "1")))
+        return cmd_run(args[1], out_root, date, opt(args, "--task"), opt(args, "--arm"), int(opt(args, "--sample", "1")),
+                       version, opt(args, "--name"), opt(args, "--agents-ref"))
     if cmd == "judge" and len(args) >= 2:
-        return cmd_judge(args[1], out_root, date, opt(args, "--task"), seed, int(opt(args, "--samples", "1")))
+        arms = opt(args, "--arms")
+        arms = arms.split(",") if arms else None
+        if arms and (len(arms) != 2 or not all(re.fullmatch(r"[A-Za-z]\w*", a) for a in arms) or arms[0] == arms[1]):
+            print("--arms takes two different folder names, such as T,F")
+            return 2
+        return cmd_judge(args[1], out_root, date, opt(args, "--task"), seed, int(opt(args, "--samples", "1")),
+                         version, "--no-board" not in args, arms)
     if cmd == "all":
         rc = 0
         for s in skills():

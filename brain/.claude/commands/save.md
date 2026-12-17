@@ -72,6 +72,7 @@ The owner asks for a save point: park now.
 - Commit without asking; saving every step is the default. Nothing changed: say so, no empty commit.
 - Keep binaries and copyrighted material out of commits
 - Never stash, checkout, restore, reset or clean
+- A blocked write is fixed in the record, never in the check: a save never edits `.claude/hooks/`, `core/scripts/checks/`, a test or the self-test ([`AGENTS.md`](../../AGENTS.md) § Verification before done). A block the true record cannot pass (a source date with no year where a decision's When needs YYYY-MM-DD) stays in the file as written and goes in the step 9 report as an owner call
 
 ## Learn and improve
 

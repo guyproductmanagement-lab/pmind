@@ -161,7 +161,7 @@ Furthermore, the parser was never run against a real payload.
 Moreover, the Globex contract has not arrived.
 
 ;; ---------------------------------------------------------------------------
-;; Banlist words with no safe swap: flagged, never rewritten (AGENTS.md § De-slop, the banlist).
+;; Banlist words with no safe swap: flagged, never rewritten (core/rules/writing.md § De-slop, the banlist).
 ;; The first BAD line holds six banlist words; before this flag it reported one rewrite and passed.
 ;; ---------------------------------------------------------------------------
 

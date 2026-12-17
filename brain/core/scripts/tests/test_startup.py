@@ -152,6 +152,7 @@ class StartupTest(unittest.TestCase):
         self.assertIn("company/COMPANY.md, personal/PERSONAL.md and INDEX.md", out)
         self.assertIn("give the orientation", out)
         self.assertIn("PERSONAL.md § Autonomy setting", out)
+        self.assertIn("its reply carries none of these notes", out)  # a skill's reply carries no start-up notes
         self.assertNotIn("\nFAILED:", out)
         self.assertNotIn("Machine sync", out)  # no sync repo named: never mentioned
         self.assertNotIn("origin", out)        # no origin: the pull says nothing

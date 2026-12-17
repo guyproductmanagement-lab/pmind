@@ -26,7 +26,7 @@ again on demand. Its stdout becomes Claude's context at the start of the session
 - the top 5 rules by their `Recurred:` dates (config rulesRoots), and the brain's commits since
   yesterday (git log --since=yesterday --oneline, 40 lines, config commits.skip left out); these two
   also print after /clear and a compaction
-- the ask to give the orientation
+- the ask to give the orientation, skipped when the session opens on a task or a skill: that reply carries none of these notes
 
 It writes only inside the brain (the fast-forward, .git fetch records and the upstream stamp,
 brain.config.json), never
@@ -692,7 +692,9 @@ def build(brain, source, offline, today):
                  "open and due today (INDEX.md threads by urgency, knowledge/org/waiting-on-owner.md, pending decisions "
                  "in decisions/INDEX.md, today's brief in drafts/ when there is one), checking each open item's source "
                  "live first. Never surface self/. Then the batched gate questions for items parked as unclear "
-                 "(core/rules/unclear-items.md § The gate). End with one line quoting PERSONAL.md § Autonomy setting.")
+                 "(core/rules/unclear-items.md § The gate). End with one line quoting PERSONAL.md § Autonomy setting. "
+                 "When the session opens on a task or a skill, skip the orientation and do the task: its reply carries "
+                 "none of these notes, except a FAILED line that blocks the task; they wait for /load or the owner's ask.")
     return "\n".join(lines) + "\n"
 
 

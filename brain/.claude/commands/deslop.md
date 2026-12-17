@@ -9,9 +9,9 @@ Brain root: see [`load.md`](./load.md). Python: `python3` on Mac and Linux, `py 
 
 ## How to cut
 
-- Words and missing facts: [`AGENTS.md`](../../AGENTS.md) § Output style; no audit or template terms either
+- Words and missing facts: [`core/rules/writing.md`](../../core/rules/writing.md) § De-slop, the banlist; no audit or template terms either
 - Tighten, keep the context: every line still makes sense alone to its reader
-- Keep the input's form ([`AGENTS.md`](../../AGENTS.md) § Output style: match the format of a source document): prose stays prose, a list stays a list, a table stays a table, unless the owner asks otherwise. Strip the scaffolding (bold lead-in labels, headed blocks of fragments, a summary closer) and write what it held in the input's own form: labelled fragments in a chat message become sentences, never new bullets. Never turn sentences into bullets or bullets into a table to save words
+- Keep the input's form ([`core/rules/writing.md`](../../core/rules/writing.md) § Output style: match the format of a source document): prose stays prose, a list stays a list, a table stays a table, unless the owner asks otherwise. Strip the scaffolding (bold lead-in labels, headed blocks of fragments, a summary closer) and write what it held in the input's own form: labelled fragments in a chat message become sentences, never new bullets. Never turn sentences into bullets or bullets into a table to save words
 - Clarity beats the floor when they conflict: pass `--floor N --reason "<why>"` and say why in the reply
 - Chat and ticket text uses PERSONAL.md § Tightening strength, the chat and ticket floor row (default any cut: fewer words than before; 0: may cut nothing). The fact check still runs
 - List every `[NEED SPECIFIC: ...]` for the owner before the final version; fill or cut each
@@ -57,7 +57,7 @@ Then cut what no rule sees: two sections on the same ground are one; a table and
 python3 <brain>/core/scripts/deslop_facts.py verify /tmp/deslop-before-$(basename <file>) <file>
 ```
 
-- Exit 0: report per the `Report the cut:` row (AGENTS.md § Tightening is measured); 4b's result lines still go to the caller
+- Exit 0: report per the `Report the cut:` row (core/rules/writing.md § Tightening is measured); 4b's result lines still go to the caller
 - Exit 1: a fact or quoted line went missing. Restore it and cut elsewhere
 - Exit 2: under the floor (PERSONAL.md § Tightening strength). Go again
 - The owner asked to add content: `--grew "<the ask, in their words>"`
@@ -89,7 +89,7 @@ Added-fact check: `python3 <brain>/core/scripts/deslop_facts.py <final file> /tm
 - Then read the final text clause by clause against the original yourself: for each clause, name the original clause it says. A clause that says more than its original (a new verb or effect such as "delay sends", a new who, when or scope) is an added claim too. Cut the added part; a cut never adds meaning
 - Fix each flag: cut it, trace it to a source and add that file, or turn it into `[NEED SPECIFIC:...]`. Rerun until exit 0
 
-Then spawn an `audit` agent on the model PERSONAL.md § Tightening strength, the `Fresh review model:` row, names (default, or no row: any model other than the writer's). Give it three things only: the final text in full, the path to `<brain>/AGENTS.md` § De-slop, the path to `<brain>/personal/voice-examples.md`. No drafting history.
+Then spawn an `audit` agent on the model PERSONAL.md § Tightening strength, the `Fresh review model:` row, names (default, or no row: any model other than the writer's). Give it three things only: the final text in full, the path to `<brain>/core/rules/writing.md` § De-slop, the banlist, the path to `<brain>/personal/voice-examples.md`. No drafting history.
 
 ```text
 Read <brain>/AGENTS.md, section "De-slop, the banlist". Then review the text below against it.
@@ -131,3 +131,5 @@ The gate mod blocks a send, ticket write or clipboard copy of draft text until a
 ## Learn and improve
 
 Lessons: the lessons file in this command's Skill rules row (COMPANY.md or PERSONAL.md § Skill rules), else `<brain>/.claude/commands/lessons/deslop.md`. Loop: [`core/skills/_learn.md`](../../core/skills/_learn.md); record the lessons read per its § Where a skill's files live.
+
+Write a lesson only for the causes the loop's § After each run names: the owner corrected the cut, or `deslop_facts.py` or `ship.py` exited 1 during the run. A worklist item, a reviewer flag fixed in the cycle, or a quote the banlist matched is the cycle working, not a lesson. No cause: no lessons-file edit.

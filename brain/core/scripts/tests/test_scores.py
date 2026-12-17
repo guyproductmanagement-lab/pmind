@@ -289,15 +289,31 @@ class ScoresTest(unittest.TestCase):
         text = (self.root / "drafts/2026-12-17-prune.md").read_text("utf-8")
         items = [l for l in text.split("\n") if l[:1].isdigit()]
         kinds = [l.split(". ", 1)[1].split(":")[0] for l in items]
-        order = ["harmful", "stale", "unused", "near-duplicate", "lesson merge", "dead cite", "promote"]
+        order = ["harmful", "stale", "unused", "near-duplicate", "lesson merge", "dead cite", "over size budget", "promote"]
         self.assertEqual(kinds, sorted(kinds, key=order.index), kinds)
-        for k in [k for k in order if k != "lesson merge"]:
+        for k in [k for k in order if k not in ("lesson merge", "over size budget")]:
             self.assertIn(k, kinds)
         self.assertTrue(all(l.count(" | ") == 2 for l in items), items)
         self.assertIn("merge into core/rules/g.md; personal/rules/f.md points to it", text)
         self.assertIn("nowhere/missing.md | fix cite", text)
         self.assertIn("promote into step 1 Route", text)
         self.assertTrue(text.rstrip().endswith(S.ENDING))
+
+    def test_prune_lists_files_over_size_budget_and_changes_none(self):
+        big = self.put("core/skills/big/SKILL.md", "s" * 12000)
+        self.put("AGENTS.md", "a" * 20000)
+        code, out = self.run_main("prune")
+        self.assertEqual(code, 0, out)
+        text = (self.root / "drafts/2026-12-17-prune.md").read_text("utf-8")
+        items = [l for l in text.split("\n") if "over size budget" in l and l[:1].isdigit()]
+        self.assertEqual(len(items), 2, items)
+        self.assertIn("over size budget: always-loaded total | 5", items[0])
+        self.assertIn("largest: AGENTS.md 5000", items[0])
+        self.assertIn("over size budget: core/skills/big/SKILL.md | 3000 tokens, budget 2500 (skill; tokens = "
+                      "characters / 4) | owner:", items[1])
+        self.assertTrue(all(l.count(" | ") == 2 for l in items), items)
+        self.assertIn("never cut automatically", items[1])
+        self.assertEqual(big.read_text("utf-8"), "s" * 12000)
 
     # ---------- the trend file ----------
 
