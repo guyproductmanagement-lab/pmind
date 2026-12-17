@@ -1,7 +1,7 @@
 import type { EngineInterface, Register } from 'claude-code'
 import { checkRule, hintIfMissing, loadConfig, norm, relToBrain, section, type Loaded } from './shared/brain-config'
 import { fire, type FireAnswer } from './shared/fires'
-import { isCorrection, isOwnerPrompt } from './shared/correction'
+import { isCorrection, isOwnerPrompt, ownerWords } from './shared/correction'
 import { chain } from './shared/combine'
 import { isMultiPartWork } from './multi-part'
 import { bodyOf, folderNote, forget, globBase, loadRules, loopOf, matches, note, reserve, rulesRootsOf, touchedPath, type Rule } from './loader'
@@ -51,8 +51,37 @@ function log($: Any$, l: Loaded, check: string, answer: FireAnswer, detail?: str
 
 const cfg = (l: Loaded) => l.config as Record<string, unknown>
 
-/** A prompt note the owner turned off: config checks.<id>.off is true. */
-export const checkOff = (config: Record<string, unknown>, id: string): boolean => section(section(config, 'checks'), id).off === true
+/** How a prompt note runs: config checks.<id>.mode, "on" (detect, add the note, log warn), "log"
+ *  (detect and log allow with a prompt excerpt, add no note) or "off" (nothing). A mode set wins;
+ *  with none, checks.<id>.off true is "off", else "on". */
+export type CheckMode = 'on' | 'log' | 'off'
+export const checkMode = (config: Record<string, unknown>, id: string): CheckMode => {
+  const s = section(section(config, 'checks'), id)
+  if (s.mode === 'on' || s.mode === 'log' || s.mode === 'off') return s.mode
+  return s.off === true ? 'off' : 'on'
+}
+
+/** A prompt note the owner turned off: checkMode is "off". */
+export const checkOff = (config: Record<string, unknown>, id: string): boolean => checkMode(config, id) === 'off'
+
+/** The fire detail in log mode: the owner's words, one line, at most 120 characters. */
+export const promptExcerpt = (prompt: string | undefined): string => {
+  const t = ownerWords(prompt ?? '').replace(/\s+/g, ' ').trim()
+  return t.length <= 120 ? t : `${t.slice(0, 119)}\u2026`
+}
+
+/** One prompt note: in "on" mode add the text and log warn; in "log" mode log allow with the
+ *  excerpt and add nothing; "off" or no match, nothing. */
+async function promptNote($: Any$, l: Loaded, id: string, matched: () => boolean | Promise<boolean>, text: () => string, prompt: string | undefined, add: string[]): Promise<void> {
+  const mode = checkMode(cfg(l), id)
+  if (mode === 'off' || !(await matched())) return
+  if (mode === 'log') {
+    await log($, l, id, 'allow', promptExcerpt(prompt))
+    return
+  }
+  add.push(text())
+  await log($, l, id, 'warn')
+}
 
 const stringAt = (config: Record<string, unknown>, key: string): string | undefined => {
   const v = config[key]
@@ -199,19 +228,10 @@ export async function promptSubmit($: Any$, e: any, next: any) {
   if (!l || !acts(l)) return r
   const c = cfg(l)
   const add: string[] = []
-  if (!checkOff(c, CHECK.fanOut) && isMultiPartWork(e.prompt ?? '')) {
-    const limit = section(c, 'fanOut').limit
-    add.push(fanOutGate(checkRule(c, CHECK.fanOut), typeof limit === 'string' ? limit : undefined))
-    await log($, l, CHECK.fanOut, 'warn')
-  }
-  if (!checkOff(c, CHECK.correction) && isCorrection(e.prompt)) {
-    add.push(correctionCheck(stringAt(c, 'rulesIndex')))
-    await log($, l, CHECK.correction, 'warn')
-  }
-  if (!checkOff(c, CHECK.midTask) && (await agentsRunning($))) {
-    add.push(midTaskAsk(section(c, 'autonomy').newIdea))
-    await log($, l, CHECK.midTask, 'warn')
-  }
+  const limit = section(c, 'fanOut').limit
+  await promptNote($, l, CHECK.fanOut, () => isMultiPartWork(e.prompt ?? ''), () => fanOutGate(checkRule(c, CHECK.fanOut), typeof limit === 'string' ? limit : undefined), e.prompt, add)
+  await promptNote($, l, CHECK.correction, () => isCorrection(e.prompt), () => correctionCheck(stringAt(c, 'rulesIndex')), e.prompt, add)
+  await promptNote($, l, CHECK.midTask, () => agentsRunning($), () => midTaskAsk(section(c, 'autonomy').newIdea), e.prompt, add)
   await addGate($, l, add)
   const examples = await readBrainFile($, l, stringAt(c, 'replyExamples'))
   const ex = examples === undefined ? undefined : replyExamplesContext(bodyOf(examples))
