@@ -16,7 +16,7 @@ Read the scope from COMPANY.md § Channels, the `Changelog scope:` line. No line
 
 | Preset | Sections, in order | Leaves out |
 | --- | --- | --- |
-| features-and-integrations (default) | New features, Integration improvements | fixes, other improvements |
+| features-and-integrations (default) | New features, Improvements, Integration improvements | fixes |
 | features | New features, Improvements | fixes, integrations as their own section |
 | all-customer-visible | New features, Improvements, Integration improvements, Fixes | backend and internal changes |
 | custom | the sections the line lists, in its order, with an In and Out rule for each | what the line leaves out |
