@@ -21,7 +21,8 @@ Input: a pasted transcript or notes, a file path, a link, a screenshot, or a fre
    | Competitor site, docs, screens | `competitors/<name>/` | `competitors` skill |
    | Past KPI work | `metrics/` | `metrics` skill § E |
    | Anything else | `adhoc/` | none; route the points |
-   | Your own notes | not `source/`: `notes/YYYY-MM-DD.md`, verbatim (byte for byte: no bullets, indents or header added to the lines) | `notes` skill |
+   | Your own notes, typed or dictated in this session | not `source/`: `notes/YYYY-MM-DD.md`, verbatim (byte for byte: no bullets, indents or header added to the lines) | `notes` skill |
+   | A file or paste of your own notes written elsewhere (a teardown, research, interview notes) | the kind of what they cover: `interviews/` for a call, else `adhoc/`; never only `notes/`, so `knowledge/` rows can link the copy (step 6) | as that kind |
    | Your own notes taken in a meeting | `notes/YYYY-MM-DD.md` as above, and also `meetings/`: a verbatim copy of that meeting's lines, made before the digest | as an internal meeting |
    | Data pull | not `source/`: `knowledge/data/<date>-<slug>/`, query saved with it | `data-pull` skill |
 
@@ -48,7 +49,7 @@ Input: a pasted transcript or notes, a file path, a link, a screenshot, or a fre
 7. **Dates and open items.** Absolute dates and copied IDs per [`core/rules/dates-and-ids.md`](../../core/rules/dates-and-ids.md). Check still-open items against the input per [`core/rules/open-items.md`](../../core/rules/open-items.md), open promise rows included.
 8. **Promote at the bar.** A pattern now in 2+ independent sources goes to `knowledge/users/insights.md` per [`core/rules/memory-promotion.md`](../../core/rules/memory-promotion.md). One source stays in its digest.
 9. **Keep contradictions.** Input that disagrees with a file goes in as an Evidence against it or Contradictions row. Never overwrite a higher source (core/rules/sources-and-homes.md § Which source wins). A status, stage or date line the input changes keeps its old value beside the new one, both dated and sourced (`Stage: rolling out, 2026-12-10 [src]; was: in development, 2026-12-01`), never a silent swap
-10. **Report** in 2 to 4 flat bullets, one line each, and nothing else: where it landed, themes promoted or "none this round", contradictions found, one call that needs the owner. No extra sections, file lists or check notes: the files hold the detail. Then the gate questions for anything parked.
+10. **Report** in 2 to 4 flat bullets, one line each, and nothing else: where it landed, themes promoted or "none this round", contradictions found, and a call only when the input left one open (a parked item, a contradiction, a kind that fits two ways). A fact the input lacks (a name, a date, a number) goes under the file's Unknowns or open questions, never a question to the owner; offer no other skill run. No extra sections, file lists or check notes: the files hold the detail. Then the gate questions for anything parked.
 
 ## Limits
 
