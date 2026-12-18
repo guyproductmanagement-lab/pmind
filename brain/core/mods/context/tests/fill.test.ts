@@ -1,12 +1,12 @@
 import { expect, test } from 'claude-code/testing'
 import { fillOf, tokensOf, windowOf } from '../hooks/fill'
 import { fillNote } from '../hooks/texts'
-import { BRAIN, engine, key } from './world'
+import { BRAIN, HOME, engine, key } from './world'
 
 // context-fill: fake transcripts at 50, 61 and 71% of the 400k window. One note at warn (60%), one
 // at critical (70%), each once per session; never on a subagent's prompt; back under 60% re-arms.
 
-const T = '/tmp/context-test/home/.claude/projects/p/s1.jsonl'
+const T = `${HOME}/.claude/projects/p/s1.jsonl`
 const assistant = (tokens: number, extra: Record<string, unknown> = {}) =>
   JSON.stringify({
     type: 'assistant',
