@@ -4,7 +4,7 @@
 Usage:
   baseline.py plan <skill>                         print each task's two commands and prompts; run nothing (free)
   baseline.py run <skill> --out DIR [--task ID] [--arm A|B] [--date YYYY-MM-DD] [--sample K] [--version N]
-                 [--name NAME] [--agents-ref REF] [--brain-ref REF]
+                 [--name NAME] [--agents-ref REF] [--brain-ref REF | --ref REF]
   baseline.py judge <skill> --out DIR [--task ID] [--date YYYY-MM-DD] [--seed N] [--samples N] [--version N] [--no-board]
                  [--arms P,Q]
   baseline.py compare <skill> --task ID --new DIR --old DIR --out FILE [--seed N]
@@ -24,10 +24,22 @@ that won more pairs, else a tie.
 Two brain arms (a change to the brain itself, such as a trimmed AGENTS.md): run --arm A --name NAME writes
 the arm to folder NAME (NAME2 for sample 2) instead of A; --agents-ref REF swaps AGENTS.md in the copy for the
 one at git ref REF (git show REF:AGENTS.md), so one arm is this tree and the other the same tree with the old
-manual; --brain-ref REF copies the whole brain as it is at REF (git archive REF) instead of this tree, for a
-change that spans several files. judge --arms P,Q then judges folder P against folder Q (P plays A: a P win counts as won), both
+manual; --brain-ref REF (or --ref REF, the same flag) copies the whole brain as it is at REF (git archive
+REF:./, without core/evals/) instead of this tree, for a change that spans several files. meta.json records
+brain_ref and brain_sha (and ref, the same value). judge --arms P,Q then judges folder P against folder Q (P plays A: a P win counts as won), both
 orders, and writes judge-P-Q.json (judge-P-Q-2.json, ...) and judge-P-Q-summary.json; it never touches the
 board or the log, which are for brain against plain Claude only.
+
+A whole old tree as the other brain arm (a change to a script or a command, such as startup.py): run --arm A
+--name NAME --ref REF (another name for --brain-ref) copies the brain as it is at git ref REF instead of
+the working tree; the fixtures still come from this tree. Judge it against a working-tree arm with --arms.
+
+Session tasks (the session start, /clear): a tasks file with "kind": "session" and an empty "invoke" tests what
+the SessionStart hook loads, not a skill. Arm A gets the prompt alone; its brain check needs the hook's output
+("PM Brain startup load") in the stream instead of a loaded skill, and output.md opens with that output under
+"## Session start context", so the judge can tell a start-up note that leaked into the reply. A task simulates
+a /clear by a fixture .claude/settings.json whose SessionStart hook runs startup.py --source clear. Session
+tasks are judged brain against brain (--arms): plain Claude has no session start to compare.
 
 Tokens and turns: every run's meta.json holds turns (the result event's num_turns), tokens_in (input, cache
 read and cache write tokens of every model the run called, subagents included, from the result event's
@@ -148,7 +160,7 @@ def validate(spec, folder):
         if not spec.get(k):
             out.append(f"no {k}")
     # invoke "" is allowed: a test of a trigger (automatic de-slop) gives arm A the bare prompt
-    if not isinstance(spec.get("invoke"), str):
+    if not isinstance(spec.get("invoke"), str) and spec.get("kind") != "session":
         out.append("no invoke")
     ids = [t.get("id") for t in tasks]
     if len(set(ids)) != len(ids):
@@ -183,7 +195,7 @@ def task_ids(spec, only=None):
 # ---------- prompts and commands ----------
 
 def arm_prompt(spec, task, arm):
-    return f"{spec['invoke']} {task['prompt']}".strip() if arm == "A" else task["prompt"]
+    return f"{spec['invoke']} {task['prompt']}" if arm == "A" and spec.get("invoke") else task["prompt"]
 
 
 def arm_command(arm, prompt):
@@ -203,23 +215,6 @@ def judge_command():
 
 
 # ---------- work folders ----------
-
-def copy_brain_at(ref, work):
-    """The brain as it is at git ref REF (git archive), without core/evals/, into work. Returns the commit."""
-    import io, tarfile
-    sha = git(ROOT, "rev-parse", "--verify", f"{ref}^{{commit}}", check=False)
-    if sha.returncode:
-        raise RuntimeError(f"no commit {ref}: {sha.stderr.strip()[:200]}")
-    data = subprocess.run(["git", "-C", str(ROOT), "archive", "--format=tar", sha.stdout.strip()],
-                          capture_output=True, check=True).stdout
-    with tarfile.open(fileobj=io.BytesIO(data)) as tar:
-        members = [m for m in tar.getmembers() if m.isfile() and not m.name.startswith("core/evals/")]
-        for m in members:
-            dest = work / m.name
-            dest.parent.mkdir(parents=True, exist_ok=True)
-            dest.write_bytes(tar.extractfile(m).read())
-    return sha.stdout.strip()
-
 
 def brain_files():
     """This repo's working tree as git sees it, without core/evals/ (no run may read a rubric)."""
@@ -242,17 +237,52 @@ def agents_at(ref):
     return r.stdout
 
 
-def setup_work(spec, task, arm, work, agents_ref=None, name=None, brain_ref=None):
+def tree_at(ref):
+    """{path: bytes} of every file of this brain at git ref REF, without core/evals/. Raises RuntimeError.
+    "REF:./" reads from ROOT, so a brain in a subfolder of its repo (pmind's brain/) works too. The archive runs
+    from the repo's top folder: run from a subfolder, git archive keeps only paths under that subfolder's name."""
+    import io
+    import tarfile
+    top = git(ROOT, "rev-parse", "--show-toplevel", check=False)
+    tree = git(ROOT, "rev-parse", "--verify", f"{ref}:./", check=False)
+    if top.returncode or tree.returncode:
+        raise RuntimeError(f"no tree at {ref}: {(tree.stderr or top.stderr).strip()[:200]}")
+    r = subprocess.run(["git", "-C", top.stdout.strip(), "archive", "--format=tar", tree.stdout.strip()],
+                       capture_output=True)
+    if r.returncode:
+        raise RuntimeError(f"no tree at {ref}: {r.stderr.decode('utf-8', 'replace').strip()[:200]}")
+    out = {}
+    with tarfile.open(fileobj=io.BytesIO(r.stdout)) as tar:
+        for m in tar.getmembers():
+            if m.isfile() and not m.name.startswith("core/evals/"):
+                out[m.name] = tar.extractfile(m).read()
+    return out
+
+
+def copy_brain_at(ref, work):
+    """The brain as it is at git ref REF (tree_at), without core/evals/, into work. Returns the commit sha,
+    or None when REF is no commit name (a test's fake ref). Raises RuntimeError when REF has no tree."""
+    for rel, data in tree_at(ref).items():
+        (work / rel).parent.mkdir(parents=True, exist_ok=True)
+        (work / rel).write_bytes(data)
+    sha = git(ROOT, "rev-parse", "--verify", f"{ref}^{{commit}}", check=False)
+    return sha.stdout.strip() if sha.returncode == 0 else None
+
+
+def setup_work(spec, task, arm, work, agents_ref=None, name=None, brain_ref=None, tree_ref=None):
     """Build the arm's folder: the brain copy (A) or nothing (B), then task/ fixtures, then git.
-    agents_ref: arm A only, AGENTS.md in the copy is the one at that git ref. brain_ref: arm A only, the
-    whole brain at that ref. name: the arm's folder name, which picks its arm_files."""
+    agents_ref: arm A only, AGENTS.md in the copy is the one at that git ref. brain_ref (--brain-ref), or
+    tree_ref (--ref, the same thing): arm A only, the whole brain at that ref instead of the working tree.
+    name: the arm's folder name, which picks its arm_files."""
     work.mkdir(parents=True)
+    brain_ref = brain_ref or tree_ref
     if arm == "A":
         if brain_ref:
             copy_brain_at(brain_ref, work)
         for rel in ([] if brain_ref else brain_files()):
             (work / rel).parent.mkdir(parents=True, exist_ok=True)
             shutil.copy2(ROOT / rel, work / rel)
+    if arm == "A":
         cfg = ROOT / "brain.config.json"
         if cfg.is_file():
             shutil.copy2(cfg, work / "brain.config.json")
@@ -399,10 +429,29 @@ def plain_check(init, calls, names=None, root=None):
     return out
 
 
-def brain_check(init, skill):
-    """A brain (A) run must have had the skill: as a skill or a slash command."""
+def session_context(stream):
+    """The SessionStart hooks' output in a stream, in order."""
+    out = []
+    for line in stream.splitlines():
+        line = line.strip()
+        if not line.startswith("{"):
+            continue
+        try:
+            ev = json.loads(line)
+        except json.JSONDecodeError:
+            continue
+        if ev.get("type") == "system" and ev.get("subtype") == "hook_response" and ev.get("hook_event") == "SessionStart":
+            out.append((ev.get("output") or "").replace("\r\n", "\n").strip())
+    return out
+
+
+def brain_check(init, skill, start=None):
+    """A brain (A) run must have had the skill: as a skill or a slash command. A session task (start is the
+    list of SessionStart outputs) needs the startup load in it instead."""
     if init is None:
         return ["no init event in the stream"]
+    if start is not None:
+        return [] if any("PM Brain startup load" in s for s in start) else ["no startup load in the session start"]
     loaded = set(init.get("skills") or []) | set(init.get("slash_commands") or [])
     return [] if skill in loaded else [f"skill {skill} not loaded"]
 
@@ -453,10 +502,14 @@ def changed(before, after):
     return added, mod, gone
 
 
-def render(texts, calls, measured, changes, work):
+def render(texts, calls, measured, changes, work, start=None):
     def neutral(s):
         return s.replace(str(work), "<work>").replace(work.as_posix(), "<work>")
-    parts = ["## Messages", "", "\n\n---\n\n".join(texts) or "(no message)", "", "## Tool calls", ""]
+    parts = []
+    if start is not None:
+        parts += ["## Session start context", "", "What the SessionStart hook loaded before the prompt (not part of the reply):",
+                  "", "```", "\n\n".join(start) or "(none)", "```", ""]
+    parts += ["## Messages", "", "\n\n---\n\n".join(texts) or "(no message)", "", "## Tool calls", ""]
     parts += [f"- {c}" for c in calls] or ["(none)"]
     parts += ["", "## Measured facts", ""] + [f"- {m}" for m in measured]
     parts += ["", "## Files changed", ""] + (changes or ["(none)"])
@@ -535,7 +588,9 @@ def run_arm(spec, task, arm, out_root, date, sample=1, name=None, agents_ref=Non
     secs = (dt.datetime.now() - t0).total_seconds()
     init, texts, calls, result = parse_stream(stdout)
     after_h, _ = snapshot(work)
-    problems = plain_check(init, calls) if arm == "B" else brain_check(init, spec.get("check_skill") or spec.get("needs") or spec["skill"])
+    start = session_context(stdout) if spec.get("kind") == "session" else None
+    problems = plain_check(init, calls) if arm == "B" else brain_check(
+        init, spec.get("check_skill") or spec.get("needs") or spec["skill"], start)
     error = None
     if code:
         error = f"claude exit {code}: {(stderr.strip() or '')[:300]}"
@@ -548,11 +603,11 @@ def run_arm(spec, task, arm, out_root, date, sample=1, name=None, agents_ref=Non
     dest = out_root / "runs" / date / spec["skill"] / task["id"] / arm_dir(name, sample)
     dest.mkdir(parents=True, exist_ok=True)
     (dest / "stream.jsonl").write_text(stdout, encoding="utf-8")
-    (dest / "output.md").write_text(render(texts, calls, measured, changes, work), encoding="utf-8")
+    (dest / "output.md").write_text(render(texts, calls, measured, changes, work, start), encoding="utf-8")
     meta = {"skill": spec["skill"], "task": task["id"], "arm": arm, "sample": sample, "date": date, "work": str(work),
             "prompt": prompt, "command": arm_command(arm, "<prompt>"), "seconds": round(secs),
             "turns": (result or {}).get("num_turns"), "error": error, "name": name, "agents_ref": agents_ref,
-            "brain_ref": brain_ref, "brain_sha": brain_sha,
+            "brain_ref": brain_ref, "brain_sha": brain_sha, "ref": brain_ref,
             **usage(stdout),
             "check": "plain" if arm == "B" else "brain", "check_problems": problems,
             "engine_edits": flagged(before_h, after_h)[0], "lessons_writes": flagged(before_h, after_h)[1],
@@ -563,9 +618,13 @@ def run_arm(spec, task, arm, out_root, date, sample=1, name=None, agents_ref=Non
 
 
 def cmd_run(skill, out_root, date, only_task=None, only_arm=None, sample=1, version=None, name=None, agents_ref=None,
-            brain_ref=None):
+            brain_ref=None, tree_ref=None):
+    if brain_ref and tree_ref and brain_ref != tree_ref:
+        print("--brain-ref and --ref name the same thing: give one")
+        return 2
+    brain_ref = brain_ref or tree_ref
     if (name or agents_ref or brain_ref) and only_arm != "A":
-        print("--name, --agents-ref and --brain-ref need --arm A: they name or change a brain arm")
+        print("--name, --agents-ref and --brain-ref (or --ref) need --arm A: they name or change a brain arm")
         return 2
     spec = load_tasks(skill, version)
     bad = 0
@@ -936,7 +995,8 @@ def main(argv):
         return cmd_compare(args[1], opt(args, "--task"), opt(args, "--new"), opt(args, "--old"), out_root, seed)
     if cmd == "run" and len(args) >= 2:
         return cmd_run(args[1], out_root, date, opt(args, "--task"), opt(args, "--arm"), int(opt(args, "--sample", "1")),
-                       version, opt(args, "--name"), opt(args, "--agents-ref"), opt(args, "--brain-ref"))
+                       version, opt(args, "--name"), opt(args, "--agents-ref"), opt(args, "--brain-ref"),
+                       opt(args, "--ref"))
     if cmd == "judge" and len(args) >= 2:
         arms = opt(args, "--arms")
         arms = arms.split(",") if arms else None

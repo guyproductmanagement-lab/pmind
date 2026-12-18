@@ -509,6 +509,52 @@ class TwoBrainsTest(unittest.TestCase):
                          {"tokens_in": 4, "tokens_out": 2, "first_context": 0})
 
 
+class SessionTasksTest(unittest.TestCase):
+    """Session tasks (the session start) and a whole old tree as a brain arm."""
+
+    def test_session_spec_needs_no_invoke_and_arm_a_gets_the_prompt_alone(self):
+        spec = {"skill": "startup", "kind": "session", "invoke": "", "skill_file": "core/scripts/startup.py",
+                "tasks": [{"id": f"t{i}", "prompt": "morning", "rubric": [{"id": "C1", "check": "c"}] * 3}
+                          for i in range(3)]}
+        self.assertEqual(B.validate(spec, pathlib.Path(".")), [])
+        self.assertEqual(B.arm_prompt(spec, spec["tasks"][0], "A"), "morning")
+        # invoke "" is fine for any spec (a trigger test); a spec that is no session still needs the key
+        plain = {k: v for k, v in spec.items() if k not in ("kind", "invoke")}
+        self.assertIn("no invoke", B.validate(plain, pathlib.Path(".")))
+        self.assertEqual(B.validate({k: v for k, v in spec.items() if k != "invoke"}, pathlib.Path(".")), [])
+
+    def test_brain_check_on_a_session_needs_the_startup_load(self):
+        hook = {"type": "system", "subtype": "hook_response", "hook_event": "SessionStart",
+                "output": "PM Brain startup load (x).\r\nRead in full"}
+        start = B.session_context(stream(hook, INIT_PLAIN, RESULT_OK))
+        self.assertEqual(start, ["PM Brain startup load (x).\nRead in full"])
+        self.assertEqual(B.brain_check(INIT_PLAIN, "startup", start), [])
+        self.assertTrue(B.brain_check(INIT_PLAIN, "startup", []))
+        self.assertTrue(B.brain_check(INIT_PLAIN, "startup"))  # not a session: the skill must load
+        out = B.render(["hi"], [], [], [], pathlib.Path("/w"), start)
+        self.assertLess(out.index("## Session start context"), out.index("## Messages"))
+        self.assertNotIn("Session start", B.render(["hi"], [], [], [], pathlib.Path("/w")))
+
+    def test_ref_copies_the_tree_at_that_ref_without_evals(self):
+        tree = B.tree_at("HEAD")
+        self.assertIn("AGENTS.md", tree)
+        self.assertFalse(any(k.startswith("core/evals/") for k in tree))
+        with self.assertRaises(RuntimeError):
+            B.tree_at("no-such-ref-xyz")
+        spec = B.load_tasks("deslop")
+        tmp = pathlib.Path(tempfile.mkdtemp())
+        try:
+            with mock.patch.object(B, "tree_at", lambda ref: {"AGENTS.md": b"# old\n", "core/x.py": b"x"}):
+                B.setup_work(spec, spec["tasks"][0], "A", tmp / "A-1", tree_ref="abc")
+            self.assertEqual((tmp / "A-1" / "AGENTS.md").read_bytes(), b"# old\n")
+            self.assertTrue((tmp / "A-1" / "core" / "x.py").is_file())
+        finally:
+            shutil.rmtree(tmp, ignore_errors=True)
+        with contextlib.redirect_stdout(io.StringIO()) as buf:
+            self.assertEqual(B.cmd_run("deslop", tmp, "2026-12-17", only_arm="B", tree_ref="HEAD"), 2)
+        self.assertIn("--ref", buf.getvalue())
+
+
 class MeasureTest(unittest.TestCase):
     def test_facts_and_word_counts(self):
         tmp = pathlib.Path(tempfile.mkdtemp())

@@ -30,6 +30,8 @@ again on demand. Its stdout becomes Claude's context at the start of the session
   newest first, HANDOFF_LINES lines each; also after /clear and a compaction. They are context for a
   "carry on" ask; with no task the orientation names the newest in one line
 - the ask to give the orientation, skipped when the session opens on a task or a skill: that reply carries none of these notes
+- after /clear and a compaction, instead of the orientation ask: how to answer "where were we" short, from the
+  waiting list and the commits, sources checked live; on Windows, every run names py -3 as the Python
 
 It writes only inside the brain (the fast-forward, .git fetch records and the upstream stamp,
 brain.config.json), never
@@ -331,7 +333,8 @@ def turned_on(brain):
 # Rows that run in the session, not as a background agent: the owner picks from what they print. Each script
 # stamps its own row's Last run (core/scripts/scores.py prune for Brain prune).
 IN_SESSION = {"brain prune": "py -3 core/scripts/scores.py prune (python3 on Mac and Linux); it stamps the row's "
-                             "Last run. Show the owner the top candidates of the drafts/ file it names as one list"}
+                             "Last run. In the orientation it gets one line: how many candidates and the drafts/ file it names; "
+                             "show the list only when the owner asks"}
 
 
 def due_reads(brain, today):
@@ -696,6 +699,8 @@ def build(brain, source, offline, today):
                      "AGENTS.md overrides default behavior for the session.")
 
     notes = []
+    if os.name == "nt":
+        notes.append("Python on this machine: py -3 (python and python3 are often missing or a store stub on Windows).")
     code, _, why = git(brain, "rev-parse", "--is-inside-work-tree")
     if code is None:
         notes.append(f"git: {why}; no pull and no version check")
@@ -726,7 +731,12 @@ def build(brain, source, offline, today):
     lists, bad = start_lists(brain, code == 0)
     failed += bad
     if light:
-        return "\n".join(lines + failed + notes + lists) + "\n"
+        lines += failed + notes + lists
+        lines.append(f"Context was {source}ed: no orientation now; do what the owner asks. Asked where things stand "
+                     "(\"where were we\", \"what's open\"): answer short, 10 lines or fewer, from "
+                     "knowledge/org/waiting-on-owner.md and the commits above, checking each open item's source live "
+                     "first. The earlier conversation is not visible: say so, and never present a draft as what was said.")
+        return "\n".join(lines) + "\n"
 
     ms = machine_sync(brain)
     if ms:
@@ -752,13 +762,15 @@ def build(brain, source, offline, today):
     if c:
         (failed if c.startswith("FAILED") else notes).append(c)
     lines += failed + notes + lists
-    lines.append("Then give the orientation, short: FAILED lines first, then the new-version line if any, then what is "
+    lines.append("First message a task, a question or a slash command (a skill): do only that; its reply carries none of "
+                 "these notes, no orientation and no Autonomy line, except a FAILED line that blocks the task; the notes wait "
+                 "for /load or the owner's ask. Otherwise (a greeting, or no ask): give the orientation, short (10 lines or "
+                 "fewer): FAILED lines first, then the new-version line if any, then what is "
                  "open and due today (INDEX.md threads by urgency, knowledge/org/waiting-on-owner.md, pending decisions "
                  "in decisions/INDEX.md, today's brief in drafts/ when there is one), checking each open item's source "
                  "live first, then the newest handoff note's next step in one line when there is one. Never surface self/. Then the batched gate questions for items parked as unclear "
-                 "(core/rules/unclear-items.md § The gate). End with one line quoting PERSONAL.md § Autonomy setting. "
-                 "When the session opens on a task or a skill, skip the orientation and do the task: its reply carries "
-                 "none of these notes, except a FAILED line that blocks the task; they wait for /load or the owner's ask.")
+                 "(core/rules/unclear-items.md § The gate). End the orientation with one line quoting PERSONAL.md § "
+                 "Autonomy setting.")
     return "\n".join(lines) + "\n"
 
 
