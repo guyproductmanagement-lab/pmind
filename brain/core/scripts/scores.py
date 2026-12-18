@@ -1033,7 +1033,9 @@ def lesson_dead_cites(b: Brain, entries: list[dict]) -> list[tuple]:
             seen.add(key)
             base_ = name.rsplit("/", 1)[-1].rsplit(".", 1)[0]
             lead = "-".join(base_.split("-")[:2])
-            hint = sorted(f for f in files if f.rsplit("/", 1)[-1].startswith(lead) and lead != base_)[:1]
+            # a test or eval fixture is a copy, never the file the lesson meant: list it last
+            hint = sorted((f for f in files if f.rsplit("/", 1)[-1].startswith(lead) and lead != base_),
+                          key=lambda f: (f.startswith("core/evals/") or "/fixtures/" in f, f))[:1]
             out.append((e["file"], e["line"], name, hint[0] if hint else ""))
     return out
 

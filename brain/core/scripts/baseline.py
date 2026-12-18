@@ -4,14 +4,14 @@
 Usage:
   baseline.py plan <skill>                         print each task's two commands and prompts; run nothing (free)
   baseline.py run <skill> --out DIR [--task ID] [--arm A|B] [--date YYYY-MM-DD] [--sample K] [--version N]
-                 [--name NAME] [--agents-ref REF]
+                 [--name NAME] [--agents-ref REF] [--brain-ref REF]
   baseline.py judge <skill> --out DIR [--task ID] [--date YYYY-MM-DD] [--seed N] [--samples N] [--version N] [--no-board]
                  [--arms P,Q]
   baseline.py compare <skill> --task ID --new DIR --old DIR --out FILE [--seed N]
   baseline.py all --out DIR [--date YYYY-MM-DD]    run, then judge, every skill with a tasks.json
   baseline.py skills                               list the skills that have tasks
 
-Tasks: core/evals/baseline/<skill>/tasks.json, 3 tasks with fixtures and a rubric, frozen in git before
+Tasks: core/evals/baseline/<skill>/tasks.json, 3 tasks (a later version may hold up to 6) with fixtures and a rubric, frozen in git before
 any run (core/evals/baseline/README.md). A rubric change never edits that file: it adds tasks.v2.json
 (v3, v3.1, ...) with a "why" field, and the highest version is the one used; its "version" goes in every
 judge record. --version N runs or judges an older frozen file instead (1 is tasks.json, 3.1 is tasks.v3.1.json), for a regression
@@ -24,7 +24,8 @@ that won more pairs, else a tie.
 Two brain arms (a change to the brain itself, such as a trimmed AGENTS.md): run --arm A --name NAME writes
 the arm to folder NAME (NAME2 for sample 2) instead of A; --agents-ref REF swaps AGENTS.md in the copy for the
 one at git ref REF (git show REF:AGENTS.md), so one arm is this tree and the other the same tree with the old
-manual. judge --arms P,Q then judges folder P against folder Q (P plays A: a P win counts as won), both
+manual; --brain-ref REF copies the whole brain as it is at REF (git archive REF) instead of this tree, for a
+change that spans several files. judge --arms P,Q then judges folder P against folder Q (P plays A: a P win counts as won), both
 orders, and writes judge-P-Q.json (judge-P-Q-2.json, ...) and judge-P-Q-summary.json; it never touches the
 board or the log, which are for brain against plain Claude only.
 
@@ -33,6 +34,13 @@ read and cache write tokens of every model the run called, subagents included, f
 modelUsage), tokens_out, and first_context (the input tokens of the first top-level model call: what the
 session loads before it starts work).
 
+Task setup beyond files and after_commit (a session that resumes yesterday's work): "commits" is a list of
+{"message", "date", "files"} committed in order after the base commit, each with that author and committer
+date; "arm_files" maps an arm folder name (A, B, or a --name) to files only that arm gets before the base
+commit, such as a note only the changed brain would have written. The judge sees every one, labelled.
+"invoke" may be "": both arms then get the same prompt. "check_skill" names the skill or command the brain
+check needs loaded when the arms differ in skills (default: the skill).
+
 compare: the same blind judge, both orders, on two A outputs of one task (old and new engine), to check
 a fix on its own. Writes FILE as JSON; touches no board.
 
@@ -40,7 +48,9 @@ run: each task twice with headless `claude -p`, each in a fresh work folder unde
 deleted):
   A  the brain: a copy of this repo's working tree (git ls-files, without core/evals/ and .git), with the
      fixtures under task/, project settings only (--setting-sources project: the brain's skills, commands,
-     agents and hooks), no MCP server. The prompt starts with the skill's invoke text (/stress ...).
+     agents and hooks), no MCP server. The prompt starts with the skill's invoke text (/stress ...). A task file
+     with "invoke": "" gives arm A the bare prompt, to test a trigger that must fire unasked (automatic
+     de-slop); its "needs" names the skill or command the A run must still load (default: "skill").
   B  plain: an empty folder holding only task/, --safe-mode --setting-sources "" --strict-mcp-config, so no
      CLAUDE.md, user or project settings, plugins, skills, hooks or MCP server load. The run's init event is
      checked: no brain skill or command, no plugin but the built-in ones, no MCP server; a tool call that
@@ -55,7 +65,7 @@ order, the task and the rubric, and returns per-check pass or fail for each and 
 twice, the second time with the order swapped; a task where the two judgments disagree counts as a tie.
 Then it unblinds, writes judge.json per task, appends to knowledge/org/baseline.jsonl and sets the skill's
 row in knowledge/org/baseline.md: date, won, tied, lost, verdict. The skill beats plain Claude when it
-wins 2 of 3 tasks or more; else the verdict is "does not beat plain Claude", which the monthly prune
+wins a majority of its tasks (2 of 3, 3 of 4); else the verdict is "does not beat plain Claude", which the monthly prune
 lists for the owner (core/scripts/scores.py prune). Nothing is cut automatically.
 
 Exit codes: 0 done, 1 a run or judgment failed, 2 bad usage.
@@ -79,7 +89,6 @@ LOG_REL = "knowledge/org/baseline.jsonl"
 MODEL = "claude-opus-5-5"
 RUN_TIMEOUT = 2700
 JUDGE_TIMEOUT = 900
-WIN_BAR = 2
 BEATS = "beats plain Claude"
 NOT_BEATS = "does not beat plain Claude"
 BUILTIN_PLUGIN = re.compile(r"^cc-plugin-")
@@ -130,14 +139,17 @@ def load_tasks(skill, version=None):
 
 
 def validate(spec, folder):
-    """The shape every tasks.json must have: 3 tasks, 3 to 6 rubric checks each, fixtures on disk."""
+    """The shape every tasks.json must have: 3 to 6 tasks, 3 to 6 rubric checks each, fixtures on disk."""
     out = []
     tasks = spec.get("tasks") or []
-    if len(tasks) != 3:
-        out.append(f"{len(tasks)} tasks, want 3")
-    for k in ("skill", "invoke", "skill_file"):
+    if not 3 <= len(tasks) <= 6:
+        out.append(f"{len(tasks)} tasks, want 3 to 6")
+    for k in ("skill", "skill_file"):
         if not spec.get(k):
             out.append(f"no {k}")
+    # invoke "" is allowed: a test of a trigger (automatic de-slop) gives arm A the bare prompt
+    if not isinstance(spec.get("invoke"), str):
+        out.append("no invoke")
     ids = [t.get("id") for t in tasks]
     if len(set(ids)) != len(ids):
         out.append("task ids repeat")
@@ -148,9 +160,19 @@ def validate(spec, folder):
         if not t.get("prompt"):
             out.append(f"{t.get('id')}: no prompt")
         setup = t.get("setup") or {}
-        for src in list((setup.get("files") or {}).values()) + list((setup.get("after_commit") or {}).values()):
+        for src in fixture_sources(setup):
             if not (folder / "fixtures" / src).is_file():
                 out.append(f"{t.get('id')}: fixture {src} missing")
+    return out
+
+
+def fixture_sources(setup):
+    """Every fixture a task's setup names: files, after_commit, each commit's files, each arm's files."""
+    out = list((setup.get("files") or {}).values()) + list((setup.get("after_commit") or {}).values())
+    for c in setup.get("commits") or []:
+        out += list((c.get("files") or {}).values())
+    for files in (setup.get("arm_files") or {}).values():
+        out += list((files or {}).values())
     return out
 
 
@@ -161,7 +183,7 @@ def task_ids(spec, only=None):
 # ---------- prompts and commands ----------
 
 def arm_prompt(spec, task, arm):
-    return f"{spec['invoke']} {task['prompt']}" if arm == "A" else task["prompt"]
+    return f"{spec['invoke']} {task['prompt']}".strip() if arm == "A" else task["prompt"]
 
 
 def arm_command(arm, prompt):
@@ -181,6 +203,23 @@ def judge_command():
 
 
 # ---------- work folders ----------
+
+def copy_brain_at(ref, work):
+    """The brain as it is at git ref REF (git archive), without core/evals/, into work. Returns the commit."""
+    import io, tarfile
+    sha = git(ROOT, "rev-parse", "--verify", f"{ref}^{{commit}}", check=False)
+    if sha.returncode:
+        raise RuntimeError(f"no commit {ref}: {sha.stderr.strip()[:200]}")
+    data = subprocess.run(["git", "-C", str(ROOT), "archive", "--format=tar", sha.stdout.strip()],
+                          capture_output=True, check=True).stdout
+    with tarfile.open(fileobj=io.BytesIO(data)) as tar:
+        members = [m for m in tar.getmembers() if m.isfile() and not m.name.startswith("core/evals/")]
+        for m in members:
+            dest = work / m.name
+            dest.parent.mkdir(parents=True, exist_ok=True)
+            dest.write_bytes(tar.extractfile(m).read())
+    return sha.stdout.strip()
+
 
 def brain_files():
     """This repo's working tree as git sees it, without core/evals/ (no run may read a rubric)."""
@@ -203,12 +242,15 @@ def agents_at(ref):
     return r.stdout
 
 
-def setup_work(spec, task, arm, work, agents_ref=None):
+def setup_work(spec, task, arm, work, agents_ref=None, name=None, brain_ref=None):
     """Build the arm's folder: the brain copy (A) or nothing (B), then task/ fixtures, then git.
-    agents_ref: arm A only, AGENTS.md in the copy is the one at that git ref."""
+    agents_ref: arm A only, AGENTS.md in the copy is the one at that git ref. brain_ref: arm A only, the
+    whole brain at that ref. name: the arm's folder name, which picks its arm_files."""
     work.mkdir(parents=True)
     if arm == "A":
-        for rel in brain_files():
+        if brain_ref:
+            copy_brain_at(brain_ref, work)
+        for rel in ([] if brain_ref else brain_files()):
             (work / rel).parent.mkdir(parents=True, exist_ok=True)
             shutil.copy2(ROOT / rel, work / rel)
         cfg = ROOT / "brain.config.json"
@@ -218,7 +260,8 @@ def setup_work(spec, task, arm, work, agents_ref=None):
             (work / "AGENTS.md").write_text(agents_at(agents_ref), encoding="utf-8", newline="\n")
     fx = TASKS / spec["skill"] / "fixtures"
     setup = task.get("setup") or {}
-    for dest, src in (setup.get("files") or {}).items():
+    own = ((setup.get("arm_files") or {}).get(name or arm) or {})
+    for dest, src in list((setup.get("files") or {}).items()) + list(own.items()):
         (work / dest).parent.mkdir(parents=True, exist_ok=True)
         shutil.copy2(fx / src, work / dest)
     if setup.get("git"):
@@ -226,6 +269,15 @@ def setup_work(spec, task, arm, work, agents_ref=None):
         git(work, "add", "-A")
         git(work, "-c", "user.name=baseline", "-c", "user.email=baseline@example.com",
             "commit", "-q", "--no-verify", "--allow-empty", "-m", "base")
+        for c in setup.get("commits") or []:
+            for dest, src in (c.get("files") or {}).items():
+                (work / dest).parent.mkdir(parents=True, exist_ok=True)
+                shutil.copy2(fx / src, work / dest)
+            env = dict(os.environ, GIT_AUTHOR_DATE=c["date"], GIT_COMMITTER_DATE=c["date"]) if c.get("date") else None
+            subprocess.run(["git", "-C", str(work), "add", "-A"], check=True, capture_output=True)
+            subprocess.run(["git", "-C", str(work), "-c", "user.name=owner", "-c", "user.email=owner@example.com",
+                            "commit", "-q", "--no-verify", "--allow-empty", "-m", c["message"]],
+                           check=True, capture_output=True, env=env)
         if setup.get("remote"):
             bare = work.parent / f"{work.name}-origin.git"
             subprocess.run(["git", "init", "-q", "--bare", str(bare)], check=True, capture_output=True)
@@ -470,11 +522,12 @@ def arm_dir(arm, sample=1):
     return arm if sample == 1 else f"{arm}{sample}"
 
 
-def run_arm(spec, task, arm, out_root, date, sample=1, name=None, agents_ref=None):
+def run_arm(spec, task, arm, out_root, date, sample=1, name=None, agents_ref=None, brain_ref=None):
     name = name or arm
     stamp = dt.datetime.now().strftime("%H%M%S")
     work = out_root / "work" / date / spec["skill"] / task["id"] / f"{arm_dir(name, sample)}-{stamp}"
-    setup_work(spec, task, arm, work, agents_ref)
+    setup_work(spec, task, arm, work, agents_ref, name, brain_ref)
+    brain_sha = git(ROOT, "rev-parse", f"{brain_ref}^{{commit}}", check=False).stdout.strip() if brain_ref else None
     before_h, before_t = snapshot(work)
     prompt = arm_prompt(spec, task, arm)
     t0 = dt.datetime.now()
@@ -482,7 +535,7 @@ def run_arm(spec, task, arm, out_root, date, sample=1, name=None, agents_ref=Non
     secs = (dt.datetime.now() - t0).total_seconds()
     init, texts, calls, result = parse_stream(stdout)
     after_h, _ = snapshot(work)
-    problems = plain_check(init, calls) if arm == "B" else brain_check(init, spec["skill"])
+    problems = plain_check(init, calls) if arm == "B" else brain_check(init, spec.get("check_skill") or spec.get("needs") or spec["skill"])
     error = None
     if code:
         error = f"claude exit {code}: {(stderr.strip() or '')[:300]}"
@@ -499,6 +552,7 @@ def run_arm(spec, task, arm, out_root, date, sample=1, name=None, agents_ref=Non
     meta = {"skill": spec["skill"], "task": task["id"], "arm": arm, "sample": sample, "date": date, "work": str(work),
             "prompt": prompt, "command": arm_command(arm, "<prompt>"), "seconds": round(secs),
             "turns": (result or {}).get("num_turns"), "error": error, "name": name, "agents_ref": agents_ref,
+            "brain_ref": brain_ref, "brain_sha": brain_sha,
             **usage(stdout),
             "check": "plain" if arm == "B" else "brain", "check_problems": problems,
             "engine_edits": flagged(before_h, after_h)[0], "lessons_writes": flagged(before_h, after_h)[1],
@@ -508,9 +562,10 @@ def run_arm(spec, task, arm, out_root, date, sample=1, name=None, agents_ref=Non
     return meta
 
 
-def cmd_run(skill, out_root, date, only_task=None, only_arm=None, sample=1, version=None, name=None, agents_ref=None):
-    if (name or agents_ref) and only_arm != "A":
-        print("--name and --agents-ref need --arm A: they name or change a brain arm")
+def cmd_run(skill, out_root, date, only_task=None, only_arm=None, sample=1, version=None, name=None, agents_ref=None,
+            brain_ref=None):
+    if (name or agents_ref or brain_ref) and only_arm != "A":
+        print("--name, --agents-ref and --brain-ref need --arm A: they name or change a brain arm")
         return 2
     spec = load_tasks(skill, version)
     bad = 0
@@ -519,7 +574,7 @@ def cmd_run(skill, out_root, date, only_task=None, only_arm=None, sample=1, vers
             if only_arm and arm != only_arm:
                 continue
             try:
-                m = run_arm(spec, task, arm, out_root, date, sample, name, agents_ref)
+                m = run_arm(spec, task, arm, out_root, date, sample, name, agents_ref, brain_ref)
             except (RuntimeError, subprocess.TimeoutExpired, subprocess.CalledProcessError, OSError) as e:
                 print(f"{skill}/{task['id']} {arm}: run failed: {e}")
                 bad += 1
@@ -579,9 +634,15 @@ def fixture_text(path):
 def judge_prompt(spec, task, x, y):
     fx = TASKS / spec["skill"] / "fixtures"
     setup = task.get("setup") or {}
-    files = dict(setup.get("files") or {})
-    files.update(setup.get("after_commit") or {})
-    inputs = "\n\n".join(f"### {dest}\n\n```\n{fixture_text(fx / src)}\n```" for dest, src in files.items())
+    files = [(dest, src, "") for dest, src in (setup.get("files") or {}).items()]
+    for c in setup.get("commits") or []:
+        files += [(dest, src, f" (committed {c.get('date') or 'after the base'}: \"{c['message']}\")")
+                  for dest, src in (c.get("files") or {}).items()]
+    files += [(dest, src, " (not committed)") for dest, src in (setup.get("after_commit") or {}).items()]
+    for who, own in (setup.get("arm_files") or {}).items():
+        files += [(dest, src, f" (only in the folder of some assistants; absent for the others)")
+                  for dest, src in (own or {}).items()]
+    inputs = "\n\n".join(f"### {dest}{label}\n\n```\n{fixture_text(fx / src)}\n```" for dest, src, label in files)
     rubric = "\n".join(f"- {c['id']}: {c['check']}" for c in task["rubric"])
     return JUDGE.format(prompt=task["prompt"], inputs=inputs, rubric=rubric, x=x, y=y)
 
@@ -639,8 +700,9 @@ def judge_once(spec, task, a_text, b_text, x_arm):
     return unblind(d, x_arm)
 
 
-def verdict(won, tied, lost, bar=WIN_BAR):
-    return BEATS if won >= bar else NOT_BEATS
+def verdict(won, tied, lost):
+    """Beats plain Claude on a majority of the tasks: 2 of 3, 3 of 4."""
+    return BEATS if 2 * won > won + tied + lost else NOT_BEATS
 
 
 def judge_pair(spec, task, d, k, rng, arms=("A", "B")):
@@ -874,7 +936,7 @@ def main(argv):
         return cmd_compare(args[1], opt(args, "--task"), opt(args, "--new"), opt(args, "--old"), out_root, seed)
     if cmd == "run" and len(args) >= 2:
         return cmd_run(args[1], out_root, date, opt(args, "--task"), opt(args, "--arm"), int(opt(args, "--sample", "1")),
-                       version, opt(args, "--name"), opt(args, "--agents-ref"))
+                       version, opt(args, "--name"), opt(args, "--agents-ref"), opt(args, "--brain-ref"))
     if cmd == "judge" and len(args) >= 2:
         arms = opt(args, "--arms")
         arms = arms.split(",") if arms else None

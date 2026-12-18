@@ -83,6 +83,15 @@ class CommandTest(unittest.TestCase):
             self.assertIn("--strict-mcp-config", c)
             self.assertEqual(json.loads(c[c.index("--settings") + 1])["availableModels"][0], "claude-opus-5-5")
 
+    def test_empty_invoke_gives_arm_a_the_bare_prompt(self):
+        spec = {"skill": "deslop-auto", "invoke": "", "skill_file": "f", "needs": "deslop"}
+        task = {"prompt": "Write the post."}
+        self.assertEqual(B.arm_prompt(spec, task, "A"), "Write the post.")
+        tasks = [{"id": f"t{i}", "prompt": "p", "rubric": [{"id": "C1"}, {"id": "C2"}, {"id": "C3"}]} for i in range(3)]
+        self.assertEqual(B.validate(dict(spec, tasks=tasks), pathlib.Path(tempfile.mkdtemp())), [])
+        self.assertIn("no invoke", B.validate({"skill": "x", "skill_file": "f", "tasks": tasks}, pathlib.Path(tempfile.mkdtemp())))
+
+
 
 class PlainCheckTest(unittest.TestCase):
     names = {"stress", "save", "deslop"}
@@ -151,6 +160,9 @@ class JudgeTest(unittest.TestCase):
         self.assertEqual(B.verdict(3, 0, 0), B.BEATS)
         self.assertEqual(B.verdict(1, 2, 0), B.NOT_BEATS)
         self.assertEqual(B.verdict(1, 0, 2), B.NOT_BEATS)
+        # A 4-task file needs 3 wins: a majority, not the 3-task bar of 2.
+        self.assertEqual(B.verdict(3, 1, 0), B.BEATS)
+        self.assertEqual(B.verdict(2, 2, 0), B.NOT_BEATS)
         self.assertEqual(B.tally([{"winner": "A"}, {"winner": "tie"}, {"winner": "B"}]), (1, 1, 1))
 
 
@@ -347,6 +359,70 @@ class SetupTest(unittest.TestCase):
             self.assertTrue(any("Pushed: no" in l for l in B.git_facts(work)))
         finally:
             shutil.rmtree(tmp, ignore_errors=True)
+
+
+class ResumeSetupTest(unittest.TestCase):
+    """A resume task: dated commits after the base, files one named arm alone gets, an empty invoke."""
+    def setUp(self):
+        self.tmp = pathlib.Path(tempfile.mkdtemp())
+        fx = self.tmp / "tasks" / "resume" / "fixtures"
+        fx.mkdir(parents=True)
+        for name in ("plan.md", "plan-2.md", "note.md", "wip.md"):
+            (fx / name).write_text(f"# {name}\n", encoding="utf-8")
+        self.spec = {"skill": "resume", "invoke": "", "skill_file": ".claude/commands/load.md", "check_skill": "load",
+                     "tasks": [{"id": f"t{i}", "prompt": "carry on", "rubric": [{"id": f"C{j}", "check": "x"} for j in range(3)],
+                                "setup": {"git": True, "files": {"drafts/plan.md": "plan.md"},
+                                          "commits": [{"message": "Plan v2", "date": "2026-12-16T17:00:00",
+                                                       "files": {"drafts/plan.md": "plan-2.md"}}],
+                                          "arm_files": {"note": {"knowledge/org/handoff.md": "note.md"}},
+                                          "after_commit": {"drafts/wip.md": "wip.md"}}} for i in range(3)]}
+        self.patch = mock.patch.object(B, "TASKS", self.tmp / "tasks")
+        self.patch.start()
+
+    def tearDown(self):
+        self.patch.stop()
+        shutil.rmtree(self.tmp, ignore_errors=True)
+
+    def test_validate_accepts_an_empty_invoke_and_finds_every_fixture(self):
+        self.assertEqual(B.validate(self.spec, self.tmp / "tasks" / "resume"), [])
+        self.spec["tasks"][0]["setup"]["arm_files"]["note"]["x.md"] = "missing.md"
+        self.assertEqual(B.validate(self.spec, self.tmp / "tasks" / "resume"), ["t0: fixture missing.md missing"])
+        self.assertEqual(B.arm_prompt(self.spec, self.spec["tasks"][0], "A"), "carry on")
+
+    def test_dated_commits_and_arm_files_by_name(self):
+        task = self.spec["tasks"][0]
+        for name, has_note in (("note", True), ("main", False), ("B", False)):
+            work = self.tmp / name
+            B.setup_work(self.spec, task, "B", work, name=name)
+            self.assertEqual((work / "knowledge/org/handoff.md").is_file(), has_note, name)
+            log = B.git(work, "log", "--format=%s|%ci").stdout.split("\n")
+            self.assertTrue(log[0].startswith("Plan v2|2026-12-16 17:00:00"), log)
+            self.assertEqual(log[1].split("|")[0], "base")
+            self.assertEqual((work / "drafts/plan.md").read_text("utf-8"), "# plan-2.md\n")
+            self.assertIn("drafts/wip.md", B.git(work, "status", "--short", "--untracked-files=all").stdout)
+            tracked = B.git(work, "ls-files").stdout
+            self.assertEqual("knowledge/org/handoff.md" in tracked, has_note)
+
+    def test_judge_sees_commits_and_arm_files_labelled(self):
+        text = B.judge_prompt(self.spec, self.spec["tasks"][0], "x", "y")
+        self.assertIn('### drafts/plan.md (committed 2026-12-16T17:00:00: "Plan v2")', text)
+        self.assertIn("### drafts/wip.md (not committed)", text)
+        self.assertIn("### knowledge/org/handoff.md (only in the folder of some assistants", text)
+        self.assertNotIn("note", text.split("handoff.md")[1].split("\n")[0])  # the arm name never shows
+
+    def test_brain_check_uses_check_skill(self):
+        init = {"skills": [], "slash_commands": ["load"]}
+        self.assertEqual(B.brain_check(init, self.spec.get("check_skill")), [])
+
+    def test_brain_ref_copies_the_tree_at_the_ref_without_evals(self):
+        work = self.tmp / "ref"
+        work.mkdir()
+        sha = B.copy_brain_at("HEAD", work)
+        self.assertEqual(len(sha), 40)
+        self.assertEqual((work / "AGENTS.md").read_text("utf-8"), B.agents_at("HEAD"))
+        self.assertFalse((work / "core" / "evals").exists())
+        with self.assertRaises(RuntimeError):
+            B.copy_brain_at("no-such-ref-xyz", self.tmp / "bad")
 
 
 class TwoBrainsTest(unittest.TestCase):

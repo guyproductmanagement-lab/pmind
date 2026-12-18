@@ -58,7 +58,7 @@ The rest of these [AGENTS.md](../../AGENTS.md) sections, moved word for word. AG
 - State the check, not the conclusion: "query re-run, returns 248", not "the number is right"
 - A number going to leadership passes [`core/rules/metric-definition-lock.md`](./metric-definition-lock.md) first
 - Done per PERSONAL.md § Autonomy setting, Done means (default owner reviewed: no ticket or project is done until the owner says they reviewed it, whatever its status says); either way, give the status and say whether the owner has reviewed it
-- A check never moves to pass its own output: when a check, hook, test, gate or the self-test blocks a skill's output, fix the output, or park it and name the block in the report as an owner call. A skill run never edits `core/scripts/checks/`, `.claude/hooks/`, a test or `core/scripts/selftest.sh`, even when the check looks wrong
+- A check never moves to pass its own output: when a check, hook, test, gate or the self-test blocks a skill's output, fix the output, or park it and name the block in the report as an owner call. A skill run never edits `core/scripts/checks/`, `.claude/hooks/`, a test or `core/scripts/selftest.sh`, even when the check looks wrong. The provenance hook's lock denies those edits, and edits to `core/evals/` and `checks.json`, from a skill's start to the owner's next message
 - Writes under `knowledge/` and `decisions/` run the provenance hook (`.claude/hooks/validate_brain_file.py`): fix the file it blocks in the same turn, never the hook. Claude Code runs it after each write; any other agent pipes `{"tool_input": {"file_path": "<file>"}}` into it after writing
 
 ## Never store or send

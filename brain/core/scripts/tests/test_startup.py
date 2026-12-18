@@ -596,12 +596,12 @@ class StartListsTest(unittest.TestCase):
         self.assertEqual([r["count"] for r in top], [3, 3, 2, 2, 1])
         self.assertEqual([r["path"] for r in top[:2]], ["r/f5.md", "r/f2.md"])
 
-    def test_commits_cap_at_40_lines(self):
+    def test_commits_cap_at_15_lines(self):
         many = "\n".join(f"c{i} commit {i}" for i in range(45))
         t = self.m.commits_block(self.brain, {}, many)
-        self.assertIn("c39 commit 39", t)
-        self.assertNotIn("c40 commit", t)
-        self.assertIn("...and 5 more", t)
+        self.assertIn("c14 commit 14", t)
+        self.assertNotIn("c15 commit", t)
+        self.assertIn("...and 30 more", t)
         self.assertIsNone(self.m.commits_block(self.brain, {}, "\n"))
 
     def test_commits_skip_and_rule_same_text_as_the_mod(self):
@@ -655,6 +655,64 @@ class StartListsTest(unittest.TestCase):
         b = Brain(git=False)
         self.addCleanup(b.cleanup)
         self.assertNotIn("BRAIN COMMITS", b.run()[1])
+
+
+HANDOFF = """# Session handoff
+
+What each saved session left for the next one; /save adds a note.
+
+## 2027-02-08 17:05 Pricing FAQ
+- Done: sections 1 to 3
+- Next: section 4
+## 2027-02-09 9:30 Onboarding email
+- Next: write option B
+## 2027-02-10 08:15 Churn table
+- Done: the table
+- Open: one
+- Open: two
+- Open: three
+- Open: four
+- Open: six, past the cap
+## 2027-02-01 10:00 Oldest note
+- Next: nothing
+## Not a note
+- stray line
+"""
+
+
+class HandoffTest(unittest.TestCase):
+    def test_newest_three_newest_first_capped_on_startup_and_clear(self):
+        b = Brain()
+        self.addCleanup(b.cleanup)
+        (b.root / "knowledge" / "org" / "handoff.md").write_text(HANDOFF, encoding="utf-8")
+        b.commit("Handoff")
+        for source in ("startup", "clear", "compact"):
+            out = b.run(stdin=json.dumps({"source": source}))[1]
+            self.assertIn("LAST SESSION HANDOFFS (knowledge/org/handoff.md, the 3 newest", out)
+            heads = [l for l in out.split("\n") if l.startswith("## ")]
+            self.assertEqual(heads, ["## 2027-02-10 08:15 Churn table", "## 2027-02-09 9:30 Onboarding email",
+                                     "## 2027-02-08 17:05 Pricing FAQ"])
+            self.assertIn("- Open: four", out)
+            self.assertNotIn("past the cap", out)
+            self.assertNotIn("Oldest note", out)
+            self.assertNotIn("stray line", out)
+            self.assertLess(out.index("BRAIN COMMITS"), out.index("LAST SESSION HANDOFFS"))
+        full = b.run()[1]
+        self.assertLess(full.index("LAST SESSION HANDOFFS"), full.index("Then give the orientation"))
+        self.assertIn("the newest handoff note's next step in one line", full)
+
+    def test_no_file_or_no_note_prints_no_block(self):
+        b = Brain()
+        self.addCleanup(b.cleanup)
+        self.assertNotIn("LAST SESSION HANDOFFS", b.run()[1])
+        (b.root / "knowledge" / "org" / "handoff.md").write_text("# Session handoff\n\nNone yet.\n", encoding="utf-8")
+        self.assertNotIn("LAST SESSION HANDOFFS", b.run()[1])
+
+    def test_works_outside_git(self):
+        b = Brain(git=False)
+        self.addCleanup(b.cleanup)
+        (b.root / "knowledge" / "org" / "handoff.md").write_text(HANDOFF, encoding="utf-8")
+        self.assertIn("## 2027-02-10 08:15 Churn table", b.run()[1])
 
 
 if __name__ == "__main__":

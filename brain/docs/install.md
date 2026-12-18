@@ -144,7 +144,7 @@ A gate stops one kind of action until you say yes, such as a send to team chat. 
 
 | Path | Written by | Removed by |
 | --- | --- | --- |
-| `~/.claude/commands/load.md`, `save.md`, `deslop.md`, `gates.md` | `core/scripts/install.py --claude-home`, which you run yourself, after your yes | `core/scripts/uninstall.py` |
+| `~/.claude/commands/load.md`, `save.md`, `catchup.md`, `deslop.md`, `gates.md` | `core/scripts/install.py --claude-home`, which you run yourself, after your yes | `core/scripts/uninstall.py` |
 | `~/.claude/skills/<name>/SKILL.md`, a short stub per brain skill that points at `<brain>/core/skills/<name>/SKILL.md`; lessons stay in the brain copy | same | same |
 | `~/.claude/pm-brain-root` | same | same, when it points at this brain |
 | `~/.claude/pm-brain-installs.json`, the record of the rows above | same | same, once no brain is left in it |

@@ -456,6 +456,7 @@ class ScoresTest(unittest.TestCase):
                  "2026-12-02 | 2 Build | copied slides again | always copy the last deck of the same kind, slide for slide | count 1\n"
                  "2026-12-03 | 3 Fill | see `personal/gone.md` and keep.md | fill from tickets | count 1\n")
         self.put("knowledge/org/waiting-on-owner.md", "# Waiting\n")
+        self.put("core/evals/baseline/save/fixtures/v3/waiting-on-owner.md", "# a fixture copy, sorts first\n")
         self.put("archive/old.md", "the list lived in waiting-on-me.md once; who-asked-for is a phrase\n")
         self.put("personal/keep.md", "x\n")
         code, out = self.run_main("prune")

@@ -35,7 +35,7 @@ Every rule has one line here; longer text sits in `core/rules/` and `.claude/rul
 
 ### Skills learn
 
-- Before a run it reads its lessons, if any
+- Each run follows [`core/skills/_learn.md`](./core/skills/_learn.md) § Every run: failures first, clock times, a closing `Calls I made:`
 - After every run or correction it logs one
 
 ## Where to start
@@ -127,7 +127,7 @@ Ask the owner first, in every mode: changing `knowledge/strategy.md`, resolving 
 
 ## Path-scoped rules
 
-These live in `.claude/rules/`. Claude Code loads each when a matching file is read or edited; the list and globs for any other agent: [`core/rules/any-agent-tool.md`](./core/rules/any-agent-tool.md) § Path-scoped rules
+These live in `.claude/rules/`; Claude Code loads each when a matching file is read or edited.
 
 ## Output style
 
@@ -138,7 +138,7 @@ These live in `.claude/rules/`. Claude Code loads each when a matching file is r
 
 ### De-slop, the banlist
 
-Every reply gets the baseline: plain words, tight, no filler. Anything that leaves the chat (message, post, ticket, PRD, doc, deck) gets the full pass, `/deslop`, when PERSONAL.md § Writing taste sets De-slop to always (the default); on ask, only when the owner asks. Code and data are exempt.
+Every reply gets the baseline, never the full pass: the answer first, as short as the point allows, plain words, in the owner's voice (`personal/voice-profile.md` when it exists). Anything that leaves the chat (message, post, ticket, PRD, doc, deck, draft) gets the full pass unasked when PERSONAL.md § Writing taste sets De-slop to always (the default): write it to a file, run `/deslop` on it, show the final text only. On ask: only when the owner asks. Code and data are exempt. In Claude Code, `.claude/hooks/deslop_auto.py` reminds at the prompt and holds a turn once that wrote such text without the pass.
 
 The banlist itself: [`core/rules/writing.md`](./core/rules/writing.md) § De-slop, the banlist. Read it before any de-slop pass or any text that leaves the chat.
 
