@@ -31,6 +31,8 @@ git config --global user.email "you@example.com"
    bash brain/core/scripts/deploy.sh
    ```
 
+   On Windows in PowerShell, `bash` is not on the path: run the last line as `& "$env:ProgramFiles\Git\bin\bash.exe" brain/core/scripts/deploy.sh`, or run all three in Git Bash.
+
    The repo keeps the brain in `brain/`. `deploy.sh` moves it to the root of your clone in one commit, and renames `origin` to `upstream` with no upstream branch set. Your brain will hold company data, and the public repo must never be a place it can push to. `upstream` is only where new versions come from (§ Upgrade). A bare `git pull` or `git push` does nothing until you add a private remote (step 5).
 
 2. Optional, and only with Python 3.9+: answer the setup questions from the terminal instead of with `/start` in Claude Code.

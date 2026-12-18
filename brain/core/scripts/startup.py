@@ -199,6 +199,22 @@ def pull_origin(brain, offline, fetches=None):
     return f"origin: pulled {behind} commit{'s' if behind != 1 else ''} from {target}"
 
 
+FRESH = ("Not set up yet: personal/PERSONAL.md § Owner > Name is still open. Unless the session opens on /start, "
+         "start the first reply with one line saying so and offering /start (about 25 short questions, about 4 minutes, "
+         "any can be skipped), then answer the owner's message.")
+
+
+def fresh_line(brain):
+    """FRESH for a deployed brain (its own git root) whose owner name is still a placeholder; else ""."""
+    name = field(section(read(brain / "personal" / "PERSONAL.md"), "Owner"), "Name")
+    if name and not PLACEHOLDER.search(name):
+        return ""
+    code, top, _ = git(brain, "rev-parse", "--show-toplevel")
+    if code != 0 or pathlib.Path(top.strip()).resolve() != brain.resolve():
+        return ""
+    return FRESH
+
+
 UPSTREAM_ADD = "git remote add upstream https://github.com/guyproductmanagement-lab/pmind"
 
 
@@ -658,6 +674,12 @@ def build(brain, source, offline, today):
         c = f"FAILED: config check: {e}"
     if c:
         (failed if c.startswith("FAILED") else notes).append(c)
+    try:
+        f = fresh_line(brain)
+    except Exception as e:  # noqa: BLE001
+        f = f"FAILED: setup check: {e}"
+    if f:
+        (failed if f.startswith("FAILED") else notes).append(f)
     # After the pull, so the commit list holds what it brought; on /clear and compaction too.
     lists, bad = start_lists(brain, code == 0)
     failed += bad

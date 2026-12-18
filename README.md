@@ -18,17 +18,20 @@ What it does for you:
 
 [Open the interactive map](https://guyproductmanagement-lab.github.io/pmind/). Click any box to light its path, from the inputs that feed it to the outputs it reaches.
 
-## Try it (1 minute)
+## Try it (about 5 minutes)
 
-Needs Claude Code and git.
+Needs Claude Code and git, with your git name and email set (`git config --global user.name "Your Name"` and `git config --global user.email "you@example.com"`, once per machine).
 
 ```bash
 git clone https://github.com/guyproductmanagement-lab/pmind my-brain
-cd my-brain && bash brain/core/scripts/deploy.sh
+cd my-brain
+bash brain/core/scripts/deploy.sh
 claude
 ```
 
-Type `/start` when you want it to learn your company and you.
+On Windows in PowerShell, run the deploy line as `& "$env:ProgramFiles\Git\bin\bash.exe" brain/core/scripts/deploy.sh`: `bash` is not on the PowerShell path. In Git Bash the lines above work as they are.
+
+Install takes under a minute. Then type `/start`: about 25 short questions, one at a time, about 4 minutes; skip any you like. After that, paste a call or a doc and say "ingest this".
 
 Or tell Claude Code: "install pmind from https://github.com/guyproductmanagement-lab/pmind using its brain/docs/install.md".
 

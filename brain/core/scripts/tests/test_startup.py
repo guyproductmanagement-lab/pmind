@@ -158,6 +158,16 @@ class StartupTest(unittest.TestCase):
         self.assertNotIn("origin", out)        # no origin: the pull says nothing
         self.assertLess(len(out), 10000)       # under the hook's inline context limit
 
+    @unittest.skipUnless(HAS_GIT, "needs git")
+    def test_a_brain_not_set_up_offers_start(self):
+        b = self.brain()
+        self.assertNotIn("Not set up yet", b.run()[1])
+        f = b.root / "personal" / "PERSONAL.md"
+        f.write_text(f.read_text("utf-8").replace("- Name: Pat", "- Name: <first name>"), "utf-8")
+        out = b.run()[1]
+        self.assertIn("Not set up yet", out)
+        self.assertIn("/start", out)
+
     def test_no_company_reads_personal_only(self):
         b = self.brain(name="none", git=HAS_GIT)
         out = b.run()[1]
