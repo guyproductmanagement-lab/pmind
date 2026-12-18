@@ -74,8 +74,11 @@ REPLY_LINE = (f"{LABEL} Reply in the owner's voice: the answer in the first sent
 
 
 def mode():
-    """always or on ask: brain.config.json writing.deslop, else the PERSONAL.md row, else always."""
-    for cfg in (os.environ.get("PM_BRAIN_CONFIG"), os.environ.get("BRAIN_CONFIG"), ROOT / "brain.config.json"):
+    """always or on ask. An explicit PM_BRAIN_CONFIG or BRAIN_CONFIG file wins; then the PERSONAL.md row (the source
+    of truth, which brain.config.json is generated from); then brain.config.json writing.deslop; else always.
+    The row comes before the generated file because the file can be stale until make_config.py reruns
+    (seen 2026-12-18: the row said always, the file still said on ask, and the hook stayed silent)."""
+    def from_cfg(cfg):
         if cfg and Path(cfg).is_file():
             try:
                 v = (json.loads(Path(cfg).read_text("utf-8")).get("writing") or {}).get("deslop")
@@ -83,13 +86,18 @@ def mode():
                 v = None
             if v:
                 return "on ask" if str(v).lower().startswith("on ask") else "always"
+        return None
+    for cfg in (os.environ.get("PM_BRAIN_CONFIG"), os.environ.get("BRAIN_CONFIG")):
+        v = from_cfg(cfg)
+        if v:
+            return v
     try:
         for line in (ROOT / "personal" / "PERSONAL.md").read_text("utf-8").splitlines():
             if line.startswith("- De-slop:"):
                 return "on ask" if line[len("- De-slop:"):].strip().lower().startswith("on ask") else "always"
     except OSError:
         pass
-    return "always"
+    return from_cfg(ROOT / "brain.config.json") or "always"
 
 
 def is_send_ask(prompt):

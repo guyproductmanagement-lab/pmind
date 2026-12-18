@@ -169,5 +169,20 @@ class WrapperTest(unittest.TestCase):
         self.assertEqual((r.returncode, r.stdout.strip()), (0, ""))
 
 
+class ModeTest(unittest.TestCase):
+    """The PERSONAL.md row beats a stale brain.config.json (2026-12-18: row always, file on ask, hook silent)."""
+    def test_row_beats_stale_config(self):
+        d = Path(tempfile.mkdtemp())
+        (d / "personal").mkdir()
+        (d / "personal" / "PERSONAL.md").write_text("- De-slop: always, every text\n", "utf-8")
+        (d / "brain.config.json").write_text(json.dumps({"writing": {"deslop": "on ask"}}), "utf-8")
+        with mock.patch.object(D, "ROOT", d), mock.patch.dict("os.environ", {}, clear=False):
+            for k in ("PM_BRAIN_CONFIG", "BRAIN_CONFIG"):
+                __import__("os").environ.pop(k, None)
+            self.assertEqual(D.mode(), "always")
+            (d / "personal" / "PERSONAL.md").unlink()
+            self.assertEqual(D.mode(), "on ask")
+
+
 if __name__ == "__main__":
     unittest.main()
